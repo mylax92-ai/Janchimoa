@@ -68,6 +68,15 @@ input,textarea{font:inherit;color:inherit}
 .cats.has-sel .cat:not([aria-pressed="true"]) img{opacity:.4}
 .cats.has-sel .cat:not([aria-pressed="true"]) .lb{color:var(--ink2)}
 
+/* 무료 모바일 초대장 배너 */
+.invite-banner{display:flex;align-items:center;gap:12px;width:100%;margin-top:16px;padding:13px 14px 13px 16px;border-radius:16px;text-align:left;background:linear-gradient(118deg,#E6F7F8 0%,#F1FBF9 54%,#FDF6E8 100%);box-shadow:inset 0 0 0 1px rgba(86,188,195,.16),0 4px 14px rgba(29,30,34,.045);transition:transform .15s}
+.invite-banner:active{transform:scale(.985)}
+.ib-emoji{flex-shrink:0;font-size:23px;line-height:1}
+.ib-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ib-txt b{font-size:14px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.ib-txt span{font-size:12px;font-weight:500;color:#5F8E91}
+.ib-go{flex-shrink:0;display:grid;place-items:center;color:var(--aqua-deep)}
+
 /* 목록 헤더 */
 .list-head{display:flex;align-items:center;justify-content:space-between;margin:28px 0 12px}
 .list-head h2{font-size:17px;font-weight:700;letter-spacing:-.03em}
@@ -171,8 +180,34 @@ input,textarea{font:inherit;color:inherit}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opt{height:40px;padding:0 16px;border-radius:var(--r-pill);background:var(--fill);font-size:14px;font-weight:600;white-space:nowrap}
 .opt[aria-pressed="true"]{background:var(--aqua-soft);color:var(--aqua-deep);box-shadow:inset 0 0 0 1.5px var(--aqua)}
-.months{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.months .opt{padding:0 4px;font-size:13px}
+.opt .n{font-size:12px;font-weight:600;color:#A6ABB1;margin-left:6px}
+.opt[aria-pressed="true"] .n{color:var(--aqua-deep)}
+.btn:disabled{opacity:.45;box-shadow:none;pointer-events:none}
+/* 달력 */
+.cal{margin-top:2px;padding:12px 8px 8px;border-radius:18px;background:var(--fill)}
+.cal-top{display:flex;align-items:center;justify-content:space-between;padding:0 4px 8px}
+.cal-top strong{font-size:15px;font-weight:700;letter-spacing:-.03em}
+.cal-nav{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--surface);box-shadow:var(--shadow)}
+.cal-nav:disabled{background:transparent;box-shadow:none;opacity:.28}
+.cal-dow{display:grid;grid-template-columns:repeat(7,1fr);padding-bottom:2px}
+.cal-dow span{text-align:center;font-size:11.5px;font-weight:600;color:var(--ink2)}
+.cal-dow span:first-child{color:var(--coral)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:2px}
+.cal-cell{height:40px;display:grid;place-items:center}
+.cal-cell span{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;transition:background .15s,color .15s}
+.cal-cell.today span{color:var(--aqua-deep);font-weight:700;box-shadow:inset 0 0 0 1.5px rgba(86,188,195,.5)}
+.cal-cell.on span{background:var(--aqua);color:#fff;font-weight:700;box-shadow:0 4px 12px rgba(86,188,195,.35)}
+.cal-cell:disabled span{color:#C4C8CD;font-weight:400}
+.cal-undecided{display:inline-flex;align-items:center;gap:7px;height:36px;margin-top:12px;padding:0 13px;border-radius:var(--r-pill);background:var(--surface);box-shadow:var(--shadow);font-size:13px;font-weight:600;color:var(--ink2)}
+.cal-undecided .box{width:16px;height:16px;border-radius:5px;background:#fff;box-shadow:inset 0 0 0 1.5px #D3D7DB;display:grid;place-items:center;color:#fff}
+.cal-undecided.on{background:var(--aqua-soft);color:var(--aqua-deep);box-shadow:none}
+.cal-undecided.on .box{background:var(--aqua);box-shadow:none}
+
+/* 초대장 준비 중 안내 */
+.soon{padding:14px 4px 6px;text-align:center}
+.soon-emoji{display:block;font-size:44px;line-height:1;margin-bottom:14px}
+.soon b{display:block;font-size:17px;font-weight:800;letter-spacing:-.03em}
+.soon p{margin-top:8px;font-size:14px;line-height:1.65;color:var(--ink2)}
 .field-label{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin:18px 0 8px}
 .field-label:first-child{margin-top:4px}
 .input{width:100%;height:50px;padding:0 16px;border:0;outline:0;border-radius:14px;background:var(--fill);font-size:16px}
@@ -339,6 +374,15 @@ select.input{appearance:none;-webkit-appearance:none;background-image:url("data:
       <h2 class="sec-title">분야별 준비하기</h2>
       <div class="cats" id="cats"></div>
 
+      <button class="invite-banner" data-act="invite" aria-label="무료 모바일 초대장 만들기, 준비 중">
+        <span class="ib-emoji" aria-hidden="true">💌</span>
+        <span class="ib-txt">
+          <b>1분 만에 끝내는 무료 모바일 초대장 만들기</b>
+          <span>감성 템플릿 · 사진만 넣으면 완성</span>
+        </span>
+        <span class="ib-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+      </button>
+
       <div class="list-head">
         <h2>조건에 맞는 업체 <b class="count num" id="count">0</b>곳</h2>
         <div class="vt" id="viewToggle" role="group" aria-label="보기 방식"></div>
@@ -392,7 +436,7 @@ const CATS = [
   { name: '헤메',        icon: 'ico_4.png' },
   { name: '답례품',      icon: 'ico_5.png' },
   { name: '케이크·꽃',   icon: 'ico_6.png' },
-  { name: '사회·초대장', icon: 'ico_7.png' }
+  { name: '사회·이벤트', icon: 'ico_7.png' }
 ];
 
 /* 목적 탭 — cats: 노출할 분야 번호 (없으면 8개 전부) */
@@ -4065,7 +4109,7 @@ const DATA = {
         "unit_price": null
       }
     ],
-    "사회·초대장": [
+    "사회·이벤트": [
       {
         "id": "mc-momssok",
         "lat": 35.12245,
@@ -4283,7 +4327,7 @@ const CATEGORY_FILTERS = {
   '헤메':        [F.area('출장 지역'), F.tag('duration', '소요 시간', ['1시간 이내', '1~2시간', '2시간 이상']), F.tag('headcount', '인원', ['1인', '2~3인', '4인 이상']), PRICE_COST],
   '답례품':      [F.tag('qty', '수량', ['30개부터', '50개부터', '100개부터']), PRICE_GIFT, F.tag('lead', '제작 기간', ['3일 이내', '1주 이내', '2주 이상'])],
   '케이크·꽃':   [F.area(), F.tag('type', '종류', ['케이크', '떡케이크', '꽃다발', '꽃바구니']), F.tag('sameday', '당일 수령', ['당일 수령 가능'])],
-  '사회·초대장': [F.area(), F.tag('runtime', '진행 시간', ['1시간', '2시간', '2시간 이상']), F.tag('online', '온라인 여부', ['온라인 초대장', '종이 초대장', '현장 사회'])],
+  '사회·이벤트': [F.area(), F.tag('runtime', '진행 시간', ['1시간', '2시간', '2시간 이상']), F.tag('online', '온라인 여부', ['온라인 초대장', '종이 초대장', '현장 사회'])],
   '전체':        [F.area()]
 };
 
@@ -4316,7 +4360,7 @@ rebuildAll();
 const byId = id => ALL.find(it => it.id === id);
 
 const state = {
-  view: 'home', tab: 0, cat: null, q: '', guests: 10, month: null, dateSet: false,
+  view: 'home', tab: 0, cat: null, q: '', guests: 10, month: null, date: null, dateSet: false,
   layout: 'grid', priceOnly: false, filters: {}, saved: [], compare: [], savedSeg: 'saved', mapArea: null, mapSel: null
 };
 function load() {
@@ -4326,6 +4370,7 @@ function load() {
     if (Array.isArray(s.compare)) state.compare = s.compare.filter(id => state.saved.includes(id)).slice(0, 3);
     if (s.guests) state.guests = s.guests;
     if (s.month) state.month = s.month;
+    if (s.date) state.date = s.date;
     if (s.dateSet) state.dateSet = true;
     if (s.layout === 'list' || s.layout === 'grid') state.layout = s.layout;
   } catch (e) {}
@@ -4334,7 +4379,7 @@ function save() {
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify({
       saved: state.saved, compare: state.compare, guests: state.guests,
-      month: state.month, dateSet: state.dateSet, layout: state.layout
+      month: state.month, date: state.date, dateSet: state.dateSet, layout: state.layout
     }));
   } catch (e) {}
 }
@@ -4349,6 +4394,24 @@ const man = n => (Math.round(n / 1000) / 10).toString().replace(/\.0$/, '') + '�
 const catOf = it => CATS.find(c => c.name === it.category) || CATS[0];
 const fmtDate = d => d.replace(/-/g, '.');
 const monthLabel = v => { const [y, m] = v.split('-'); return `${y}년 ${+m}월`; };
+const ymdOf = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const shortDate = key => {
+  const [y, m, d] = key.split('-').map(Number);
+  const yy = new Date().getFullYear() === y ? '' : `${String(y).slice(2)}년 `;
+  return `${yy}${m}월 ${d}일`;
+};
+const longDate = key => { const [y, m, d] = key.split('-').map(Number); return `${y}년 ${m}월 ${d}일`; };
+/* 날짜 표기 — 상단 알약용(짧게) / 마이·견적용(길게) */
+function dateShort() {
+  if (state.date) return shortDate(state.date);
+  if (state.month) return `${+state.month.split('-')[1]}월`;
+  return '날짜 미정';
+}
+function dateLong() {
+  if (state.date) return longDate(state.date);
+  if (state.month) return monthLabel(state.month);
+  return '미정';
+}
 function priceLabel(it) {
   const p = it.price_min;
   if (p == null) return '가격 문의';
@@ -4367,6 +4430,7 @@ const P = {
   list: '<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/>',
   down: '<path d="m6 9 6 6 6-6"/>',
   right: '<path d="m9 6 6 6-6 6"/>',
+  left: '<path d="m15 6-6 6 6 6"/>',
   close: '<path d="M18 6 6 18M6 6l12 12"/>',
   check: '<path d="m5 12 5 5 9-10"/>',
   reset: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
@@ -4442,6 +4506,35 @@ function filtered(override) {
   });
 }
 
+/* 필터에 실제 데이터가 있는지 — 지금 탭·분야에서 매칭되는 곳만 (필터 선택은 빼고) */
+function scopeItems() {
+  const tab = TABS[state.tab];
+  const allowed = tab.cats ? tab.cats.map(i => CATS[i].name) : CATS.map(c => c.name);
+  return ALL.filter(it => {
+    if (!allowed.includes(it.category)) return false;
+    if (!(it.purposes || []).includes(tab.key)) return false;
+    if (state.cat && it.category !== state.cat) return false;
+    if (it.category === VENUE) {
+      if (it.capacity_max != null && it.capacity_max < state.guests) return false;
+      if (it.capacity_min != null && it.capacity_min > state.guests) return false;
+    }
+    return true;
+  });
+}
+function countOptions(def, items) {
+  const c = {}; def.options.forEach(o => { c[o] = 0; });
+  items.forEach(it => [].concat(def.get(it) || []).forEach(v => { if (v in c) c[v] += 1; }));
+  return c;
+}
+/* 칩에 보일 필터 = 데이터가 있는 옵션이 하나라도 있는 필터 */
+function filterDefs() {
+  const items = scopeItems();
+  return (CATEGORY_FILTERS[catKey()] || []).map(def => {
+    const counts = countOptions(def, items);
+    return { ...def, counts, valid: def.options.filter(o => counts[o] > 0) };
+  }).filter(def => def.valid.length > 0);
+}
+
 /* =========================================================
    홈 렌더
    ========================================================= */
@@ -4462,7 +4555,7 @@ function renderDateBtn() {
   const b = $('#dateBtn');
   b.classList.toggle('set', state.dateSet);
   b.textContent = state.dateSet
-    ? `${state.month ? +state.month.split('-')[1] + '월' : '날짜 미정'} · ${state.guests}명`
+    ? `${dateShort()} · ${state.guests}명`
     : '날짜 · 인원';
 }
 function renderLayoutToggle() {
@@ -4471,13 +4564,20 @@ function renderLayoutToggle() {
      <button data-act="layout" data-v="grid" aria-label="3열 사진첩으로 보기" aria-pressed="${state.layout === 'grid'}">${ic('grid', 18)}</button>`;
 }
 function renderChips() {
-  const defs = CATEGORY_FILTERS[catKey()] || [];
-  const sel = activeFilters();
-  const any = Object.values(sel).some(v => v && v.length);
+  const defs = filterDefs();
+  const cur = state.filters[catKey()] || {};
+  /* 지금 데이터에 없는 선택지는 조용히 걷어냄 — 골라도 0곳인 필터를 남기지 않음 */
+  Object.keys(cur).forEach(k => {
+    const def = defs.find(d => d.key === k);
+    const kept = def ? (cur[k] || []).filter(v => def.valid.includes(v)) : [];
+    if (!kept.length) delete cur[k];
+    else if (kept.length !== (cur[k] || []).length) cur[k] = kept;
+  });
+  const any = Object.values(cur).some(v => v && v.length);
   $('#chips').innerHTML =
     (any ? `<button class="chip reset" data-act="reset-filters" aria-label="필터 초기화">${ic('reset', 15)}</button>` : '') +
     defs.map(d => {
-      const v = sel[d.key] || [];
+      const v = cur[d.key] || [];
       const label = v.length === 1 ? v[0] : v.length > 1 ? `${d.label} ${v.length}` : d.label;
       return `<button class="chip ${v.length ? 'on' : ''}" data-act="filter" data-key="${d.key}">${esc(label)}${ic('down', 14)}</button>`;
     }).join('');
@@ -4677,7 +4777,7 @@ function renderMy() {
       <h3>내 행사 조건</h3>
       <dl class="kv">
         <div><dt>행사</dt><dd>${esc(tab.label)}</dd></div>
-        <div><dt>날짜</dt><dd>${state.month ? monthLabel(state.month) : '미정'}</dd></div>
+        <div><dt>날짜</dt><dd>${dateLong()}</dd></div>
         <div><dt>인원</dt><dd class="num">${state.guests}명</dd></div>
       </dl>
       <button class="btn btn-ghost btn-wide" style="margin-top:12px;height:48px;font-size:15px" data-act="date">날짜 · 인원 바꾸기</button>
@@ -4854,42 +4954,77 @@ function safeUrl(v) {
   try { const u = new URL(v); return /^https?:$/.test(u.protocol) && u.hostname.includes('.') ? u.href : ''; } catch (e) { return ''; }
 }
 
-/* 필터 다중선택 시트 */
+/* 필터 다중선택 시트 — 실제 데이터가 있는 옵션만 보여요 */
 function openFilterSheet(key) {
-  const def = (CATEGORY_FILTERS[catKey()] || []).find(d => d.key === key); if (!def) return;
+  const def = filterDefs().find(d => d.key === key); if (!def) return;
   let sel = [...(activeFilters()[key] || [])];
-  const optsHTML = () => def.options.map(o =>
-    `<button class="opt" data-s="opt" data-v="${esc(o)}" aria-pressed="${sel.includes(o)}">${esc(o)}</button>`).join('');
-  const applyLabel = () => `${filtered({ [key]: sel }).length}곳 보기`;
+  const counts = () => countOptions(def, filtered({ [key]: [] }));
+  const shown = () => {
+    const c = counts();
+    const list = def.valid.filter(o => c[o] > 0);
+    sel.forEach(o => { if (!list.includes(o)) list.push(o); });
+    return list.map(o => ({ o, n: c[o] }));
+  };
+  const optsHTML = () => shown().map(({ o, n }) =>
+    `<button class="opt" data-s="opt" data-v="${esc(o)}" aria-pressed="${sel.includes(o)}">${esc(o)}<span class="n num">${n}</span></button>`).join('')
+    || '<p class="hint" style="margin:0">지금 조건에 맞는 선택지가 없어요. 다른 조건을 먼저 풀어 주세요.</p>';
+  const applyLabel = () => { const n = filtered({ [key]: sel }).length; return n ? `${n}곳 보기` : '조건에 맞는 곳 없음'; };
   const s = openSheet({
     head: `<h3>${esc(def.label)}</h3>`,
     label: def.label + ' 필터',
-    body: `<p class="hint">여러 개를 고를 수 있어요</p><div class="opts">${optsHTML()}</div>`,
+    body: `<p class="hint">여러 개를 고를 수 있어요 · 숫자는 지금 조건에 맞는 업체 수예요</p><div class="opts">${optsHTML()}</div>`,
     foot: `<button class="btn btn-ghost" data-s="clear" style="flex:0 0 112px">초기화</button><button class="btn btn-primary num" data-s="apply">${applyLabel()}</button>`
   });
+  const sync = () => {
+    s.sh.querySelector('.opts').innerHTML = optsHTML();
+    s.sh.querySelector('[data-s="apply"]').textContent = applyLabel();
+  };
   s.sh.addEventListener('click', e => {
     const b = e.target.closest('[data-s]'); if (!b) return;
     if (b.dataset.s === 'opt') { const v = b.dataset.v; sel = sel.includes(v) ? sel.filter(x => x !== v) : [...sel, v]; }
     if (b.dataset.s === 'clear') sel = [];
     if (b.dataset.s === 'apply') {
       state.filters[catKey()] = { ...activeFilters(), [key]: sel };
+      if (!sel.length) delete state.filters[catKey()][key];
       closeSheet(); renderChips(); renderList(); return;
     }
-    s.sh.querySelector('.opts').innerHTML = optsHTML();
-    s.sh.querySelector('[data-s="apply"]').textContent = applyLabel();
+    sync();
   });
 }
 
-/* 날짜 · 인원 시트 */
+/* 날짜 · 인원 시트 — 달력으로 하루 선택 */
 function openDateSheet() {
-  let g = state.guests, m = state.month;
-  const now = new Date();
-  const months = Array.from({ length: 12 }, (_, i) => {
-    const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-  });
-  const monthsHTML = () => months.map(v => `<button class="opt num" data-s="month" data-v="${v}" aria-pressed="${m === v}">${monthLabel(v)}</button>`).join('')
-    + `<button class="opt" data-s="month" data-v="" aria-pressed="${!m}">아직 미정</button>`;
+  let g = state.guests;
+  let d = state.date || null;
+  const now = new Date(); now.setHours(0, 0, 0, 0);
+  const TODAY = ymdOf(now);
+  const MIN_M = TODAY.slice(0, 7);
+  const limit = new Date(now.getFullYear(), now.getMonth() + 24, 1);
+  const MAX_M = `${limit.getFullYear()}-${String(limit.getMonth() + 1).padStart(2, '0')}`;
+  let view = (d || state.month || MIN_M).slice(0, 7);
+  if (view < MIN_M) view = MIN_M;
+  if (view > MAX_M) view = MAX_M;
+
+  const calHTML = () => {
+    const [yy, mm] = view.split('-').map(Number);
+    const pad = new Date(yy, mm - 1, 1).getDay();
+    const days = new Date(yy, mm, 0).getDate();
+    let cells = '';
+    for (let i = 0; i < pad; i++) cells += '<span class="cal-cell" aria-hidden="true"></span>';
+    for (let day = 1; day <= days; day++) {
+      const key = `${yy}-${String(mm).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      const cls = 'cal-cell' + (key === d ? ' on' : '') + (key === TODAY ? ' today' : '');
+      cells += `<button class="${cls}" data-s="day" data-v="${key}" aria-pressed="${key === d}" aria-label="${longDate(key)}${key === d ? ', 선택됨' : ''}"${key < TODAY ? ' disabled' : ''}><span class="num">${day}</span></button>`;
+    }
+    return `<div class="cal-top">
+        <button class="cal-nav" data-s="prev" aria-label="이전 달"${view <= MIN_M ? ' disabled' : ''}>${ic('left', 18)}</button>
+        <strong class="num">${yy}년 ${mm}월</strong>
+        <button class="cal-nav" data-s="next" aria-label="다음 달"${view >= MAX_M ? ' disabled' : ''}>${ic('right', 18)}</button>
+      </div>
+      <div class="cal-dow" aria-hidden="true">${['일', '월', '화', '수', '목', '금', '토'].map(w => `<span>${w}</span>`).join('')}</div>
+      <div class="cal-grid">${cells}</div>`;
+  };
+  const pickLabel = () => `${d ? shortDate(d) : '날짜 미정'} · ${g}명`;
   const s = openSheet({
     head: '<h3>날짜 · 인원</h3>', label: '날짜와 인원 선택',
     body: `<span class="field-label">인원</span>
@@ -4899,24 +5034,38 @@ function openDateSheet() {
           <output class="num" id="gOut" aria-live="polite">${g}명</output>
           <button data-s="plus" aria-label="인원 늘리기">${ic('plus', 18)}</button>
         </div></div>
-      <span class="field-label">행사 월</span>
-      <div class="months">${monthsHTML()}</div>`,
-    foot: `<button class="btn btn-primary" data-s="apply">적용하기</button>`
+      <span class="field-label">행사 날짜</span>
+      <div class="cal" id="calBox">${calHTML()}</div>
+      <button class="cal-undecided${d ? '' : ' on'}" data-s="undecided" aria-pressed="${!d}"><span class="box">${d ? '' : ic('check', 12, 3)}</span>아직 날짜 미정</button>`,
+    foot: `<button class="btn btn-primary num" data-s="apply" id="applyBtn">${pickLabel()} 적용</button>`
   });
-  const syncG = () => {
+  const sync = () => {
     s.sh.querySelector('#gOut').textContent = g + '명';
     s.sh.querySelector('[data-s="minus"]').disabled = g <= 1;
+    s.sh.querySelector('#calBox').innerHTML = calHTML();
+    const u = s.sh.querySelector('.cal-undecided');
+    u.classList.toggle('on', !d);
+    u.setAttribute('aria-pressed', String(!d));
+    u.querySelector('.box').innerHTML = d ? '' : ic('check', 12, 3);
+    s.sh.querySelector('#applyBtn').textContent = pickLabel() + ' 적용';
   };
-  syncG();
+  sync();
   s.sh.addEventListener('click', e => {
     const b = e.target.closest('[data-s]'); if (!b) return;
     const a = b.dataset.s;
-    if (a === 'minus') { g = Math.max(1, g - 1); syncG(); }
-    if (a === 'plus') { g = Math.min(300, g + 1); syncG(); }
-    if (a === 'month') { m = b.dataset.v || null; s.sh.querySelector('.months').innerHTML = monthsHTML(); }
+    if (a === 'minus') { g = Math.max(1, g - 1); sync(); }
+    if (a === 'plus') { g = Math.min(300, g + 1); sync(); }
+    if (a === 'day') { d = b.dataset.v; sync(); }
+    if (a === 'prev' || a === 'next') {
+      const [yy, mm] = view.split('-').map(Number);
+      const t = new Date(yy, mm - 1 + (a === 'next' ? 1 : -1), 1);
+      const v = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}`;
+      if (v >= MIN_M && v <= MAX_M) { view = v; sync(); }
+    }
+    if (a === 'undecided') { d = null; sync(); }
     if (a === 'apply') {
-      state.guests = g; state.month = m; state.dateSet = true;
-      save(); closeSheet(); refresh(); renderDateBtn();
+      state.guests = g; state.date = d; state.month = d ? d.slice(0, 7) : null; state.dateSet = true;
+      save(); closeSheet(); renderDateBtn(); refresh();
     }
   });
 }
@@ -5143,7 +5292,7 @@ function openQuoteSheet() {
       const text = [
         `[${APP.name} 비교견적 신청]`,
         `행사: ${TABS[state.tab].label}`,
-        `일정: ${state.month ? monthLabel(state.month) : '미정'}`,
+        `일정: ${dateLong()}`,
         `인원: ${state.guests}명`,
         `연락 방식: ${method}`,
         `이름: ${name}`,
@@ -5174,6 +5323,19 @@ function openClearSheet() {
   });
 }
 
+/* 초대장 준비 중 안내 */
+function openInviteSheet() {
+  openSheet({
+    head: '<h3>모바일 초대장</h3>', label: '모바일 초대장 안내',
+    body: `<div class="soon">
+        <span class="soon-emoji" aria-hidden="true">💌</span>
+        <b>초대장 서비스 준비 중이에요!</b>
+        <p>감성 템플릿에 사진만 넣으면 1분 만에 끝나는 무료 모바일 초대장을 만들고 있어요. 곧 오픈됩니다.</p>
+      </div>`,
+    foot: '<button class="btn btn-primary" data-act="close">확인</button>'
+  });
+}
+
 /* =========================================================
    이벤트
    ========================================================= */
@@ -5198,6 +5360,7 @@ document.addEventListener('click', e => {
     case 'reset-all': state.filters = {}; state.cat = null; state.q = ''; state.priceOnly = false;
       $('#q').value = ''; $('#priceOnly').checked = false; renderHome(); break;
     case 'date': openDateSheet(); break;
+    case 'invite': openInviteSheet(); break;
     case 'partner': openPartnerSheet(); break;
     case 'seg': state.savedSeg = el.dataset.v; renderSaved(); break;
     case 'quote': openQuoteSheet(); break;
