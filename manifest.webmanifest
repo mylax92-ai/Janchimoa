@@ -1,0 +1,17 @@
+{
+  "name": "잔치모아 · 부산 돌잔치·가족행사 비교",
+  "short_name": "잔치모아",
+  "description": "부산 돌잔치·고희연·상견례 장소와 스냅·한복·답례품 업체를 한눈에 비교해요.",
+  "lang": "ko",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FCFCFD",
+  "theme_color": "#FCFCFD",
+  "icons": [
+    { "src": "icons/app-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/app-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/app-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

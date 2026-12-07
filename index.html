@@ -10,6 +10,7 @@
 <meta name="application-name" content="잔치모아">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/app-icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/app-icon.png">
 <link rel="icon" type="image/png" href="icons/app-icon.png">
 <meta name="description" content="">
@@ -414,6 +415,25 @@ select.input{appearance:none;-webkit-appearance:none;background-image:url("data:
 .gstep b{display:block;font-size:15px;font-weight:700;letter-spacing:-.02em}
 .gstep p{margin-top:3px;font-size:13px;line-height:1.55;color:var(--ink2)}
 
+/* 홈 화면에 추가 배너 */
+.install-bar{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));z-index:31;display:none;align-items:center;gap:7px;width:min(calc(100% - 28px),420px);padding:9px 8px 9px 13px;border-radius:15px;background:rgba(29,30,34,.93);color:#fff;box-shadow:0 10px 26px rgba(29,30,34,.20);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transform:translate(-50%,10px);transition:opacity .25s ease,transform .25s ease;pointer-events:none}
+.install-bar.on{display:flex;opacity:1;transform:translate(-50%,0);pointer-events:auto}
+body.map-mode .install-bar,body.lock .install-bar{display:none}
+.install-bar .ib-ico{flex:none;font-size:14px;line-height:1}
+.install-bar .ib-txt{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:600;letter-spacing:-.02em;line-height:1.3}
+.install-bar button{flex:none;color:#fff}
+.install-bar .ib-view{padding:6px 9px;border-radius:9px;background:rgba(255,255,255,.17);font-size:11.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.install-bar .ib-mute{padding:6px 1px;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.6);letter-spacing:-.03em;white-space:nowrap}
+.install-bar .ib-x{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;font-size:13px;line-height:1;color:rgba(255,255,255,.68)}
+.install-bar button:active{opacity:.65}
+/* 활용법 · 홈 화면에 추가 카드 */
+.gstep.install-step{background:linear-gradient(120deg,#ECF9FA 0%,#FBFDFD 70%);box-shadow:inset 0 0 0 1px rgba(86,188,195,.20)}
+.install-how{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.install-how li{list-style:none;font-size:12.5px;line-height:1.55;color:var(--ink2)}
+.install-how b{display:inline;color:var(--ink);font-weight:700;font-size:12.5px}
+.install-how .nw{white-space:nowrap}
+.install-how .kbd{display:inline-block;padding:1px 5px;border-radius:5px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-weight:700;font-size:11.5px;color:var(--ink);white-space:nowrap}
+
 /* 홈 준비 배너 */
 .plan-banner{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:13px 14px 13px 16px;border-radius:16px;text-align:left;background:linear-gradient(118deg,#FDF6E8 0%,#FFFCF6 52%,#EFFAFB 100%);box-shadow:inset 0 0 0 1px rgba(224,119,94,.14),0 4px 14px rgba(29,30,34,.045);transition:transform .15s}
 .plan-banner:active{transform:scale(.985)}
@@ -575,6 +595,13 @@ select.input{appearance:none;-webkit-appearance:none;background-image:url("data:
 </div>
 
 <nav class="dock" id="dock" aria-label="주요 메뉴"></nav>
+<div class="install-bar" id="installBar" role="region" aria-label="홈 화면에 추가 안내">
+  <span class="ib-ico" aria-hidden="true">📱</span>
+  <span class="ib-txt">홈 화면에 추가하면 앱처럼 바로 열려요</span>
+  <button class="ib-view" type="button" data-act="install-guide">방법 보기</button>
+  <button class="ib-mute" type="button" data-act="install-mute">다시 안 보기</button>
+  <button class="ib-x" type="button" data-act="install-x" aria-label="이번만 닫기">✕</button>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -3346,6 +3373,263 @@ const DATA = {
     ],
     "스냅·영상": [
       {
+        "id": "snap-howdoes",
+        "lat": 35.1798,
+        "lng": 129.0762,
+        "name": "하우더즈",
+        "area": [
+          "남포·서구·영도",
+          "서면·동래",
+          "해운대·수영",
+          "북부",
+          "서부"
+        ],
+        "district": "부산·창원·김해·경남 전 지역 출장",
+        "summary": "아이폰 16프로·15프로 2인 여성작가가 부산·경남 전 지역으로 출장 — 돌잔치·생일파티·프리웨딩",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {
+          "instagram": "https://www.instagram.com/howdoes_snap/"
+        },
+        "blog": [],
+        "tags": {},
+        "unit_price": null
+      },
+      {
+        "id": "snap-ephemere",
+        "lat": 35.1905,
+        "lng": 129.0812,
+        "name": "에페메르스냅",
+        "area": [
+          "남포·서구·영도",
+          "서면·동래",
+          "해운대·수영",
+          "북부",
+          "서부"
+        ],
+        "district": "부산 연제구 연산동 · 부산 전역 출장",
+        "summary": "‘부산아이폰스냅’으로 활동하는 연산동 작가 — 돌스냅·웨딩스냅, 아이폰스냅 18만 원부터",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 180000,
+        "price_unit": "set",
+        "price_status": "reported",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {
+          "instagram": "https://www.instagram.com/ephemere_snap/",
+          "blog": "https://www.daangn.com/kr/local-profile/%EB%B6%80%EC%82%B0%EC%95%84%EC%9D%B4%ED%8F%B0%EC%8A%A4%EB%83%85-qoo7mwuudxq7/"
+        },
+        "blog": [],
+        "tags": {},
+        "unit_price": null
+      },
+      {
+        "id": "snap-pour-le-belle",
+        "lat": 35.1802,
+        "lng": 129.0748,
+        "name": "포르벨",
+        "area": [
+          "남포·서구·영도",
+          "서면·동래",
+          "해운대·수영",
+          "북부",
+          "서부"
+        ],
+        "district": "부산 전역 출장",
+        "summary": "2023년부터 운영한 부산 아이폰스냅 — 상표·사업자 등록 업체, 돌잔치 단독 촬영 상담",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {
+          "instagram": "https://www.instagram.com/pour_le_belle/"
+        },
+        "blog": [],
+        "tags": {},
+        "unit_price": null
+      },
+      {
+        "id": "snap-remyphone",
+        "lat": 35.1765,
+        "lng": 129.0795,
+        "name": "레미폰",
+        "area": [
+          "남포·서구·영도",
+          "서면·동래",
+          "해운대·수영",
+          "북부",
+          "서부"
+        ],
+        "district": "부산·김해·양산 (출장비 없음)",
+        "summary": "부산 아이폰스냅 — 웨딩·돌잔치 가격 안내, 본식 서브 20만 원. 부산·김해·양산은 출장비 없음",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://link.inpock.co.kr/remyphone",
+          "instagram": "https://www.instagram.com/remyphone/"
+        },
+        "blog": [],
+        "tags": {},
+        "unit_price": null
+      },
+      {
+        "id": "snap-elation",
+        "lat": 35.158,
+        "lng": 129.062,
+        "name": "엘레이션 스냅",
+        "area": [
+          "서면·동래",
+          "남포·서구·영도",
+          "해운대·수영",
+          "북부",
+          "서부"
+        ],
+        "district": "부산 부산진구 전포동",
+        "summary": "전포동 기반 아이폰스냅 — 웨딩·스튜디오·돌잔치, 홈스냅은 평일 9만 원부터",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "0508-9592-9277",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "instagram": "https://www.instagram.com/elation_snap/",
+          "blog": "https://www.daangn.com/kr/local-profile/elation-snap-6ufqkjqoqo88/"
+        },
+        "blog": [],
+        "tags": {},
+        "unit_price": null
+      },
+      {
+        "id": "snap-suiframe",
+        "lat": 35.145,
+        "lng": 129.11,
+        "name": "수이프레임",
+        "area": [
+          "해운대·수영",
+          "남포·서구·영도",
+          "서면·동래",
+          "북부",
+          "서부"
+        ],
+        "district": "부산 남구·수영구 외 7개 지역",
+        "summary": "부산·서울에서 활동하는 아이폰 전문 작가 — 밝은홀·어두운홀·스튜디오 아이폰스냅 20만 원, 추가금 없음",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 200000,
+        "price_unit": "set",
+        "price_status": "verified",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://photographer.filmconnect.co.kr/1339",
+          "instagram": "https://www.instagram.com/sui.frame/"
+        },
+        "blog": [],
+        "tags": {},
+        "unit_price": null
+      },
+      {
+        "id": "snap-vialuce",
+        "lat": 35.166,
+        "lng": 129.044,
+        "name": "비아루체",
+        "area": [
+          "서면·동래",
+          "남포·서구·영도",
+          "해운대·수영",
+          "북부",
+          "서부"
+        ],
+        "district": "부산 부산진구 당감동",
+        "summary": "당감동 아이폰스냅 — 돌잔치·칠순·고희연 행사 스냅 단독 촬영, 당근 후기 5.0",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {
+          "instagram": "https://www.instagram.com/vialuce.snap/",
+          "blog": "https://blog.naver.com/snowcat_meow"
+        },
+        "blog": [],
+        "tags": {},
+        "unit_price": null
+      },
+      {
         "id": "snap-minette-studio",
         "lat": 35.18755,
         "lng": 129.17682,
@@ -5411,6 +5695,13 @@ const PRICE_SNAP  = F.price('비용', [['30만 이하', 300000], ['30~60만', 60
 
 /* 스냅·영상 — 종류 분류(업체 소개 기준) · 부산 전역 출장 여부 */
 const SNAP_KINDS = {
+  'snap-howdoes': ['아이폰', '출장스냅'],
+  'snap-ephemere': ['아이폰', '출장스냅'],
+  'snap-pour-le-belle': ['아이폰', '출장스냅'],
+  'snap-remyphone': ['아이폰', '출장스냅'],
+  'snap-elation': ['아이폰', '출장스냅'],
+  'snap-suiframe': ['아이폰', '출장스냅', '스튜디오'],
+  'snap-vialuce': ['아이폰', '출장스냅'],
   'snap-minette-studio': ['스튜디오'],
   'snap-danha': ['스튜디오'],
   'snap-atelier': ['스튜디오'],
@@ -6121,7 +6412,8 @@ function go(view) {
   state.view = view;
   VIEWS.forEach(v => { $('#view-' + v.key).hidden = v.key !== view; });
   document.querySelector('.app').classList.toggle('map-mode', view === 'map');
-  renderDock(); renderView();
+  document.body.classList.toggle('map-mode', view === 'map');
+  renderDock(); refreshInstallBar(); renderView();
   window.scrollTo(0, 0);
 }
 function refresh() { renderView(); if (sheet && sheet.update) sheet.update(); }
@@ -6565,6 +6857,68 @@ function openInviteSheet() {
 }
 
 /* =========================================================
+   홈 화면에 추가 (앱처럼 쓰기)
+   ========================================================= */
+const INSTALL_KEY = STORE_KEY + '.install';
+function isStandalone() {
+  return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+}
+function installHidden() { try { return localStorage.getItem(INSTALL_KEY) === 'hide'; } catch (e) { return false; } }
+let installClosed = false;      /* ✕ = 이번 화면에서만 닫기(저장 안 함) */
+let deferredInstall = null;     /* 안드로이드 크롬 beforeinstallprompt */
+function refreshInstallBar() {
+  const el = $('#installBar'); if (!el) return;
+  el.classList.toggle('on', !isStandalone() && !installClosed && !installHidden());
+}
+function hideInstallBar(persist) {
+  const el = $('#installBar'); if (el) el.classList.remove('on');
+  if (persist) { try { localStorage.setItem(INSTALL_KEY, 'hide'); } catch (e) {} }
+  else installClosed = true;
+}
+function installHowHTML() {
+  return `<ul class="install-how">
+      <li><b class="nw">아이폰 (Safari)</b> 하단 <span class="kbd">공유 □↑</span> 버튼 → <b class="nw">홈 화면에 추가</b></li>
+      <li><b class="nw">안드로이드 (Chrome)</b> 우측 상단 <span class="kbd">⋮</span> 메뉴 → <b class="nw">홈 화면에 추가</b>(또는 <b class="nw">앱 설치</b>)</li>
+    </ul>`;
+}
+function openInstallSheet() {
+  openSheet({
+    head: '<h3>홈 화면에 추가</h3>', label: '홈 화면에 추가 안내',
+    body: `<div class="gstep install-step">
+        <span class="gi" aria-hidden="true">📱</span>
+        <div><b>${isStandalone() ? '이미 앱처럼 열고 있어요' : '앱처럼 홈 화면에 추가하기'}</b>
+          <p>${isStandalone() ? '홈 화면 아이콘으로 열면 주소창 없이 더 넓게 볼 수 있어요.' : '홈 화면에 추가해 두면 주소를 다시 찾지 않고 한 번에 열려요. 설치비는 없어요.'}</p>
+          ${isStandalone() ? '' : installHowHTML()}
+        </div>
+      </div>
+      ${deferredInstall ? '<button class="btn btn-primary" data-act="install-now" style="margin-top:12px">지금 설치하기</button>' : ''}`,
+    foot: '<button class="btn btn-primary" data-act="close">확인</button>'
+  });
+}
+/* 안드로이드 크롬: 설치 가능해지면 배너 버튼을 '설치'로 바꾸고, 첫 조작 때 설치 창을 띄워요 */
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredInstall = e;
+  if (isStandalone()) return;
+  installClosed = false;
+  refreshInstallBar();
+  const b = document.querySelector('#installBar .ib-view');
+  if (b) { b.textContent = '설치'; b.dataset.act = 'install-now'; }
+  const fire = () => {
+    window.removeEventListener('pointerdown', fire);
+    if (!deferredInstall || installClosed || installHidden()) return;
+    deferredInstall.prompt();
+    deferredInstall.userChoice.then(() => { deferredInstall = null; refreshInstallBar(); }).catch(() => {});
+  };
+  window.addEventListener('pointerdown', fire, { once: true, passive: true });
+});
+window.addEventListener('appinstalled', () => {
+  deferredInstall = null;
+  installClosed = true;
+  refreshInstallBar();
+});
+
+/* =========================================================
    활용법 가이드 (? 버튼)
    ========================================================= */
 const GUIDE_STEPS = [
@@ -6576,7 +6930,14 @@ const GUIDE_STEPS = [
 function openGuideSheet() {
   openSheet({
     head: '<h3>잔치모아 100% 활용법</h3>', label: '잔치모아 활용법',
-    body: `<p class="hint">네 가지만 알아두면 준비가 훨씬 가벼워져요.</p>
+    body: `<div class="gstep install-step">
+        <span class="gi" aria-hidden="true">📱</span>
+        <div><b>앱처럼 홈 화면에 추가해 두고 쓰기</b>
+          <p>${isStandalone() ? '지금은 홈 화면 앱으로 열려 있어요. 주소창 없이 더 넓게 볼 수 있어요.' : '주소를 다시 찾지 않고 한 번에 열려요. 설치비는 없어요.'}</p>
+          ${isStandalone() ? '' : installHowHTML()}
+        </div>
+      </div>
+      <p class="hint" style="margin-top:16px">네 가지만 알아두면 준비가 훨씬 가벼워져요.</p>
       <div class="guide">${GUIDE_STEPS.map((g, i) => `<div class="gstep">
         <span class="gi" aria-hidden="true">${g.emoji}</span>
         <div><b>${i + 1}. ${esc(g.title)}</b><p>${esc(g.desc)}</p></div>
@@ -6902,6 +7263,10 @@ document.addEventListener('click', e => {
       $('#q').value = ''; $('#priceOnly').checked = false; renderHome(); break;
     case 'sort': openSortSheet(); break;
     case 'guide': openGuideSheet(); break;
+    case 'install-guide': openInstallSheet(); break;
+    case 'install-mute': hideInstallBar(true); break;
+    case 'install-x': hideInstallBar(false); break;
+    case 'install-now': if (deferredInstall) { deferredInstall.prompt(); deferredInstall.userChoice.then(() => { deferredInstall = null; refreshInstallBar(); closeSheet(); }).catch(() => {}); } break;
     case 'plan': openPlanSheet(); break;
     case 'gstep': {
       const d = Number(el.dataset.v) || 0;
@@ -6937,6 +7302,7 @@ loadPlan();
 renderHome();
 setupGalleryPinch();
 renderDock();
+refreshInstallBar();
 
 /* ── 스플래시: 탭하면 바로, 안 건드리면 1.3초 뒤 부드럽게 사라짐 ── */
 function hideSplash() {
