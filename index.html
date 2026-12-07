@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="잔치모아">
 <meta name="application-name" content="잔치모아">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/app-icon-180.png">
 <link rel="apple-touch-icon" href="icons/app-icon.png">
 <link rel="icon" type="image/png" href="icons/app-icon.png">
 <meta name="description" content="">
@@ -334,7 +335,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:url("data:
 .splash.out{opacity:0;pointer-events:none}
 .sp-in{display:flex;flex-direction:column;align-items:center;text-align:center;animation:spIn .62s cubic-bezier(.2,.8,.2,1) both}
 @keyframes spIn{from{opacity:0;transform:translateY(6px) scale(.975)}to{opacity:1;transform:none}}
-.sp-mark{width:78px;height:78px;filter:drop-shadow(0 12px 24px rgba(86,188,195,.26))}
+.sp-mark{width:78px;height:78px;display:block;object-fit:cover;border-radius:22px;box-shadow:0 12px 26px rgba(86,188,195,.30),0 2px 6px rgba(29,30,34,.06)}
 .sp-title{margin-top:20px;font-size:28px;font-weight:800;letter-spacing:-.055em}
 .sp-sub{margin-top:9px;font-size:13px;font-weight:600;color:#7C9B9D}
 .sp-dots{display:flex;gap:5px;margin-top:34px}
@@ -432,13 +433,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:url("data:
 <body>
 <div class="splash" id="splash" aria-hidden="true">
   <div class="sp-in">
-    <svg class="sp-mark" viewBox="0 0 72 72" role="img" aria-label="잔치모아">
-      <defs><linearGradient id="spG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6EC6CC"/><stop offset="1" stop-color="#2FA3AB"/></linearGradient></defs>
-      <rect width="72" height="72" rx="21" fill="url(#spG)"/>
-      <path d="M36 17.5c2.7 6.9 5.6 9.8 12.5 12.5-6.9 2.7-9.8 5.6-12.5 12.5-2.7-6.9-5.6-9.8-12.5-12.5 6.9-2.7 9.8-5.6 12.5-12.5z" fill="#fff" opacity=".96"/>
-      <circle cx="47.5" cy="47" r="3.2" fill="#FDF6E8"/>
-      <circle cx="26.5" cy="48.5" r="2.2" fill="#FDF6E8" opacity=".8"/>
-    </svg>
+    <img class="sp-mark" src="icons/app-icon.png" alt="" width="78" height="78">
     <div class="sp-title">잔치모아</div>
     <div class="sp-sub">부산 가족행사의 모든 것 · 돌잔치부터 상견례까지</div>
     <div class="sp-dots" aria-hidden="true"><i></i><i></i><i></i></div>
