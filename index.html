@@ -1,0 +1,5228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FCFCFD">
+<meta name="description" content="">
+<title></title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<!-- 지도 탭 전용 예외: Leaflet -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<style>
+:root{
+  --aqua:#56BCC3; --aqua-tab:#6EC6CC; --aqua-soft:#EBF8F9; --aqua-deep:#2FA3AB; /* aqua-deep: 13px 이하 작은 글씨용 */
+  --coral:#E0775E; --yellow:#F7D863; --cream:#FAEED6;
+  --bg:#FCFCFD; --surface:#FFFFFF; --fill:#F3F8F9; --ink:#1D1E22; --ink2:#6B6C72; --line:#EEF0F2;
+  --shadow:0 6px 18px rgba(29,30,34,.06),0 1px 2px rgba(29,30,34,.03);
+  --r-card:18px; --r-photo:14px; --r-pill:999px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;word-break:keep-all}
+
+body.lock{overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--aqua-deep);outline-offset:2px}
+[hidden]{display:none!important}
+.num{font-variant-numeric:tabular-nums}
+
+/* 레이아웃 */
+.app{max-width:480px;margin:0 auto;min-height:100vh;padding:0 16px 110px;background:var(--bg)}
+@media (min-width:768px){
+  .app{box-shadow:0 0 0 1px rgba(29,30,34,.025),0 12px 48px rgba(29,30,34,.04)}
+}
+
+/* 헤더 */
+.top{position:sticky;top:0;z-index:20;height:56px;display:flex;align-items:center;justify-content:space-between;background:var(--bg);margin:0 -16px;padding:0 16px}
+.brand{font-size:22px;font-weight:800;letter-spacing:-.04em}
+.pill-btn{height:34px;padding:0 14px;border-radius:var(--r-pill);background:var(--surface);box-shadow:var(--shadow);font-size:13px;font-weight:600;color:var(--aqua-deep);white-space:nowrap}
+
+/* 검색 알약 */
+.search{display:flex;align-items:center;gap:10px;height:52px;margin-top:4px;padding:0 6px 0 18px;border-radius:var(--r-pill);background:var(--surface);box-shadow:var(--shadow)}
+.search svg{color:var(--ink2);flex-shrink:0}
+.search input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font-size:16px}
+.search input::placeholder{color:#AEB1B6}
+.search .bar{width:1px;height:20px;background:var(--line);flex-shrink:0}
+.date-btn{height:40px;padding:0 14px;border-radius:var(--r-pill);background:var(--fill);font-size:14px;font-weight:600;white-space:nowrap;flex-shrink:0}
+.date-btn.set{color:var(--aqua-deep);background:var(--aqua-soft)}
+
+/* 목적 탭 */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;height:46px;margin-top:14px;padding:4px;border-radius:var(--r-pill);background:var(--surface);box-shadow:var(--shadow)}
+.seg button{border-radius:var(--r-pill);font-size:13px;font-weight:600;color:var(--ink2);white-space:nowrap;letter-spacing:-.04em;padding:0 2px}
+.seg button[aria-selected="true"]{background:var(--aqua-tab);color:#fff;font-weight:700;box-shadow:0 4px 12px rgba(86,188,195,.28)}
+
+/* 섹션 타이틀 */
+.sec-title{font-size:17px;font-weight:700;letter-spacing:-.03em;margin:28px 0 14px}
+
+/* 분야별 아이콘 */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);row-gap:14px}
+.cat{display:flex;flex-direction:column;align-items:center;gap:6px;padding:2px 0}
+.cat img{width:60px;height:60px;display:block;object-fit:contain;mix-blend-mode:multiply;transition:transform .2s,opacity .2s}
+.cat .lb{font-size:13px;font-weight:500;line-height:1.2;white-space:nowrap}
+.cat[aria-pressed="true"] img{transform:scale(1.08)}
+.cat[aria-pressed="true"] .lb{color:var(--aqua-deep);font-weight:700}
+.cats.has-sel .cat:not([aria-pressed="true"]) img{opacity:.4}
+.cats.has-sel .cat:not([aria-pressed="true"]) .lb{color:var(--ink2)}
+
+/* 목록 헤더 */
+.list-head{display:flex;align-items:center;justify-content:space-between;margin:28px 0 12px}
+.list-head h2{font-size:17px;font-weight:700;letter-spacing:-.03em}
+.count{color:var(--aqua)}
+.vt{display:flex;padding:3px;border-radius:var(--r-pill);background:var(--surface);box-shadow:var(--shadow)}
+.vt button{width:34px;height:30px;border-radius:var(--r-pill);display:grid;place-items:center;color:var(--ink2)}
+.vt button[aria-pressed="true"]{background:var(--aqua-soft);color:var(--aqua)}
+
+/* 필터 칩 줄 */
+.filter-row{display:flex;align-items:center;gap:8px}
+.chips{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;padding:6px 2px;margin:-6px 0;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 12px;border-radius:var(--r-pill);background:var(--surface);box-shadow:var(--shadow);font-size:13px;font-weight:600;white-space:nowrap}
+.chip svg{color:var(--ink2)}
+.chip.on{background:var(--aqua-soft);box-shadow:inset 0 0 0 1.5px var(--aqua);color:var(--aqua-deep)}
+.chip.on svg{color:var(--aqua-deep)}
+.chip.reset{padding:0 10px;color:var(--ink2)}
+.ptoggle{position:relative;display:flex;align-items:center;gap:6px;flex-shrink:0;font-size:12px;color:var(--ink2);white-space:nowrap;cursor:pointer}
+.ptoggle input{position:absolute;opacity:0;width:1px;height:1px}
+.sw{position:relative;width:34px;height:20px;border-radius:var(--r-pill);background:#E4E7EA;transition:background .2s}
+.sw::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15);transition:transform .2s}
+.ptoggle input:checked + .sw{background:var(--aqua)}
+.ptoggle input:checked + .sw::after{transform:translateX(14px)}
+.ptoggle input:focus-visible + .sw{outline:2px solid var(--aqua-deep);outline-offset:2px}
+
+/* 3열 사진첩 */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.tile{position:relative;display:block;aspect-ratio:3/4;border-radius:var(--r-photo);overflow:hidden;background:var(--cream);box-shadow:var(--shadow);text-align:left;transition:transform .15s}
+.tile:active{transform:scale(.98)}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph{position:absolute;left:50%;top:40%;width:50%;transform:translate(-50%,-50%);mix-blend-mode:multiply}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:30px 9px 9px;background:linear-gradient(180deg,rgba(26,92,98,0) 0%,rgba(26,92,98,.14) 25%,rgba(26,92,98,.38) 55%,rgba(26,92,98,.62) 100%);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.25)}
+.cap b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;font-weight:700;line-height:1.3}
+.cap span{display:block;margin-top:2px;font-size:12px;font-weight:500;opacity:.95}
+
+/* 리스트형 카드 */
+.cards{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.lcard{display:flex;align-items:center;gap:14px;padding:12px;border-radius:var(--r-card);background:var(--surface);box-shadow:var(--shadow);cursor:pointer;text-align:left}
+.thumb{position:relative;width:88px;height:88px;flex-shrink:0;border-radius:var(--r-photo);overflow:hidden;background:var(--cream)}
+.thumb .ph{width:56%;top:50%}
+.linfo{flex:1;min-width:0}
+.lname{font-size:16px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lsum{font-size:13px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.lmeta{display:flex;gap:6px;align-items:center;margin-top:6px;font-size:13px;color:var(--ink2)}
+.lmeta b{color:var(--ink);font-weight:700}
+.heart{width:40px;height:40px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;color:#C6C9CD;transition:transform .15s}
+.heart:active{transform:scale(.88)}
+.heart.on{color:var(--coral)}
+.heart.on svg{fill:currentColor}
+.cmp-pill{display:inline-flex;align-items:center;gap:4px;height:28px;margin-top:8px;padding:0 10px 0 8px;border-radius:var(--r-pill);background:var(--fill);font-size:12px;font-weight:600;color:var(--ink2)}
+.cmp-pill .box{width:16px;height:16px;border-radius:5px;background:#fff;box-shadow:inset 0 0 0 1.5px #D3D7DB;display:grid;place-items:center;color:#fff}
+.cmp-pill.on{background:var(--aqua-soft);color:var(--aqua-deep)}
+.cmp-pill.on .box{background:var(--aqua);box-shadow:none}
+
+/* 공통 카드 */
+.card{padding:20px;border-radius:var(--r-card);background:var(--surface);box-shadow:var(--shadow)}
+.stack{display:flex;flex-direction:column;gap:12px}
+.empty{padding:36px 20px;text-align:center;border-radius:var(--r-card);background:var(--surface);box-shadow:var(--shadow);margin-top:14px}
+.empty img{width:72px;height:72px;mix-blend-mode:multiply;margin-bottom:8px}
+.empty p{color:var(--ink2);font-size:14px}
+.empty .btn{margin-top:16px;flex:none;padding:0 22px;height:44px;font-size:14px}
+.page-title{font-size:22px;font-weight:800;letter-spacing:-.04em;margin:8px 0 4px}
+.page-sub{font-size:13px;color:var(--ink2);margin-bottom:16px}
+
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:52px;padding:0 18px;border-radius:var(--r-pill);font-size:16px;font-weight:700;flex:1}
+.btn-primary{background:var(--aqua);color:#fff;box-shadow:0 6px 16px rgba(86,188,195,.30)}
+.btn-ghost{background:var(--fill);color:var(--ink)}
+.btn-line{background:var(--aqua-soft);color:var(--aqua-deep);box-shadow:inset 0 0 0 1.5px var(--aqua)}
+.btn-wide{width:100%;flex:none}
+.icon-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink)}
+
+/* 하단 독 */
+.dock{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:grid;grid-template-columns:repeat(4,1fr);width:min(calc(100% - 48px),320px);height:62px;padding:0 8px;border-radius:var(--r-pill);background:var(--surface);box-shadow:0 10px 30px rgba(29,30,34,.09),0 2px 6px rgba(29,30,34,.04)}
+.dock button{display:grid;place-items:center;color:#B3B6BB;position:relative;transition:color .2s}
+.dock button[aria-current="page"]{color:var(--aqua)}
+.dock button[aria-current="page"]::after{content:'';position:absolute;bottom:9px;width:4px;height:4px;border-radius:50%;background:var(--aqua)}
+
+/* 토스트 */
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:80;max-width:min(calc(100% - 48px),420px);padding:12px 18px;border-radius:16px;background:var(--ink);color:#fff;font-size:14px;line-height:1.45;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 바텀시트 */
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(29,30,34,.24);opacity:0;transition:opacity .25s}
+.overlay.open{opacity:1}
+.sheet{position:fixed;left:50%;bottom:0;z-index:51;display:flex;flex-direction:column;width:100%;max-width:480px;max-height:88vh;border-radius:24px 24px 0 0;background:var(--surface);overflow:hidden;transform:translate(-50%,100%);transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.sheet.open{transform:translate(-50%,0)}
+.grab{width:40px;height:4px;flex-shrink:0;margin:10px auto 0;border-radius:2px;background:var(--line)}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px 4px 20px;flex-shrink:0}
+.sheet-head h3{font-size:18px;font-weight:700;letter-spacing:-.03em}
+.sheet-brand{font-size:15px;font-weight:800;letter-spacing:-.03em;color:var(--aqua-deep)}
+.sheet-body{flex:1;overflow-y:auto;padding:8px 20px 20px;-webkit-overflow-scrolling:touch}
+.sheet-foot{display:flex;gap:8px;flex-shrink:0;padding:12px 20px calc(16px + env(safe-area-inset-bottom));background:var(--surface);box-shadow:0 -6px 18px rgba(29,30,34,.04)}
+.sheet.full{top:0;height:100%;max-height:none;border-radius:0}
+.sheet.full .grab{display:none}
+@media (min-width:768px){
+  .sheet.full{top:50%;bottom:auto;height:auto;max-height:88vh;border-radius:24px;opacity:0;transform:translate(-50%,-46%)}
+  .sheet.full.open{opacity:1;transform:translate(-50%,-50%)}
+}
+.hint{font-size:13px;color:var(--ink2);margin-bottom:14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{height:40px;padding:0 16px;border-radius:var(--r-pill);background:var(--fill);font-size:14px;font-weight:600;white-space:nowrap}
+.opt[aria-pressed="true"]{background:var(--aqua-soft);color:var(--aqua-deep);box-shadow:inset 0 0 0 1.5px var(--aqua)}
+.months{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.months .opt{padding:0 4px;font-size:13px}
+.field-label{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin:18px 0 8px}
+.field-label:first-child{margin-top:4px}
+.input{width:100%;height:50px;padding:0 16px;border:0;outline:0;border-radius:14px;background:var(--fill);font-size:16px}
+.input:focus{box-shadow:inset 0 0 0 1.5px var(--aqua)}
+.stepper{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:16px;background:var(--fill)}
+.stepper .ctr{display:flex;align-items:center;gap:14px}
+.stepper button{width:40px;height:40px;border-radius:50%;background:var(--surface);box-shadow:var(--shadow);display:grid;place-items:center}
+.stepper button:disabled{opacity:.35}
+.stepper output{min-width:64px;text-align:center;font-size:22px;font-weight:800}
+.steps{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.step{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--fill)}
+.step i{flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--aqua-soft);color:var(--aqua-deep);font-style:normal;font-size:13px;font-weight:800;display:grid;place-items:center}
+.step b{display:block;font-size:15px}
+.step span{font-size:13px;color:var(--ink2)}
+
+/* 상세 */
+.d-photo{position:relative;aspect-ratio:4/3;border-radius:var(--r-photo);overflow:hidden;background:var(--cream)}
+.d-photo .ph{width:34%;top:50%}
+.d-title{font-size:22px;font-weight:800;letter-spacing:-.04em;margin-top:18px}
+.d-sub{font-size:14px;color:var(--ink2);margin-top:2px}
+.d-price{display:flex;align-items:center;gap:8px;margin-top:12px}
+.d-price b{font-size:20px;font-weight:800}
+.badge{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 10px;border-radius:var(--r-pill);font-size:12px;font-weight:700;white-space:nowrap}
+.badge::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.b-ok{background:var(--aqua-soft);color:var(--aqua-deep)}
+.b-rep{background:var(--cream);color:var(--ink)}
+.b-rep::before{background:var(--coral)}
+.b-ask{background:var(--fill);color:var(--ink2)}
+.d-sec{font-size:15px;font-weight:700;margin:24px 0 10px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.info div{padding:12px 14px;border-radius:14px;background:var(--fill);min-width:0}
+.info dt{font-size:12px;color:var(--ink2)}
+.info dd{font-size:15px;font-weight:700;margin-top:2px;overflow-wrap:anywhere}
+.info dd a{color:var(--aqua-deep)}
+.blogs{display:flex;flex-direction:column;gap:8px}
+.blog{display:flex;align-items:center;gap:10px;padding:13px 14px;border-radius:14px;background:var(--fill);font-size:14px;font-weight:500}
+.blog span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blog svg{color:var(--ink2);flex-shrink:0}
+.blog-empty{font-size:13px;color:var(--ink2);margin-bottom:8px}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:68px;border-radius:16px;background:var(--fill);font-size:13px;font-weight:600}
+.act svg{color:var(--aqua)}
+.act[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.d-note{font-size:12px;color:var(--ink2);margin-top:20px;line-height:1.55}
+.d-gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/3;border-radius:var(--r-photo);background:var(--cream)}
+.d-gallery::-webkit-scrollbar{display:none}
+.d-gallery img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.d-gwrap{position:relative}
+.d-gcount{position:absolute;right:10px;bottom:10px;padding:3px 9px;border-radius:999px;background:rgba(29,30,34,.45);color:#fff;font-size:12px;font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.link-btn{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px;border-radius:var(--r-pill);background:var(--surface);box-shadow:var(--shadow);font-size:14px;font-weight:700}
+.link-btn svg{color:var(--aqua)}
+/* 입점 폼 */
+.req{color:var(--coral);margin-left:2px}
+select.input{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B6C72' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
+.form-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.photos{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.photos .ph-item,.photos .ph-add{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--fill)}
+.photos .ph-item img{width:100%;height:100%;object-fit:cover}
+.photos .ph-item button{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:rgba(29,30,34,.55);color:#fff;display:grid;place-items:center}
+.photos .ph-add{display:grid;place-items:center;color:var(--aqua);cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--aqua-soft)}
+.photos .ph-add input{position:absolute;opacity:0;width:1px;height:1px}
+.field-help{font-size:12px;color:var(--ink2);margin-top:6px}
+/* 관리자 */
+.adm-item{padding:16px;border-radius:var(--r-card);background:var(--surface);box-shadow:var(--shadow);margin-bottom:10px}
+.adm-photos{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;scrollbar-width:none}
+.adm-photos img{width:64px;height:64px;border-radius:10px;object-fit:cover;flex-shrink:0}
+.adm-item h4{font-size:16px;font-weight:700}
+.adm-meta{font-size:13px;color:var(--ink2);margin-top:2px}
+.adm-kv{font-size:13px;margin-top:8px;display:flex;flex-direction:column;gap:3px;overflow-wrap:anywhere}
+.adm-kv span{color:var(--ink2);margin-right:6px}
+.adm-btns{display:flex;gap:8px;margin-top:12px}
+.adm-btns .btn{height:44px;font-size:15px}
+.adm-sec{font-size:14px;font-weight:700;margin:18px 0 10px;color:var(--ink2)}
+.adm-sec:first-child{margin-top:4px}
+.badge-n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--coral);color:#fff;font-size:11px;font-weight:800;margin-left:6px}
+.foot-heart{width:52px;height:52px;flex:none;border-radius:50%;background:var(--fill);display:grid;place-items:center;color:#C6C9CD}
+.foot-heart.on{color:var(--coral)}
+.foot-heart.on svg{fill:currentColor}
+
+/* 찜 · 예산 */
+.subseg{margin:4px 0 16px}
+.subseg button{font-size:14px}
+.seg.two{grid-template-columns:repeat(2,1fr)}
+.total-label{font-size:13px;font-weight:600;color:var(--ink2)}
+.total{font-size:30px;font-weight:800;letter-spacing:-.03em;margin-top:2px}
+.total-note{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:var(--r-pill);background:var(--fill);font-size:12px;font-weight:600;color:var(--ink2)}
+.tag.warn::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--coral)}
+.subtotals{display:flex;flex-direction:column;gap:6px;margin-top:16px}
+.st-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--fill)}
+.st-row .c{flex:1;min-width:0}
+.st-row .c b{display:block;font-size:14px}
+.st-row .c span{display:block;font-size:12px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-row .v{font-size:15px;font-weight:700;white-space:nowrap}
+.st-row .v.ask{color:var(--ink2);font-weight:600;font-size:13px}
+.card h3{font-size:16px;font-weight:700;letter-spacing:-.02em}
+.card h3 small{font-size:13px;font-weight:600;color:var(--aqua-deep);margin-left:4px}
+.cmp{margin-top:14px;display:flex;flex-direction:column;gap:4px}
+.cmp-row{display:grid;gap:8px;align-items:center;padding:10px 10px;border-radius:12px;font-size:13px}
+.cmp-row:nth-child(even){background:var(--fill)}
+.cmp-row .k{font-size:12px;color:var(--ink2);font-weight:600}
+.cmp-row.h{font-weight:700;align-items:start}
+.cmp-row.h span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.foot-note{font-size:12px;color:var(--ink2);margin-top:12px;line-height:1.55}
+
+/* 지도 */
+.app.map-mode{padding-bottom:0}
+.map-wrap{position:relative;z-index:0;isolation:isolate;margin:0 -16px;height:calc(100vh - 56px);height:calc(100dvh - 56px);overflow:hidden}
+#map{position:absolute;inset:0;background:#F4F6F7}
+.leaflet-container{font-family:inherit;background:#F4F6F7}
+.map-chips{position:absolute;top:10px;left:0;right:0;z-index:1000;display:flex;gap:6px;overflow-x:auto;padding:4px 16px 8px;scrollbar-width:none}
+.map-chips::-webkit-scrollbar{display:none}
+.map-chips .chip{height:32px;padding:0 12px;font-size:12.5px;box-shadow:0 4px 14px rgba(29,30,34,.10)}
+.leaflet-top{top:54px}
+.leaflet-bottom{bottom:84px}
+.leaflet-control-zoom{border:0!important;border-radius:14px!important;overflow:hidden;box-shadow:var(--shadow)!important}
+.leaflet-control-zoom a{width:36px!important;height:36px!important;line-height:36px!important;color:var(--ink)!important;border-color:var(--line)!important}
+.leaflet-control-attribution{font-size:10px;background:rgba(255,255,255,.85)!important;border-radius:8px 0 0 8px}
+.pin-wrap{background:none;border:0}
+.pin{position:absolute;left:0;bottom:0;width:28px;height:28px;border-radius:50% 50% 50% 0;background:var(--aqua);transform-origin:0 100%;transform:rotate(-45deg);box-shadow:0 0 0 2.5px #fff,0 6px 14px rgba(86,188,195,.45);transition:transform .2s,background .2s}
+.pin::after{content:'';position:absolute;inset:9px;border-radius:50%;background:#fff}
+.pin.on{background:var(--aqua-deep);transform:rotate(-45deg) scale(1.3);box-shadow:0 0 0 2.5px #fff,0 8px 20px rgba(86,188,195,.6)}
+.map-card{position:absolute;left:16px;right:16px;bottom:calc(108px + env(safe-area-inset-bottom));z-index:1000;animation:up .22s ease}
+.map-card .lcard{box-shadow:0 10px 28px rgba(29,30,34,.12)}
+.map-card .thumb{width:64px;height:64px}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.map-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--ink2);font-size:14px}
+/* 마이 */
+.hero{background:var(--surface)}
+.hero-name{font-size:24px;font-weight:800;letter-spacing:-.04em}
+.hero p{font-size:14px;color:var(--ink2);margin-top:2px}
+.kv{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.kv div{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:14px;background:var(--fill);font-size:14px}
+.kv dt{color:var(--ink2)}
+.kv dd{font-weight:700}
+.menu{padding:8px}
+.menu button,.menu .row{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 12px;border-radius:14px;font-size:15px;font-weight:600;text-align:left}
+.menu button:active{background:var(--fill)}
+.menu svg{color:var(--ink2)}
+.menu .row span{font-size:13px;color:var(--ink2);font-weight:500}
+.danger{color:var(--coral)!important}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <h1 class="brand" id="brand"></h1>
+    <button class="pill-btn" data-act="partner">업체 등록 · 제휴</button>
+  </header>
+
+  <main>
+    <!-- 홈 -->
+    <section id="view-home" class="view">
+      <div class="search" role="search">
+        <span id="searchIcon"></span>
+        <input id="q" type="search" placeholder="업체명 · 단독룸 · 키워드" aria-label="업체 검색" autocomplete="off" enterkeyhint="search">
+        <span class="bar" aria-hidden="true"></span>
+        <button class="date-btn num" id="dateBtn" data-act="date">날짜 · 인원</button>
+      </div>
+
+      <div class="seg" id="tabs" role="tablist" aria-label="행사 목적"></div>
+
+      <h2 class="sec-title">분야별 준비하기</h2>
+      <div class="cats" id="cats"></div>
+
+      <div class="list-head">
+        <h2>조건에 맞는 업체 <b class="count num" id="count">0</b>곳</h2>
+        <div class="vt" id="viewToggle" role="group" aria-label="보기 방식"></div>
+      </div>
+
+      <div class="filter-row">
+        <div class="chips" id="chips"></div>
+        <label class="ptoggle">
+          <input type="checkbox" id="priceOnly">
+          <span class="sw" aria-hidden="true"></span>
+          가격 확인된 곳만 보기
+        </label>
+      </div>
+
+      <div id="list"></div>
+    </section>
+
+    <!-- 지도(5권역) -->
+    <section id="view-map" class="view" hidden></section>
+    <!-- 찜 · 예산 -->
+    <section id="view-saved" class="view" hidden></section>
+    <!-- 마이 -->
+    <section id="view-my" class="view" hidden></section>
+  </main>
+</div>
+
+<nav class="dock" id="dock" aria-label="주요 메뉴"></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   [1] 브랜드 — 이 객체만 바꾸면 앱 이름·지역이 전부 바뀝니다
+   ========================================================= */
+const APP = {
+  name: '잔치모아',
+  subtitle: '돌잔치·상견례·가족모임 장소 비교',
+  region: '부산',
+  tagline: '부산에서 지금 갈 수 있는 곳만'
+};
+
+const ICON_BASE = 'public/icons/';
+const STORE_KEY = 'janchirose.v1';
+const VENUE = '장소·룸';
+
+/* 분야(카테고리) — 순서 = 아이콘 번호 */
+const CATS = [
+  { name: '장소·룸',     icon: 'ico_0.png' },
+  { name: '상차림',      icon: 'ico_1.png' },
+  { name: '스냅·영상',   icon: 'ico_2.png' },
+  { name: '의상·한복',   icon: 'ico_3.png' },
+  { name: '헤메',        icon: 'ico_4.png' },
+  { name: '답례품',      icon: 'ico_5.png' },
+  { name: '케이크·꽃',   icon: 'ico_6.png' },
+  { name: '사회·초대장', icon: 'ico_7.png' }
+];
+
+/* 목적 탭 — cats: 노출할 분야 번호 (없으면 8개 전부) */
+const TABS = [
+  { key: 'baek',   label: '백일 · 돌잔치' },
+  { key: 'family', label: '가족 · 상견례 · 칠순' },
+  { key: 'rent',   label: '대관 · 단체', cats: [0, 1, 6, 7] }
+];
+
+/* 부산 5권역 */
+const AREAS = [
+  { key: '원도심',      districts: '중구 · 서구 · 동구 · 영도구', center: [35.0990, 129.0300] },
+  { key: '서면·동래',   districts: '부산진구 · 동래구 · 연제구', center: [35.1800, 129.0700] },
+  { key: '해운대·수영', districts: '해운대구 · 수영구 · 남구 · 기장군', center: [35.1590, 129.1380] },
+  { key: '북부',        districts: '북구 · 금정구', center: [35.2250, 129.0550] },
+  { key: '서부',        districts: '사하구 · 사상구 · 강서구', center: [35.1280, 128.9780] }
+];
+const ALL_AREAS = AREAS.map(a => a.key);
+const MAP_CENTER = [35.1796, 129.0756];
+
+const naverBlog = q => 'https://search.naver.com/search.naver?where=blog&query=' + encodeURIComponent(q);
+const naverMap  = q => 'https://map.naver.com/p/search/' + encodeURIComponent(q);
+
+/* =========================================================
+   [6] 데이터 — 업체 정보는 전부 여기 한 곳에
+   TODO: 실제 데이터 교체 (부산 107곳 JSON을 같은 구조로 붙여넣기)
+
+   업체 1곳 필드:
+   id, name, lat, lng(지도 좌표), area(권역: 문자열 또는 배열), district, summary,
+   purposes(['baek','family','rent'] 중 해당 목적),
+   price_min(원, 모르면 null), price_unit('person'=1인 / 'set'=건당), unit_price(답례품 개당 단가),
+   price_status('verified'=확인 / 'reported'=제보 / null=가격 문의),
+   capacity_min, capacity_max, private_room, outside_dolsang, parking, phone,
+   photo(대표 사진 또는 null), photos(사진 배열), links({instagram, blog, place} 입력한 것만 버튼 노출),
+   blog([{title,url}] 최대 3개),
+   tags({필터키:[값...]}) — 필터키는 아래 CATEGORY_FILTERS 참고
+   ========================================================= */
+const DATA = {
+  "meta": {
+    "verified_date": "2026-12-07"
+  },
+  "categories": {
+    "장소·룸": [
+      {
+        "id": "seobusan-shilla-stay",
+        "lat": 35.10799,
+        "lng": 128.9183,
+        "name": "신라스테이 서부산",
+        "area": "서부",
+        "district": "강서구 명지동",
+        "summary": "호텔 룸 · 돌잔치 · 소규모(10~20명) · 레스토랑 cafe 프라이빗룸·명지국제신도시",
+        "purposes": [
+          "baek",
+          "rent"
+        ],
+        "price_min": 48000,
+        "price_unit": "person",
+        "price_status": "reported",
+        "capacity_min": 10,
+        "capacity_max": 20,
+        "private_room": true,
+        "outside_dolsang": null,
+        "parking": "지하 1·2층 주차장 무료",
+        "phone": "051-661-9107",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://www.shillahotels.com/ko/shillastay/seobusan/dining/cafe.do"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "호텔"
+          ],
+          "room": [
+            "단독",
+            "실내"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "seobusan-yukgan",
+        "lat": 35.11134,
+        "lng": 128.95766,
+        "name": "육간명가",
+        "area": "서부",
+        "district": "사하구 하단동",
+        "summary": "한정식·식당 룸 · 상견례·고희연·칠순 · 중형(21~40명)·대형(40명+)",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 19000,
+        "price_unit": "person",
+        "price_status": "reported",
+        "capacity_min": 5,
+        "capacity_max": 40,
+        "private_room": true,
+        "outside_dolsang": null,
+        "parking": "건물 1층 전용 주차 약 30대 무료",
+        "phone": "051-201-3392",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://www.diningcode.com/profile.php?rid=VarhODXRH8F6"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "한정식"
+          ],
+          "room": [
+            "단독",
+            "실내"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "seobusan-gilsei-dadaepo",
+        "lat": 35.0525,
+        "lng": 128.96871,
+        "name": "길세이로무시 다대포점",
+        "area": "서부",
+        "district": "사하구 다대동",
+        "summary": "한정식·식당 룸 · 돌잔치·상견례 · 소규모(10~20명)·중형(21~40명)·대형(40명+)",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "person",
+        "price_status": null,
+        "capacity_min": 10,
+        "capacity_max": 40,
+        "private_room": true,
+        "outside_dolsang": null,
+        "parking": "주차 가능",
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://www.catchtable.net/shop/gilseirumuhi_dadaepo"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "한정식"
+          ],
+          "room": [
+            "단독",
+            "실내"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "seobusan-goldenridge",
+        "lat": 35.10669,
+        "lng": 128.91873,
+        "name": "골든리지 명지점",
+        "area": "서부",
+        "district": "강서구 명지동",
+        "summary": "레스토랑·뷔페 · 돌잔치·백일 · 소규모(10~20명)·중형(21~40명)·대형(40명+)",
+        "purposes": [
+          "baek",
+          "rent"
+        ],
+        "price_min": 14900,
+        "price_unit": "person",
+        "price_status": "reported",
+        "capacity_min": 2,
+        "capacity_max": 80,
+        "private_room": true,
+        "outside_dolsang": null,
+        "parking": "건물 주차 가능(장애인 구역 있음)",
+        "phone": "0507-1380-6681",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://eatrank.co.kr/%EB%A7%A4%EC%9E%A5/%EA%B3%A8%EB%93%A0%EB%A6%AC%EC%A7%80-%EB%AA%85%EC%A7%80%EC%A0%90"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "뷔페"
+          ],
+          "room": [
+            "단독",
+            "실내"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "wondosim-commodore-godam",
+        "lat": 35.11362,
+        "lng": 129.03144,
+        "name": "코모도호텔 부산 고담",
+        "area": "원도심",
+        "district": "중구 영주동",
+        "summary": "호텔 룸 · 돌잔치·상견례·고희연·칠순 · 소규모(10~20명)·중형(21~40명)·대형(40명+)",
+        "purposes": [
+          "baek",
+          "family",
+          "rent"
+        ],
+        "price_min": 60000,
+        "price_unit": "person",
+        "price_status": "reported",
+        "capacity_min": 10,
+        "capacity_max": 40,
+        "private_room": true,
+        "outside_dolsang": null,
+        "parking": "호텔 주차, 연회 대관 시 6시간 무료",
+        "phone": "0507-1375-9747",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://www.commodore.co.kr/html/03_restaurant/01.php"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "호텔"
+          ],
+          "room": [
+            "단독",
+            "실내"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "wondosim-daegung",
+        "lat": 35.09648,
+        "lng": 129.03026,
+        "name": "대궁한정식",
+        "area": "원도심",
+        "district": "중구 남포동",
+        "summary": "한정식·식당 룸 · 상견례·고희연·칠순 · 소규모(10~20명) · 영도대교 뷰·전 좌석 룸",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 30000,
+        "price_unit": "person",
+        "price_status": "reported",
+        "capacity_min": 10,
+        "capacity_max": 20,
+        "private_room": true,
+        "outside_dolsang": null,
+        "parking": "건물 내 주차(식사 시간 지원)",
+        "phone": "051-254-0700",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://www.diningcode.com/profile.php?rid=67TQ3J5D06Oo"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "한정식"
+          ],
+          "room": [
+            "단독",
+            "실내"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "wondosim-hongyudan",
+        "lat": 35.09938,
+        "lng": 129.02937,
+        "name": "홍유단 남포본점",
+        "area": "원도심",
+        "district": "중구 남포동",
+        "summary": "한정식·식당 룸 · 상견례 · 소규모(10~20명)·중형(21~40명) · 중식 코스·2·3층 개별룸",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "person",
+        "price_status": null,
+        "capacity_min": 10,
+        "capacity_max": 40,
+        "private_room": true,
+        "outside_dolsang": null,
+        "parking": "전용 주차 없음(인근 주차장)",
+        "phone": "0507-1393-4016",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://www.diningcode.com/profile.php?rid=7TR3SNa8P1mV"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "한정식"
+          ],
+          "room": [
+            "단독",
+            "실내"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "wondosim-ochaedam",
+        "lat": 35.06829,
+        "lng": 129.0708,
+        "name": "오채담 (목장원)",
+        "area": "원도심",
+        "district": "영도구 동삼동",
+        "summary": "레스토랑·뷔페 · 돌잔치·고희연·칠순 · 소규모(10~20명)·중형(21~40명)·대형(40명+)",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 35000,
+        "price_unit": "person",
+        "price_status": "reported",
+        "capacity_min": 10,
+        "capacity_max": 50,
+        "private_room": true,
+        "outside_dolsang": null,
+        "parking": "목장원 주차장",
+        "phone": "051-404-5012",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "http://mokjangwon.co.kr/ochaedam.html"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "뷔페"
+          ],
+          "room": [
+            "단독",
+            "실내"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "wondosim-cheongjuk",
+        "lat": 35.11689,
+        "lng": 129.01238,
+        "name": "청죽 (일식)",
+        "area": "원도심",
+        "district": "서구 서대신동3가",
+        "summary": "한정식·식당 룸 · 상견례·고희연·칠순 · 소규모(10~20명)·중형(21~40명)",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 40000,
+        "price_unit": "person",
+        "price_status": "reported",
+        "capacity_min": 10,
+        "capacity_max": 40,
+        "private_room": true,
+        "outside_dolsang": null,
+        "parking": "매장 앞·옆 전용 주차장",
+        "phone": "051-247-8555",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://www.siksinhot.com/P/271251"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "한정식"
+          ],
+          "room": [
+            "단독",
+            "실내",
+            "야외"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "seomyeon-lotte",
+        "lat": 35.15779,
+        "lng": 129.05997,
+        "name": "롯데호텔 부산",
+        "area": "서면·동래",
+        "district": "부산진구 부전동",
+        "summary": "호텔 룸 · 돌잔치·상견례·고희연·칠순 · 소규모(10~20명)·중형(21~40명)·대형(40명+)",
+        "purposes": [
+          "baek",
+          "family",
+          "rent"
+        ],
+        "price_min": null,
+        "price_unit": "person",
+        "price_status": null,
+        "capacity_min": 10,
+        "capacity_max": 40,
+        "private_room": true,
+        "outside_dolsang": null,
+        "parking": "호텔 주차장",
+        "phone": "051-810-1000",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://www.lottehotel.com/busan-hotel/ko"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "호텔"
+          ],
+          "room": [
+            "단독",
+            "실내"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "seomyeon-samihun",
+        "lat": 35.15503,
+        "lng": 129.0586,
+        "name": "사미헌 신관",
+        "area": "서면·동래",
+        "district": "부산진구 부전동",
+        "summary": "한정식·식당 룸 · 돌잔치·고희연·칠순 · 소규모(10~20명)·중형(21~40명)·대형(40명+)",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "person",
+        "price_status": null,
+        "capacity_min": 8,
+        "capacity_max": 80,
+        "private_room": true,
+        "outside_dolsang": null,
+        "parking": "전용 주차·발레파킹, 식사 1시간·구이 2시간 무료",
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://www.diningcode.com/profile.php?rid=MPmupAU22oB1"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "한정식"
+          ],
+          "room": [
+            "단독",
+            "실내"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "seomyeon-scoll",
+        "lat": 35.15604,
+        "lng": 129.05697,
+        "name": "스콜 (SCROLL)",
+        "area": "서면·동래",
+        "district": "부산진구 부전동",
+        "summary": "전문 홀 · 돌잔치 · 중형(21~40명)·대형(40명+) · 양식 코스·샹들리에 B섹션",
+        "purposes": [
+          "baek",
+          "rent"
+        ],
+        "price_min": null,
+        "price_unit": "person",
+        "price_status": null,
+        "capacity_min": 21,
+        "capacity_max": 40,
+        "private_room": true,
+        "outside_dolsang": null,
+        "parking": "문의",
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://www.diningcode.com/profile.php?rid=qlZOzxTl0kOm"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "파티룸"
+          ],
+          "room": [
+            "단독",
+            "실내"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "seomyeon-gamdongga",
+        "lat": 35.15669,
+        "lng": 129.06004,
+        "name": "감동가",
+        "area": "서면·동래",
+        "district": "부산진구 부전동",
+        "summary": "한정식·식당 룸 · 상견례 · 소규모(10~20명)·중형(21~40명) · 일식 오마카세·룸 5개",
+        "purposes": [
+          "baek",
+          "family",
+          "rent"
+        ],
+        "price_min": 65000,
+        "price_unit": "person",
+        "price_status": "reported",
+        "capacity_min": 10,
+        "capacity_max": 40,
+        "private_room": true,
+        "outside_dolsang": null,
+        "parking": "더주차장 2시간 30분 무료",
+        "phone": "0507-1367-9913",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://search.naver.com/search.naver?ssc=tab.blog.all&query=%EA%B0%90%EB%8F%99%EA%B0%80%20%EC%84%9C%EB%A9%B4"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "한정식"
+          ],
+          "room": [
+            "단독",
+            "실내"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "seomyeon-cosmos",
+        "lat": 35.13965,
+        "lng": 129.0702,
+        "name": "코스모스 부산 (BIFC2)",
+        "area": "해운대·수영",
+        "district": "남구 문현동",
+        "summary": "한정식·식당 룸 · 돌잔치·고희연·칠순 · 소규모(10~20명)·중형(21~40명)",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 79000,
+        "price_unit": "person",
+        "price_status": "reported",
+        "capacity_min": 10,
+        "capacity_max": 40,
+        "private_room": true,
+        "outside_dolsang": null,
+        "parking": "BIFC2 지하 주차장 2시간 무료",
+        "phone": "0507-1446-8324",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://www.diningcode.com/profile.php?rid=0Di6xs3JRI0L"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "한정식"
+          ],
+          "room": [
+            "단독",
+            "실내"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "dongnae-naedang",
+        "lat": 35.21353,
+        "lng": 129.0648,
+        "name": "호텔농심 내당",
+        "area": "서면·동래",
+        "district": "동래구 온천동",
+        "summary": "한정식·식당 룸 · 돌잔치·상견례·고희연·칠순 · 소규모(10~20명)·중형(21~40명)",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 80000,
+        "price_unit": "person",
+        "price_status": "reported",
+        "capacity_min": 10,
+        "capacity_max": 40,
+        "private_room": true,
+        "outside_dolsang": null,
+        "parking": "호텔·별관·허심청 주차, 식사 시 4시간 무료",
+        "phone": "051-550-2335",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://www.hotelnongshim.com/kr/index.php?pCode=naedang"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "한정식"
+          ],
+          "room": [
+            "단독",
+            "실내",
+            "야외"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "dongnae-bongsikdang",
+        "lat": 35.21462,
+        "lng": 129.06595,
+        "name": "봉식당",
+        "area": "서면·동래",
+        "district": "동래구 온천동",
+        "summary": "한정식·식당 룸 · 돌잔치·상견례·고희연·칠순 · 소규모(10~20명)·중형(21~40명)",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 68000,
+        "price_unit": "person",
+        "price_status": "reported",
+        "capacity_min": 10,
+        "capacity_max": 40,
+        "private_room": true,
+        "outside_dolsang": null,
+        "parking": "전용 주차(협소), 만차 시 금탑주차장 1대 5,000원 지원",
+        "phone": "0507-1367-9913",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://www.diningcode.com/profile.php?rid=ijjPeJTOYj0v"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "한정식"
+          ],
+          "room": [
+            "단독",
+            "실내"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "dongnae-jeongrim",
+        "lat": 35.2091,
+        "lng": 129.08241,
+        "name": "정림전통한식",
+        "area": "서면·동래",
+        "district": "동래구 명륜동(동래시장 인근)",
+        "summary": "한정식·식당 룸 · 상견례·고희연·칠순 · 소규모(10~20명)·중형(21~40명)",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 20000,
+        "price_unit": "person",
+        "price_status": "reported",
+        "capacity_min": 10,
+        "capacity_max": 40,
+        "private_room": true,
+        "outside_dolsang": null,
+        "parking": "문의",
+        "phone": "051-552-1211",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://search.naver.com/search.naver?ssc=tab.blog.all&query=%EC%A0%95%EB%A6%BC%EC%A0%84%ED%86%B5%ED%95%9C%EC%8B%9D"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "한정식"
+          ],
+          "room": [
+            "단독",
+            "실내",
+            "야외"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "yeonje-hyatt-place",
+        "lat": 35.17548,
+        "lng": 129.08466,
+        "name": "하얏트플레이스 부산 연산",
+        "area": "서면·동래",
+        "district": "연제구 연산동",
+        "summary": "호텔 룸 · 돌잔치 · 소규모(10~20명)·중형(21~40명)·대형(40명+)",
+        "purposes": [
+          "baek",
+          "rent"
+        ],
+        "price_min": null,
+        "price_unit": "person",
+        "price_status": null,
+        "capacity_min": 10,
+        "capacity_max": 40,
+        "private_room": true,
+        "outside_dolsang": null,
+        "parking": "뷔페 이용 시 2시간 무료",
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://www.hyatt.com/hyatt-place/en-US/buszy-hyatt-place-busan-yeonsan"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "호텔"
+          ],
+          "room": [
+            "단독",
+            "실내"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "haeundae-sheobul",
+        "lat": 35.16063,
+        "lng": 129.14206,
+        "name": "웨스틴 조선 부산 셔블",
+        "area": "해운대·수영",
+        "district": "해운대구 우동",
+        "summary": "호텔 룸 · 돌잔치·상견례 · 소규모(10~20명) · 오션뷰 10·12인룸·대관료 0원",
+        "purposes": [
+          "baek",
+          "family",
+          "rent"
+        ],
+        "price_min": 120000,
+        "price_unit": "person",
+        "price_status": "reported",
+        "capacity_min": 10,
+        "capacity_max": 20,
+        "private_room": true,
+        "outside_dolsang": true,
+        "parking": "호텔 주차 3시간 무료(차량 수 무관)",
+        "phone": "051-749-7437",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://www.marriott.com/ko/hotels/puswi-the-westin-josun-busan/dining/"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "호텔"
+          ],
+          "room": [
+            "단독",
+            "실내"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "haeundae-palais",
+        "lat": 35.16746,
+        "lng": 129.16853,
+        "name": "그랜드 조선 부산 팔레드 신",
+        "area": "해운대·수영",
+        "district": "해운대구 중동",
+        "summary": "한정식·식당 룸 · 돌잔치·상견례 · 소규모(10~20명) · 시티뷰 중식·최대 12인",
+        "purposes": [
+          "baek",
+          "family",
+          "rent"
+        ],
+        "price_min": 130000,
+        "price_unit": "person",
+        "price_status": "reported",
+        "capacity_min": 10,
+        "capacity_max": 20,
+        "private_room": true,
+        "outside_dolsang": null,
+        "parking": "호텔 주차(문의)",
+        "phone": "051-922-5100",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://gjb.josunhotel.com/dining/palais.do"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "한정식"
+          ],
+          "room": [
+            "단독",
+            "실내"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "haeundae-chaoran",
+        "lat": 35.1659,
+        "lng": 129.16688,
+        "name": "시그니엘 부산 차오란",
+        "area": "해운대·수영",
+        "district": "해운대구 중동",
+        "summary": "호텔 룸 · 돌잔치·상견례·고희연·칠순 · 소규모(10~20명) · 미쉐린 중식·오션뷰 스위트룸",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "person",
+        "price_status": null,
+        "capacity_min": 10,
+        "capacity_max": 20,
+        "private_room": true,
+        "outside_dolsang": true,
+        "parking": "지하 주차, 돌잔치 시 4시간 무료",
+        "phone": "051-922-1250",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://www.lottehotel.com/busan-signiel/ko/dining/restaurant-chaoran"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "호텔"
+          ],
+          "room": [
+            "단독",
+            "실내"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "haeundae-parkhyatt",
+        "lat": 35.15985,
+        "lng": 129.1435,
+        "name": "파크 하얏트 부산 드로잉룸",
+        "area": "해운대·수영",
+        "district": "해운대구 우동",
+        "summary": "호텔 룸 · 돌잔치·상견례 · 소규모(10~20명)·중형(21~40명)",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 150000,
+        "price_unit": "person",
+        "price_status": "reported",
+        "capacity_min": 10,
+        "capacity_max": 40,
+        "private_room": true,
+        "outside_dolsang": true,
+        "parking": "호텔 주차",
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://www.hyatt.com/park-hyatt/en-US/busph-park-hyatt-busan/meetings"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "호텔"
+          ],
+          "room": [
+            "단독",
+            "실내"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "haeundae-gyeongbokgung",
+        "lat": 35.16715,
+        "lng": 129.16672,
+        "name": "경복궁 한정식 부산해운대점",
+        "area": "해운대·수영",
+        "district": "해운대구 중동",
+        "summary": "한정식·식당 룸 · 돌잔치·백일·고희연·칠순·상견례 · 소규모(10~20명)·중형(21~40명)",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 29000,
+        "price_unit": "person",
+        "price_status": "reported",
+        "capacity_min": 10,
+        "capacity_max": 40,
+        "private_room": true,
+        "outside_dolsang": null,
+        "parking": "건물 타워주차(SUV·전기차 불가), 중동역 공영주차장 2시간 지원",
+        "phone": "051-742-1236",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://search.naver.com/search.naver?ssc=tab.blog.all&query=%EA%B2%BD%EB%B3%B5%EA%B6%81%20%ED%95%9C%EC%A0%95%EC%8B%9D%20%EB%B6%80%EC%82%B0%ED%95%B4%EC%9A%B4%EB%8C%80%EC%A0%90"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "한정식"
+          ],
+          "room": [
+            "단독",
+            "실내"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "suyeong-sujeonggung",
+        "lat": 35.1582,
+        "lng": 129.12789,
+        "name": "자연활어 수정궁",
+        "area": "해운대·수영",
+        "district": "수영구 민락동",
+        "summary": "한정식·식당 룸 · 돌잔치·상견례·고희연·칠순 · 소규모(10~20명)·중형(21~40명)",
+        "purposes": [
+          "baek",
+          "family",
+          "rent"
+        ],
+        "price_min": 45000,
+        "price_unit": "person",
+        "price_status": "reported",
+        "capacity_min": 4,
+        "capacity_max": 40,
+        "private_room": true,
+        "outside_dolsang": null,
+        "parking": "전용 주차 60대 무료·발렛",
+        "phone": "051-753-2811",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://www.diningcode.com/profile.php?rid=RQLxxSG8vogG"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "한정식"
+          ],
+          "room": [
+            "단독",
+            "실내"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "gijang-ananti",
+        "lat": 35.23986,
+        "lng": 129.21482,
+        "name": "아난티 코브 자색미학",
+        "area": "해운대·수영",
+        "district": "기장군 기장읍",
+        "summary": "호텔 룸 · 돌잔치·상견례·고희연·칠순 · 소규모(10~20명)·중형(21~40명)",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "person",
+        "price_status": null,
+        "capacity_min": 6,
+        "capacity_max": 40,
+        "private_room": true,
+        "outside_dolsang": null,
+        "parking": "리조트 주차장",
+        "phone": "051-604-7237",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://ananti.kr/ko/busan/BS0310"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "호텔"
+          ],
+          "room": [
+            "단독",
+            "실내"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "venue-raon",
+        "lat": 35.10661,
+        "lng": 128.91865,
+        "name": "라온돌잔치 (단하스튜디오)",
+        "area": "서부",
+        "district": "강서구 명지동",
+        "summary": "소규모 돌잔치 전문 단독 대관(1~40명, 하루 1팀)",
+        "purposes": [
+          "baek",
+          "rent"
+        ],
+        "price_min": null,
+        "price_unit": "person",
+        "price_status": null,
+        "capacity_min": 1,
+        "capacity_max": 40,
+        "private_room": true,
+        "outside_dolsang": false,
+        "parking": "전용 주차",
+        "phone": "051-923-7100",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://danhastudio.co.kr/"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "파티룸"
+          ],
+          "room": [
+            "단독",
+            "실내"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "venue-orinhaus",
+        "lat": 35.26548,
+        "lng": 129.23088,
+        "name": "오린하우스",
+        "area": "해운대·수영",
+        "district": "기장군 일광읍",
+        "summary": "일광 바다",
+        "purposes": [
+          "baek",
+          "rent"
+        ],
+        "price_min": 69000,
+        "price_unit": "person",
+        "price_status": "reported",
+        "capacity_min": null,
+        "capacity_max": 300,
+        "private_room": true,
+        "outside_dolsang": null,
+        "parking": "전용 주차장 2곳(제2주차장 40대, 도보 1~3분)",
+        "phone": "010-3980-1680",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://www.orinhaus.com/"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "파티룸"
+          ],
+          "room": [
+            "단독",
+            "실내",
+            "야외"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "venue-party-fullmoon",
+        "lat": 35.23929,
+        "lng": 129.21455,
+        "name": "파티더풀문 (대보름)",
+        "area": "해운대·수영",
+        "district": "기장군 기장읍",
+        "summary": "스몰룸 보름(8~12인, 조화·전통 선택)·만월(8~16인, 화이트 돌상)·만복(8~16인, 핑크…",
+        "purposes": [
+          "baek",
+          "rent"
+        ],
+        "price_min": null,
+        "price_unit": "person",
+        "price_status": null,
+        "capacity_min": 8,
+        "capacity_max": 40,
+        "private_room": true,
+        "outside_dolsang": null,
+        "parking": "주차 가능",
+        "phone": "010-4115-8515",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "http://www.party-thefullmoon.com/"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "파티룸"
+          ],
+          "room": [
+            "단독",
+            "실내"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "venue-gracek",
+        "lat": 35.26483,
+        "lng": 129.23244,
+        "name": "그레이스K 오션빌리지",
+        "area": "해운대·수영",
+        "district": "기장군 일광읍",
+        "summary": "리조트형 하우스웨딩 베뉴",
+        "purposes": [
+          "baek",
+          "family",
+          "rent"
+        ],
+        "price_min": null,
+        "price_unit": "person",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": true,
+        "outside_dolsang": null,
+        "parking": "주차 약 200대(전용 2곳)",
+        "phone": "051-723-1356",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "instagram": "https://www.instagram.com/grace.k_oceanvil",
+          "blog": "https://www.grace-k.co.kr/부산오션빌리지"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "파티룸"
+          ],
+          "room": [
+            "단독",
+            "실내",
+            "야외"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "venue-ubo",
+        "lat": 35.26526,
+        "lng": 129.23254,
+        "name": "어보 기장본점",
+        "area": "해운대·수영",
+        "district": "기장군 일광읍",
+        "summary": "바다",
+        "purposes": [
+          "baek",
+          "family",
+          "rent"
+        ],
+        "price_min": null,
+        "price_unit": "person",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": true,
+        "outside_dolsang": null,
+        "parking": "건물 뒤편 전용 주차장 무료",
+        "phone": "0507-1325-3215",
+        "photo": null,
+        "photos": [],
+        "links": {},
+        "blog": [],
+        "tags": {
+          "type": [
+            "한정식"
+          ],
+          "room": [
+            "단독",
+            "실내"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "venue-heuksiroo",
+        "lat": 35.23883,
+        "lng": 129.21693,
+        "name": "흙시루 갤러리육주헌",
+        "area": "해운대·수영",
+        "district": "기장군 기장읍",
+        "summary": "한정식집 흙시루의 별채 '갤러리육주헌'을 룸 단위로 대관",
+        "purposes": [
+          "baek",
+          "rent"
+        ],
+        "price_min": 100000,
+        "price_unit": "person",
+        "price_status": "reported",
+        "capacity_min": null,
+        "capacity_max": 20,
+        "private_room": true,
+        "outside_dolsang": true,
+        "parking": "주차 가능",
+        "phone": "051-722-1377",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "instagram": "https://www.instagram.com/heuksiroo"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "별채"
+          ],
+          "room": [
+            "단독",
+            "실내",
+            "야외"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "venue-yonghanwoo",
+        "lat": 35.10794,
+        "lng": 128.9188,
+        "name": "용한우 명지점",
+        "area": "서부",
+        "district": "강서구 명지동",
+        "summary": "1++ 한우 구이",
+        "purposes": [
+          "baek",
+          "family",
+          "rent"
+        ],
+        "price_min": null,
+        "price_unit": "person",
+        "price_status": null,
+        "capacity_min": 6,
+        "capacity_max": 65,
+        "private_room": true,
+        "outside_dolsang": null,
+        "parking": "발렛파킹",
+        "phone": "0507-1391-0650",
+        "photo": null,
+        "photos": [],
+        "links": {},
+        "blog": [],
+        "tags": {
+          "type": [
+            "한정식"
+          ],
+          "room": [
+            "단독",
+            "실내"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "venue-haesot",
+        "lat": 35.10919,
+        "lng": 128.91767,
+        "name": "명지 해솥",
+        "area": "서부",
+        "district": "강서구 명지동",
+        "summary": "솥밥·해산물 한상",
+        "purposes": [
+          "baek",
+          "family",
+          "rent"
+        ],
+        "price_min": 19000,
+        "price_unit": "person",
+        "price_status": "reported",
+        "capacity_min": 8,
+        "capacity_max": 30,
+        "private_room": true,
+        "outside_dolsang": null,
+        "parking": "주차 100대 이상, 유아의자",
+        "phone": "0507-1433-2872",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "instagram": "https://www.instagram.com/hae_sot_mj"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "한정식"
+          ],
+          "room": [
+            "단독",
+            "실내"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "venue-obchai",
+        "lat": 35.1112,
+        "lng": 128.95809,
+        "name": "오브차이 하단본점",
+        "area": "서부",
+        "district": "사하구 하단동",
+        "summary": "중식 코스 전문",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 27000,
+        "price_unit": "person",
+        "price_status": "reported",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": true,
+        "outside_dolsang": null,
+        "parking": "매장 옆 민영 주차장(점심 1시간",
+        "phone": "0507-1398-0222",
+        "photo": null,
+        "photos": [],
+        "links": {},
+        "blog": [],
+        "tags": {
+          "type": [
+            "한정식"
+          ],
+          "room": [
+            "단독",
+            "실내"
+          ]
+        },
+        "unit_price": null
+      }
+    ],
+    "상차림": [
+      {
+        "id": "dolsang-party-the-time",
+        "lat": 35.22564,
+        "lng": 129.1463,
+        "name": "파티더타임",
+        "area": "해운대·수영",
+        "district": "해운대구 반송동",
+        "summary": "부산 소규모 돌잔치·출장 돌상 전문",
+        "purposes": [
+          "baek"
+        ],
+        "price_min": 280000,
+        "price_unit": "set",
+        "price_status": "reported",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "010-3282-7178",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://blog.naver.com/jn121212"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "출장 돌상"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "dolsang-paulnalice",
+        "lat": 35.14326,
+        "lng": 129.11298,
+        "name": "폴앤앨리스 파티",
+        "area": "해운대·수영",
+        "district": "부산 수영구(사업자 소재지)",
+        "summary": "파크 하얏트 부산·그랜드 조선 부산·시그니엘 부산 돌페어에 참여해 온 부산 돌상 데커레이션 브랜드",
+        "purposes": [
+          "baek"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "010-8283-2656",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://paulnalice.com/"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "출장 돌상"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "dolsang-green-gables",
+        "lat": 35.15834,
+        "lng": 129.05847,
+        "name": "그린게이블즈",
+        "area": "서면·동래",
+        "district": "부산진구 부전동",
+        "summary": "들꽃에서 영감을 받은 모던한 돌상과 포토존을 하는 부산 돌상 스튜디오",
+        "purposes": [
+          "baek"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {
+          "instagram": "https://www.instagram.com/greengables_one/"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "출장 돌상"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "dolsang-gaille-blumen",
+        "lat": 35.17701,
+        "lng": 129.10461,
+        "name": "가일레블루멘",
+        "area": "해운대·수영",
+        "district": "수영구 망미동",
+        "summary": "수영구 망미동의 꽃집이 운영하는 생화 돌상 브랜드",
+        "purposes": [
+          "baek"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {},
+        "blog": [],
+        "tags": {
+          "type": [
+            "출장 돌상"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "dolsang-hansale-party",
+        "lat": 35.14835,
+        "lng": 129.05186,
+        "name": "한살애파티",
+        "area": "서면·동래",
+        "district": "부산진구 범천동(사업자 등록지)",
+        "summary": "모던·전통·생화 돌상과 생신상차림을 하는 부산 출장 돌상 업체",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "010-2520-9061",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://www.hansaleparty.kr/"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "출장 돌상",
+            "칠순상"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "styling-partyheawol",
+        "lat": 35.16453,
+        "lng": 129.1635,
+        "name": "파티해월",
+        "area": "해운대·수영",
+        "district": "해운대구",
+        "summary": "부산 전 지역 호텔·연회장·레스토랑 출장 돌상",
+        "purposes": [
+          "baek",
+          "family",
+          "rent"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "051-703-5378",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "http://www.partyheawol.com/"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "출장 돌상",
+            "백일상",
+            "칠순상"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "styling-forestjane",
+        "lat": 35.18961,
+        "lng": 129.08186,
+        "name": "포레스트제인",
+        "area": [
+          "원도심",
+          "서면·동래",
+          "해운대·수영",
+          "북부",
+          "서부"
+        ],
+        "district": "부산 전역(호텔 출장)",
+        "summary": "자개·한지·전통 병풍 돌상 전문",
+        "purposes": [
+          "baek",
+          "rent"
+        ],
+        "price_min": 270000,
+        "price_unit": "set",
+        "price_status": "reported",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "http://forestjane.co.kr/"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "출장 돌상"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "styling-bparty",
+        "lat": 35.18649,
+        "lng": 129.07404,
+        "name": "비파티 스타일앤데코",
+        "area": [
+          "원도심",
+          "서면·동래",
+          "해운대·수영",
+          "북부",
+          "서부"
+        ],
+        "district": "부산·경남",
+        "summary": "부산·경남 돌잔치 스타일링 브랜드",
+        "purposes": [
+          "baek"
+        ],
+        "price_min": 290000,
+        "price_unit": "set",
+        "price_status": "reported",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "http://bparty.kr"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "출장 돌상"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "styling-joymood",
+        "lat": 35.16518,
+        "lng": 129.05289,
+        "name": "조이무드 (부산)",
+        "area": "서면·동래",
+        "district": "부산진구(사업자 소재)",
+        "summary": "웨딩 플라워 디렉팅 출신 대표의 돌상 브랜드",
+        "purposes": [
+          "baek"
+        ],
+        "price_min": 450000,
+        "price_unit": "set",
+        "price_status": "reported",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {
+          "instagram": "https://www.instagram.com/joymood_busan/",
+          "blog": "https://momentree.kr/partner/joymood"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "출장 돌상"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "styling-lproject",
+        "lat": 35.1835,
+        "lng": 129.0776,
+        "name": "엘프로젝트",
+        "area": [
+          "원도심",
+          "서면·동래",
+          "해운대·수영",
+          "북부",
+          "서부"
+        ],
+        "district": "부산·경남 출장",
+        "summary": "부산·경남권 돌상·생신상 출장 상차림",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 280000,
+        "price_unit": "set",
+        "price_status": "reported",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "010-9500-1215",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "instagram": "https://www.instagram.com/lproject_baby/",
+          "blog": "https://pf.kakao.com/_vuxarj"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "출장 돌상",
+            "칠순상"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "styling-moadepiu",
+        "lat": 35.108,
+        "lng": 128.9178,
+        "name": "모아드피우 (Moa de Piu)",
+        "area": "서부",
+        "district": "강서구 명지동",
+        "summary": "명지 꽃집에서 운영하는 부산·경남 출장 생화 돌상·백일상·프로포즈 생화 디렉팅",
+        "purposes": [
+          "baek"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {
+          "instagram": "https://www.instagram.com/moadepiu"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "출장 돌상",
+            "백일상"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "styling-dmong",
+        "lat": 35.19777,
+        "lng": 129.0659,
+        "name": "드몽 (드몽플라워)",
+        "area": "서면·동래",
+        "district": "동래구 사직동",
+        "summary": "동래 사직동 꽃집 드몽플라워의 이벤트 브랜드",
+        "purposes": [
+          "baek"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {},
+        "blog": [],
+        "tags": {
+          "type": [
+            "출장 돌상"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "styling-bebeanddol",
+        "lat": 35.09513,
+        "lng": 128.9591,
+        "name": "베베앤돌",
+        "area": "서부",
+        "district": "사하구 신평동",
+        "summary": "돌상·돌복 대여 업체",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {},
+        "blog": [],
+        "tags": {
+          "type": [
+            "출장 돌상"
+          ]
+        },
+        "unit_price": null
+      }
+    ],
+    "스냅·영상": [
+      {
+        "id": "snap-minette-studio",
+        "lat": 35.18755,
+        "lng": 129.17682,
+        "name": "미네뜨스튜디오",
+        "area": "해운대·수영",
+        "district": "해운대구 좌동",
+        "summary": "해운대 좌동의 아기사진 전문 스튜디오",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 400000,
+        "price_unit": "set",
+        "price_status": "verified",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "051-923-7100",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "http://www.minettestudio.co.kr/default/sub2/sub23.php"
+        },
+        "blog": [],
+        "tags": {},
+        "unit_price": null
+      },
+      {
+        "id": "snap-soda",
+        "lat": 35.1848,
+        "lng": 129.07788,
+        "name": "소다스냅",
+        "area": [
+          "원도심",
+          "서면·동래",
+          "해운대·수영",
+          "북부",
+          "서부"
+        ],
+        "district": "부산(김해·양산·창원·대구 등 출장)",
+        "summary": "부산·경남 지역에서 활동하는 돌스냅·가족스냅 작가팀",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 430000,
+        "price_unit": "set",
+        "price_status": "reported",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {
+          "instagram": "https://www.instagram.com/soda.snap/"
+        },
+        "blog": [],
+        "tags": {
+          "edits": [
+            "30장 이하"
+          ],
+          "due": [
+            "3주 이상"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "snap-deovivid",
+        "lat": 35.18071,
+        "lng": 129.06877,
+        "name": "드비비드 스냅",
+        "area": [
+          "원도심",
+          "서면·동래",
+          "해운대·수영",
+          "북부",
+          "서부"
+        ],
+        "district": "부산(촬영지 출장)",
+        "summary": "부산 호텔 돌잔치에서 가장 자주 언급되는 돌스냅 작가팀 중 하나",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "010-6760-1035",
+        "photo": null,
+        "photos": [],
+        "links": {},
+        "blog": [],
+        "tags": {},
+        "unit_price": null
+      },
+      {
+        "id": "snap-thursday-film",
+        "lat": 35.14468,
+        "lng": 129.11097,
+        "name": "목요필름",
+        "area": "해운대·수영",
+        "district": "부산 남구·수영구 외 9개 지역",
+        "summary": "빈티지·야외·한옥 촬영을 하는 부산 스냅 작가",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 400000,
+        "price_unit": "set",
+        "price_status": "reported",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://photographer.filmconnect.co.kr/63"
+        },
+        "blog": [],
+        "tags": {},
+        "unit_price": null
+      },
+      {
+        "id": "snap-happy-photographer",
+        "lat": 35.18561,
+        "lng": 129.07672,
+        "name": "행복한사진사",
+        "area": [
+          "원도심",
+          "서면·동래",
+          "해운대·수영",
+          "북부",
+          "서부"
+        ],
+        "district": "김해 거점 · 부산 전지역 출장",
+        "summary": "부산·김해·창원에서 활동하는 돌스냅·웨딩스냅 작가",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "010-6352-1404",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "http://www.hpsnap.com/"
+        },
+        "blog": [],
+        "tags": {},
+        "unit_price": null
+      },
+      {
+        "id": "video-snap506",
+        "lat": 35.15432,
+        "lng": 129.00638,
+        "name": "스냅506",
+        "area": "서부",
+        "district": "사상구 주례동",
+        "summary": "1인 영상작가가 한 타임에 한 팀만 촬영하는 부산 돌잔치·본식 영상 전문",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "070-7537-0575",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "http://snap506.co.kr/"
+        },
+        "blog": [],
+        "tags": {
+          "due": [
+            "1주 이내"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "video-jiu",
+        "lat": 35.16075,
+        "lng": 129.14415,
+        "name": "지유컴퍼니",
+        "area": "해운대·수영",
+        "district": "해운대구 우동(센텀)",
+        "summary": "사진과 영상을 받아 성장영상으로 편집하는 부산 영상 제작사",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 70000,
+        "price_unit": "set",
+        "price_status": "reported",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "051-624-5075",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://www.jiu.kr/"
+        },
+        "blog": [],
+        "tags": {},
+        "unit_price": null
+      },
+      {
+        "id": "video-overlay",
+        "lat": 35.16392,
+        "lng": 129.14346,
+        "name": "오버레이미디어",
+        "area": "해운대·수영",
+        "district": "해운대구 우동(센텀)",
+        "summary": "부산 센텀의 본식·돌잔치 영상 제작사",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://www.ovmedia.co.kr"
+        },
+        "blog": [],
+        "tags": {},
+        "unit_price": null
+      },
+      {
+        "id": "video-blancvow",
+        "lat": 35.17575,
+        "lng": 129.10343,
+        "name": "블랑바우",
+        "area": "해운대·수영",
+        "district": "수영구 망미동",
+        "summary": "웨딩·돌잔치 영상 제작 스튜디오",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "051-988-2414",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://blancvow.com/"
+        },
+        "blog": [],
+        "tags": {},
+        "unit_price": null
+      },
+      {
+        "id": "video-alittleday",
+        "lat": 35.1679,
+        "lng": 129.07726,
+        "name": "작은날스튜디오",
+        "area": [
+          "원도심",
+          "서면·동래",
+          "해운대·수영",
+          "북부",
+          "서부"
+        ],
+        "district": "부산·경남(부산 촬영)",
+        "summary": "부산·경남 본식 DVD와 행사 영상을 4K로 찍는 스튜디오",
+        "purposes": [
+          "baek",
+          "family",
+          "rent"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "010-2213-4290",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://alittledaystudio.com/busan"
+        },
+        "blog": [],
+        "tags": {},
+        "unit_price": null
+      },
+      {
+        "id": "snap-choi",
+        "lat": 35.16232,
+        "lng": 129.0527,
+        "name": "최재균스냅",
+        "area": "서면·동래",
+        "district": "부산진구",
+        "summary": "1인 대표 작가 예약제 돌스냅·야외·가족연",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "010-9313-5175",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "http://www.choi-style.com/"
+        },
+        "blog": [],
+        "tags": {
+          "hours": [
+            "2시간"
+          ],
+          "due": [
+            "3주 이상"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "snap-moon",
+        "lat": 35.162,
+        "lng": 129.05274,
+        "name": "문작가스냅",
+        "area": [
+          "서면·동래",
+          "해운대·수영"
+        ],
+        "district": "부산진구 / 해운대구 재송",
+        "summary": "부산·경남 돌스냅·웨딩스냅·행사스냅 전문",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {
+          "instagram": "https://www.instagram.com/moonstyle_photography",
+          "blog": "http://www.moon-style.co.kr/"
+        },
+        "blog": [],
+        "tags": {},
+        "unit_price": null
+      },
+      {
+        "id": "snap-maemi",
+        "lat": 35.1751,
+        "lng": 129.07346,
+        "name": "매미스냅",
+        "area": [
+          "원도심",
+          "서면·동래",
+          "해운대·수영",
+          "북부",
+          "서부"
+        ],
+        "district": "부산",
+        "summary": "부산 돌스냅·가족·웨딩 스냅",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {
+          "instagram": "https://www.instagram.com/maemisnap/"
+        },
+        "blog": [],
+        "tags": {},
+        "unit_price": null
+      },
+      {
+        "id": "snap-ryunique",
+        "lat": 35.1886,
+        "lng": 129.07067,
+        "name": "류별난",
+        "area": [
+          "원도심",
+          "서면·동래",
+          "해운대·수영",
+          "북부",
+          "서부"
+        ],
+        "district": "부산",
+        "summary": "부산 스냅 사진·영상 제작",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 330000,
+        "price_unit": "set",
+        "price_status": "reported",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "010-2958-2434",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "instagram": "https://www.instagram.com/ryu.nique_photo",
+          "blog": "https://www.ryunique.kr/"
+        },
+        "blog": [],
+        "tags": {
+          "due": [
+            "2주 이내"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "snap-danha",
+        "lat": 35.10608,
+        "lng": 128.9174,
+        "name": "단하스튜디오",
+        "area": "서부",
+        "district": "강서구 명지동",
+        "summary": "부산 아기사진 전문 스튜디오",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "051-923-7100",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://danhastudio.co.kr/"
+        },
+        "blog": [],
+        "tags": {},
+        "unit_price": null
+      },
+      {
+        "id": "snap-atelier",
+        "lat": 35.17155,
+        "lng": 129.07114,
+        "name": "아뜰리에가든스튜디오",
+        "area": "서면·동래",
+        "district": "부산진구 양정동",
+        "summary": "프라이빗 웨딩·가족 스튜디오",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "051-819-2002",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://ateliergardenstudio.com/"
+        },
+        "blog": [],
+        "tags": {},
+        "unit_price": null
+      },
+      {
+        "id": "snap-haneulari",
+        "lat": 35.23755,
+        "lng": 129.21398,
+        "name": "하늘아리스튜디오",
+        "area": "해운대·수영",
+        "district": "기장군 기장읍",
+        "summary": "기장의 아기·가족사진 스튜디오",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": "주차",
+        "phone": "051-746-9397",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "http://haneul-ari.com/"
+        },
+        "blog": [],
+        "tags": {},
+        "unit_price": null
+      }
+    ],
+    "의상·한복": [
+      {
+        "id": "hanbok-yoonsun",
+        "lat": 35.17448,
+        "lng": 129.10343,
+        "name": "이윤순우리한복",
+        "area": "해운대·수영",
+        "district": "수영구 망미동(양정점 별도)",
+        "summary": "부산 예식 한복으로 알려진 백년가게 지정 한복집",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "051-747-4898",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "http://www.yoonsoon.com/"
+        },
+        "blog": [],
+        "tags": {
+          "size": [
+            "아기",
+            "성인 여성"
+          ],
+          "fitting": [
+            "피팅 가능"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "hanbok-mimiamiti",
+        "lat": 35.17055,
+        "lng": 129.119,
+        "name": "미미아미티 부산점",
+        "area": "해운대·수영",
+        "district": "수영구 수영동",
+        "summary": "핸드메이드 아기 드레스·수트와 엄마 드레스를 대여하는 프리미엄 돌복 쇼룸",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "051-746-4561",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "http://mimiamiti.com/"
+        },
+        "blog": [],
+        "tags": {
+          "size": [
+            "아기",
+            "성인 여성",
+            "성인 남성"
+          ],
+          "period": [
+            "당일"
+          ],
+          "fitting": [
+            "피팅 가능"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "hanbok-lleehwa",
+        "lat": 35.21072,
+        "lng": 129.08318,
+        "name": "이화담",
+        "area": "서면·동래",
+        "district": "동래구 명륜동",
+        "summary": "전통을 현대적으로 풀어낸 부산 한복 브랜드",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "0507-1427-0407",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "http://www.lleehwa.com"
+        },
+        "blog": [],
+        "tags": {
+          "size": [
+            "아기",
+            "성인 여성"
+          ],
+          "fitting": [
+            "피팅 가능"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "hanbok-erang",
+        "lat": 35.21385,
+        "lng": 129.06729,
+        "name": "이랑한복 부산점",
+        "area": "서면·동래",
+        "district": "동래구 온천동",
+        "summary": "동래 온천장 인근의 한복 대여점으로 혼주·돌잔치 한복을 다룬다",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": "대로 큰길가 메디컬센터 4층이라 주차와 접근이 편하다",
+        "phone": "051-959-2110",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "instagram": "https://www.instagram.com/eranghanbok_busan/"
+        },
+        "blog": [],
+        "tags": {
+          "size": [
+            "성인 여성"
+          ],
+          "fitting": [
+            "피팅 가능"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "hanbok-hanbeam",
+        "lat": 35.14847,
+        "lng": 129.05006,
+        "name": "한빔한복 부산점",
+        "area": "서면·동래",
+        "district": "부산진구 범천동(센텀점 별도)",
+        "summary": "전국 11개 직영점을 둔 한복 대여 브랜드의 부산점",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 110000,
+        "price_unit": "set",
+        "price_status": "verified",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "051-634-2325",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://www.hanbeam.kr/"
+        },
+        "blog": [],
+        "tags": {
+          "size": [
+            "아기"
+          ],
+          "fitting": [
+            "피팅 가능"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "hanbok-modam",
+        "lat": 35.16434,
+        "lng": 129.05366,
+        "name": "모담한복",
+        "area": "서면·동래",
+        "district": "부산진구",
+        "summary": "아기 한복 온라인 대여",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "010-6675-2448",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://www.modamhanbok.com/"
+        },
+        "blog": [],
+        "tags": {
+          "size": [
+            "아기"
+          ],
+          "period": [
+            "1박 2일"
+          ],
+          "fitting": [
+            "피팅 가능"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "hanbok-songjo",
+        "lat": 35.13262,
+        "lng": 129.06272,
+        "name": "송조비단",
+        "area": "원도심",
+        "district": "동구 범일동",
+        "summary": "진시장 한복 대여점",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": "진시장 주차빌딩 이용(주차 지원 없음)",
+        "phone": "051-756-0011",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "instagram": "https://www.instagram.com/songjobidan",
+          "blog": "https://open.kakao.com/me/songjobidan"
+        },
+        "blog": [],
+        "tags": {
+          "size": [
+            "성인 여성"
+          ],
+          "fitting": [
+            "피팅 가능"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "hanbok-thenal",
+        "lat": 35.13475,
+        "lng": 129.06068,
+        "name": "더날한복 부산본점",
+        "area": "원도심",
+        "district": "동구 범일동",
+        "summary": "범일동 한복거리의 한복 전문점",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": "주차 가능",
+        "phone": "051-636-3332",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "instagram": "https://www.instagram.com/busan_thenal_hanbok",
+          "blog": "https://blog.naver.com/hanahame"
+        },
+        "blog": [],
+        "tags": {
+          "size": [
+            "성인 여성"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "hanbok-haeon",
+        "lat": 35.16089,
+        "lng": 129.14392,
+        "name": "해온한복",
+        "area": "해운대·수영",
+        "district": "해운대구 우동",
+        "summary": "해리단길 한복 대여 스튜디오",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": "앞 주차 1~2대 선착순, 주말은 인근 공영주차",
+        "phone": "0502-1903-9225",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "http://www.haeonhanbok.com/"
+        },
+        "blog": [],
+        "tags": {
+          "size": [
+            "아기"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "hanbok-story",
+        "lat": 35.32525,
+        "lng": 129.17959,
+        "name": "한복이야기",
+        "area": "해운대·수영",
+        "district": "기장군 정관읍",
+        "summary": "정관 한복 대여·판매점",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "051-728-5922",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://hanbokstory.modoo.at/"
+        },
+        "blog": [],
+        "tags": {
+          "size": [
+            "아기",
+            "성인 여성"
+          ],
+          "fitting": [
+            "피팅 가능",
+            "방문 피팅"
+          ]
+        },
+        "unit_price": null
+      }
+    ],
+    "헤메": [
+      {
+        "id": "heme-fiore",
+        "lat": 35.15589,
+        "lng": 129.07311,
+        "name": "피오레 메이크업 헤어",
+        "area": "서면·동래",
+        "district": "부산진구 전포동",
+        "summary": "전포 카페거리의 예약제 메이크업샵",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 130000,
+        "price_unit": "set",
+        "price_status": "verified",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "0507-1414-0593",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "instagram": "https://www.instagram.com/fiore__makeup9/"
+        },
+        "blog": [],
+        "tags": {},
+        "unit_price": null
+      },
+      {
+        "id": "heme-s-makeup",
+        "lat": 35.15761,
+        "lng": 129.07574,
+        "name": "에스메이크업",
+        "area": "서면·동래",
+        "district": "부산진구 전포동",
+        "summary": "전포대로의 헤어·메이크업샵",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 130000,
+        "price_unit": "set",
+        "price_status": "reported",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "0507-1416-7760",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "instagram": "https://www.instagram.com/s_makeup_hair_/"
+        },
+        "blog": [],
+        "tags": {},
+        "unit_price": null
+      },
+      {
+        "id": "heme-anna",
+        "lat": 35.17233,
+        "lng": 129.07219,
+        "name": "안나메이크업",
+        "area": "서면·동래",
+        "district": "부산진구 양정동",
+        "summary": "원장이 직접 하는 1인 출장 메이크업샵",
+        "purposes": [
+          "baek",
+          "family",
+          "rent"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "http://www.anna-makeup.com/"
+        },
+        "blog": [],
+        "tags": {
+          "headcount": [
+            "1인"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "heme-lupa",
+        "lat": 35.08988,
+        "lng": 129.06774,
+        "name": "메이크업 루파",
+        "area": "원도심",
+        "district": "영도구",
+        "summary": "영도에 있는 메이크업 전문샵으로 리뷰 평가가 높다",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "051-949-9104",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://www.makeuplupa.com/"
+        },
+        "blog": [],
+        "tags": {},
+        "unit_price": null
+      },
+      {
+        "id": "heme-dalrae",
+        "lat": 35.16906,
+        "lng": 129.07879,
+        "name": "달래줄래",
+        "area": [
+          "원도심",
+          "서면·동래",
+          "해운대·수영",
+          "북부",
+          "서부"
+        ],
+        "district": "부산 전지역 출장",
+        "summary": "부산 본식·스냅 촬영 헬퍼와 헤어변형을 하는 팀",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 165000,
+        "price_unit": "set",
+        "price_status": "reported",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {
+          "instagram": "https://www.instagram.com/dalraejulrae/"
+        },
+        "blog": [],
+        "tags": {
+          "duration": [
+            "2시간 이상"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "hm-roha",
+        "lat": 35.32704,
+        "lng": 129.17924,
+        "name": "로하메이크업",
+        "area": "해운대·수영",
+        "district": "기장군 정관읍",
+        "summary": "돌잔치·혼주·웨딩 헤어메이크업과 돌드레스·수트 대여를 함께 하는 토탈샵",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "010-9373-5828",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "instagram": "https://www.instagram.com/makeupartist_2j",
+          "blog": "https://m.blog.naver.com/yaniej82/224014475341"
+        },
+        "blog": [],
+        "tags": {},
+        "unit_price": null
+      },
+      {
+        "id": "hm-anna",
+        "lat": 35.10704,
+        "lng": 128.91717,
+        "name": "안나 메이크업 클로젯",
+        "area": "서부",
+        "district": "강서구 명지동",
+        "summary": "명지국제신도시 1:1 맞춤 메이크업",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": "지하 1층 B구역 주차 후 엘리베이터(주말 에스컬레이터 미운행",
+        "phone": "0507-1405-0669",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "instagram": "https://www.instagram.com/annamakeup486"
+        },
+        "blog": [],
+        "tags": {
+          "headcount": [
+            "1인"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "hm-if",
+        "lat": 35.1771,
+        "lng": 129.08051,
+        "name": "메이크업 이프 부산시청점",
+        "area": "서면·동래",
+        "district": "연제구",
+        "summary": "시청역 인근 4인샵",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {
+          "instagram": "https://www.instagram.com/makeupbyyoung__",
+          "blog": "https://blog.naver.com/makeupif"
+        },
+        "blog": [],
+        "tags": {
+          "headcount": [
+            "1인"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "hm-dajeong",
+        "lat": 35.16175,
+        "lng": 129.16244,
+        "name": "다정메이크업",
+        "area": "해운대·수영",
+        "district": "해운대구 센텀",
+        "summary": "센텀시티 헤어메이크업",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": "방문 예약제, 무료 주차",
+        "phone": "010-7750-9529",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "instagram": "https://www.instagram.com/djdjdjeong"
+        },
+        "blog": [],
+        "tags": {},
+        "unit_price": null
+      },
+      {
+        "id": "hm-ccllim",
+        "lat": 35.1612,
+        "lng": 129.05347,
+        "name": "끌림뷰티",
+        "area": [
+          "서면·동래",
+          "해운대·수영"
+        ],
+        "district": "해운대구 / 부산진구 범내골",
+        "summary": "신부·혼주·파티·데일리 메이크업과 헤어, 섀도우눈썹",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "010-9177-7866",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "instagram": "https://www.instagram.com/b_area_wedding",
+          "blog": "https://ccllimbeauty.co.kr/"
+        },
+        "blog": [],
+        "tags": {},
+        "unit_price": null
+      }
+    ],
+    "답례품": [
+      {
+        "id": "gift-ondam",
+        "lat": 35.20943,
+        "lng": 129.07999,
+        "name": "온담떡공방",
+        "area": "서면·동래",
+        "district": "동래구 명륜동",
+        "summary": "당일 방아한 1등급 쌀로 예약제로만 만드는 떡 공방",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {},
+        "blog": [],
+        "tags": {},
+        "unit_price": null
+      },
+      {
+        "id": "gift-ssalbeulli",
+        "lat": 35.17732,
+        "lng": 129.0854,
+        "name": "쌀블리떡케이크",
+        "area": "서면·동래",
+        "district": "연제구 연산동",
+        "summary": "국산 쌀과 콩앙금으로 만드는 1인 디저트 공방",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "0504-2532-2855",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "place": "https://m.place.naver.com/place/1011785007"
+        },
+        "blog": [],
+        "tags": {
+          "lead": [
+            "1주 이내"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "gift-onieum",
+        "lat": 35.2149,
+        "lng": 129.06573,
+        "name": "온이음 떡케이크",
+        "area": "서면·동래",
+        "district": "동래구 온천동",
+        "summary": "퓨전 떡케이크와 상차림떡·답례품을 하는 동래 온천동 공방",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 18000,
+        "price_unit": "set",
+        "price_status": "reported",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {
+          "instagram": "https://www.instagram.com/onieum_cake/"
+        },
+        "blog": [],
+        "tags": {},
+        "unit_price": 18000
+      },
+      {
+        "id": "gift-purita",
+        "lat": 35.13089,
+        "lng": 129.04614,
+        "name": "푸리타",
+        "area": "원도심",
+        "district": "동구",
+        "summary": "손으로 짠 앙금꽃을 올린 떡케이크와 백일·돌 답례떡 세트를 만드는 부산 동구 공방",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {},
+        "blog": [],
+        "tags": {},
+        "unit_price": null
+      },
+      {
+        "id": "gift-soogeonga",
+        "lat": 35.19839,
+        "lng": 129.0644,
+        "name": "수건가(동일사타올)",
+        "area": "서면·동래",
+        "district": "동래구 사직동",
+        "summary": "부산 사직동의 수건 답례품 제작·도매 업체",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "051-507-7888",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://towelst.com/"
+        },
+        "blog": [],
+        "tags": {},
+        "unit_price": null
+      },
+      {
+        "id": "gift-gooumin",
+        "lat": 35.19263,
+        "lng": 129.10483,
+        "name": "구움인",
+        "area": "서면·동래",
+        "district": "동래구 안락동",
+        "summary": "구움과자 답례품 전문점",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 2800,
+        "price_unit": "set",
+        "price_status": "reported",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "0507-1341-3961",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "instagram": "https://www.instagram.com/gooum_in",
+          "blog": "https://gooumin.imweb.me/"
+        },
+        "blog": [],
+        "tags": {},
+        "unit_price": 2800
+      },
+      {
+        "id": "gift-bailyan",
+        "lat": 35.15947,
+        "lng": 129.11211,
+        "name": "베일리안",
+        "area": "해운대·수영",
+        "district": "수영구 광안동",
+        "summary": "구움과자 전문 카페",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 3500,
+        "price_unit": "set",
+        "price_status": "reported",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": "전용 주차 없음, 픽업 시 골목 잠시 주차",
+        "phone": "0507-1437-1453",
+        "photo": null,
+        "photos": [],
+        "links": {},
+        "blog": [],
+        "tags": {},
+        "unit_price": 3500
+      },
+      {
+        "id": "gift-jeongum",
+        "lat": 35.17492,
+        "lng": 129.106,
+        "name": "정움",
+        "area": "해운대·수영",
+        "district": "수영구 망미동",
+        "summary": "전문 파티시에가 만드는 마들렌·휘낭시에 구움과자 전문점",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 2800,
+        "price_unit": "set",
+        "price_status": "reported",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "0507-1313-1470",
+        "photo": null,
+        "photos": [],
+        "links": {},
+        "blog": [],
+        "tags": {},
+        "unit_price": 2800
+      },
+      {
+        "id": "gift-gureumi",
+        "lat": 35.21112,
+        "lng": 129.08061,
+        "name": "구르미곳간",
+        "area": "서면·동래",
+        "district": "동래구 명륜동",
+        "summary": "앙금플라워 떡케이크·답례떡 전문",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 45000,
+        "price_unit": "set",
+        "price_status": "reported",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": "가게 주차 가능",
+        "phone": "0507-1356-8722",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://m.blog.naver.com/cloud_rice/223465172991"
+        },
+        "blog": [],
+        "tags": {},
+        "unit_price": 45000
+      },
+      {
+        "id": "gift-sikhoobbang",
+        "lat": 35.17933,
+        "lng": 129.07678,
+        "name": "식후빵",
+        "area": "원도심",
+        "district": "중구 신창동",
+        "summary": "케이크·구움과자 답례품·단체 주문",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "010-2578-7984",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "instagram": "https://www.instagram.com/sikhoobbang_d",
+          "blog": "https://www.hicake.co.kr/sikhoobbang"
+        },
+        "blog": [],
+        "tags": {
+          "lead": [
+            "3일 이내"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "gift-hellobean",
+        "lat": 35.15396,
+        "lng": 129.00548,
+        "name": "헬로우빈",
+        "area": "서부",
+        "district": "사상구 주례동",
+        "summary": "어린이집·소규모 답례품 버터쿠키",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 1500,
+        "price_unit": "set",
+        "price_status": "reported",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "051-909-0110",
+        "photo": null,
+        "photos": [],
+        "links": {},
+        "blog": [],
+        "tags": {},
+        "unit_price": 1500
+      }
+    ],
+    "케이크·꽃": [
+      {
+        "id": "cake-sugarfleur",
+        "lat": 35.15886,
+        "lng": 129.11168,
+        "name": "레터링케이크 슈가플레르",
+        "area": "해운대·수영",
+        "district": "수영구 광안동",
+        "summary": "레터링·주문제작 케이크",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 25000,
+        "price_unit": "set",
+        "price_status": "reported",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": "주차 정보 없음",
+        "phone": "0507-1399-3554",
+        "photo": null,
+        "photos": [],
+        "links": {},
+        "blog": [],
+        "tags": {
+          "type": [
+            "케이크"
+          ],
+          "sameday": [
+            "당일 수령 가능"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "cake-dusonyeo",
+        "lat": 35.15869,
+        "lng": 129.11475,
+        "name": "두소녀케이크",
+        "area": "해운대·수영",
+        "district": "수영구 광안동",
+        "summary": "레터링·생화·포토·2단 케이크",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 25000,
+        "price_unit": "set",
+        "price_status": "reported",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": "무인 픽업 가능, 가게 앞 잠시 주차",
+        "phone": "070-8739-0015",
+        "photo": null,
+        "photos": [],
+        "links": {},
+        "blog": [],
+        "tags": {
+          "type": [
+            "케이크"
+          ],
+          "sameday": [
+            "당일 수령 가능"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "cake-oneuldo",
+        "lat": 35.15867,
+        "lng": 129.07373,
+        "name": "오늘도케이크",
+        "area": "서면·동래",
+        "district": "부산진구 전포동",
+        "summary": "레터링·도시락·홀케이크 주문제작",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 20000,
+        "price_unit": "set",
+        "price_status": "reported",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": "가게 앞 잠시 정차 가능, 장기 주차 불가",
+        "phone": "0507-1481-0941",
+        "photo": null,
+        "photos": [],
+        "links": {},
+        "blog": [],
+        "tags": {
+          "type": [
+            "케이크"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "cake-creamblanc",
+        "lat": 35.16082,
+        "lng": 129.11274,
+        "name": "크림블랑부산",
+        "area": "해운대·수영",
+        "district": "수영구 광안동",
+        "summary": "맞춤 레터링 케이크",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "0507-1362-7573",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://breadly.kr/bakeries/cmmx1j3dk032rpej1mlccoc7u"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "케이크"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "flower-racaum",
+        "lat": 35.15682,
+        "lng": 129.06064,
+        "name": "라채움 서면",
+        "area": "서면·동래",
+        "district": "부산진구 부전동",
+        "summary": "24시간 무인 꽃집",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 33000,
+        "price_unit": "set",
+        "price_status": "reported",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "050-7463-4780",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://racaumflower.com/"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "꽃다발",
+            "꽃바구니"
+          ],
+          "sameday": [
+            "당일 수령 가능"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "flower-yewon",
+        "lat": 35.14046,
+        "lng": 129.07233,
+        "name": "예원플라워",
+        "area": "해운대·수영",
+        "district": "남구 문현동",
+        "summary": "꽃다발·꽃바구니·축하화환·동양란·서양란",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 51000,
+        "price_unit": "set",
+        "price_status": "reported",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "050-7463-4120",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://yewonflower.kr/"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "꽃다발",
+            "꽃바구니"
+          ],
+          "sameday": [
+            "당일 수령 가능"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "flower-isuppam",
+        "lat": 35.16092,
+        "lng": 129.14173,
+        "name": "이숲팜 (해운대꽃집)",
+        "area": "해운대·수영",
+        "district": "해운대구 우동",
+        "summary": "마린시티 인근 예약제 플라워 작업실",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 10000,
+        "price_unit": "set",
+        "price_status": "reported",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": "무료 주차",
+        "phone": "0507-1388-0679",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "place": "https://naver.me/FyAMzPYd"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "꽃다발",
+            "꽃바구니"
+          ],
+          "sameday": [
+            "당일 수령 가능"
+          ]
+        },
+        "unit_price": null
+      }
+    ],
+    "사회·초대장": [
+      {
+        "id": "mc-momssok",
+        "lat": 35.12245,
+        "lng": 129.0413,
+        "name": "맘쏙파티 부산지점",
+        "area": "원도심",
+        "district": "동구 초량동",
+        "summary": "전국 출장돌상·돌잔치 패키지 브랜드의 부산지점",
+        "purposes": [
+          "baek",
+          "family",
+          "rent"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "070-4237-1022",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://www.momssokparty.com/"
+        },
+        "blog": [],
+        "tags": {
+          "online": [
+            "현장 사회"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "mc-bejjang",
+        "lat": 35.17366,
+        "lng": 129.07293,
+        "name": "베짱이신사",
+        "area": [
+          "원도심",
+          "서면·동래",
+          "해운대·수영",
+          "북부",
+          "서부"
+        ],
+        "district": "부산",
+        "summary": "부산·경남 호텔 전문 행사팀",
+        "purposes": [
+          "baek",
+          "family",
+          "rent"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "010-6353-3056",
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://www.bejjangisinsa.co.kr/"
+        },
+        "blog": [],
+        "tags": {
+          "online": [
+            "현장 사회"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "mc-aramdaum",
+        "lat": 35.21136,
+        "lng": 129.03752,
+        "name": "아람다움",
+        "area": "북부",
+        "district": "북구 만덕동",
+        "summary": "아나운서·MC·강사 섭외 에이전시",
+        "purposes": [
+          "baek",
+          "family",
+          "rent"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {
+          "instagram": "https://www.instagram.com/aramdaum_official",
+          "blog": "https://aramdaum.com/"
+        },
+        "blog": [],
+        "tags": {
+          "online": [
+            "현장 사회"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "inv-cored",
+        "lat": 35.24591,
+        "lng": 129.21978,
+        "name": "코어디웹 (Core:D)",
+        "area": "해운대·수영",
+        "district": "기장군",
+        "summary": "모바일 행사 초대장 제작",
+        "purposes": [
+          "baek",
+          "family",
+          "rent"
+        ],
+        "price_min": 39000,
+        "price_unit": "set",
+        "price_status": "reported",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://coredweb.com/services/event/"
+        },
+        "blog": [],
+        "tags": {
+          "online": [
+            "온라인 초대장"
+          ]
+        },
+        "unit_price": null
+      },
+      {
+        "id": "mc-kimseonmi",
+        "lat": 35.17395,
+        "lng": 129.07364,
+        "name": "쇼호스트 김선미",
+        "area": [
+          "원도심",
+          "서면·동래",
+          "해운대·수영",
+          "북부",
+          "서부"
+        ],
+        "district": "부산",
+        "summary": "부산·경남 결혼식·돌잔치 사회자·MC",
+        "purposes": [
+          "baek",
+          "family",
+          "rent"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {
+          "blog": "https://showhost.pus.kr/"
+        },
+        "blog": [],
+        "tags": {
+          "online": [
+            "현장 사회"
+          ]
+        },
+        "unit_price": null
+      }
+    ]
+  }
+};
+
+/* =========================================================
+   카테고리별 필터 세트
+   ========================================================= */
+const estPrice = it => it.price_min == null ? null : (it.price_unit === 'person' ? it.price_min * state.guests : it.price_min);
+const F = {
+  area: (label = '지역') => ({ key: 'area', label, options: ALL_AREAS, get: it => [].concat(it.area || []) }),
+  tag: (key, label, options) => ({ key, label, options, get: it => [].concat((it.tags || {})[key] || []) }),
+  /* 가격 필터: 구간 [이름, 상한] — 상한 이하면 그 구간 */
+  price: (label, ranges, valueOf = it => it.price_min) => ({ key: 'price', label, options: ranges.map(r => r[0]),
+    get: it => { const v = valueOf(it); if (v == null) return []; return [ranges.find(r => v <= r[1])[0]]; } }),
+  people: () => ({ key: 'people', label: '인원', options: ['20명 이하', '20~40명', '40명 이상'],
+    get: it => { const a = it.capacity_min ?? 0, b = it.capacity_max ?? 9999, r = [];
+      if (a <= 20) r.push('20명 이하'); if (a <= 40 && b >= 20) r.push('20~40명'); if (b >= 40) r.push('40명 이상'); return r; } })
+};
+const PRICE_VENUE = F.price('1인 식대', [['5만 이하', 50000], ['5~8만', 80000], ['8만 이상', Infinity]]);
+const PRICE_COST  = F.price('비용', [['20만 이하', 200000], ['20~40만', 400000], ['40만 이상', Infinity]]);
+const PRICE_GIFT  = F.price('개당 단가', [['5천 원 이하', 5000], ['5천~1만', 10000], ['1만 이상', Infinity]], it => it.unit_price ?? null);
+const CATEGORY_FILTERS = {
+  '장소·룸':     [F.area(), F.tag('type', '종류', ['한정식', '뷔페', '호텔', '파티룸', '별채']), F.tag('room', '룸', ['단독', '실내', '야외']), F.people(), PRICE_VENUE],
+  '상차림':      [F.area(), F.tag('type', '종류', ['출장 돌상', '백일상', '칠순상']), PRICE_COST, F.tag('install', '설치 가능일', ['평일', '주말', '공휴일'])],
+  '스냅·영상':   [F.area('출장 지역'), F.tag('hours', '촬영 시간', ['1시간', '2시간', '3시간 이상']), F.tag('edits', '보정본 수', ['30장 이하', '30~60장', '60장 이상']), F.tag('due', '납기', ['1주 이내', '2주 이내', '3주 이상']), PRICE_COST],
+  '의상·한복':   [F.area(), F.tag('size', '사이즈', ['아기', '아동', '성인 여성', '성인 남성']), F.tag('period', '대여 기간', ['당일', '1박 2일', '2박 3일']), F.tag('fitting', '피팅 가능', ['피팅 가능', '방문 피팅']), PRICE_COST],
+  '헤메':        [F.area('출장 지역'), F.tag('duration', '소요 시간', ['1시간 이내', '1~2시간', '2시간 이상']), F.tag('headcount', '인원', ['1인', '2~3인', '4인 이상']), PRICE_COST],
+  '답례품':      [F.tag('qty', '수량', ['30개부터', '50개부터', '100개부터']), PRICE_GIFT, F.tag('lead', '제작 기간', ['3일 이내', '1주 이내', '2주 이상'])],
+  '케이크·꽃':   [F.area(), F.tag('type', '종류', ['케이크', '떡케이크', '꽃다발', '꽃바구니']), F.tag('sameday', '당일 수령', ['당일 수령 가능'])],
+  '사회·초대장': [F.area(), F.tag('runtime', '진행 시간', ['1시간', '2시간', '2시간 이상']), F.tag('online', '온라인 여부', ['온라인 초대장', '종이 초대장', '현장 사회'])],
+  '전체':        [F.area()]
+};
+
+/* =========================================================
+   상태 & 저장
+   ========================================================= */
+/* 입점 신청 업체 (백엔드 없음 → 이 기기 localStorage에 저장) */
+const VENDOR_KEY = STORE_KEY + '.vendors';
+const ADMIN_PIN = '0713'; // 화면용 잠금일 뿐, 실제 보안은 아니에요
+const vendors = { pending: [], approved: [] };
+function loadVendors() {
+  try {
+    const v = JSON.parse(localStorage.getItem(VENDOR_KEY) || '{}');
+    vendors.pending = Array.isArray(v.pending) ? v.pending : [];
+    vendors.approved = Array.isArray(v.approved) ? v.approved : [];
+  } catch (e) {}
+}
+function saveVendors() {
+  try { localStorage.setItem(VENDOR_KEY, JSON.stringify(vendors)); return true; }
+  catch (e) { return false; }
+}
+const ALL = [];
+function rebuildAll() {
+  ALL.length = 0;
+  Object.entries(DATA.categories).forEach(([category, list]) => list.forEach(it => ALL.push({ ...it, category })));
+  vendors.approved.forEach(v => ALL.push({ ...v }));
+}
+loadVendors();
+rebuildAll();
+const byId = id => ALL.find(it => it.id === id);
+
+const state = {
+  view: 'home', tab: 0, cat: null, q: '', guests: 10, month: null, dateSet: false,
+  layout: 'grid', priceOnly: false, filters: {}, saved: [], compare: [], savedSeg: 'saved', mapArea: null, mapSel: null
+};
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+    if (Array.isArray(s.saved)) state.saved = s.saved.filter(byId);
+    if (Array.isArray(s.compare)) state.compare = s.compare.filter(id => state.saved.includes(id)).slice(0, 3);
+    if (s.guests) state.guests = s.guests;
+    if (s.month) state.month = s.month;
+    if (s.dateSet) state.dateSet = true;
+    if (s.layout === 'list' || s.layout === 'grid') state.layout = s.layout;
+  } catch (e) {}
+}
+function save() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      saved: state.saved, compare: state.compare, guests: state.guests,
+      month: state.month, dateSet: state.dateSet, layout: state.layout
+    }));
+  } catch (e) {}
+}
+
+/* =========================================================
+   유틸
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const won = n => n.toLocaleString('ko-KR') + '원';
+const man = n => (Math.round(n / 1000) / 10).toString().replace(/\.0$/, '') + '만';
+const catOf = it => CATS.find(c => c.name === it.category) || CATS[0];
+const fmtDate = d => d.replace(/-/g, '.');
+const monthLabel = v => { const [y, m] = v.split('-'); return `${y}년 ${+m}월`; };
+function priceLabel(it) {
+  const p = it.price_min;
+  if (p == null) return '가격 문의';
+  if (it.price_unit === 'person') return `1인 ${man(p)}`;
+  return p < 10000 ? `${p.toLocaleString('ko-KR')}원~` : `${man(p)}~`;
+}
+function regionText(it) { return it.district || [].concat(it.area || []).join(' · '); }
+
+const P = {
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  list: '<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/>',
+  down: '<path d="m6 9 6 6 6-6"/>',
+  right: '<path d="m9 6 6 6-6 6"/>',
+  close: '<path d="M18 6 6 18M6 6l12 12"/>',
+  check: '<path d="m5 12 5 5 9-10"/>',
+  reset: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  minus: '<path d="M5 12h14"/>',
+  phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+  pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+  insta: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  camera: '<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>',
+  lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'
+};
+const ic = (name, size = 24, sw = 2) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name]}</svg>`;
+
+function photoHTML(it) {
+  return it.photo
+    ? `<img class="photo" src="${esc(it.photo)}" alt="" loading="lazy" onerror="this.remove()">`
+    : `<img class="ph" src="${ICON_BASE + catOf(it).icon}" alt="" onerror="this.style.visibility='hidden'">`;
+}
+
+let toastTimer;
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
+    ta.remove(); return ok;
+  }
+}
+
+/* =========================================================
+   필터링
+   ========================================================= */
+const catKey = () => state.cat || '전체';
+const tabCats = () => { const t = TABS[state.tab]; return t.cats ? t.cats.map(i => CATS[i]) : CATS; };
+const activeFilters = () => state.filters[catKey()] || {};
+function haystack(it) {
+  return [it.name, it.summary, it.category, it.district, ...[].concat(it.area || []),
+    ...Object.values(it.tags || {}).flat(), it.private_room ? '단독룸' : ''].join(' ').toLowerCase();
+}
+function filtered(override) {
+  const tab = TABS[state.tab];
+  const allowed = tabCats().map(c => c.name);
+  const defs = CATEGORY_FILTERS[catKey()] || [];
+  const sel = Object.assign({}, activeFilters(), override || {});
+  const tokens = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  return ALL.filter(it => {
+    if (!allowed.includes(it.category)) return false;
+    if (!(it.purposes || []).includes(tab.key)) return false;
+    if (state.cat && it.category !== state.cat) return false;
+    if (it.category === VENUE) {
+      if (it.capacity_max != null && it.capacity_max < state.guests) return false;
+      if (it.capacity_min != null && it.capacity_min > state.guests) return false;
+    }
+    if (state.priceOnly && it.price_min == null) return false;
+    for (const d of defs) {
+      const v = sel[d.key];
+      if (v && v.length) { const have = d.get(it); if (!v.some(x => have.includes(x))) return false; }
+    }
+    if (tokens.length) { const h = haystack(it); if (!tokens.every(t => h.includes(t))) return false; }
+    return true;
+  });
+}
+
+/* =========================================================
+   홈 렌더
+   ========================================================= */
+function renderTabs() {
+  $('#tabs').innerHTML = TABS.map((t, i) =>
+    `<button role="tab" aria-selected="${i === state.tab}" data-act="tab" data-i="${i}">${esc(t.label)}</button>`).join('');
+}
+function renderCats() {
+  const el = $('#cats');
+  el.classList.toggle('has-sel', !!state.cat);
+  el.innerHTML = tabCats().map(c =>
+    `<button class="cat" data-act="cat" data-name="${esc(c.name)}" aria-pressed="${state.cat === c.name}">
+      <img src="${ICON_BASE + c.icon}" alt="" width="60" height="60" onerror="this.style.visibility='hidden'">
+      <span class="lb">${esc(c.name)}</span>
+    </button>`).join('');
+}
+function renderDateBtn() {
+  const b = $('#dateBtn');
+  b.classList.toggle('set', state.dateSet);
+  b.textContent = state.dateSet
+    ? `${state.month ? +state.month.split('-')[1] + '월' : '날짜 미정'} · ${state.guests}명`
+    : '날짜 · 인원';
+}
+function renderLayoutToggle() {
+  $('#viewToggle').innerHTML =
+    `<button data-act="layout" data-v="list" aria-label="리스트로 보기" aria-pressed="${state.layout === 'list'}">${ic('list', 18)}</button>
+     <button data-act="layout" data-v="grid" aria-label="3열 사진첩으로 보기" aria-pressed="${state.layout === 'grid'}">${ic('grid', 18)}</button>`;
+}
+function renderChips() {
+  const defs = CATEGORY_FILTERS[catKey()] || [];
+  const sel = activeFilters();
+  const any = Object.values(sel).some(v => v && v.length);
+  $('#chips').innerHTML =
+    (any ? `<button class="chip reset" data-act="reset-filters" aria-label="필터 초기화">${ic('reset', 15)}</button>` : '') +
+    defs.map(d => {
+      const v = sel[d.key] || [];
+      const label = v.length === 1 ? v[0] : v.length > 1 ? `${d.label} ${v.length}` : d.label;
+      return `<button class="chip ${v.length ? 'on' : ''}" data-act="filter" data-key="${d.key}">${esc(label)}${ic('down', 14)}</button>`;
+    }).join('');
+}
+function tileHTML(it) {
+  return `<button class="tile" data-act="open" data-id="${it.id}" aria-label="${esc(it.name)} 상세 보기">
+    ${photoHTML(it)}
+    <span class="cap"><b>${esc(it.name)}</b><span class="num">${esc(priceLabel(it))}</span></span>
+  </button>`;
+}
+function lcardHTML(it, opts = {}) {
+  const saved = state.saved.includes(it.id);
+  const inCmp = state.compare.includes(it.id);
+  return `<div class="lcard" role="button" tabindex="0" data-act="open" data-id="${it.id}" aria-label="${esc(it.name)} 상세 보기">
+    <div class="thumb">${photoHTML(it)}</div>
+    <div class="linfo">
+      <div class="lname">${esc(it.name)}</div>
+      <div class="lsum">${esc(it.summary)}</div>
+      <div class="lmeta"><b class="num">${esc(priceLabel(it))}</b><span>${esc(regionText(it))}</span></div>
+      ${opts.compare ? `<button class="cmp-pill ${inCmp ? 'on' : ''}" data-act="cmp" data-id="${it.id}" aria-pressed="${inCmp}"><span class="box">${inCmp ? ic('check', 12, 3) : ''}</span>비교에 담기</button>` : ''}
+    </div>
+    <button class="heart ${saved ? 'on' : ''}" data-act="heart" data-id="${it.id}" aria-label="${saved ? '찜 해제' : '찜하기'}" aria-pressed="${saved}">${ic('heart', 22)}</button>
+  </div>`;
+}
+function renderList() {
+  const items = filtered();
+  $('#count').textContent = items.length;
+  const el = $('#list');
+  if (!items.length) {
+    el.innerHTML = `<div class="empty"><p>조건에 맞는 업체가 아직 없어요.<br>필터나 인원을 바꿔 보세요.</p>
+      <button class="btn btn-ghost" data-act="reset-all">조건 초기화</button></div>`;
+    return;
+  }
+  el.innerHTML = state.layout === 'grid'
+    ? `<div class="grid">${items.map(tileHTML).join('')}</div>`
+    : `<div class="cards">${items.map(it => lcardHTML(it)).join('')}</div>`;
+}
+function renderHome() { renderTabs(); renderCats(); renderDateBtn(); renderLayoutToggle(); renderChips(); renderList(); }
+
+/* =========================================================
+   지도(5권역) · 찜/예산 · 마이
+   ========================================================= */
+let map = null;
+const markers = {};
+const pinIcon = on => L.divIcon({ className: 'pin-wrap', html: `<span class="pin ${on ? 'on' : ''}"></span>`, iconSize: [1, 1], iconAnchor: [0, 0] });
+function renderMap() {
+  const v = $('#view-map');
+  if (!v.dataset.ready) {
+    v.innerHTML = `<div class="map-wrap">
+      <div id="map" role="application" aria-label="${esc(APP.region)} 업체 지도"></div>
+      <div class="map-chips" id="mapChips" role="group" aria-label="권역으로 이동"></div>
+      <div class="map-card" id="mapCard" hidden></div>
+    </div>`;
+    v.dataset.ready = '1';
+  }
+  renderMapChips(); renderMapCard();
+  if (typeof L === 'undefined') {
+    $('#map').innerHTML = '<div class="map-fallback">지도를 불러오지 못했어요.<br>인터넷 연결을 확인한 뒤 다시 열어 주세요.</div>';
+    return;
+  }
+  if (!map) initMap();
+  else setTimeout(() => map.invalidateSize(), 0);
+}
+function initMap() {
+  map = L.map('map', { zoomControl: false }).setView(MAP_CENTER, 12);
+  // 배경지도: CARTO light_all은 API 키가 필요해 키 없는 Esri Light Gray로 교체 (톤 유지)
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 19,
+    attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors'
+  }).addTo(map);
+  L.control.zoom({ position: 'topright', zoomInTitle: '확대', zoomOutTitle: '축소' }).addTo(map);
+  ALL.filter(it => it.lat != null && it.lng != null).forEach(it => {
+    const m = L.marker([it.lat, it.lng], { icon: pinIcon(false), title: it.name, alt: it.name, keyboard: true }).addTo(map);
+    m.on('click', () => selectPin(it.id));
+    markers[it.id] = m;
+  });
+  map.on('click', () => selectPin(null));
+  setTimeout(() => map.invalidateSize(), 60);
+}
+function selectPin(id) {
+  const prev = state.mapSel;
+  state.mapSel = id;
+  if (prev && markers[prev]) markers[prev].setIcon(pinIcon(false)).setZIndexOffset(0);
+  if (id && markers[id]) {
+    markers[id].setIcon(pinIcon(true)).setZIndexOffset(1000);
+    map.panTo(markers[id].getLatLng(), { animate: true });
+  }
+  renderMapCard();
+}
+function renderMapChips() {
+  const el = $('#mapChips'); if (!el) return;
+  el.innerHTML = [{ key: '', label: `${APP.region} 전체` }, ...AREAS.map(a => ({ key: a.key, label: a.key }))].map(a =>
+    `<button class="chip ${(state.mapArea || '') === a.key ? 'on' : ''}" data-act="maparea" data-key="${esc(a.key)}" aria-pressed="${(state.mapArea || '') === a.key}">${esc(a.label)}</button>`).join('');
+}
+function renderMapCard() {
+  const el = $('#mapCard'); if (!el) return;
+  const it = state.mapSel && byId(state.mapSel);
+  el.hidden = !it;
+  el.innerHTML = it ? lcardHTML(it) : '';
+}
+function moveToArea(key) {
+  state.mapArea = key || null;
+  renderMapChips();
+  if (!map) return;
+  const a = AREAS.find(x => x.key === key);
+  const center = a ? a.center : MAP_CENTER, zoom = a ? 13 : 12;
+  if (map.getZoom() === zoom) map.panTo(center, { animate: true });
+  else map.flyTo(center, zoom, { duration: 0.6 });
+}
+
+function budget() {
+  const items = state.saved.map(byId).filter(Boolean);
+  const rows = []; let total = 0;
+  CATS.forEach(c => {
+    const list = items.filter(it => it.category === c.name);
+    if (!list.length) return;
+    const priced = list.filter(it => it.price_min != null).sort((a, b) => estPrice(a) - estPrice(b));
+    if (priced.length) {
+      const best = priced[0], v = estPrice(best);
+      total += v;
+      let sub = best.name;
+      if (best.price_unit === 'person') sub += ` · 1인 ${man(best.price_min)} × ${state.guests}명`;
+      if (list.length > 1) sub += ` · ${list.length}곳 중 최저`;
+      rows.push({ cat: c.name, sub, value: v });
+    } else {
+      rows.push({ cat: c.name, sub: list.map(it => it.name).join(', '), value: null });
+    }
+  });
+  const excluded = items.filter(it => it.price_min == null).length;
+  return { rows, total, excluded, count: items.length };
+}
+function yn(v, yes = '있음', no = '없음') { return v === true ? yes : v === false ? no : '문의'; }
+function renderSaved() {
+  const seg = `<div class="seg two subseg" role="tablist" aria-label="찜 보기">
+    <button role="tab" aria-selected="${state.savedSeg === 'saved'}" data-act="seg" data-v="saved">찜한 업체</button>
+    <button role="tab" aria-selected="${state.savedSeg === 'budget'}" data-act="seg" data-v="budget">내 예산 비교</button>
+  </div>`;
+  const items = state.saved.map(byId).filter(Boolean);
+  let body = '';
+  if (!items.length) {
+    body = `<div class="empty"><img src="${ICON_BASE}ico_5.png" alt="" onerror="this.style.visibility='hidden'">
+      <p>아직 찜한 업체가 없어요.<br>마음에 드는 곳의 하트를 눌러 담아 보세요.</p>
+      <button class="btn btn-primary" data-act="nav" data-view="home">업체 둘러보기</button></div>`;
+  } else if (state.savedSeg === 'saved') {
+    body = `<p class="page-sub">찜 <b class="num">${items.length}</b>곳 · 비교에 담은 곳 <b class="num">${state.compare.length}</b>/3</p>
+      <div class="cards" style="margin-top:0">${items.map(it => lcardHTML(it, { compare: true })).join('')}</div>`;
+  } else {
+    const b = budget();
+    const cmp = state.compare.map(byId).filter(Boolean);
+    const cols = `grid-template-columns:64px repeat(${Math.max(cmp.length, 1)},1fr)`;
+    const field = (it, k) => {
+      const venue = it.category === VENUE;
+      if (k === 'price') return esc(priceLabel(it));
+      if (k === 'cap') return venue ? (it.capacity_max ? `${it.capacity_min ?? 1}~${it.capacity_max}명` : '문의') : '–';
+      if (k === 'room') return venue ? yn(it.private_room) : '–';
+      if (k === 'park') return esc(it.parking || '문의');
+      if (k === 'dol') return venue ? yn(it.outside_dolsang, '가능', '불가') : '–';
+    };
+    const cmpRows = [['price', '가격'], ['cap', '인원'], ['room', '단독룸'], ['park', '주차'], ['dol', '외부돌상']];
+    body = `<div class="stack">
+      <div class="card">
+        <div class="total-label">예상 총액</div>
+        <div class="total num">${won(b.total)}</div>
+        <div class="total-note">
+          <span class="tag num">${state.guests}명 기준</span>
+          ${b.excluded ? `<span class="tag warn num">가격 문의 ${b.excluded}곳 제외</span>` : ''}
+        </div>
+        <div class="subtotals">${b.rows.map(r => `<div class="st-row">
+          <div class="c"><b>${esc(r.cat)}</b><span>${esc(r.sub)}</span></div>
+          <div class="v num ${r.value == null ? 'ask' : ''}">${r.value == null ? '가격 문의' : won(r.value)}</div>
+        </div>`).join('')}</div>
+        <p class="foot-note">장소는 1인 가격 × 인원, 나머지는 시작 가격으로 계산해요. 같은 분야에 여러 곳을 찜하면 가장 저렴한 곳 기준이에요.</p>
+      </div>
+      <div class="card">
+        <h3>비교하기<small class="num">${cmp.length}/3</small></h3>
+        ${cmp.length < 2
+          ? `<p class="foot-note">찜한 업체 탭에서 '비교에 담기'로 2~3곳을 골라 주세요.</p>`
+          : `<div class="cmp">
+              <div class="cmp-row h" style="${cols}"><span class="k"></span>${cmp.map(it => `<span>${esc(it.name)}</span>`).join('')}</div>
+              ${cmpRows.map(([k, l]) => `<div class="cmp-row num" style="${cols}"><span class="k">${l}</span>${cmp.map(it => `<span>${field(it, k)}</span>`).join('')}</div>`).join('')}
+            </div>`}
+      </div>
+      <button class="btn btn-primary btn-wide" data-act="quote">카톡으로 비교견적 신청</button>
+    </div>`;
+  }
+  $('#view-saved').innerHTML = `<h2 class="page-title">찜</h2>${seg}${body}`;
+}
+
+function renderMy() {
+  const tab = TABS[state.tab];
+  $('#view-my').innerHTML = `<div class="stack" style="margin-top:8px">
+    <div class="card hero">
+      <div class="hero-name">${esc(APP.name)}</div>
+      <p>${esc(APP.tagline)}</p>
+    </div>
+    <div class="card">
+      <h3>내 행사 조건</h3>
+      <dl class="kv">
+        <div><dt>행사</dt><dd>${esc(tab.label)}</dd></div>
+        <div><dt>날짜</dt><dd>${state.month ? monthLabel(state.month) : '미정'}</dd></div>
+        <div><dt>인원</dt><dd class="num">${state.guests}명</dd></div>
+      </dl>
+      <button class="btn btn-ghost btn-wide" style="margin-top:12px;height:48px;font-size:15px" data-act="date">날짜 · 인원 바꾸기</button>
+    </div>
+    <div class="card menu">
+      <button data-act="nav" data-view="saved">찜 목록 <span class="num" style="color:var(--ink2);font-weight:500">${state.saved.length}곳 ${ic('right', 16)}</span></button>
+      <button data-act="partner">업체 등록 · 제휴 ${ic('right', 16)}</button>
+      <button data-act="admin"><span>관리자${vendors.pending.length ? `<span class="badge-n num">${vendors.pending.length}</span>` : ''}</span>${ic('lock', 16)}</button>
+      <div class="row">정보 기준일 <span class="num">${fmtDate(DATA.meta.verified_date)}</span></div>
+      <button class="danger" data-act="clear-data">찜 · 비교 목록 지우기</button>
+    </div>
+  </div>`;
+}
+
+/* =========================================================
+   화면 전환 · 독
+   ========================================================= */
+const VIEWS = [
+  { key: 'home', label: '홈', icon: 'home' },
+  { key: 'map', label: '지도', icon: 'map' },
+  { key: 'saved', label: '찜', icon: 'heart' },
+  { key: 'my', label: '마이', icon: 'user' }
+];
+function renderDock() {
+  $('#dock').innerHTML = VIEWS.map(v =>
+    `<button data-act="nav" data-view="${v.key}" aria-label="${v.label}" ${state.view === v.key ? 'aria-current="page"' : ''}>${ic(v.icon, 24)}</button>`).join('');
+}
+function renderView() {
+  if (state.view === 'home') { renderChips(); renderList(); renderDateBtn(); }
+  if (state.view === 'map') renderMap();
+  if (state.view === 'saved') renderSaved();
+  if (state.view === 'my') renderMy();
+}
+function go(view) {
+  state.view = view;
+  VIEWS.forEach(v => { $('#view-' + v.key).hidden = v.key !== view; });
+  document.querySelector('.app').classList.toggle('map-mode', view === 'map');
+  renderDock(); renderView();
+  window.scrollTo(0, 0);
+}
+function refresh() { renderView(); if (sheet && sheet.update) sheet.update(); }
+
+/* =========================================================
+   찜 · 비교
+   ========================================================= */
+function toggleSave(id) {
+  if (state.saved.includes(id)) {
+    state.saved = state.saved.filter(x => x !== id);
+    state.compare = state.compare.filter(x => x !== id);
+    toast('찜을 해제했어요');
+  } else {
+    state.saved.push(id);
+    toast('찜했어요 · 하트 탭에서 모아볼 수 있어요');
+  }
+  save(); refresh();
+}
+function toggleCompare(id) {
+  if (state.compare.includes(id)) {
+    state.compare = state.compare.filter(x => x !== id);
+    toast('비교에서 뺐어요');
+  } else {
+    if (state.compare.length >= 3) { toast('비교는 최대 3곳까지 담을 수 있어요'); return; }
+    if (!state.saved.includes(id)) state.saved.push(id);
+    state.compare.push(id);
+    toast(`비교에 담았어요 (${state.compare.length}/3)`);
+  }
+  save(); refresh();
+}
+
+/* =========================================================
+   시트 (바텀시트 / 상세 전체시트)
+   ========================================================= */
+let sheet = null;
+function openSheet({ head, body, foot = '', full = false, label = '' }) {
+  closeSheet(true);
+  const ov = document.createElement('div');
+  ov.className = 'overlay';
+  const sh = document.createElement('div');
+  sh.className = 'sheet' + (full ? ' full' : '');
+  sh.setAttribute('role', 'dialog');
+  sh.setAttribute('aria-modal', 'true');
+  sh.setAttribute('aria-label', label);
+  sh.innerHTML = `<div class="grab" aria-hidden="true"></div>
+    <div class="sheet-head">${head}<button class="icon-btn" data-act="close" aria-label="닫기">${ic('close', 22)}</button></div>
+    <div class="sheet-body">${body}</div>
+    ${foot ? `<div class="sheet-foot">${foot}</div>` : ''}`;
+  document.body.append(ov, sh);
+  document.body.classList.add('lock');
+  ov.addEventListener('click', () => closeSheet());
+  requestAnimationFrame(() => requestAnimationFrame(() => { ov.classList.add('open'); sh.classList.add('open'); }));
+  sheet = { ov, sh, prevFocus: document.activeElement };
+  setTimeout(() => { const b = sh.querySelector('[data-act="close"]'); b && b.focus({ preventScroll: true }); }, 60);
+  return sheet;
+}
+function closeSheet(instant) {
+  if (!sheet) return;
+  const { ov, sh, prevFocus } = sheet;
+  sheet = null;
+  if (instant) { ov.remove(); sh.remove(); }
+  else {
+    ov.classList.remove('open'); sh.classList.remove('open');
+    setTimeout(() => { ov.remove(); sh.remove(); }, 300);
+    if (prevFocus && prevFocus.focus && document.contains(prevFocus)) prevFocus.focus({ preventScroll: true });
+  }
+  document.body.classList.remove('lock');
+}
+
+/* 업체 상세 */
+function openDetail(id) {
+  const it = byId(id); if (!it) return;
+  const venue = it.category === VENUE;
+  const badge = it.price_status === 'verified' ? '<span class="badge b-ok">가격 확인</span>'
+    : it.price_status === 'reported' && it.price_min != null ? '<span class="badge b-rep">가격 제보</span>'
+    : '<span class="badge b-ask">가격 문의</span>';
+  const priceVal = it.price_min == null ? '문의' : won(it.price_min) + (venue ? '' : '~');
+  const cap = it.capacity_max ? `${it.capacity_min ?? 1}~${it.capacity_max}명` : '문의';
+  const info = [
+    [venue ? '1인 식대' : '시작 가격', `<span class="num">${priceVal}</span>`],
+    ...(venue || it.capacity_max ? [['인원', `<span class="num">${cap}</span>`]] : []),
+    ...(venue || it.private_room != null ? [['단독룸', yn(it.private_room)]] : []),
+    ...(venue || it.outside_dolsang != null ? [['외부 돌상', yn(it.outside_dolsang, '반입 가능', '불가')]] : []),
+    ...(venue || it.parking ? [['주차', esc(it.parking || '문의')]] : []),
+    ['전화', it.phone ? `<a class="num" href="tel:${esc(it.phone.replace(/[^0-9+]/g, ''))}">${esc(it.phone)}</a>` : '문의']
+  ];
+  const blogs = (it.blog || []).slice(0, 3);
+  const query = `${APP.region} ${it.name}`;
+  const body = `
+    ${(it.photos || []).length > 1
+      ? `<div class="d-gwrap"><div class="d-gallery" aria-label="업체 사진">${it.photos.map(src => `<img src="${esc(src)}" alt="" loading="lazy">`).join('')}</div><span class="d-gcount num">사진 ${it.photos.length}장</span></div>`
+      : `<div class="d-photo">${photoHTML(it)}</div>`}
+    <h2 class="d-title">${esc(it.name)}</h2>
+    <p class="d-sub">${esc(regionText(it))} · ${esc(it.category)}</p>
+    <div class="d-price"><b class="num">${esc(priceLabel(it))}</b>${badge}</div>
+    <h3 class="d-sec">기본 정보</h3>
+    <dl class="info">${info.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+    <h3 class="d-sec">네이버 블로그 후기</h3>
+    <div class="blogs">
+      ${blogs.length ? blogs.map(b => `<a class="blog" href="${esc(b.url)}" target="_blank" rel="noopener"><span>${esc(b.title)}</span>${ic('right', 16)}</a>`).join('')
+        : `<p class="blog-empty">아직 모아둔 후기가 없어요.</p>
+           <a class="blog" href="${naverBlog(query + ' 후기')}" target="_blank" rel="noopener"><span>네이버 블로그에서 후기 찾아보기</span>${ic('right', 16)}</a>`}
+    </div>
+    <div class="acts" style="grid-template-columns:repeat(2,1fr)">
+      <a class="act" href="${naverMap(query)}" target="_blank" rel="noopener">${ic('pin', 20)}네이버 지도</a>
+      <a class="act" ${it.phone ? `href="tel:${esc(it.phone.replace(/[^0-9+]/g, ''))}"` : 'aria-disabled="true"'}>${ic('phone', 20)}전화</a>
+    </div>
+    ${linkButtons(it)}
+    <p class="d-note">${esc(APP.name)} · ${fmtDate(DATA.meta.verified_date)} 기준 정보예요. 가격·운영 여부는 방문 전 업체에 한 번 더 확인해 주세요.</p>`;
+  const foot = () => {
+    const s = state.saved.includes(it.id), c = state.compare.includes(it.id);
+    return `<button class="foot-heart ${s ? 'on' : ''}" data-act="heart" data-id="${it.id}" aria-label="${s ? '찜 해제' : '찜하기'}" aria-pressed="${s}">${ic('heart', 24)}</button>
+      <button class="btn ${c ? 'btn-line' : 'btn-primary'}" data-act="cmp" data-id="${it.id}">${c ? ic('check', 18, 2.5) + '비교에 담김' : '비교에 담기'}</button>`;
+  };
+  const s = openSheet({ head: `<span class="sheet-brand">${esc(APP.name)}</span>`, body, foot: foot(), full: true, label: `${it.name} 상세` });
+  s.update = () => { const f = s.sh.querySelector('.sheet-foot'); if (f) f.innerHTML = foot(); };
+}
+
+/* 사장님이 입력한 링크만 버튼으로 */
+const LINK_TYPES = [
+  { key: 'instagram', label: '인스타그램', icon: 'insta' },
+  { key: 'blog', label: '블로그·홈', icon: 'globe' },
+  { key: 'place', label: '네이버 플레이스', icon: 'pin' }
+];
+function linkButtons(it) {
+  const lk = it.links || {};
+  const btns = LINK_TYPES.filter(t => safeUrl(lk[t.key]));
+  if (!btns.length) return '';
+  return `<h3 class="d-sec">업체 링크</h3><div class="links">${btns.map(t =>
+    `<a class="link-btn" href="${esc(safeUrl(lk[t.key]))}" target="_blank" rel="noopener">${ic(t.icon, 18)}${t.label}</a>`).join('')}</div>`;
+}
+/* http/https 주소만 허용 (주소 앞에 https:// 없으면 붙여줌) */
+function safeUrl(v) {
+  v = String(v || '').trim(); if (!v) return '';
+  if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
+  try { const u = new URL(v); return /^https?:$/.test(u.protocol) && u.hostname.includes('.') ? u.href : ''; } catch (e) { return ''; }
+}
+
+/* 필터 다중선택 시트 */
+function openFilterSheet(key) {
+  const def = (CATEGORY_FILTERS[catKey()] || []).find(d => d.key === key); if (!def) return;
+  let sel = [...(activeFilters()[key] || [])];
+  const optsHTML = () => def.options.map(o =>
+    `<button class="opt" data-s="opt" data-v="${esc(o)}" aria-pressed="${sel.includes(o)}">${esc(o)}</button>`).join('');
+  const applyLabel = () => `${filtered({ [key]: sel }).length}곳 보기`;
+  const s = openSheet({
+    head: `<h3>${esc(def.label)}</h3>`,
+    label: def.label + ' 필터',
+    body: `<p class="hint">여러 개를 고를 수 있어요</p><div class="opts">${optsHTML()}</div>`,
+    foot: `<button class="btn btn-ghost" data-s="clear" style="flex:0 0 112px">초기화</button><button class="btn btn-primary num" data-s="apply">${applyLabel()}</button>`
+  });
+  s.sh.addEventListener('click', e => {
+    const b = e.target.closest('[data-s]'); if (!b) return;
+    if (b.dataset.s === 'opt') { const v = b.dataset.v; sel = sel.includes(v) ? sel.filter(x => x !== v) : [...sel, v]; }
+    if (b.dataset.s === 'clear') sel = [];
+    if (b.dataset.s === 'apply') {
+      state.filters[catKey()] = { ...activeFilters(), [key]: sel };
+      closeSheet(); renderChips(); renderList(); return;
+    }
+    s.sh.querySelector('.opts').innerHTML = optsHTML();
+    s.sh.querySelector('[data-s="apply"]').textContent = applyLabel();
+  });
+}
+
+/* 날짜 · 인원 시트 */
+function openDateSheet() {
+  let g = state.guests, m = state.month;
+  const now = new Date();
+  const months = Array.from({ length: 12 }, (_, i) => {
+    const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  });
+  const monthsHTML = () => months.map(v => `<button class="opt num" data-s="month" data-v="${v}" aria-pressed="${m === v}">${monthLabel(v)}</button>`).join('')
+    + `<button class="opt" data-s="month" data-v="" aria-pressed="${!m}">아직 미정</button>`;
+  const s = openSheet({
+    head: '<h3>날짜 · 인원</h3>', label: '날짜와 인원 선택',
+    body: `<span class="field-label">인원</span>
+      <div class="stepper"><span style="font-weight:600">참석 인원</span>
+        <div class="ctr">
+          <button data-s="minus" aria-label="인원 줄이기">${ic('minus', 18)}</button>
+          <output class="num" id="gOut" aria-live="polite">${g}명</output>
+          <button data-s="plus" aria-label="인원 늘리기">${ic('plus', 18)}</button>
+        </div></div>
+      <span class="field-label">행사 월</span>
+      <div class="months">${monthsHTML()}</div>`,
+    foot: `<button class="btn btn-primary" data-s="apply">적용하기</button>`
+  });
+  const syncG = () => {
+    s.sh.querySelector('#gOut').textContent = g + '명';
+    s.sh.querySelector('[data-s="minus"]').disabled = g <= 1;
+  };
+  syncG();
+  s.sh.addEventListener('click', e => {
+    const b = e.target.closest('[data-s]'); if (!b) return;
+    const a = b.dataset.s;
+    if (a === 'minus') { g = Math.max(1, g - 1); syncG(); }
+    if (a === 'plus') { g = Math.min(300, g + 1); syncG(); }
+    if (a === 'month') { m = b.dataset.v || null; s.sh.querySelector('.months').innerHTML = monthsHTML(); }
+    if (a === 'apply') {
+      state.guests = g; state.month = m; state.dateSet = true;
+      save(); closeSheet(); refresh(); renderDateBtn();
+    }
+  });
+}
+
+/* 입점 신청 폼 → 승인 대기(pending) 저장 */
+async function shrinkImage(file, max = 960, quality = 0.78) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+    const r = Math.min(1, max / Math.max(img.width, img.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', quality);
+  } finally { URL.revokeObjectURL(url); }
+}
+function openPartnerSheet() {
+  const MAX_PHOTOS = 5;
+  let photos = [];
+  let purposes = TABS.map(t => t.key);
+  const purposeHTML = () => TABS.map(t => `<button type="button" class="opt" data-s="purpose" data-v="${t.key}" aria-pressed="${purposes.includes(t.key)}">${esc(t.label)}</button>`).join('');
+  const photosHTML = () => photos.map((src, i) =>
+      `<div class="ph-item"><img src="${src}" alt="첨부 사진 ${i + 1}"><button type="button" data-s="delphoto" data-i="${i}" aria-label="사진 ${i + 1} 빼기">${ic('close', 12, 3)}</button></div>`).join('')
+    + (photos.length < MAX_PHOTOS ? `<label class="ph-add" aria-label="사진 추가">${ic('camera', 22)}<input type="file" id="pFile" accept="image/*" multiple></label>` : '');
+  const s = openSheet({
+    head: `<h3>${esc(APP.name)} 입점 신청</h3>`, label: '입점 신청',
+    body: `<p class="hint">${esc(APP.region)}에서 가족행사를 준비하는 분들이 업체를 비교하는 곳이에요. 등록은 무료이고, 관리자 확인 후 목록에 보여요.</p>
+      <label class="field-label" for="pName">상호명<span class="req">*</span></label>
+      <input class="input" id="pName" maxlength="40" placeholder="예: OO한정식 서면점">
+      <div class="form-2">
+        <div><label class="field-label" for="pCat">분야<span class="req">*</span></label>
+          <select class="input" id="pCat"><option value="">선택</option>${CATS.map(c => `<option>${esc(c.name)}</option>`).join('')}</select></div>
+        <div><label class="field-label" for="pArea">권역<span class="req">*</span></label>
+          <select class="input" id="pArea"><option value="">선택</option>${AREAS.map(a => `<option>${esc(a.key)}</option>`).join('')}</select></div>
+      </div>
+      <label class="field-label" for="pDistrict">구 · 동</label>
+      <input class="input" id="pDistrict" maxlength="30" placeholder="예: 부산진구 부전동">
+      <label class="field-label" for="pSummary">한 줄 소개</label>
+      <input class="input" id="pSummary" maxlength="60" placeholder="예: 단독룸 4개 · 외부 돌상 반입 가능">
+      <span class="field-label">어떤 행사에 맞나요?</span>
+      <div class="opts" id="pPurpose">${purposeHTML()}</div>
+      <label class="field-label" for="pPrice" id="pPriceLabel">시작 가격 (원)</label>
+      <input class="input num" id="pPrice" inputmode="numeric" placeholder="모르면 비워 두세요 → '가격 문의'">
+      <label class="field-label" for="pPhone">업체 전화번호</label>
+      <input class="input num" id="pPhone" type="tel" inputmode="tel" placeholder="상세 화면에 보여요 (선택)">
+      <label class="field-label" for="pContact">담당자 연락처<span class="req">*</span></label>
+      <input class="input num" id="pContact" type="tel" inputmode="tel" placeholder="관리자만 봐요">
+
+      <span class="field-label">링크 (입력한 것만 상세 화면에 버튼으로 보여요)</span>
+      <div class="stack" style="gap:8px">
+        <input class="input" id="pInsta" inputmode="url" placeholder="인스타그램 URL (선택)" aria-label="인스타그램 URL">
+        <input class="input" id="pBlog" inputmode="url" placeholder="블로그 · 홈페이지 URL (선택)" aria-label="블로그 · 홈페이지 URL">
+        <input class="input" id="pPlace" inputmode="url" placeholder="네이버 플레이스 URL (선택)" aria-label="네이버 플레이스 URL">
+      </div>
+
+      <span class="field-label">사진 <span class="num" id="pCount">0/${MAX_PHOTOS}</span></span>
+      <div class="photos" id="pPhotos">${photosHTML()}</div>
+      <p class="field-help">최대 ${MAX_PHOTOS}장 · 첫 번째 사진이 대표 사진이 돼요</p>`,
+    foot: `<button class="btn btn-primary" data-s="submit">입점 신청하기</button>`
+  });
+  const $s = q => s.sh.querySelector(q);
+  const syncPhotos = () => { $s('#pPhotos').innerHTML = photosHTML(); $s('#pCount').textContent = `${photos.length}/${MAX_PHOTOS}`; };
+  $s('#pCat').addEventListener('change', e => {
+    $s('#pPriceLabel').textContent = e.target.value === VENUE ? '1인 식대 (원)' : e.target.value === '답례품' ? '개당 단가 (원)' : '시작 가격 (원)';
+  });
+  s.sh.addEventListener('change', async e => {
+    if (e.target.id !== 'pFile') return;
+    const files = [...e.target.files].filter(f => f.type.startsWith('image/'));
+    const room = MAX_PHOTOS - photos.length;
+    if (files.length > room) toast(`사진은 최대 ${MAX_PHOTOS}장까지예요. ${room}장만 추가했어요.`);
+    for (const f of files.slice(0, room)) {
+      try { photos.push(await shrinkImage(f)); } catch (err) { toast('사진 하나를 불러오지 못했어요'); }
+    }
+    syncPhotos();
+  });
+  s.sh.addEventListener('click', e => {
+    const b = e.target.closest('[data-s]'); if (!b) return;
+    const a = b.dataset.s;
+    if (a === 'purpose') {
+      const v = b.dataset.v;
+      purposes = purposes.includes(v) ? purposes.filter(x => x !== v) : [...purposes, v];
+      $s('#pPurpose').innerHTML = purposeHTML();
+    }
+    if (a === 'delphoto') { photos.splice(+b.dataset.i, 1); syncPhotos(); }
+    if (a === 'submit') {
+      const val = id => $s(id).value.trim();
+      const name = val('#pName'), category = val('#pCat'), area = val('#pArea'), contact = val('#pContact');
+      if (!name || !category || !area || !contact) { toast('상호명 · 분야 · 권역 · 담당자 연락처를 적어 주세요'); return; }
+      if (!purposes.length) { toast('맞는 행사를 하나 이상 골라 주세요'); return; }
+      const raw = { instagram: val('#pInsta'), blog: val('#pBlog'), place: val('#pPlace') };
+      const links = {};
+      for (const t of LINK_TYPES) {
+        if (!raw[t.key]) continue;
+        const u = safeUrl(raw[t.key]);
+        if (!u) { toast(`${t.label} 주소를 다시 확인해 주세요`); return; }
+        links[t.key] = u;
+      }
+      const priceNum = parseInt(val('#pPrice').replace(/[^0-9]/g, ''), 10);
+      const price = Number.isFinite(priceNum) && priceNum > 0 ? priceNum : null;
+      const isGift = category === '답례품';
+      const item = {
+        id: 'u' + Date.now().toString(36), status: 'pending', submitted_at: new Date().toISOString(),
+        name, category, area, district: val('#pDistrict'), summary: val('#pSummary') || `${category} · ${area}`,
+        purposes,
+        price_min: isGift ? null : price, unit_price: isGift ? price : null,
+        price_unit: category === VENUE ? 'person' : 'set', price_status: price && !isGift ? 'reported' : null,
+        capacity_min: null, capacity_max: null, private_room: null, outside_dolsang: null, parking: null,
+        phone: val('#pPhone') || null, contact,
+        photo: photos[0] || null, photos: photos.slice(),
+        links, blog: [], tags: {}
+      };
+      vendors.pending.push(item);
+      if (!saveVendors()) {
+        vendors.pending.pop();
+        toast('사진 용량이 커서 저장하지 못했어요. 사진 수를 줄여 주세요.');
+        return;
+      }
+      closeSheet();
+      toast('입점 신청이 접수됐어요. 관리자 승인 후 목록에 보여요.');
+      if (state.view === 'my') renderMy();
+    }
+  });
+}
+
+/* 관리자: 비밀번호 → 승인 대기 목록 */
+let adminOK = false;
+function openAdmin() {
+  if (adminOK) { openAdminSheet(); return; }
+  const s = openSheet({
+    head: '<h3>관리자</h3>', label: '관리자 비밀번호',
+    body: `<label class="field-label" for="aPin">비밀번호</label>
+      <input class="input num" id="aPin" type="password" inputmode="numeric" autocomplete="off" maxlength="12">`,
+    foot: `<button class="btn btn-primary" data-s="enter">확인</button>`
+  });
+  const input = s.sh.querySelector('#aPin');
+  const tryEnter = () => {
+    if (input.value === ADMIN_PIN) { adminOK = true; closeSheet(true); openAdminSheet(); }
+    else { toast('비밀번호가 맞지 않아요'); input.value = ''; input.focus(); }
+  };
+  setTimeout(() => input.focus(), 320);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') tryEnter(); });
+  s.sh.addEventListener('click', e => { if (e.target.closest('[data-s="enter"]')) tryEnter(); });
+}
+function adminItemHTML(v, mode) {
+  const lk = v.links || {};
+  const price = v.unit_price ? `개당 ${v.unit_price.toLocaleString('ko-KR')}원` : priceLabel(v);
+  return `<div class="adm-item">
+    ${(v.photos || []).length ? `<div class="adm-photos">${v.photos.map(src => `<img src="${esc(src)}" alt="">`).join('')}</div>` : ''}
+    <h4>${esc(v.name)}</h4>
+    <p class="adm-meta">${esc(v.category)} · ${esc(v.area)}${v.district ? ' · ' + esc(v.district) : ''}</p>
+    <div class="adm-kv">
+      <div><span>소개</span>${esc(v.summary)}</div>
+      <div><span>가격</span>${esc(price)}</div>
+      <div><span>행사</span>${(v.purposes || []).map(k => esc((TABS.find(t => t.key === k) || {}).label || k)).join(', ')}</div>
+      <div><span>담당자</span>${esc(v.contact || '-')}${v.phone ? ` · 업체 ${esc(v.phone)}` : ''}</div>
+      ${LINK_TYPES.filter(t => lk[t.key]).map(t => `<div><span>${t.label}</span><a href="${esc(lk[t.key])}" target="_blank" rel="noopener" style="color:var(--aqua-deep)">${esc(lk[t.key])}</a></div>`).join('')}
+      <div><span>신청일</span>${esc((v.submitted_at || '').slice(0, 10).replace(/-/g, '.'))}</div>
+    </div>
+    <div class="adm-btns">
+      ${mode === 'pending'
+        ? `<button class="btn btn-ghost" data-s="reject" data-id="${v.id}">반려</button><button class="btn btn-primary" data-s="approve" data-id="${v.id}">승인</button>`
+        : `<button class="btn btn-ghost" data-s="unpublish" data-id="${v.id}">노출 내리기</button>`}
+    </div>
+  </div>`;
+}
+function openAdminSheet() {
+  const body = () => `
+    <p class="adm-sec">승인 대기 ${vendors.pending.length}곳</p>
+    ${vendors.pending.length ? vendors.pending.map(v => adminItemHTML(v, 'pending')).join('') : '<p class="hint">대기 중인 신청이 없어요.</p>'}
+    <p class="adm-sec">승인된 업체 ${vendors.approved.length}곳</p>
+    ${vendors.approved.length ? vendors.approved.map(v => adminItemHTML(v, 'approved')).join('') : '<p class="hint">아직 승인한 업체가 없어요.</p>'}`;
+  const s = openSheet({ head: '<h3>입점 신청 관리</h3>', label: '입점 신청 관리', body: body() });
+  const rerender = () => { s.sh.querySelector('.sheet-body').innerHTML = body(); };
+  s.sh.addEventListener('click', e => {
+    const b = e.target.closest('[data-s]'); if (!b) return;
+    const id = b.dataset.id, a = b.dataset.s;
+    if (a === 'approve') {
+      const i = vendors.pending.findIndex(v => v.id === id); if (i < 0) return;
+      const [v] = vendors.pending.splice(i, 1);
+      v.status = 'approved'; v.approved_at = new Date().toISOString();
+      vendors.approved.push(v);
+      toast(`'${v.name}' 승인 · 전체 목록에 보여요`);
+    }
+    if (a === 'reject') {
+      vendors.pending = vendors.pending.filter(v => v.id !== id);
+      toast('반려하고 신청을 삭제했어요');
+    }
+    if (a === 'unpublish') {
+      vendors.approved = vendors.approved.filter(v => v.id !== id);
+      state.saved = state.saved.filter(x => x !== id); state.compare = state.compare.filter(x => x !== id); save();
+      toast('목록에서 내렸어요');
+    }
+    saveVendors(); rebuildAll(); rerender(); renderList(); renderView();
+  });
+}
+
+/* 비교견적 신청 시트 */
+function openQuoteSheet() {
+  const picks = (state.compare.length ? state.compare : state.saved).map(byId).filter(Boolean);
+  if (!picks.length) { toast('먼저 업체를 찜해 주세요'); return; }
+  let method = '카카오톡';
+  const methods = ['카카오톡', '전화', '문자'];
+  const mHTML = () => methods.map(v => `<button class="opt" data-s="method" data-v="${v}" aria-pressed="${method === v}">${v}</button>`).join('');
+  const s = openSheet({
+    head: '<h3>비교견적 신청</h3>', label: '비교견적 신청',
+    body: `<p class="hint">아래 업체들의 견적을 한 번에 요청해요: ${picks.map(p => esc(p.name)).join(', ')}</p>
+      <span class="field-label">연락 방식</span><div class="opts" id="mOpts">${mHTML()}</div>
+      <label class="field-label" for="qName">이름</label>
+      <input class="input" id="qName" autocomplete="name" placeholder="홍길동">
+      <label class="field-label" for="qPhone">연락처</label>
+      <input class="input num" id="qPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">`,
+    foot: `<button class="btn btn-primary" data-s="send">내용 복사하고 신청하기</button>`
+  });
+  s.sh.addEventListener('click', async e => {
+    const b = e.target.closest('[data-s]'); if (!b) return;
+    if (b.dataset.s === 'method') { method = b.dataset.v; s.sh.querySelector('#mOpts').innerHTML = mHTML(); return; }
+    if (b.dataset.s === 'send') {
+      const name = s.sh.querySelector('#qName').value.trim();
+      const phone = s.sh.querySelector('#qPhone').value.trim();
+      if (!name || !phone) { toast('이름과 연락처를 적어 주세요'); return; }
+      const bg = budget();
+      const text = [
+        `[${APP.name} 비교견적 신청]`,
+        `행사: ${TABS[state.tab].label}`,
+        `일정: ${state.month ? monthLabel(state.month) : '미정'}`,
+        `인원: ${state.guests}명`,
+        `연락 방식: ${method}`,
+        `이름: ${name}`,
+        `연락처: ${phone}`,
+        '',
+        '비교 업체:',
+        ...picks.map((p, i) => `${i + 1}. ${p.name} (${p.category}) - ${priceLabel(p)}`),
+        '',
+        `예상 총액: ${won(bg.total)}${bg.excluded ? ` (가격 문의 ${bg.excluded}곳 제외)` : ''}`
+      ].join('\n');
+      const ok = await copyText(text);
+      if (ok) { closeSheet(); toast('견적 신청 내용을 복사했어요. 카카오톡에 붙여넣어 보내 주세요.'); }
+      else toast('복사가 안 됐어요. 다시 시도해 주세요.');
+    }
+  });
+}
+
+/* 찜 비우기 확인 */
+function openClearSheet() {
+  const s = openSheet({
+    head: '<h3>목록을 지울까요?</h3>', label: '찜 목록 지우기',
+    body: `<p class="hint">이 기기에 저장된 찜 ${state.saved.length}곳과 비교 목록이 모두 지워져요. 되돌릴 수 없어요.</p>`,
+    foot: `<button class="btn btn-ghost" data-act="close">취소</button><button class="btn btn-primary" data-s="ok">지우기</button>`
+  });
+  s.sh.addEventListener('click', e => {
+    if (!e.target.closest('[data-s="ok"]')) return;
+    state.saved = []; state.compare = []; save(); closeSheet(); refresh(); toast('목록을 지웠어요');
+  });
+}
+
+/* =========================================================
+   이벤트
+   ========================================================= */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const { act, id } = el.dataset;
+  switch (act) {
+    case 'open': openDetail(id); break;
+    case 'heart': toggleSave(id); break;
+    case 'cmp': toggleCompare(id); break;
+    case 'close': closeSheet(); break;
+    case 'nav': closeSheet(true); go(el.dataset.view); break;
+    case 'tab': {
+      state.tab = +el.dataset.i;
+      if (state.cat && !tabCats().some(c => c.name === state.cat)) state.cat = null;
+      renderHome(); break;
+    }
+    case 'cat': state.cat = state.cat === el.dataset.name ? null : el.dataset.name; renderCats(); renderChips(); renderList(); break;
+    case 'layout': state.layout = el.dataset.v; save(); renderLayoutToggle(); renderList(); break;
+    case 'filter': openFilterSheet(el.dataset.key); break;
+    case 'reset-filters': state.filters[catKey()] = {}; renderChips(); renderList(); break;
+    case 'reset-all': state.filters = {}; state.cat = null; state.q = ''; state.priceOnly = false;
+      $('#q').value = ''; $('#priceOnly').checked = false; renderHome(); break;
+    case 'date': openDateSheet(); break;
+    case 'partner': openPartnerSheet(); break;
+    case 'seg': state.savedSeg = el.dataset.v; renderSaved(); break;
+    case 'quote': openQuoteSheet(); break;
+    case 'maparea': moveToArea(el.dataset.key); break;
+    case 'clear-data': openClearSheet(); break;
+    case 'admin': openAdmin(); break;
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && sheet) { closeSheet(); return; }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="button"][data-act]')) { e.preventDefault(); e.target.click(); }
+});
+$('#q').addEventListener('input', e => { state.q = e.target.value; renderList(); });
+$('#priceOnly').addEventListener('change', e => { state.priceOnly = e.target.checked; renderList(); });
+
+/* =========================================================
+   시작
+   ========================================================= */
+document.title = `${APP.name} · ${APP.subtitle}`;
+document.querySelector('meta[name="description"]').setAttribute('content', `${APP.name} — ${APP.subtitle}. ${APP.tagline}`);
+$('#brand').textContent = APP.name;
+$('#searchIcon').outerHTML = ic('search', 20);
+load();
+renderHome();
+renderDock();
+</script>
+</body>
+</html>
