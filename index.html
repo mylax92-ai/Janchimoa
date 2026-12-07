@@ -138,6 +138,36 @@ input,textarea{font:inherit;color:inherit}
 .grid.c2 .cap b{font-size:15px;font-weight:700;-webkit-line-clamp:2}
 .grid.c2 .cap span{margin-top:3px;font-size:13px;font-weight:600}
 
+/* 사진 없는 업체 — 카테고리별 파스텔 카드 */
+.ea{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;padding:10px 10px 9px;text-align:left}
+.ea .eb{flex-shrink:0;display:inline-flex;align-items:center;height:19px;padding:0 8px;border-radius:999px;color:#fff;font-size:10.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.ea .en{margin-top:8px;font-size:12.5px;font-weight:800;line-height:1.32;letter-spacing:-.03em;color:#262B2E;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.ea .es{margin-top:3px;font-size:10.5px;line-height:1.4;color:#6E7579;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.ea .ep{margin-top:auto;padding-top:5px;font-size:10px;font-weight:600;color:rgba(85,96,99,.55);letter-spacing:-.01em}
+/* 빈 타일 하단 가격 띠 — 파스텔 위에 흰색이 은은하게 얹히게 */
+.tile.empty .cap{padding:22px 9px 8px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.62) 45%,rgba(255,255,255,.93) 100%);color:var(--ink);text-shadow:none}
+.tile.empty .cap b{font-size:12.5px;font-weight:800;color:var(--ink)}
+.tile.empty .cap span{font-size:10.5px;font-weight:600;color:var(--ink2);opacity:1}
+.tile.empty .ea{bottom:44px}
+.grid.c2 .ea{padding:14px 14px 12px}
+.grid.c2 .ea .eb{height:22px;padding:0 10px;font-size:11.5px}
+.grid.c2 .ea .en{margin-top:11px;font-size:15.5px}
+.grid.c2 .ea .es{margin-top:5px;font-size:12px}
+.grid.c2 .ea .ep{font-size:11px}
+.grid.c2 .tile.empty .ea{bottom:56px}
+.grid.c2 .tile.empty .cap{padding:24px 12px 11px}
+.grid.c2 .tile.empty .cap b{font-size:14.5px}
+.grid.c2 .tile.empty .cap span{font-size:12px}
+/* 1열 큰 피드 카드 */
+.fimg .ea{align-items:stretch;padding:16px 16px 14px}
+.fimg .ea .eb{align-self:flex-start;height:22px;padding:0 10px;font-size:11.5px}
+.fimg .ea .ep{align-self:center;margin:auto 0;padding:0;font-size:12px;color:rgba(85,96,99,.62)}
+/* 상세 상단 */
+.d-photo .ea{padding:18px 20px 16px}
+.d-photo .ea .eb{height:24px;padding:0 11px;font-size:12px}
+.d-photo .ea .es{margin-top:8px;font-size:14px;color:#5C6367}
+.d-photo .ea .ep{padding-top:4px;font-size:12px}
+
 /* 목록형 카드 — 1열 큰 피드 */
 .cards{display:flex;flex-direction:column;gap:16px;margin-top:16px}
 .lcard{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:22px;background:var(--surface);box-shadow:0 10px 26px rgba(29,30,34,.075),0 2px 4px rgba(29,30,34,.03);cursor:pointer;text-align:left;transition:transform .16s ease,box-shadow .16s ease}
@@ -3473,8 +3503,8 @@ const DATA = {
         "outside_dolsang": null,
         "parking": "건물 주차(행사 시 지원 조건 문의)",
         "phone": "051-711-2177",
-        "photo": null,
-        "photos": [],
+        "photo": "images/venues/theparty-seomyeon-1.webp",
+        "photos": ["images/venues/theparty-seomyeon-1.webp", "images/venues/theparty-seomyeon-2.webp"],
         "links": {
           "blog": "https://gotheparty.com/"
         },
@@ -3511,8 +3541,8 @@ const DATA = {
         "outside_dolsang": null,
         "parking": "누리엔빌딩 주차",
         "phone": "051-636-3366",
-        "photo": null,
-        "photos": [],
+        "photo": "images/venues/theparty-beomil-1.webp",
+        "photos": ["images/venues/theparty-beomil-1.webp", "images/venues/theparty-beomil-2.webp"],
         "links": {
           "blog": "https://gotheparty.com/"
         },
@@ -3549,8 +3579,8 @@ const DATA = {
         "outside_dolsang": null,
         "parking": "팔레드시즈 건물 주차(행사 시 지원 문의)",
         "phone": "051-744-7711",
-        "photo": null,
-        "photos": [],
+        "photo": "images/venues/theparty-haeundae-1.webp",
+        "photos": ["images/venues/theparty-haeundae-1.webp", "images/venues/theparty-haeundae-2.webp"],
         "links": {
           "blog": "https://gotheparty.com/bbs/content.php?co_id=goparty4_1"
         },
@@ -3587,8 +3617,8 @@ const DATA = {
         "outside_dolsang": null,
         "parking": "건물 주차",
         "phone": "051-711-7770",
-        "photo": null,
-        "photos": [],
+        "photo": "images/venues/theparty-centum-1.webp",
+        "photos": ["images/venues/theparty-centum-1.webp", "images/venues/theparty-centum-2.webp"],
         "links": {
           "blog": "https://gotheparty.com/"
         },
@@ -3625,8 +3655,8 @@ const DATA = {
         "outside_dolsang": null,
         "parking": "지하 주차 3시간 무료",
         "phone": "051-714-5537",
-        "photo": null,
-        "photos": [],
+        "photo": "images/venues/theparty-mokhwa-1.webp",
+        "photos": ["images/venues/theparty-mokhwa-1.webp", "images/venues/theparty-mokhwa-2.webp"],
         "links": {
           "blog": "https://gotheparty.com/"
         },
@@ -3663,8 +3693,8 @@ const DATA = {
         "outside_dolsang": null,
         "parking": "W스퀘어 건물 주차",
         "phone": "051-627-0997",
-        "photo": null,
-        "photos": [],
+        "photo": "images/venues/vips-wsquare-1.webp",
+        "photos": ["images/venues/vips-wsquare-1.webp", "images/venues/vips-wsquare-2.webp"],
         "links": {
           "blog": "https://www.ivips.co.kr/"
         },
@@ -3699,8 +3729,8 @@ const DATA = {
         "outside_dolsang": null,
         "parking": "건물 주차(이용 조건 문의)",
         "phone": "051-817-1997",
-        "photo": null,
-        "photos": [],
+        "photo": "images/venues/vips-seomyeon-1.webp",
+        "photos": ["images/venues/vips-seomyeon-1.webp", "images/venues/vips-seomyeon-2.webp"],
         "links": {
           "blog": "https://www.ivips.co.kr/"
         },
@@ -3735,8 +3765,8 @@ const DATA = {
         "outside_dolsang": null,
         "parking": "롯데아울렛 주차장",
         "phone": "0507-1488-0442",
-        "photo": null,
-        "photos": [],
+        "photo": "images/venues/ashley-dongbusan-1.webp",
+        "photos": ["images/venues/ashley-dongbusan-1.webp", "images/venues/ashley-dongbusan-2.webp"],
         "links": {
           "blog": "https://www.myashley.co.kr/"
         },
@@ -3771,8 +3801,8 @@ const DATA = {
         "outside_dolsang": null,
         "parking": "롯데마트 주차장",
         "phone": "0507-1393-5852",
-        "photo": null,
-        "photos": [],
+        "photo": "images/venues/ashley-gwangbok-1.webp",
+        "photos": ["images/venues/ashley-gwangbok-1.webp", "images/venues/ashley-gwangbok-2.webp"],
         "links": {
           "blog": "https://www.myashley.co.kr/"
         },
@@ -3807,8 +3837,8 @@ const DATA = {
         "outside_dolsang": null,
         "parking": "NC백화점 주차장",
         "phone": "0507-1406-7360",
-        "photo": null,
-        "photos": [],
+        "photo": "images/venues/ashley-busanuniv-1.webp",
+        "photos": ["images/venues/ashley-busanuniv-1.webp", "images/venues/ashley-busanuniv-2.webp"],
         "links": {
           "blog": "https://www.myashley.co.kr/"
         },
@@ -3880,8 +3910,8 @@ const DATA = {
         "outside_dolsang": null,
         "parking": "호텔 주차(이용 조건 문의)",
         "phone": "0507-1492-1092",
-        "photo": null,
-        "photos": [],
+        "photo": "images/venues/l7-floating-1.webp",
+        "photos": ["images/venues/l7-floating-1.webp", "images/venues/l7-floating-2.webp"],
         "links": {
           "blog": "https://www.lottehotel.com/haeundae-l7/ko/dining/restaurant-floating"
         },
@@ -3919,8 +3949,8 @@ const DATA = {
         "outside_dolsang": null,
         "parking": "한샘빌딩 주차장",
         "phone": "051-743-3331",
-        "photo": null,
-        "photos": [],
+        "photo": "images/venues/grandapple-centum-1.webp",
+        "photos": ["images/venues/grandapple-centum-1.webp", "images/venues/grandapple-centum-2.webp"],
         "links": {
           "blog": "https://www.grandapple.co.kr/"
         },
@@ -3957,8 +3987,8 @@ const DATA = {
         "outside_dolsang": null,
         "parking": "더샵 센트럴스타 상가 주차 2시간",
         "phone": "051-918-8000",
-        "photo": null,
-        "photos": [],
+        "photo": "images/venues/thestar-buffet-1.webp",
+        "photos": ["images/venues/thestar-buffet-1.webp", "images/venues/thestar-buffet-2.webp"],
         "links": {
           "blog": "http://thestarbusan.alltheway.kr/"
         },
@@ -3994,8 +4024,8 @@ const DATA = {
         "outside_dolsang": null,
         "parking": "엘시티 주차장(이용 조건 문의)",
         "phone": "051-744-1116",
-        "photo": null,
-        "photos": [],
+        "photo": "images/venues/makinochaya-lct-1.webp",
+        "photos": ["images/venues/makinochaya-lct-1.webp", "images/venues/makinochaya-lct-2.webp"],
         "links": {
           "blog": "https://www.makinochaya.co.kr/dh/store01?idx=4103"
         },
@@ -4031,8 +4061,8 @@ const DATA = {
         "outside_dolsang": null,
         "parking": "아트몰링 주차장",
         "phone": "051-999-7222",
-        "photo": null,
-        "photos": [],
+        "photo": "images/venues/gomesquare-hadan-1.webp",
+        "photos": ["images/venues/gomesquare-hadan-1.webp", "images/venues/gomesquare-hadan-2.webp"],
         "links": {
           "blog": "https://gourmetsquare.co.kr/"
         },
@@ -4067,8 +4097,8 @@ const DATA = {
         "outside_dolsang": null,
         "parking": "아틀리에933 건물 주차",
         "phone": "051-868-0622",
-        "photo": null,
-        "photos": [],
+        "photo": "images/venues/gomesquare-yangjeong-1.webp",
+        "photos": ["images/venues/gomesquare-yangjeong-1.webp", "images/venues/gomesquare-yangjeong-2.webp"],
         "links": {
           "blog": "https://gourmetsquare.co.kr/"
         },
@@ -4104,8 +4134,8 @@ const DATA = {
         "outside_dolsang": null,
         "parking": "호텔 주차장",
         "phone": "051-461-9743",
-        "photo": null,
-        "photos": [],
+        "photo": "images/venues/como-onsaemiro-1.webp",
+        "photos": ["images/venues/como-onsaemiro-1.webp", "images/venues/como-onsaemiro-2.webp"],
         "links": {
           "blog": "https://www.commodore.co.kr/html/03_restaurant/03.php"
         },
@@ -4144,8 +4174,8 @@ const DATA = {
         "outside_dolsang": null,
         "parking": "건물 주차(행사 시 문의)",
         "phone": "051-805-5959",
-        "photo": null,
-        "photos": [],
+        "photo": "images/venues/tzone-buffet-1.webp",
+        "photos": ["images/venues/tzone-buffet-1.webp", "images/venues/tzone-buffet-2.webp"],
         "links": {},
         "blog": [],
         "tags": {
@@ -4181,8 +4211,8 @@ const DATA = {
         "outside_dolsang": null,
         "parking": "건물 주차장",
         "phone": "051-852-8001",
-        "photo": null,
-        "photos": [],
+        "photo": "images/venues/dabida-wedding-1.webp",
+        "photos": ["images/venues/dabida-wedding-1.webp", "images/venues/dabida-wedding-2.webp"],
         "links": {
           "blog": "http://www.dabida.co.kr/"
         },
@@ -4288,8 +4318,8 @@ const DATA = {
         "outside_dolsang": null,
         "parking": "호텔 주차장",
         "phone": "051-260-0050",
-        "photo": null,
-        "photos": [],
+        "photo": "images/venues/songdo-kitchen-1.webp",
+        "photos": ["images/venues/songdo-kitchen-1.webp", "images/venues/songdo-kitchen-2.webp"],
         "links": {
           "blog": "https://www.marriott.com/hotels/hotel-information/restaurant/pusfb-fairfield-busan-songdo-beach/"
         },
@@ -4327,8 +4357,8 @@ const DATA = {
         "outside_dolsang": null,
         "parking": "건물 주차(카페·식당 이용 시 3시간)",
         "phone": "051-757-4222",
-        "photo": null,
-        "photos": [],
+        "photo": "images/venues/haegrida-minrak-1.webp",
+        "photos": ["images/venues/haegrida-minrak-1.webp", "images/venues/haegrida-minrak-2.webp"],
         "links": {
           "blog": "https://haegrida.com/"
         },
@@ -4366,8 +4396,8 @@ const DATA = {
         "outside_dolsang": null,
         "parking": "건물 주차장",
         "phone": "051-723-1710",
-        "photo": null,
-        "photos": [],
+        "photo": "images/venues/eunyujae-1.webp",
+        "photos": ["images/venues/eunyujae-1.webp", "images/venues/eunyujae-2.webp"],
         "links": {
           "blog": "http://www.eunyuje.com/"
         },
@@ -7365,8 +7395,8 @@ const DATA = {
         "outside_dolsang": null,
         "parking": "가게 주차 가능",
         "phone": "0507-1356-8722",
-        "photo": null,
-        "photos": [],
+        "photo": "images/venues/gift-gureumi-1.webp",
+        "photos": ["images/venues/gift-gureumi-1.webp"],
         "links": {
           "blog": "https://m.blog.naver.com/cloud_rice/223465172991"
         },
@@ -7491,8 +7521,8 @@ const DATA = {
         "outside_dolsang": null,
         "parking": null,
         "phone": "0507-1315-1283",
-        "photo": null,
-        "photos": [],
+        "photo": "images/venues/gift-hohobak-1.webp",
+        "photos": ["images/venues/gift-hohobak-1.webp", "images/venues/gift-hohobak-2.webp"],
         "links": {
           "instagram": "https://www.instagram.com/hohobak_tteok/"
         },
@@ -8793,10 +8823,9 @@ const P = {
 };
 const ic = (name, size = 24, sw = 2) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name]}</svg>`;
 
-function photoHTML(it) {
-  return it.photo
-    ? `<img class="photo" src="${esc(it.photo)}" alt="" loading="lazy" onerror="this.remove()">`
-    : `<img class="ph" src="${ICON_BASE + catOf(it).icon}" alt="" onerror="this.style.visibility='hidden'">`;
+function photoHTML(it, mode) {
+  if (it.photo) return `<img class="photo" src="${esc(it.photo)}" alt="" loading="lazy" onerror="this.remove()">`;
+  return emptyArt(it, mode || 'tile');
 }
 
 let toastTimer;
@@ -9037,23 +9066,45 @@ function renderChips() {
 }
 function tileHTML(it) {
   const d = state.sort === 'dist' ? distLabel(it) : '';
-  return `<button class="tile" data-act="open" data-id="${it.id}" aria-label="${esc(it.name)} 상세 보기">
-    ${photoHTML(it)}
-    <span class="cap"><b>${esc(it.name)}</b><span class="num">${esc(priceLabel(it))}${d ? ' · ' + esc(d) : ''}</span></span>
+  const empty = !it.photo;
+  const cap = empty
+    ? `<b class="num">${esc(priceLabel(it))}${d ? ' · ' + esc(d) : ''}</b><span>${esc(regionText(it))}</span>`
+    : `<b>${esc(it.name)}</b><span class="num">${esc(priceLabel(it))}${d ? ' · ' + esc(d) : ''}</span>`;
+  return `<button class="tile${empty ? ' empty' : ''}" data-act="open" data-id="${it.id}" aria-label="${esc(it.name)} 상세 보기"${empty ? ` style="background:${pastelBg(it)}"` : ''}>
+    ${photoHTML(it, 'tile')}
+    <span class="cap">${cap}</span>
   </button>`;
 }
-/* 사진이 없을 때 카테고리별로 깔리는 은은한 파스텔 */
+/* 사진이 없을 때 카테고리별로 깔리는 은은한 파스텔 [옅은색, 더 옅은색, 배지색] */
 const PASTEL = {
-  '장소·룸': '#E2F3F4,#F5FBFA',
-  '상차림': '#F8ECD6,#FDF9F1',
-  '스냅·영상': '#E4ECFA,#F6F9FE',
-  '의상·한복': '#F8E4EA,#FDF5F7',
-  '헤메': '#EFE5F9,#F9F5FD',
-  '답례품': '#E4F4E1,#F4FCF2',
-  '케이크·꽃': '#FDE7DE,#FFF6F1',
-  '사회·이벤트': '#E4EDF3,#F6F9FB'
+  '장소·룸': ['#E6F7F8', '#F7FCFD', '#56BCC3'],
+  '상차림': ['#FFF4E6', '#FFFBF5', '#F59E0B'],
+  '스냅·영상': ['#FFF1EE', '#FFFAF8', '#F28B76'],
+  '의상·한복': ['#F3EEFF', '#FAF7FF', '#8B5CF6'],
+  '헤메': ['#FCEFF6', '#FEF9FC', '#EC4899'],
+  '답례품': ['#EEF2FF', '#F8FAFF', '#6366F1'],
+  '케이크·꽃': ['#FFF9E6', '#FFFDF6', '#EAB308'],
+  '사회·이벤트': ['#EEF5F0', '#F8FBF9', '#63A375']
 };
-const pastelOf = it => PASTEL[it.category] || PASTEL['장소·룸'];
+const pastelOf = it => PASTEL[it.category] || PASTEL[VENUE];
+const pastelBg = it => { const p = pastelOf(it); return `linear-gradient(158deg,${p[0]} 0%,${p[1]} 100%)`; };
+/* 카드에 들어갈 핵심 한 줄 — 요약의 앞 두 토막만 */
+function shortSummary(it) {
+  const parts = String(it.summary || '').split(' · ').filter(Boolean);
+  let s = parts.slice(0, 2).join(' · ') || it.category;
+  if (s.length > 34) s = s.slice(0, 33).replace(/[\s,·]+$/, '') + '…';
+  return s;
+}
+/* 사진 없는 업체의 빈 자리 — 카테고리 배지 · 업체명 · 한 줄 소개 · 사진 등록 예정 */
+function emptyArt(it, mode) {
+  if (mode === 'thumb') return `<img class="ph" src="${ICON_BASE + catOf(it).icon}" alt="" onerror="this.style.visibility='hidden'">`;
+  const p = pastelOf(it);
+  const badge = `<span class="eb" style="background:${p[2]}">${esc(it.category)}</span>`;
+  const note = `<span class="ep">· 사진 등록 예정</span>`;
+  if (mode === 'feed') return `<span class="ea feed">${badge}${note}</span>`;
+  if (mode === 'detail') return `<span class="ea detail">${badge}<span class="es">${esc(shortSummary(it))}</span>${note}</span>`;
+  return `<span class="ea">${badge}<span class="en">${esc(it.name)}</span><span class="es">${esc(shortSummary(it))}</span>${note}</span>`;
+}
 function feedTags(it) {
   const tags = it.tags || {};
   const out = [];
@@ -9074,7 +9125,7 @@ function lcardHTML(it, opts = {}) {
   if (opts.compact) {
     const d = state.sort === 'dist' ? distLabel(it) : '';
     return `<div class="lcard compact" role="button" tabindex="0" data-act="open" data-id="${it.id}" aria-label="${esc(it.name)} 상세 보기">
-      <div class="thumb">${photoHTML(it)}</div>
+      <div class="thumb">${photoHTML(it, 'thumb')}</div>
       <div class="linfo">
         <div class="lname">${esc(it.name)}</div>
         <div class="lsum">${esc(it.summary)}</div>
@@ -9091,8 +9142,8 @@ function lcardHTML(it, opts = {}) {
     ? `<span class="fquest">가격 문의</span>`
     : `<b class="num">${esc(priceLabel(it))}</b>`;
   return `<div class="lcard" role="button" tabindex="0" data-act="open" data-id="${it.id}" aria-label="${esc(it.name)} 상세 보기">
-    <div class="fimg" style="background:linear-gradient(152deg,${pastelOf(it)})">
-      ${photoHTML(it)}
+    <div class="fimg" style="background:${pastelBg(it)}">
+      ${photoHTML(it, 'feed')}
       <button class="fheart ${saved ? 'on' : ''}" data-act="heart" data-id="${it.id}" aria-label="${saved ? '찜 해제' : '찜하기'}" aria-pressed="${saved}">${ic('heart', 21)}</button>
       ${photos.length > 1 ? `<span class="fcount">${ic('camera', 12)} 사진 ${photos.length}</span>` : ''}
     </div>
@@ -9440,7 +9491,7 @@ function openDetail(id) {
   const body = `
     ${(it.photos || []).length > 1
       ? `<div class="d-gwrap"><div class="d-gallery" aria-label="업체 사진">${it.photos.map(src => `<img src="${esc(src)}" alt="" loading="lazy">`).join('')}</div><span class="d-gcount num">사진 ${it.photos.length}장</span></div>`
-      : `<div class="d-photo">${photoHTML(it)}</div>`}
+      : `<div class="d-photo"${it.photo ? '' : ` style="background:${pastelBg(it)}"`}>${photoHTML(it, 'detail')}</div>`}
     <h2 class="d-title">${esc(it.name)}</h2>
     <p class="d-sub">${esc(regionText(it))} · ${esc(it.category)}</p>
     <div class="d-price"><b class="num">${esc(priceLabel(it))}</b>${badge}</div>
