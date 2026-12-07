@@ -570,7 +570,7 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .iv-cover.noimg::before{content:'';position:absolute;inset:20px;border:1px solid var(--iv-line);border-radius:2px;pointer-events:none}
 .iv-monogram{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:14%}
 .iv-monogram span{display:grid;place-items:center;width:96px;height:96px;border:1px solid var(--iv-line);border-radius:50%;font-family:var(--iv-serif);font-size:38px;line-height:1;color:var(--iv-accent)}
-.iv-dday{position:absolute;top:calc(20px + env(safe-area-inset-top));left:20px;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:999px;background:rgba(255,255,255,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:11px;font-weight:700;letter-spacing:.04em;color:#2B2B2B;font-variant-numeric:tabular-nums}
+.iv-dday{position:absolute;top:calc(72px + env(safe-area-inset-top));left:20px;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:999px;background:rgba(255,255,255,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:11px;font-weight:700;letter-spacing:.04em;color:#2B2B2B;font-variant-numeric:tabular-nums}
 .iv-dday i{width:5px;height:5px;border-radius:50%;background:var(--iv-accent)}
 .iv-cover-txt{position:relative;padding:0 30px 84px;text-align:center}
 .iv-eye{display:flex;align-items:center;justify-content:center;gap:10px;font-size:9.5px;font-weight:600;letter-spacing:.32em;color:var(--iv-sub);text-transform:uppercase;text-indent:.32em}
@@ -615,11 +615,13 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .iv-kv em{display:block;font-style:normal;margin-top:4px;font-size:12px;line-height:1.6;color:var(--iv-sub);font-weight:400}
 .iv-map{height:186px;margin:18px 0 0;border-radius:8px;overflow:hidden;background:var(--iv-soft);position:relative;z-index:0}
 .iv-map.plain{display:grid;place-items:center;color:var(--iv-sub);font-size:12px;text-align:center;line-height:1.7}
-.iv-map .leaflet-tile-pane{filter:saturate(.55) sepia(.14) contrast(.97)}
+.iv-map .leaflet-tile-pane{filter:grayscale(.72) sepia(.16) saturate(.72) contrast(.95) brightness(1.04)}
 .iv-map .leaflet-container{background:var(--iv-soft)}
 .iv-mapbtns{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
 .iv-mapbtns a{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border:1px solid var(--iv-line);border-radius:8px;font-size:12px;font-weight:600;letter-spacing:-.01em;color:var(--iv-ink);text-decoration:none}
 .iv-mapbtns a svg{color:var(--iv-accent);flex-shrink:0}
+.iv-credit{margin-top:9px;text-align:right;font-size:9px;letter-spacing:.02em;color:var(--iv-sub);opacity:.75}
+.iv-credit a{color:inherit;text-decoration:none}
 
 /* ── 덕담 ── */
 .iv-wish{padding-top:20px}
@@ -662,11 +664,7 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 @keyframes ivBar{0%,100%{height:4px}50%{height:13px}}
 .iv-music.need::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:1px solid var(--iv-accent);opacity:.6;animation:ivPulse 2.2s ease-out infinite}
 @keyframes ivPulse{0%{transform:scale(.86);opacity:.7}70%{transform:scale(1.22);opacity:0}100%{opacity:0}}
-.iv-bottombar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 26px),454px);z-index:6;display:flex;gap:7px;padding:7px;border-radius:16px;background:rgba(255,255,255,.84);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 10px 30px rgba(20,20,20,.16)}
-.iv-bottombar button{display:flex;align-items:center;justify-content:center;gap:6px;height:46px;border-radius:10px;font-size:13.5px;font-weight:600}
-.iv-bottombar .main{flex:1;background:var(--iv-ink);color:var(--iv-bg)}
-.iv-bottombar .sub{flex:0 0 52px;border:1px solid var(--iv-line);color:var(--iv-ink);background:transparent}
-.iv-bottombar .sub svg{color:var(--iv-ink)}
+.iv-fab{position:fixed;right:max(14px, calc(50% - 240px + 14px));bottom:calc(18px + env(safe-area-inset-bottom));z-index:6;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 17px;border-radius:999px;background:rgba(26,26,27,.88);color:#fff;font-size:12.5px;font-weight:600;letter-spacing:-.01em;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 22px rgba(20,20,20,.22)}
 #ivFx{position:fixed;left:50%;transform:translateX(-50%);top:0;width:min(100%,480px);height:100%;z-index:3;pointer-events:none}
 .iv-rv{opacity:0;transform:translateY(16px);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1)}
 .iv-rv.in{opacity:1;transform:none}
@@ -10395,6 +10393,7 @@ function invViewerHTML(d, shared) {
         <a href="${naver}" target="_blank" rel="noopener">${ic('map', 15)}네이버 지도</a>
         <a href="${kakao}" target="_blank" rel="noopener">${ic('pin', 15)}카카오맵</a>
       </div>
+      ${hasMap ? '<p class="iv-credit">지도 © OpenStreetMap</p>' : ''}
     </section>`;
 
   return `<div class="iv-page iv-view">
@@ -10441,16 +10440,13 @@ function invViewerHTML(d, shared) {
       <p class="iv-foot-txt">부산 가족행사, 한눈에 비교하고 준비하세요</p>
       <button type="button" class="iv-foot-btn" data-iv="new">${ic('plus', 13)}나도 무료 초대장 만들기</button>
     </footer>
-    <div style="height:${shared ? 0 : 78}px"></div>
+    <div style="height:${shared ? 0 : 30}px"></div>
   </div>
   <div class="iv-topbar">
     <button type="button" class="iv-round" data-iv="${shared ? 'close' : 'edit'}" aria-label="${shared ? '닫기' : '수정하기'}">${shared ? ic('close', 17) : ic('left', 18)}</button>
     ${d.music !== 'none' ? `<button type="button" class="iv-round iv-music need" data-iv="musicbtn" aria-label="배경음악 켜기" aria-pressed="false"><span class="bars"><i></i><i></i><i></i></span></button>` : ''}
   </div>
-  ${shared ? '' : `<div class="iv-bottombar">
-    <button type="button" class="sub" data-iv="edit" aria-label="수정하기">${ic('left', 18)}</button>
-    <button type="button" class="main" data-iv="share">${ic('link', 17)}초대장 링크 복사</button>
-  </div>`}
+  ${shared ? '' : `<button type="button" class="iv-fab" data-iv="share">${ic('link', 15)}초대장 링크 복사</button>`}
   <canvas id="ivFx" aria-hidden="true"></canvas>`;
 }
 
@@ -10508,7 +10504,7 @@ function invMapInit(d) {
   try {
     invMap = L.map(el, { zoomControl: false, attributionControl: false, scrollWheelZoom: false, dragging: true, tap: true, keyboard: false })
       .setView([d.lat, d.lng], 15);
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 }).addTo(invMap);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18 }).addTo(invMap);
     L.circleMarker([d.lat, d.lng], { radius: 7, weight: 2.5, color: '#fff', fillColor: t.accent, fillOpacity: 1 }).addTo(invMap);
     setTimeout(() => { if (invMap) invMap.invalidateSize(); }, 160);
   } catch (e) { invMap = null; }
