@@ -13,6 +13,12 @@
 <link rel="apple-touch-icon" href="icons/app-icon.png">
 <link rel="icon" type="image/png" href="icons/app-icon.png">
 <meta name="description" content="">
+<meta property="og:type" content="website">
+<meta property="og:title" content="잔치모아 · 부산 가족행사 한눈에 비교">
+<meta property="og:description" content="돌잔치·상견례·가족모임 장소부터 예산 계산, 준비 체크리스트까지">
+<meta property="og:image" content="https://janchimoa.vercel.app/icons/og-image.png">
+<meta property="og:url" content="https://janchimoa.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
 <title></title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <!-- 지도 탭 전용 예외: Leaflet -->
@@ -382,16 +388,21 @@ select.input{appearance:none;-webkit-appearance:none;background-image:url("data:
 .add-row input{flex:1;min-width:0;height:46px;padding:0 14px;border:0;border-radius:12px;background:var(--fill);font-size:15px;outline:0}
 .add-row input:focus{box-shadow:inset 0 0 0 1.5px var(--aqua)}
 .add-row button{flex:none;width:46px;height:46px;border-radius:12px;background:var(--aqua-soft);color:var(--aqua-deep);display:grid;place-items:center}
-.ck-group{margin-top:16px}
-.ck-group h4{font-size:12px;font-weight:800;color:var(--aqua-deep);margin-bottom:2px;padding-left:2px}
-.ck-row{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
-.ck-row:last-child{border-bottom:0}
-.ck{flex:1;min-width:0;display:flex;align-items:flex-start;gap:10px;padding:12px 2px;text-align:left}
-.ck .bx{flex:none;width:22px;height:22px;margin-top:1px;border-radius:7px;background:#fff;box-shadow:inset 0 0 0 1.5px #D3D7DB;display:grid;place-items:center;color:#fff;transition:background .15s,box-shadow .15s}
+.ck-card{margin-top:8px;padding:12px 12px 10px;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(29,30,34,.045)}
+.ck-badge{display:inline-block;padding:4px 10px;border-radius:var(--r-pill);background:var(--aqua-soft);color:var(--aqua-deep);font-size:12px;font-weight:800;line-height:1.2;letter-spacing:-.02em}
+.ck-list{margin-top:2px}
+.ck-row{display:flex;align-items:center;gap:6px;border-top:1px solid #F3F4F6}
+.ck-list .ck-row:first-child{border-top:0}
+.ck{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:6px 2px;text-align:left}
+.ck .bx{flex:none;width:20px;height:20px;border-radius:7px;background:#fff;box-shadow:inset 0 0 0 1.5px #D3D7DB;display:grid;place-items:center;color:#fff;transition:background .15s,box-shadow .15s}
 .ck.on .bx{background:var(--aqua);box-shadow:none}
-.ck .tx{flex:1;font-size:14px;font-weight:500;line-height:1.45}
+.ck .tx{flex:1;font-size:15px;font-weight:500;line-height:1.3;letter-spacing:-.02em;color:#1D1E22}
 .ck.on .tx{color:#A6ABB1;text-decoration:line-through}
 .ck-row .del{flex:none;width:30px;height:30px;display:grid;place-items:center;color:#C6C9CD;border-radius:50%}
+.ck-mode .prog{padding:12px 14px;background:#fff;box-shadow:0 1px 2px rgba(29,30,34,.045)}
+.ck-mode .prog-top b{font-size:21px}
+.ck-mode .add-row{margin-top:10px;margin-bottom:0}
+.ck-mode .add-row input{background:#fff}
 .tl-sum{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:16px;background:var(--fill);margin-bottom:14px}
 .tl-sum .k{font-size:12px;font-weight:600;color:var(--ink2)}
 .tl-sum .v{font-size:21px;font-weight:800;letter-spacing:-.03em;margin-top:2px}
@@ -474,7 +485,7 @@ select.input{appearance:none;-webkit-appearance:none;background-image:url("data:
         <span class="ib-emoji" aria-hidden="true">✅</span>
         <span class="ib-txt">
           <b>돌잔치·행사 준비 체크리스트 &amp; 당일 동선</b>
-          <span id="planSub">D-180부터 D-7까지 챙길 일 · 확정 업체는 시간순으로</span>
+          <span id="planSub">준비는 3단계로 · 확정 업체는 당일 동선으로</span>
         </span>
         <span class="ib-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
       </button>
@@ -4527,7 +4538,8 @@ const P = {
   insta: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>',
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
   camera: '<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>',
-  lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'
+  lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/>'
 };
 const ic = (name, size = 24, sw = 2) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name]}</svg>`;
 
@@ -4555,6 +4567,23 @@ async function copyText(text) {
     let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
     ta.remove(); return ok;
   }
+}
+
+/* =========================================================
+   앱 공유하기
+   ========================================================= */
+const SHARE_TITLE = '잔치모아 · 부산 가족행사 비교';
+const SHARE_TEXT = '돌잔치·상견례·가족모임 장소부터 예산·체크리스트까지 한눈에 비교해 봐!';
+async function shareApp() {
+  const url = window.location.origin;
+  if (navigator.share) {
+    try { await navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url }); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }  /* 공유를 그만두면 조용히 넘어감 */
+  }
+  const ok = await copyText(url);
+  toast(ok
+    ? '링크가 복사되었어요! 카톡에 붙여넣어 공유해 주세요'
+    : '주소창의 링크를 길게 눌러 복사한 뒤 붙여넣어 주세요');
 }
 
 /* =========================================================
@@ -4954,6 +4983,7 @@ function renderMy() {
     <div class="card menu">
       <button data-act="nav" data-view="saved">찜 목록 <span class="num" style="color:var(--ink2);font-weight:500">${state.saved.length}곳 ${ic('right', 16)}</span></button>
       <button data-act="partner">업체 등록 · 제휴 ${ic('right', 16)}</button>
+      <button data-act="share-app">🔗 잔치모아 앱 공유하기 ${ic('share', 16)}</button>
       <button data-act="admin"><span>관리자${vendors.pending.length ? `<span class="badge-n num">${vendors.pending.length}</span>` : ''}</span>${ic('lock', 16)}</button>
       <div class="row">정보 기준일 <span class="num">${fmtDate(DATA.meta.verified_date)}</span></div>
       <button class="danger" data-act="clear-data">찜 · 비교 목록 지우기</button>
@@ -5433,7 +5463,7 @@ function openInviteSheet() {
 const GUIDE_STEPS = [
   { emoji: '🔎', title: '8대 분야 탐색 · 지도', desc: '돌잔치·상차림·스냅·한복·헤메·답례품·케이크·사회까지 8개 분야를 한 화면에서 비교해요. 지도 탭에서는 우리 동네 가까운 곳만 골라 볼 수 있어요.' },
   { emoji: '💛', title: '찜하면 내 예산이 자동으로', desc: '마음에 드는 곳을 찜해 보세요. 분야마다 가장 저렴한 곳을 기준으로 예상 총액을 계산해 드려요.' },
-  { emoji: '✅', title: '준비 체크리스트 · 당일 동선', desc: 'D-180부터 D-7까지 챙길 일을 체크하고, 확정한 업체는 시간순으로 묶어 당일 동선을 한 장에 정리해요.' },
+  { emoji: '✅', title: '준비 체크리스트 · 당일 동선', desc: '예약부터 잔금까지 3단계로 체크하고, 확정한 업체는 시간순으로 묶어 당일 동선을 한 장에 정리해요.' },
   { emoji: '💌', title: '1분 무료 모바일 초대장', desc: '감성 템플릿에 사진만 넣으면 끝나는 모바일 초대장을 준비하고 있어요. 곧 열립니다.' }
 ];
 function openGuideSheet() {
@@ -5444,43 +5474,71 @@ function openGuideSheet() {
         <span class="gi" aria-hidden="true">${g.emoji}</span>
         <div><b>${i + 1}. ${esc(g.title)}</b><p>${esc(g.desc)}</p></div>
       </div>`).join('')}</div>`,
-    foot: `<button class="btn btn-primary" data-act="plan">준비 체크리스트 열어보기</button>`
+    foot: `<button class="btn btn-line" data-act="share-app">${ic('share', 18)}앱 공유하기</button><button class="btn btn-primary" data-act="plan">준비 체크리스트 열기</button>`
   });
 }
 
 /* =========================================================
    행사 준비 체크리스트 · 확정 업체 당일 동선
    ========================================================= */
-const PLAN_KEY = STORE_KEY + '.plan';
+const PLAN_KEY = 'janchimoa.checklist.v2';
+const PLAN_KEY_V1 = STORE_KEY + '.plan';
+/* 준비는 3단계 큰 카드로만 보여 줘요. */
+const PLAN_STAGES = [
+  { no: 1, title: '먼저 예약하기', when: '3~6개월 전' },
+  { no: 2, title: '한두 달 전 준비', when: '' },
+  { no: 3, title: '행사 임박', when: '1~2주 전' }
+];
 const PLAN_ITEMS = [
-  { id: 'p1',  when: 'D-180 · 반년 전',   text: '장소·룸 예약하고 날짜 확정' },
-  { id: 'p2',  when: 'D-180 · 반년 전',   text: '상차림(돌상·한정식) 업체 상담' },
-  { id: 'p3',  when: 'D-90 · 석 달 전',   text: '스냅·영상 촬영 예약' },
-  { id: 'p4',  when: 'D-90 · 석 달 전',   text: '아기 한복·가족 의상 대여 예약' },
-  { id: 'p5',  when: 'D-60 · 두 달 전',   text: '헤메·메이크업 예약' },
-  { id: 'p6',  when: 'D-30 · 한 달 전',   text: '답례품 주문 (수량·배송일 확인)' },
-  { id: 'p7',  when: 'D-30 · 한 달 전',   text: '케이크·꽃 주문' },
-  { id: 'p8',  when: 'D-30 · 한 달 전',   text: '사회자·이벤트 섭외' },
-  { id: 'p9',  when: 'D-14 · 보름 전',    text: '초대 문구 정리하고 모바일 초대장 보내기' },
-  { id: 'p10', when: 'D-7 · 일주일 전',   text: '최종 인원 확정해서 업체에 전달' },
-  { id: 'p11', when: 'D-7 · 일주일 전',   text: '당일 동선·이동 시간 점검' },
-  { id: 'p12', when: 'D-3 · 사흘 전',     text: '잔금·식대 준비, 영수증 받을 방법 확인' }
+  { id: 'p1',  stage: 1, text: '장소·룸 예약' },
+  { id: 'p2',  stage: 1, text: '상차림·돌상' },
+  { id: 'p3',  stage: 1, text: '스냅·영상 촬영' },
+  { id: 'p4',  stage: 2, text: '한복·의상 대여' },
+  { id: 'p5',  stage: 2, text: '헤어·메이크업' },
+  { id: 'p6',  stage: 2, text: '답례품 주문' },
+  { id: 'p7',  stage: 2, text: '케이크·꽃' },
+  { id: 'p8',  stage: 2, text: '사회·이벤트' },
+  { id: 'p9',  stage: 3, text: '모바일 초대장 발송' },
+  { id: 'p10', stage: 3, text: '최종 인원 전달' },
+  { id: 'p11', stage: 3, text: '당일 동선·잔금 체크' }
 ];
 const plan = { date: '', checks: {}, custom: [], vendors: [] };
 function loadPlan() {
-  try {
-    const p = JSON.parse(localStorage.getItem(PLAN_KEY) || '{}');
-    plan.date = typeof p.date === 'string' ? p.date : '';
-    plan.checks = p.checks && typeof p.checks === 'object' ? p.checks : {};
-    plan.custom = Array.isArray(p.custom) ? p.custom : [];
-    plan.vendors = Array.isArray(p.vendors) ? p.vendors : [];
-  } catch (e) {}
+  let p = null;
+  try { p = JSON.parse(localStorage.getItem(PLAN_KEY) || 'null'); } catch (e) {}
+  if (!p || typeof p !== 'object') {
+    /* 예전(D-180~D-3) 저장값이 있으면 새 키로 옮겨요. 체크해 둔 항목·직접 추가한 항목은 그대로 살려요. */
+    try {
+      const old = JSON.parse(localStorage.getItem(PLAN_KEY_V1) || 'null');
+      if (old && typeof old === 'object') {
+        const oc = old.checks && typeof old.checks === 'object' ? old.checks : {};
+        const checks = {};
+        Object.keys(oc).forEach(k => { if (oc[k]) checks[k] = true; });
+        if (checks.p12) checks.p11 = true;  /* '잔금·식대'는 '당일 동선·잔금 체크'로 합쳐졌어요 */
+        p = { date: old.date, checks, custom: old.custom, vendors: old.vendors };
+      }
+    } catch (e) {}
+  }
+  p = p || {};
+  plan.date = typeof p.date === 'string' ? p.date : '';
+  plan.checks = p.checks && typeof p.checks === 'object' ? p.checks : {};
+  plan.custom = Array.isArray(p.custom) ? p.custom : [];
+  plan.vendors = Array.isArray(p.vendors) ? p.vendors : [];
 }
 function savePlan() {
   try { localStorage.setItem(PLAN_KEY, JSON.stringify(plan)); return true; }
   catch (e) { toast('저장 공간이 부족해 저장하지 못했어요'); return false; }
 }
-const planItems = () => PLAN_ITEMS.concat(plan.custom.map(c => ({ id: c.id, when: '직접 추가', text: c.text })));
+/* 3단계 카드 + (있으면) 직접 추가한 항목 카드 */
+function planGroups() {
+  const gs = PLAN_STAGES.map(s => ({
+    label: `${s.no}. ${s.title}${s.when ? ` · ${s.when}` : ''}`,
+    items: PLAN_ITEMS.filter(it => it.stage === s.no)
+  }));
+  if (plan.custom.length) gs.push({ label: '직접 추가한 항목', items: plan.custom.map(c => ({ id: c.id, text: c.text, custom: true })) });
+  return gs;
+}
+const planItems = () => planGroups().reduce((a, g) => a.concat(g.items), []);
 const planDone = () => planItems().filter(i => plan.checks[i.id]).length;
 const planTotal = () => planItems().length;
 const planPct = () => { const t = planTotal(); return t ? Math.round(planDone() / t * 100) : 0; };
@@ -5489,7 +5547,7 @@ function renderPlanBanner() {
   const sub = $('#planSub'); if (!sub) return;
   const done = planDone(), total = planTotal(), n = plan.vendors.length;
   sub.textContent = (!done && !n)
-    ? 'D-180부터 D-7까지 챙길 일 · 확정 업체는 시간순으로'
+    ? '준비는 3단계로 · 확정 업체는 당일 동선으로'
     : `준비 ${done}/${total} 완료${n ? ` · 확정 업체 ${n}곳` : ''}`;
 }
 
@@ -5556,29 +5614,26 @@ function tlItemHTML(v) {
 }
 function checkTabHTML() {
   const done = planDone(), total = planTotal(), pct = planPct();
-  const groups = [];
-  planItems().forEach(it => {
-    const g = groups.find(x => x.when === it.when);
-    if (g) g.list.push(it); else groups.push({ when: it.when, list: [it] });
-  });
-  const customIds = plan.custom.map(c => c.id);
   return `<div class="prog">
       <div class="prog-top"><span>준비 진행률</span><b class="num">${pct}<small>%</small></b></div>
       <div class="pbar"><i style="width:${pct}%"></i></div>
       <p class="num">${total}개 중 ${done}개 완료</p>
     </div>
+    ${planGroups().map(g => `<div class="ck-card">
+      <h4><span class="ck-badge">${esc(g.label)}</span></h4>
+      <div class="ck-list">${g.items.map(it => `
+      <div class="ck-row">
+        <button class="ck ${plan.checks[it.id] ? 'on' : ''}" data-p="check" data-id="${it.id}" aria-pressed="${!!plan.checks[it.id]}">
+          <span class="bx">${plan.checks[it.id] ? ic('check', 13, 3) : ''}</span>
+          <span class="tx">${esc(it.text)}</span>
+        </button>
+        ${it.custom ? `<button class="del" data-p="delitem" data-id="${it.id}" aria-label="${esc(it.text)} 지우기">${ic('close', 15)}</button>` : ''}
+      </div>`).join('')}</div>
+    </div>`).join('')}
     <div class="add-row">
       <input id="ckNew" maxlength="60" placeholder="직접 추가할 준비 항목" aria-label="준비 항목 추가">
       <button data-p="add" aria-label="항목 추가">${ic('plus', 20)}</button>
     </div>
-    ${groups.map(g => `<div class="ck-group"><h4>${esc(g.when)}</h4>${g.list.map(it => `
-      <div class="ck-row">
-        <button class="ck ${plan.checks[it.id] ? 'on' : ''}" data-p="check" data-id="${it.id}" aria-pressed="${!!plan.checks[it.id]}">
-          <span class="bx">${plan.checks[it.id] ? ic('check', 14, 3) : ''}</span>
-          <span class="tx">${esc(it.text)}</span>
-        </button>
-        ${customIds.includes(it.id) ? `<button class="del" data-p="delitem" data-id="${it.id}" aria-label="${esc(it.text)} 지우기">${ic('close', 15)}</button>` : ''}
-      </div>`).join('')}</div>`).join('')}
     <p class="foot-note">체크한 내용과 직접 추가한 항목은 이 기기에 저장돼요.</p>`;
 }
 function timeTabHTML(ui) {
@@ -5616,6 +5671,7 @@ function openPlanSheet() {
   const render = keep => {
     const b = bodyEl(); if (!b) return;
     const y = keep ? b.scrollTop : 0;
+    b.classList.toggle('ck-mode', ui.tab === 'check');
     b.innerHTML = html();
     b.scrollTop = y;
   };
@@ -5750,6 +5806,7 @@ document.addEventListener('click', e => {
     case 'quote': openQuoteSheet(); break;
     case 'maparea': moveToArea(el.dataset.key); break;
     case 'clear-data': openClearSheet(); break;
+    case 'share-app': shareApp(); break;
     case 'admin': openAdmin(); break;
   }
 });
