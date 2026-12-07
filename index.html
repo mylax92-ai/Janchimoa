@@ -697,6 +697,7 @@ const naverMap  = q => 'https://map.naver.com/p/search/' + encodeURIComponent(q)
    id, name, lat, lng(지도 좌표), area(권역: 문자열 또는 배열), district, summary,
    purposes(['baek','family','rent'] 중 해당 목적),
    price_min(원, 모르면 null), price_unit('person'=1인 / 'set'=건당), unit_price(답례품 개당 단가),
+   price_text(카드·목록에 보일 가격 문구, 있으면 price_min보다 우선), price_note(상세에서 가격 앞에 붙는 설명),
    price_status('verified'=확인 / 'reported'=제보 / null=가격 문의),
    capacity_min, capacity_max, private_room, outside_dolsang, parking, phone,
    photo(대표 사진 또는 null), photos(사진 배열), links({instagram, blog, place} 입력한 것만 버튼 노출),
@@ -7512,9 +7513,11 @@ const DATA = {
           "baek",
           "family"
         ],
-        "price_min": null,
+        "price_min": 3500,
         "price_unit": "set",
-        "price_status": null,
+        "price_status": "reported",
+        "price_text": "3,500원",
+        "price_note": "소짜 기준 개당",
         "capacity_min": null,
         "capacity_max": null,
         "private_room": null,
@@ -7528,7 +7531,7 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
-        "unit_price": null
+        "unit_price": 3500
       },
       {
         "id": "gift-ondam-tteok",
@@ -8787,6 +8790,7 @@ const shortDate = key => {
 };
 const longDate = key => { const [y, m, d] = key.split('-').map(Number); return `${y}년 ${m}월 ${d}일`; };
 function priceLabel(it) {
+  if (it.price_text) return it.price_text;
   const p = it.price_min;
   if (p == null) return '가격 문의';
   if (it.price_unit === 'person') return `1인 ${man(p)}`;
@@ -9476,10 +9480,12 @@ function openDetail(id) {
   const badge = it.price_status === 'verified' ? '<span class="badge b-ok">가격 확인</span>'
     : it.price_status === 'reported' && it.price_min != null ? '<span class="badge b-rep">가격 제보</span>'
     : '<span class="badge b-ask">가격 문의</span>';
-  const priceVal = it.price_min == null ? '문의' : won(it.price_min) + (venue ? '' : '~');
+  const priceVal = it.price_text
+    ? (it.price_note ? `${it.price_note} ${it.price_text}` : it.price_text)
+    : it.price_min == null ? '문의' : won(it.price_min) + (venue ? '' : '~');
   const cap = it.capacity_max ? `${it.capacity_min ?? 1}~${it.capacity_max}명` : '문의';
   const info = [
-    [venue ? '1인 식대' : '시작 가격', `<span class="num">${priceVal}</span>`],
+    [venue ? '1인 식대' : it.price_note ? '가격' : '시작 가격', `<span class="num">${priceVal}</span>`],
     ...(venue || it.capacity_max ? [['인원', `<span class="num">${cap}</span>`]] : []),
     ...(venue || it.private_room != null ? [['단독룸', yn(it.private_room)]] : []),
     ...(venue || it.outside_dolsang != null ? [['외부 돌상', yn(it.outside_dolsang, '반입 가능', '불가')]] : []),
