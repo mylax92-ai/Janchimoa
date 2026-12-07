@@ -10871,7 +10871,7 @@ async function invShare() {
       await navigator.share({ title: '모바일 초대장', text, url });
       return;
     } catch (e) {
-      if (e && (e.name === 'AbortError' || e.name === 'NotAllowedError')) return;
+      if (e && e.name === 'AbortError') return;
     }
   }
   let ok = false;
