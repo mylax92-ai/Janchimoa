@@ -88,9 +88,15 @@ input,textarea{font:inherit;color:inherit}
 .ib-go{flex-shrink:0;display:grid;place-items:center;color:var(--aqua-deep)}
 
 /* 목록 헤더 */
-.list-head{display:flex;align-items:center;justify-content:space-between;margin:28px 0 12px}
+.list-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:28px 0 12px}
 .list-head h2{font-size:17px;font-weight:700;letter-spacing:-.03em}
 .count{color:var(--aqua)}
+.head-tools{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.colbtn{align-items:center;gap:3px;height:30px;padding:0 9px 0 8px;border-radius:var(--r-pill);background:var(--surface);box-shadow:var(--shadow);font-size:12px;font-weight:700;letter-spacing:-.02em;color:var(--aqua-deep);white-space:nowrap;transition:transform .15s}
+.colbtn[hidden]{display:none}
+.colbtn:not([hidden]){display:inline-flex}
+.colbtn:active{transform:scale(.95)}
+.colbtn svg{flex-shrink:0}
 .vt{display:flex;padding:3px;border-radius:var(--r-pill);background:var(--surface);box-shadow:var(--shadow)}
 .vt button{width:34px;height:30px;border-radius:var(--r-pill);display:grid;place-items:center;color:var(--ink2)}
 .vt button[aria-pressed="true"]{background:var(--aqua-soft);color:var(--aqua)}
@@ -118,20 +124,58 @@ input,textarea{font:inherit;color:inherit}
 .tile:active{transform:scale(.98)}
 .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ph{position:absolute;left:50%;top:40%;width:50%;transform:translate(-50%,-50%);mix-blend-mode:multiply}
+/* 사진 없는 업체 — 흰 라운드 패드 위에 카테고리 아이콘 */
+.tile .ph{mix-blend-mode:normal;background:#fff;border-radius:16px;padding:9px;box-shadow:0 8px 20px rgba(29,30,34,.08)}
 .cap{position:absolute;left:0;right:0;bottom:0;padding:30px 9px 9px;background:linear-gradient(180deg,rgba(26,92,98,0) 0%,rgba(26,92,98,.14) 25%,rgba(26,92,98,.38) 55%,rgba(26,92,98,.62) 100%);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.25)}
 .cap b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;font-weight:700;line-height:1.3}
 .cap span{display:block;margin-top:2px;font-size:12px;font-weight:500;opacity:.95}
+/* 2열 확대 */
+.grid.c2{grid-template-columns:repeat(2,1fr);gap:10px}
+.grid.c2 .tile{aspect-ratio:4/5;border-radius:16px}
+.grid.c2 .ph{width:40%;top:44%;border-radius:20px;padding:12px}
+.grid.c2 .cap{padding:44px 12px 12px}
+.grid.c2 .cap b{font-size:15px;font-weight:700;-webkit-line-clamp:2}
+.grid.c2 .cap span{margin-top:3px;font-size:13px;font-weight:600}
 
-/* 리스트형 카드 */
-.cards{display:flex;flex-direction:column;gap:10px;margin-top:14px}
-.lcard{display:flex;align-items:center;gap:14px;padding:12px;border-radius:var(--r-card);background:var(--surface);box-shadow:var(--shadow);cursor:pointer;text-align:left}
-.thumb{position:relative;width:88px;height:88px;flex-shrink:0;border-radius:var(--r-photo);overflow:hidden;background:var(--cream)}
-.thumb .ph{width:56%;top:50%}
-.linfo{flex:1;min-width:0}
-.lname{font-size:16px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lsum{font-size:13px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
-.lmeta{display:flex;gap:6px;align-items:center;margin-top:6px;font-size:13px;color:var(--ink2)}
-.lmeta b{color:var(--ink);font-weight:700}
+/* 목록형 카드 — 1열 큰 피드 */
+.cards{display:flex;flex-direction:column;gap:16px;margin-top:16px}
+.lcard{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:22px;background:var(--surface);box-shadow:0 10px 26px rgba(29,30,34,.075),0 2px 4px rgba(29,30,34,.03);cursor:pointer;text-align:left;transition:transform .16s ease,box-shadow .16s ease}
+.lcard:active{transform:scale(.985);box-shadow:0 4px 14px rgba(29,30,34,.06)}
+.fimg{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:var(--cream)}
+.fimg .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.fimg .ph{position:absolute;left:50%;top:50%;width:34%;max-width:150px;transform:translate(-50%,-50%);mix-blend-mode:normal;background:#fff;border-radius:26px;padding:14px;box-shadow:0 12px 30px rgba(29,30,34,.07)}
+.lcard:active .fimg .photo{transform:scale(1.02)}
+.fheart{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#7E868A;background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(29,30,34,.16);transition:transform .15s,color .15s}
+.fheart:active{transform:scale(.9)}
+.fheart.on{color:var(--coral)}
+.fheart.on svg{fill:currentColor}
+.fcount{position:absolute;left:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px 0 8px;border-radius:var(--r-pill);background:rgba(29,30,34,.44);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:-.01em;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.fbody{display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:15px 16px 16px}
+.fmeta{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink2);letter-spacing:-.02em;white-space:nowrap;overflow:hidden}
+.fcat{flex-shrink:0;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:8px;background:var(--aqua-soft);color:var(--aqua-deep);font-size:11.5px;font-weight:700}
+.fmeta .dot{flex-shrink:0;width:2px;height:2px;border-radius:50%;background:#C9CDD1}
+.fmeta .txt{overflow:hidden;text-overflow:ellipsis}
+.fname{font-size:19px;font-weight:800;letter-spacing:-.035em;line-height:1.28;-webkit-line-clamp:2;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.fsum{font-size:13.5px;line-height:1.45;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.ftags{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}
+.ftag{display:inline-flex;align-items:center;height:26px;padding:0 9px;border-radius:9px;background:var(--fill);font-size:12px;font-weight:600;color:#556063;letter-spacing:-.02em}
+.fprice{display:flex;align-items:center;gap:8px;margin-top:5px;padding-top:12px;border-top:1px solid var(--line)}
+.fprice b{font-size:17px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.fprice .fquest{font-size:13px;font-weight:600;color:var(--ink2)}
+.fprice .fdist{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--aqua-deep)}
+.fprice .cmp-pill{margin:0 0 0 auto}
+
+/* 지도 카드용 콤팩트 */
+.lcard.compact{flex-direction:row;align-items:center;gap:12px;padding:10px;border-radius:18px;box-shadow:var(--shadow)}
+.lcard.compact .thumb{position:relative;width:64px;height:64px;flex-shrink:0;border-radius:var(--r-photo);overflow:hidden;background:var(--cream)}
+.lcard.compact .thumb .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lcard.compact .thumb .ph{position:absolute;left:50%;top:50%;width:56%;transform:translate(-50%,-50%);mix-blend-mode:normal;background:#fff;border-radius:10px;padding:4px}
+.lcard.compact .linfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.lcard.compact .lname{font-size:15px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcard.compact .lsum{font-size:12.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcard.compact .lmeta{display:flex;gap:6px;align-items:center;margin-top:2px;font-size:12.5px;color:var(--ink2)}
+.lcard.compact .lmeta b{color:var(--ink);font-weight:700}
+.lcard.compact .heart{width:38px;height:38px}
 .heart{width:40px;height:40px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;color:#C6C9CD;transition:transform .15s}
 .heart:active{transform:scale(.88)}
 .heart.on{color:var(--coral)}
@@ -500,7 +544,10 @@ select.input{appearance:none;-webkit-appearance:none;background-image:url("data:
 
       <div class="list-head">
         <h2>조건에 맞는 업체 <b class="count num" id="count">0</b>곳</h2>
-        <div class="vt" id="viewToggle" role="group" aria-label="보기 방식"></div>
+        <div class="head-tools">
+          <button class="colbtn" id="colToggle" data-act="cols" hidden></button>
+          <div class="vt" id="viewToggle" role="group" aria-label="보기 방식"></div>
+        </div>
       </div>
 
       <div class="filter-row">
@@ -5360,10 +5407,53 @@ const F = {
 const PRICE_VENUE = F.price('1인 식대', [['5만 이하', 50000], ['5~8만', 80000], ['8만 이상', Infinity]]);
 const PRICE_COST  = F.price('비용', [['20만 이하', 200000], ['20~40만', 400000], ['40만 이상', Infinity]]);
 const PRICE_GIFT  = F.price('개당 단가', [['5천 원 이하', 5000], ['5천~1만', 10000], ['1만 이상', Infinity]], it => it.unit_price ?? null);
+const PRICE_SNAP  = F.price('비용', [['30만 이하', 300000], ['30~60만', 600000], ['60만 이상', Infinity]]);
+
+/* 스냅·영상 — 종류 분류(업체 소개 기준) · 부산 전역 출장 여부 */
+const SNAP_KINDS = {
+  'snap-minette-studio': ['스튜디오'],
+  'snap-danha': ['스튜디오'],
+  'snap-atelier': ['스튜디오'],
+  'snap-haneulari': ['스튜디오'],
+  'snap-soda': ['출장스냅'],
+  'snap-deovivid': ['출장스냅'],
+  'snap-thursday-film': ['출장스냅'],
+  'snap-happy-photographer': ['출장스냅'],
+  'snap-choi': ['출장스냅'],
+  'snap-moon': ['출장스냅'],
+  'snap-maemi': ['출장스냅'],
+  'snap-ryunique': ['출장스냅', '영상제작'],
+  'video-snap506': ['영상제작'],
+  'video-jiu': ['영상제작'],
+  'video-overlay': ['영상제작'],
+  'video-blancvow': ['영상제작'],
+  'video-alittleday': ['영상제작']
+};
+function snapKinds(it) {
+  if (it.category !== '스냅·영상') return [];
+  if (SNAP_KINDS[it.id]) return SNAP_KINDS[it.id];
+  /* 새로 입점한 곳은 이름·소개로 자동 분류 */
+  const t = `${it.name} ${it.summary || ''}`;
+  const out = [];
+  if (/아이폰|폰 ?스냅/.test(t)) out.push('아이폰');
+  if (/스튜디오/.test(t)) out.push('스튜디오');
+  if (/영상|DVD|필름|미디어/.test(t)) out.push('영상제작');
+  if (/출장|스냅/.test(t) || !out.length) out.push('출장스냅');
+  return out;
+}
+function snapTravel(it) {
+  if (it.category !== '스냅·영상') return [];
+  const areas = [].concat(it.area || []);
+  const text = `${it.district || ''} ${it.summary || ''}`;
+  return (areas.length >= 3 || /출장|전지역|외 \d+개 지역/.test(text)) ? ['출장'] : [];
+}
+const SNAP_AREA = { key: 'area', label: '지역', options: [...ALL_AREAS, '출장'],
+  get: it => [...[].concat(it.area || []), ...snapTravel(it)] };
+const SNAP_TYPE = { key: 'kind', label: '종류', options: ['출장스냅', '스튜디오', '아이폰', '영상제작'], get: snapKinds };
 const CATEGORY_FILTERS = {
   '장소·룸':     [F.area(), F.tag('type', '종류', ['한정식', '뷔페', '호텔', '파티룸', '별채']), F.tag('room', '룸', ['단독', '실내', '야외']), F.people(), PRICE_VENUE],
   '상차림':      [F.area(), F.tag('type', '종류', ['출장 돌상', '백일상', '칠순상']), PRICE_COST, F.tag('install', '설치 가능일', ['평일', '주말', '공휴일'])],
-  '스냅·영상':   [F.area('출장 지역'), F.tag('hours', '촬영 시간', ['1시간', '2시간', '3시간 이상']), F.tag('edits', '보정본 수', ['30장 이하', '30~60장', '60장 이상']), F.tag('due', '납기', ['1주 이내', '2주 이내', '3주 이상']), PRICE_COST],
+  '스냅·영상':   [SNAP_AREA, SNAP_TYPE, PRICE_SNAP],
   '의상·한복':   [F.area(), F.tag('size', '사이즈', ['아기', '아동', '성인 여성', '성인 남성']), F.tag('period', '대여 기간', ['당일', '1박 2일', '2박 3일']), F.tag('fitting', '피팅 가능', ['피팅 가능', '방문 피팅']), PRICE_COST],
   '헤메':        [F.area('출장 지역'), F.tag('duration', '소요 시간', ['1시간 이내', '1~2시간', '2시간 이상']), F.tag('headcount', '인원', ['1인', '2~3인', '4인 이상']), PRICE_COST],
   '답례품':      [F.tag('qty', '수량', ['30개부터', '50개부터', '100개부터']), PRICE_GIFT, F.tag('lead', '제작 기간', ['3일 이내', '1주 이내', '2주 이상'])],
@@ -5402,7 +5492,7 @@ const byId = id => ALL.find(it => it.id === id);
 
 const state = {
   view: 'home', tab: 0, cat: null, q: '', guests: 10,
-  layout: 'grid', priceOnly: false, sort: 'rec', userLoc: null,
+  layout: 'grid', gridCols: 3, priceOnly: false, sort: 'rec', userLoc: null,
   filters: {}, saved: [], compare: [], savedSeg: 'saved', mapArea: null, mapSel: null
 };
 function load() {
@@ -5412,6 +5502,7 @@ function load() {
     if (Array.isArray(s.compare)) state.compare = s.compare.filter(id => state.saved.includes(id)).slice(0, 3);
     if (s.guests) state.guests = s.guests;
     if (s.layout === 'list' || s.layout === 'grid') state.layout = s.layout;
+    if (s.gridCols === 2 || s.gridCols === 3) state.gridCols = s.gridCols;
     if (s.sort === 'price' || s.sort === 'dist') state.sort = s.sort;
   } catch (e) {}
 }
@@ -5419,7 +5510,7 @@ function save() {
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify({
       saved: state.saved, compare: state.compare, guests: state.guests,
-      layout: state.layout, sort: state.sort
+      layout: state.layout, gridCols: state.gridCols, sort: state.sort
     }));
   } catch (e) {}
 }
@@ -5454,6 +5545,8 @@ const P = {
   heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
   grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  cols2: '<rect x="4" y="3.5" width="6.5" height="17" rx="2"/><rect x="13.5" y="3.5" width="6.5" height="17" rx="2"/>',
+  cols3: '<rect x="2.5" y="3.5" width="5" height="17" rx="1.6"/><rect x="9.5" y="3.5" width="5" height="17" rx="1.6"/><rect x="16.5" y="3.5" width="5" height="17" rx="1.6"/>',
   list: '<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/>',
   down: '<path d="m6 9 6 6 6-6"/>',
   right: '<path d="m9 6 6 6-6 6"/>',
@@ -5683,8 +5776,19 @@ function renderCats() {
 }
 function renderLayoutToggle() {
   $('#viewToggle').innerHTML =
-    `<button data-act="layout" data-v="list" aria-label="리스트로 보기" aria-pressed="${state.layout === 'list'}">${ic('list', 18)}</button>
-     <button data-act="layout" data-v="grid" aria-label="3열 사진첩으로 보기" aria-pressed="${state.layout === 'grid'}">${ic('grid', 18)}</button>`;
+    `<button data-act="layout" data-v="list" aria-label="목록으로 보기" aria-pressed="${state.layout === 'list'}">${ic('list', 18)}</button>
+     <button data-act="layout" data-v="grid" aria-label="사진첩으로 보기" aria-pressed="${state.layout === 'grid'}">${ic('grid', 18)}</button>`;
+}
+/* 사진첩이 열려 있을 때만 보이는 3열 ↔ 2열 확대 버튼 */
+function renderColToggle() {
+  const el = $('#colToggle'); if (!el) return;
+  const on = state.layout === 'grid';
+  el.hidden = !on;
+  if (!on) return;
+  const two = state.gridCols === 2;
+  el.innerHTML = `${two ? ic('cols3', 15) : ic('cols2', 15)}<span>${two ? '3열' : '2열 확대'}</span>`;
+  el.setAttribute('aria-pressed', two);
+  el.setAttribute('aria-label', two ? '3열 사진첩으로 보기' : '사진을 2열로 확대해서 보기');
 }
 function renderChips() {
   const defs = filterDefs();
@@ -5712,19 +5816,67 @@ function tileHTML(it) {
     <span class="cap"><b>${esc(it.name)}</b><span class="num">${esc(priceLabel(it))}${d ? ' · ' + esc(d) : ''}</span></span>
   </button>`;
 }
+/* 사진이 없을 때 카테고리별로 깔리는 은은한 파스텔 */
+const PASTEL = {
+  '장소·룸': '#E2F3F4,#F5FBFA',
+  '상차림': '#F8ECD6,#FDF9F1',
+  '스냅·영상': '#E4ECFA,#F6F9FE',
+  '의상·한복': '#F8E4EA,#FDF5F7',
+  '헤메': '#EFE5F9,#F9F5FD',
+  '답례품': '#E4F4E1,#F4FCF2',
+  '케이크·꽃': '#FDE7DE,#FFF6F1',
+  '사회·이벤트': '#E4EDF3,#F6F9FB'
+};
+const pastelOf = it => PASTEL[it.category] || PASTEL['장소·룸'];
+function feedTags(it) {
+  const tags = it.tags || {};
+  const out = [];
+  if (it.category === VENUE) {
+    if (it.capacity_max) out.push(`${it.capacity_min ?? 1}~${it.capacity_max}명`);
+    if (it.private_room === true) out.push('단독룸');
+    if ((tags.room || []).includes('야외')) out.push('야외');
+    if (it.parking) out.push('주차');
+    if (it.outside_dolsang === true) out.push('외부 돌상 가능');
+  } else {
+    ['type', 'size', 'fitting', 'sameday', 'online', 'due', 'lead', 'headcount', 'duration', 'period', 'edits', 'hours']
+      .forEach(k => (tags[k] || []).forEach(v => out.push(v)));
+  }
+  return [...new Set(out)].filter(Boolean).slice(0, 3);
+}
 function lcardHTML(it, opts = {}) {
   const saved = state.saved.includes(it.id);
+  if (opts.compact) {
+    const d = state.sort === 'dist' ? distLabel(it) : '';
+    return `<div class="lcard compact" role="button" tabindex="0" data-act="open" data-id="${it.id}" aria-label="${esc(it.name)} 상세 보기">
+      <div class="thumb">${photoHTML(it)}</div>
+      <div class="linfo">
+        <div class="lname">${esc(it.name)}</div>
+        <div class="lsum">${esc(it.summary)}</div>
+        <div class="lmeta"><b class="num">${esc(priceLabel(it))}</b><span>${esc(regionText(it))}</span>${d ? `<span class="num" style="margin-left:auto;color:var(--aqua-deep);font-weight:700">${esc(d)}</span>` : ''}</div>
+      </div>
+      <button class="heart ${saved ? 'on' : ''}" data-act="heart" data-id="${it.id}" aria-label="${saved ? '찜 해제' : '찜하기'}" aria-pressed="${saved}">${ic('heart', 22)}</button>
+    </div>`;
+  }
   const inCmp = state.compare.includes(it.id);
   const d = state.sort === 'dist' ? distLabel(it) : '';
+  const photos = it.photos || [];
+  const tags = feedTags(it);
+  const price = it.price_min == null
+    ? `<span class="fquest">가격 문의</span>`
+    : `<b class="num">${esc(priceLabel(it))}</b>`;
   return `<div class="lcard" role="button" tabindex="0" data-act="open" data-id="${it.id}" aria-label="${esc(it.name)} 상세 보기">
-    <div class="thumb">${photoHTML(it)}</div>
-    <div class="linfo">
-      <div class="lname">${esc(it.name)}</div>
-      <div class="lsum">${esc(it.summary)}</div>
-      <div class="lmeta"><b class="num">${esc(priceLabel(it))}</b><span>${esc(regionText(it))}</span>${d ? `<span class="num" style="margin-left:auto;color:var(--aqua-deep);font-weight:700">${esc(d)}</span>` : ''}</div>
-      ${opts.compare ? `<button class="cmp-pill ${inCmp ? 'on' : ''}" data-act="cmp" data-id="${it.id}" aria-pressed="${inCmp}"><span class="box">${inCmp ? ic('check', 12, 3) : ''}</span>비교에 담기</button>` : ''}
+    <div class="fimg" style="background:linear-gradient(152deg,${pastelOf(it)})">
+      ${photoHTML(it)}
+      <button class="fheart ${saved ? 'on' : ''}" data-act="heart" data-id="${it.id}" aria-label="${saved ? '찜 해제' : '찜하기'}" aria-pressed="${saved}">${ic('heart', 21)}</button>
+      ${photos.length > 1 ? `<span class="fcount">${ic('camera', 12)} 사진 ${photos.length}</span>` : ''}
     </div>
-    <button class="heart ${saved ? 'on' : ''}" data-act="heart" data-id="${it.id}" aria-label="${saved ? '찜 해제' : '찜하기'}" aria-pressed="${saved}">${ic('heart', 22)}</button>
+    <div class="fbody">
+      <div class="fmeta"><span class="fcat">${esc(it.category)}</span><span class="dot"></span><span class="txt">${esc(regionText(it))}</span></div>
+      <div class="fname">${esc(it.name)}</div>
+      <div class="fsum">${esc(it.summary)}</div>
+      ${tags.length ? `<div class="ftags">${tags.map(t => `<span class="ftag">${esc(t)}</span>`).join('')}</div>` : ''}
+      <div class="fprice">${price}${d ? `<span class="fdist num">${esc(d)}</span>` : ''}${opts.compare ? `<button class="cmp-pill ${inCmp ? 'on' : ''}" data-act="cmp" data-id="${it.id}" aria-pressed="${inCmp}"><span class="box">${inCmp ? ic('check', 12, 3) : ''}</span>비교에 담기</button>` : ''}</div>
+    </div>
   </div>`;
 }
 function renderList() {
@@ -5737,10 +5889,34 @@ function renderList() {
     return;
   }
   el.innerHTML = state.layout === 'grid'
-    ? `<div class="grid">${items.map(tileHTML).join('')}</div>`
+    ? `<div class="grid${state.gridCols === 2 ? ' c2' : ''}">${items.map(tileHTML).join('')}</div>`
     : `<div class="cards">${items.map(it => lcardHTML(it)).join('')}</div>`;
 }
-function renderHome() { renderTabs(); renderCats(); renderSortBtn(); renderLayoutToggle(); renderChips(); renderList(); renderPlanBanner(); }
+/* 사진첩 두 손가락 핀치 — 벌리면 2열, 오므리면 3열 (한 손가락 스크롤은 그대로) */
+function setupGalleryPinch() {
+  const el = $('#list'); if (!el) return;
+  let base = 0, active = false;
+  const span = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  el.addEventListener('touchstart', e => {
+    if (state.layout !== 'grid' || e.touches.length !== 2) { active = false; return; }
+    e.preventDefault();
+    active = true; base = span(e.touches) || 1;
+  }, { passive: false });
+  el.addEventListener('touchmove', e => {
+    if (!active || e.touches.length !== 2) return;
+    e.preventDefault();
+    const d = span(e.touches);
+    if (d > base * 1.3 && state.gridCols !== 2) {
+      state.gridCols = 2; save(); renderColToggle(); renderList();
+    } else if (d < base * 0.75 && state.gridCols !== 3) {
+      state.gridCols = 3; save(); renderColToggle(); renderList();
+    } else return;
+    active = false;
+  }, { passive: false });
+  el.addEventListener('touchend', e => { if (e.touches.length < 2) active = false; }, { passive: true });
+  el.addEventListener('touchcancel', () => { active = false; }, { passive: true });
+}
+function renderHome() { renderTabs(); renderCats(); renderSortBtn(); renderLayoutToggle(); renderColToggle(); renderChips(); renderList(); renderPlanBanner(); }
 
 /* =========================================================
    지도(5권역) · 찜/예산 · 마이
@@ -5801,7 +5977,7 @@ function renderMapCard() {
   const el = $('#mapCard'); if (!el) return;
   const it = state.mapSel && byId(state.mapSel);
   el.hidden = !it;
-  el.innerHTML = it ? lcardHTML(it) : '';
+  el.innerHTML = it ? lcardHTML(it, { compact: true }) : '';
 }
 function moveToArea(key) {
   state.mapArea = key || null;
@@ -6718,7 +6894,8 @@ document.addEventListener('click', e => {
       renderHome(); break;
     }
     case 'cat': state.cat = state.cat === el.dataset.name ? null : el.dataset.name; renderCats(); renderChips(); renderList(); break;
-    case 'layout': state.layout = el.dataset.v; save(); renderLayoutToggle(); renderList(); break;
+    case 'layout': state.layout = el.dataset.v; save(); renderLayoutToggle(); renderColToggle(); renderList(); break;
+    case 'cols': state.gridCols = state.gridCols === 2 ? 3 : 2; save(); renderColToggle(); renderList(); break;
     case 'filter': openFilterSheet(el.dataset.key); break;
     case 'reset-filters': state.filters[catKey()] = {}; renderChips(); renderList(); break;
     case 'reset-all': state.filters = {}; state.cat = null; state.q = ''; state.priceOnly = false;
@@ -6758,6 +6935,7 @@ $('#searchIcon').outerHTML = ic('search', 20);
 load();
 loadPlan();
 renderHome();
+setupGalleryPinch();
 renderDock();
 
 /* ── 스플래시: 탭하면 바로, 안 건드리면 1.3초 뒤 부드럽게 사라짐 ── */
