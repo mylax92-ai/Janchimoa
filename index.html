@@ -10890,8 +10890,17 @@ function openInvite() {
   if (!root) return;
   root.hidden = false;
   document.body.classList.add('lock');
+  invBehind(true);
   invRenderEditor();
   root.scrollTop = 0;
+}
+function invBehind(on) {
+  ['.app', '#dock', '#installBar'].forEach(sel => {
+    const el = document.querySelector(sel);
+    if (!el) return;
+    if (on) { el.setAttribute('aria-hidden', 'true'); try { el.inert = true; } catch (e) {} }
+    else { el.removeAttribute('aria-hidden'); try { el.inert = false; } catch (e) {} }
+  });
 }
 function invClose() {
   invStopMusic();
@@ -10900,6 +10909,7 @@ function invClose() {
   const root = $('#invRoot');
   if (root) { root.innerHTML = ''; root.hidden = true; }
   document.body.classList.remove('lock');
+  invBehind(false);
   invState.mode = null;
   invState.shared = false;
   if (location.hash.indexOf('#invite=') === 0) {
@@ -11098,6 +11108,7 @@ function invNewDraft() {
   if (!root) return;
   root.hidden = false;
   document.body.classList.add('lock');
+  invBehind(true);
   invOpenViewer(true);
   if (typeof hideSplash === 'function') hideSplash();
 })();
