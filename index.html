@@ -382,7 +382,11 @@ select.input{appearance:none;-webkit-appearance:none;background-image:url("data:
 .map-chips{position:absolute;top:10px;left:0;right:0;z-index:1000;display:flex;gap:6px;overflow-x:auto;padding:4px 16px 8px;scrollbar-width:none}
 .map-chips::-webkit-scrollbar{display:none}
 .map-chips .chip{height:32px;padding:0 12px;font-size:12.5px;box-shadow:0 4px 14px rgba(29,30,34,.10)}
-.leaflet-top{top:54px}
+.map-areas{top:52px}
+.map-cats .chip{height:36px;padding:0 13px;font-size:13px;font-weight:700;background:rgba(255,255,255,.97)}
+.map-cats .chip b{font-size:11.5px;font-weight:700;color:var(--ink2);margin-left:1px}
+.map-cats .chip.on b{color:var(--aqua-deep)}
+.leaflet-top{top:96px}
 .leaflet-bottom{bottom:84px}
 .leaflet-control-zoom{border:0!important;border-radius:14px!important;overflow:hidden;box-shadow:var(--shadow)!important}
 .leaflet-control-zoom a{width:36px!important;height:36px!important;line-height:36px!important;color:var(--ink)!important;border-color:var(--line)!important}
@@ -5434,11 +5438,8 @@ const DATA = {
         "outside_dolsang": null,
         "parking": null,
         "phone": "010-6352-1404",
-        "photo": "images/venues/snap-happy-photographer-1.webp",
-        "photos": [
-          "images/venues/snap-happy-photographer-1.webp",
-          "images/venues/snap-happy-photographer-2.webp"
-        ],
+        "photo": null,
+        "photos": [],
         "links": {
           "blog": "http://www.hpsnap.com/"
         },
@@ -8752,7 +8753,7 @@ const byId = id => ALL.find(it => it.id === id);
 const state = {
   view: 'home', tab: 0, cat: null, q: '', guests: 10,
   layout: 'grid', gridCols: 3, priceOnly: false, sort: 'rec', userLoc: null,
-  filters: {}, saved: [], compare: [], savedSeg: 'saved', mapArea: null, mapSel: null
+  filters: {}, saved: [], compare: [], savedSeg: 'saved', mapArea: null, mapSel: null, mapCat: VENUE
 };
 function load() {
   try {
@@ -9210,18 +9211,19 @@ function renderMap() {
   if (!v.dataset.ready) {
     v.innerHTML = `<div class="map-wrap">
       <div id="map" role="application" aria-label="${esc(APP.region)} 업체 지도"></div>
-      <div class="map-chips" id="mapChips" role="group" aria-label="권역으로 이동"></div>
+      <div class="map-chips map-cats" id="mapCats" role="group" aria-label="분야로 보기"></div>
+      <div class="map-chips map-areas" id="mapChips" role="group" aria-label="권역으로 이동"></div>
       <div class="map-card" id="mapCard" hidden></div>
     </div>`;
     v.dataset.ready = '1';
   }
-  renderMapChips(); renderMapCard();
+  renderMapCats(); renderMapChips(); renderMapCard();
   if (typeof L === 'undefined') {
     $('#map').innerHTML = '<div class="map-fallback">지도를 불러오지 못했어요.<br>인터넷 연결을 확인한 뒤 다시 열어 주세요.</div>';
     return;
   }
   if (!map) initMap();
-  else setTimeout(() => map.invalidateSize(), 0);
+  else setTimeout(() => { map.invalidateSize(); applyMapFilter(); }, 0);
 }
 function initMap() {
   map = L.map('map', { zoomControl: false }).setView(MAP_CENTER, 12);
@@ -9237,6 +9239,7 @@ function initMap() {
     markers[it.id] = m;
   });
   map.on('click', () => selectPin(null));
+  applyMapFilter();
   setTimeout(() => map.invalidateSize(), 60);
 }
 function selectPin(id) {
@@ -9253,6 +9256,42 @@ function renderMapChips() {
   const el = $('#mapChips'); if (!el) return;
   el.innerHTML = [{ key: '', label: `${APP.region} 전체` }, ...AREAS.map(a => ({ key: a.key, label: a.key }))].map(a =>
     `<button class="chip ${(state.mapArea || '') === a.key ? 'on' : ''}" data-act="maparea" data-key="${esc(a.key)}" aria-pressed="${(state.mapArea || '') === a.key}">${esc(a.label)}</button>`).join('');
+}
+/* 지도 분야 필터 — 큰 카테고리 하나만 골라 핀을 봄 (기본: 장소·룸) */
+function mapCatCounts() {
+  const c = {}; CATS.forEach(x => { c[x.name] = 0; });
+  let total = 0;
+  ALL.forEach(it => {
+    if (it.lat == null || it.lng == null || !(it.category in c)) return;
+    c[it.category] += 1; total += 1;
+  });
+  return { c, total };
+}
+function renderMapCats() {
+  const el = $('#mapCats'); if (!el) return;
+  const { c, total } = mapCatCounts();
+  const chips = [{ key: '', label: '전체', n: total }, ...CATS.map(x => ({ key: x.name, label: x.name, n: c[x.name] }))];
+  el.innerHTML = chips.map(x =>
+    `<button class="chip ${(state.mapCat || '') === x.key ? 'on' : ''}" data-act="mapcat" data-key="${esc(x.key)}" aria-pressed="${(state.mapCat || '') === x.key}">${esc(x.label)}<b class="num">${x.n}</b></button>`).join('');
+}
+function mapShown(it) {
+  return !!it && it.lat != null && it.lng != null && (!state.mapCat || it.category === state.mapCat);
+}
+function applyMapFilter() {
+  if (!map) return;
+  ALL.forEach(it => {
+    const m = markers[it.id]; if (!m) return;
+    const on = mapShown(it), has = map.hasLayer(m);
+    if (on && !has) m.addTo(map);
+    else if (!on && has) map.removeLayer(m);
+  });
+  if (state.mapSel && !mapShown(byId(state.mapSel))) state.mapSel = null;
+  renderMapCard();
+}
+function setMapCat(key) {
+  state.mapCat = key || null;
+  renderMapCats();
+  applyMapFilter();
 }
 function renderMapCard() {
   const el = $('#mapCard'); if (!el) return;
@@ -10270,6 +10309,7 @@ document.addEventListener('click', e => {
     case 'seg': state.savedSeg = el.dataset.v; renderSaved(); break;
     case 'quote': openQuoteSheet(); break;
     case 'maparea': moveToArea(el.dataset.key); break;
+    case 'mapcat': setMapCat(el.dataset.key); break;
     case 'clear-data': openClearSheet(); break;
     case 'share-app': shareApp(); break;
     case 'admin': openAdmin(); break;
