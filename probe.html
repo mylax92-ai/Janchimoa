@@ -552,7 +552,7 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 /* =========================================================
    💌 미니홈페이지형 모바일 초대장 (에디터 · 뷰어)
    ========================================================= */
-#invRoot{position:fixed;inset:0;z-index:70;overflow-y:auto;overscroll-behavior:contain;background:#E9E6DF;-webkit-overflow-scrolling:touch;
+#invRoot{position:fixed;inset:0;z-index:70;overflow-y:auto;scroll-padding-bottom:120px;overscroll-behavior:contain;background:#E9E6DF;-webkit-overflow-scrolling:touch;
   --iv-bg:#F7F4EC;--iv-ink:#26332F;--iv-sub:#6E7A73;--iv-accent:#5E8C7F;--iv-line:#E3DDCF;--iv-soft:#EDE7DA;
   --iv-serif:'Gowun Batang','Nanum Myeongjo','Apple SD Gothic Neo',serif}
 #invRoot[hidden]{display:none}
@@ -3192,6 +3192,14 @@ function invNewDraft() {
     invSave();
     invRenderEditor();
     toast('사진을 넣었어요');
+  });
+
+  root.addEventListener('focusin', e => {
+    const el = e.target;
+    if (!el || !el.matches('input, textarea')) return;
+    setTimeout(() => {
+      try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (err) {}
+    }, 240);
   });
 
   root.addEventListener('keydown', e => {
