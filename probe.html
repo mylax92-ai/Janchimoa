@@ -710,7 +710,7 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .iv-seg button{height:40px;border-radius:11px;font-size:13.5px;font-weight:600;color:var(--ink2)}
 .iv-seg button[aria-pressed="true"]{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 2px 8px rgba(29,30,34,.09)}
 .iv-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.iv-ed textarea.input{height:auto;min-height:126px;padding:14px 16px;line-height:1.7;resize:none}
+.iv-ed textarea.input{height:auto;min-height:158px;padding:14px 16px;line-height:1.7;resize:none}
 .iv-res{margin-top:8px;border-radius:14px;background:var(--fill);overflow:hidden}
 .iv-res button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:11px 14px;text-align:left;border-bottom:1px solid #fff}
 .iv-res button:last-child{border-bottom:0}
@@ -3215,6 +3215,21 @@ function invNewDraft() {
     else invClose();
   });
 })();
+
+/* 주소창에 초대장 링크를 붙여 넣은 경우 */
+window.addEventListener('hashchange', () => {
+  if ((location.hash || '').indexOf('#invite=') !== 0) return;
+  const d = invDecode(location.hash.slice(8));
+  if (!d) return;
+  invDraft = d;
+  const root = $('#invRoot');
+  if (!root) return;
+  root.hidden = false;
+  document.body.classList.add('lock');
+  invBehind(true);
+  invOpenViewer(true);
+  const sp = $('#splash'); if (sp) sp.remove();
+});
 
 /* 공유 링크로 바로 열기 */
 (function invBoot() {
