@@ -687,7 +687,7 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .iv-mini-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.10),transparent 40%,var(--iv-bg) 96%)}
 .iv-mini-txt{position:relative;margin-top:-14px;padding:0 16px 16px;text-align:center}
 .iv-mini-eye{font-size:8px;letter-spacing:.3em;color:var(--iv-sub);text-transform:uppercase}
-.iv-mini-txt b{display:block;margin-top:6px;font-family:var(--iv-serif);font-size:22px;font-weight:400;letter-spacing:-.02em;line-height:1.2}
+.iv-mini-txt b{display:block;margin-top:6px;font-family:var(--iv-serif);font-size:20px;font-weight:400;letter-spacing:-.02em;line-height:1.2}
 .iv-mini-txt b i{font-style:normal;font-size:11px;letter-spacing:.14em;color:var(--iv-accent);margin-left:4px}
 .iv-mini-txt em{display:block;margin-top:6px;font-style:normal;font-size:10.5px;letter-spacing:.05em;color:var(--iv-sub)}
 .iv-mini .dday{position:absolute;top:10px;left:10px;height:20px;padding:0 8px;border-radius:999px;background:rgba(255,255,255,.72);font-size:9.5px;font-weight:700;display:inline-flex;align-items:center;color:#2B2B2B}
@@ -698,7 +698,7 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .iv-th span{font-size:10px;line-height:1.2;letter-spacing:-.03em;color:var(--ink2);text-align:center}
 .iv-th[aria-pressed="true"] i{box-shadow:0 0 0 2px #fff,0 0 0 3.6px var(--aqua)}
 .iv-th[aria-pressed="true"] span{color:var(--aqua-deep);font-weight:700}
-.iv-shot{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:16/11;border-radius:16px;overflow:hidden;background:var(--fill);color:var(--ink2);cursor:pointer}
+.iv-shot{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:var(--fill);color:var(--ink2);cursor:pointer;box-shadow:inset 0 0 0 1.5px #E4EBEC}
 .iv-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .iv-shot .ph{display:flex;flex-direction:column;align-items:center;gap:5px}
 .iv-shot .ph svg{color:var(--aqua)}
@@ -11037,7 +11037,15 @@ function invNewDraft() {
     const f = el.dataset.field;
     if (!f) return;
     if (f === 'msg') { invDraft.msg = el.value; invDraft.msgTouched = true; }
+    else if (f === 'date') {
+      invDraft.date = /^\d{4}-\d{2}-\d{2}$/.test(el.value) ? el.value : '';
+    }
     else invDraft[f] = el.value;
+    if (f === 'name' && !invDraft.msgTouched) {
+      invDraft.msg = invLetter(invDraft.kind, el.value);
+      const ta = document.querySelector('#invRoot textarea[data-field="msg"]');
+      if (ta && document.activeElement !== ta) ta.value = invDraft.msg;
+    }
     invMiniUpdate();
     invSaveSoon();
   });
