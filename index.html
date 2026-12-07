@@ -416,15 +416,17 @@ select.input{appearance:none;-webkit-appearance:none;background-image:url("data:
 .gstep p{margin-top:3px;font-size:13px;line-height:1.55;color:var(--ink2)}
 
 /* 홈 화면에 추가 배너 */
-.install-bar{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));z-index:31;display:none;align-items:center;gap:7px;width:min(calc(100% - 28px),420px);padding:9px 8px 9px 13px;border-radius:15px;background:rgba(29,30,34,.93);color:#fff;box-shadow:0 10px 26px rgba(29,30,34,.20);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transform:translate(-50%,10px);transition:opacity .25s ease,transform .25s ease;pointer-events:none}
+.install-bar{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));z-index:31;display:none;flex-direction:column;align-items:stretch;gap:7px;width:min(calc(100% - 28px),420px);padding:10px 12px;border-radius:15px;background:rgba(29,30,34,.93);color:#fff;box-shadow:0 10px 26px rgba(29,30,34,.20);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transform:translate(-50%,10px);transition:opacity .25s ease,transform .25s ease;pointer-events:none}
 .install-bar.on{display:flex;opacity:1;transform:translate(-50%,0);pointer-events:auto}
 body.map-mode .install-bar,body.lock .install-bar{display:none}
+.install-bar .ib-main{display:flex;align-items:center;gap:7px}
 .install-bar .ib-ico{flex:none;font-size:14px;line-height:1}
-.install-bar .ib-txt{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:600;letter-spacing:-.02em;line-height:1.3}
+.install-bar .ib-txt{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:600;letter-spacing:-.02em;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.install-bar .ib-acts{display:flex;align-items:center;justify-content:flex-end;gap:4px}
 .install-bar button{flex:none;color:#fff}
-.install-bar .ib-view{padding:6px 9px;border-radius:9px;background:rgba(255,255,255,.17);font-size:11.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
-.install-bar .ib-mute{padding:6px 1px;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.6);letter-spacing:-.03em;white-space:nowrap}
-.install-bar .ib-x{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;font-size:13px;line-height:1;color:rgba(255,255,255,.68)}
+.install-bar .ib-view{padding:5px 10px;border-radius:8px;background:rgba(255,255,255,.17);font-size:11.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.install-bar .ib-mute{padding:5px 6px;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.58);letter-spacing:-.03em;white-space:nowrap}
+.install-bar .ib-x{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;font-size:13px;line-height:1;color:rgba(255,255,255,.62)}
 .install-bar button:active{opacity:.65}
 /* 활용법 · 홈 화면에 추가 카드 */
 .gstep.install-step{background:linear-gradient(120deg,#ECF9FA 0%,#FBFDFD 70%);box-shadow:inset 0 0 0 1px rgba(86,188,195,.20)}
@@ -597,11 +599,15 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 
 <nav class="dock" id="dock" aria-label="주요 메뉴"></nav>
 <div class="install-bar" id="installBar" role="region" aria-label="홈 화면에 추가 안내">
-  <span class="ib-ico" aria-hidden="true">📱</span>
-  <span class="ib-txt">홈 화면에 추가하면 앱처럼 바로 열려요</span>
-  <button class="ib-view" type="button" data-act="install-guide">방법 보기</button>
-  <button class="ib-mute" type="button" data-act="install-mute">다시 안 보기</button>
-  <button class="ib-x" type="button" data-act="install-x" aria-label="이번만 닫기">✕</button>
+  <div class="ib-main">
+    <span class="ib-ico" aria-hidden="true">📱</span>
+    <span class="ib-txt">홈 화면에 추가하면 앱처럼 바로 열려요</span>
+  </div>
+  <div class="ib-acts">
+    <button class="ib-view" type="button" data-act="install-guide">방법 보기</button>
+    <button class="ib-mute" type="button" data-act="install-mute">다시 안 보기</button>
+    <button class="ib-x" type="button" data-act="install-x" aria-label="이번만 닫기">✕</button>
+  </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
