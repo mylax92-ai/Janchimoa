@@ -632,28 +632,32 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .iv-cover.st-maga{justify-content:flex-end}
 .iv-cover.st-maga .iv-photo{position:absolute;inset:0;background:var(--iv-soft)}
 .iv-cover.st-maga .iv-photo img{display:block;width:100%;height:100%;object-fit:cover}
-.iv-cover.st-maga .iv-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,14,10,.34) 0%,rgba(18,14,10,.06) 24%,rgba(18,14,10,0) 42%,rgba(18,14,10,.34) 72%,rgba(18,14,10,.66) 100%)}
+.iv-cover.st-maga .iv-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,14,10,.46) 0%,rgba(18,14,10,.13) 18%,rgba(18,14,10,0) 34%,rgba(18,14,10,.26) 56%,rgba(18,14,10,.64) 78%,rgba(18,14,10,.88) 100%)}
 .iv-cover.st-maga .iv-cover-tag{color:#fff}
 .iv-cover.st-maga .iv-cover-tag .iv-eye{color:rgba(255,255,255,.9)}
-.iv-maga-body{position:relative;z-index:2;padding:0 28px calc(92px + env(safe-area-inset-bottom));color:#fff;text-align:left}
+.iv-maga-body{position:relative;z-index:2;padding:0 28px calc(92px + env(safe-area-inset-bottom));color:#fff;text-align:left;text-shadow:0 1px 10px rgba(18,12,6,.34)}
 .iv-maga-body .iv-eye{color:rgba(255,255,255,.86);margin-bottom:16px}
 .iv-maga-body .iv-name{font-size:clamp(26px,8.6vw,40px)}
 .iv-maga-rule{width:100%;height:1px;background:rgba(255,255,255,.42);margin:20px 0 16px}
-.iv-maga-meta{display:block;color:#fff}
+.iv-maga-meta{display:block}
+.iv-cover.st-maga:not(.is-plain) .iv-maga-meta{color:#fff}
 .iv-maga-meta .iv-cover-place{display:block;margin-top:7px;opacity:.82;font-family:var(--iv-serif);font-size:11.5px}
 .iv-cover.st-maga.is-plain .iv-photo{background:radial-gradient(125% 90% at 50% 0%,var(--iv-soft) 0%,var(--iv-bg) 62%)}
 .iv-cover.st-maga.is-plain .iv-photo::after{display:none}
 .iv-cover.st-maga.is-plain .iv-cover-tag{color:var(--iv-ink)}
 .iv-cover.st-maga.is-plain .iv-cover-tag .iv-eye{color:var(--iv-sub)}
-.iv-cover.st-maga.is-plain .iv-maga-body{color:var(--iv-ink)}
+.iv-cover.st-maga.is-plain .iv-maga-body{color:var(--iv-ink);text-shadow:none}
 .iv-cover.st-maga.is-plain .iv-maga-body .iv-eye{color:var(--iv-sub)}
+.iv-cover.st-maga.is-plain .iv-maga-meta{color:var(--iv-ink)}
+.iv-cover.st-maga.is-plain .iv-maga-meta .iv-cover-place{color:var(--iv-sub);opacity:1}
 .iv-cover.st-maga.is-plain .iv-maga-rule{background:var(--iv-line)}
 .iv-cover.st-maga.is-plain .iv-scroll{color:var(--iv-sub)}
 .iv-cover.st-maga .iv-scroll{display:none}
-.iv-initial{margin:0 auto auto;padding-top:22%;display:grid;place-items:center}
-.iv-initial span{display:grid;place-items:center;width:112px;height:112px;border:1px solid var(--iv-line);border-radius:50%;font-family:var(--iv-serif);font-size:40px;color:var(--iv-accent)}
+.iv-initial{display:none;position:relative;z-index:2;margin:0 auto;padding-top:0;flex-direction:column;align-items:center}
+.iv-initial span{display:grid;place-items:center;width:112px;height:112px;border:1px solid var(--iv-line);border-radius:50%;font-family:var(--iv-serif);font-size:40px;line-height:1;color:var(--iv-accent);background:rgba(255,255,255,.38);box-shadow:0 26px 52px -34px rgba(64,48,32,.55)}
+.iv-initial em{font-style:normal;margin-top:16px;font-family:var(--iv-display);font-size:9px;letter-spacing:.32em;text-indent:.32em;color:var(--iv-sub)}
 .iv-cover.st-maga.is-plain{justify-content:flex-start}
-.iv-cover.st-maga.is-plain .iv-initial{margin-top:auto;margin-bottom:38px}
+.iv-cover.st-maga.is-plain .iv-initial{display:flex;margin-top:auto;margin-bottom:auto}
 
 /* ── 스타일 2 · 아치 포토북 ── */
 .iv-cover.st-arch{align-items:center;justify-content:center;padding:calc(54px + env(safe-area-inset-top)) 26px calc(54px + env(safe-area-inset-bottom));text-align:center;background:var(--iv-bg)}
@@ -661,8 +665,12 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .iv-arch-frame{position:relative;z-index:2;width:100%;max-width:252px;aspect-ratio:3/3.85;margin:0 auto;border-radius:170px 170px 4px 4px;overflow:hidden;background:var(--iv-soft);box-shadow:0 26px 54px -30px rgba(64,48,32,.5)}
 .iv-arch-frame img{display:block;width:100%;height:100%;object-fit:cover}
 .iv-arch-frame::after{content:'';position:absolute;inset:9px;border:1px solid rgba(255,255,255,.5);border-radius:160px 160px 2px 2px;pointer-events:none}
-.iv-arch-frame.is-plain{display:grid;place-items:center;background:linear-gradient(170deg,var(--iv-soft),var(--iv-bg))}
-.iv-arch-frame.is-plain span{font-family:var(--iv-serif);font-size:46px;color:var(--iv-accent);opacity:.85}
+.iv-arch-frame.is-plain{display:grid;place-items:center;background:radial-gradient(122% 78% at 50% 4%,var(--iv-soft) 0%,var(--iv-bg) 72%)}
+.iv-arch-frame .iv-mono{display:none;flex-direction:column;align-items:center;gap:13px}
+.iv-arch-frame.is-plain .iv-mono{display:flex}
+.iv-arch-frame .iv-mono b{font-family:var(--iv-serif);font-weight:400;font-size:46px;line-height:1;color:var(--iv-accent)}
+.iv-arch-frame .iv-mono i{display:block;width:30px;height:1px;background:var(--iv-line)}
+.iv-arch-frame .iv-mono em{font-style:normal;font-family:var(--iv-display);font-size:9px;letter-spacing:.3em;text-indent:.3em;color:var(--iv-sub)}
 .iv-arch-txt{margin-top:30px;position:relative;z-index:2}
 .iv-arch-txt .iv-name{font-size:clamp(24px,7.6vw,32px);letter-spacing:.01em}
 .iv-arch-line{display:flex;align-items:center;justify-content:center;gap:9px;margin:22px 0 16px;color:var(--iv-line)}
@@ -679,8 +687,12 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .iv-min-frame{position:relative;z-index:2;width:100%;max-width:292px;padding:9px;border:1px solid var(--iv-line);background:rgba(255,255,255,.42)}
 .iv-min-photo{position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;background:var(--iv-soft)}
 .iv-min-photo img{display:block;width:100%;height:100%;object-fit:cover}
-.iv-min-photo.is-plain{display:grid;place-items:center}
-.iv-min-photo.is-plain span{font-family:var(--iv-serif);font-size:44px;color:var(--iv-accent);opacity:.8}
+.iv-min-photo.is-plain{display:grid;place-items:center;background:radial-gradient(118% 78% at 50% 0%,#fff 0%,var(--iv-soft) 44%,var(--iv-bg) 100%)}
+.iv-min-photo .iv-mono{display:none;flex-direction:column;align-items:center;gap:13px}
+.iv-min-photo.is-plain .iv-mono{display:flex}
+.iv-min-photo .iv-mono b{font-family:var(--iv-serif);font-weight:400;font-size:44px;line-height:1;color:var(--iv-accent)}
+.iv-min-photo .iv-mono i{display:block;width:28px;height:1px;background:var(--iv-line)}
+.iv-min-photo .iv-mono em{font-style:normal;font-family:var(--iv-display);font-size:9px;letter-spacing:.3em;text-indent:.3em;color:var(--iv-sub)}
 .iv-min-txt{margin-top:34px;position:relative;z-index:2}
 .iv-min-txt .iv-name{font-size:clamp(22px,6.8vw,28px)}
 .iv-min-meta{margin-top:20px;display:flex;flex-direction:column;align-items:center;gap:9px}
@@ -12113,6 +12125,19 @@ function invPetalsHTML(fx) {
   }
   return `<div class="iv-petals" aria-hidden="true">${out}</div>`;
 }
+function ivCoverFail(img) {
+  try {
+    const box = img.closest('.iv-photo, .iv-arch-frame, .iv-min-photo');
+    if (!box) return;
+    img.remove();
+    if (box.classList.contains('iv-photo')) {
+      const c = box.closest('.iv-cover');
+      if (c) c.classList.add('is-plain');
+    } else {
+      box.classList.add('is-plain');
+    }
+  } catch (e) {}
+}
 function invCoverHTML(d, shared) {
   const t = invTheme(d.theme), k = invKind(d.kind), dp = invDateParts(d);
   const cover = invViewPhotos(d, shared)[0];
@@ -12120,7 +12145,8 @@ function invCoverHTML(d, shared) {
   const size = invNameSize(title);
   const dday = invDday(d);
   const nm0 = (d.name || '').trim();
-  const initial = esc(nm0 ? nm0.slice(0, 1) : invKind(d.kind).word);
+  const initial = esc(nm0 ? nm0.slice(0, 1) : invKind(d.kind).word.slice(0, 1));
+  const mono = `<span class="iv-mono"><b>${initial}</b><i></i><em>${esc(k.word)}</em></span>`;
   const dateTxt = dp.cover || '날짜를 정해 주세요';
   const clock = invClock(d.time);
   const place = (d.venueName || '').trim();
@@ -12129,9 +12155,9 @@ function invCoverHTML(d, shared) {
 
   if (d.style === 'maga') {
     return `<section class="iv-cover st-maga ${cover ? '' : 'is-plain'}">
-      ${cover ? `<div class="iv-photo"><img src="${cover}" alt="${esc(title)} 사진">${invGlowHTML(d.fx)}</div>` : `<div class="iv-photo">${invGlowHTML(d.fx)}</div>`}
+      <div class="iv-photo">${cover ? `<img src="${cover}" alt="${esc(title)} 사진" onerror="ivCoverFail(this)">` : ''}${invGlowHTML(d.fx)}</div>
       ${tag}
-      ${cover ? '' : `<div class="iv-initial"><span>${initial}</span></div>`}
+      <div class="iv-initial" aria-hidden="true"><span>${initial}</span><em>${esc(k.word)}</em></div>
       <div class="iv-maga-body">
         <p class="iv-eye">${k.eye}</p>
         <h1 class="iv-name" style="font-size:${size}px">${esc(title)}</h1>
@@ -12149,7 +12175,7 @@ function invCoverHTML(d, shared) {
       ${tag}
       ${invGlowHTML(d.fx)}
       <div class="iv-min-frame">
-        <div class="iv-min-photo ${cover ? '' : 'is-plain'}">${cover ? `<img src="${cover}" alt="${esc(title)} 사진">` : `<span>${initial}</span>`}</div>
+        <div class="iv-min-photo ${cover ? '' : 'is-plain'}">${cover ? `<img src="${cover}" alt="${esc(title)} 사진" onerror="ivCoverFail(this)">` : ''}${mono}</div>
       </div>
       <div class="iv-min-txt">
         <h1 class="iv-name" style="font-size:${Math.min(size, 30)}px">${esc(title)}</h1>
@@ -12165,7 +12191,7 @@ function invCoverHTML(d, shared) {
   return `<section class="iv-cover st-arch">
       ${tag}
       ${invGlowHTML(d.fx)}
-      <div class="iv-arch-frame ${cover ? '' : 'is-plain'}">${cover ? `<img src="${cover}" alt="${esc(title)} 사진">` : `<span>${initial}</span>`}</div>
+      <div class="iv-arch-frame ${cover ? '' : 'is-plain'}">${cover ? `<img src="${cover}" alt="${esc(title)} 사진" onerror="ivCoverFail(this)">` : ''}${mono}</div>
       <div class="iv-arch-txt">
         <h1 class="iv-name" style="font-size:${Math.min(size + 2, 30)}px">${esc(title)}</h1>
         <div class="iv-arch-line" aria-hidden="true"><i></i></div>
