@@ -18546,7 +18546,7 @@ async function jmLoadOwnerLink() {
 }
 async function jmLoadOwnerVenues() {
   try {
-    const rows = await sbFetch('/rest/v1/owner_venues?select=id,name,category,district,area,summary,phone,price_min,price_unit,photo,links&order=created_at.desc&limit=200');
+    const rows = await sbFetch('/rest/v1/owner_venues_public?select=id,name,category,district,area,summary,phone,price_min,price_unit,photo,links&order=created_at.desc&limit=200');
     JM_OWN = Array.isArray(rows) ? rows : [];
     rebuildAll();
     if (state.view === 'home') { renderChips(); renderList(); }
@@ -19049,7 +19049,7 @@ async function jmHydrateDetail(it, s) {
   const bottom = s.sh.querySelector('#dExtraBottom');
   if (top) {
     try {
-      const own = await sbFetch('/rest/v1/venue_photos?owner_venue_id=eq.' + encodeURIComponent(it.id) +
+      const own = await sbFetch('/rest/v1/venue_photos_public?owner_venue_id=eq.' + encodeURIComponent(it.id) +
         '&select=id,owner_name,caption,url,created_at&order=created_at.desc&limit=12');
       if (Array.isArray(own) && own.length) {
         top.innerHTML = `<h3 class="d-sec jm-sec-t">사장님이 올린 사진 <span class="num">${own.length}</span></h3>
@@ -19059,7 +19059,7 @@ async function jmHydrateDetail(it, s) {
   }
   if (!bottom || it.category !== VENUE) return;
   try {
-    const place = await sbFetch('/rest/v1/venue_photos?place_id=eq.' + encodeURIComponent(it.id) +
+    const place = await sbFetch('/rest/v1/venue_photos_public?place_id=eq.' + encodeURIComponent(it.id) +
       '&select=id,owner_venue_id,owner_name,owner_category,caption,url,created_at&order=created_at.desc&limit=24');
     const list = Array.isArray(place) ? place : [];
     if (!list.length) return;
