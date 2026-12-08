@@ -596,6 +596,156 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .mini-step{display:flex;align-items:center;gap:10px}
 .mini-step button{width:30px;height:30px;border-radius:50%;background:var(--surface);box-shadow:var(--shadow);display:grid;place-items:center}
 .mini-step b{min-width:44px;text-align:center;font-size:15px;font-weight:800}
+
+/* =========================================================
+   꿀팁 카드뉴스 · 식순/멘트 · 게임/추첨기
+   ========================================================= */
+.rc-opt .rc-opt-t{order:1}
+.rc-opt .sw{order:2}
+.sheet-body.guide{background:#F6F7F9;padding:8px 14px 20px}
+.sheet-body.guide .seg{box-shadow:0 2px 8px rgba(29,30,34,.05)}
+.sheet-body.guide .topseg{margin:0 0 10px}
+.sheet-body.ck-mode .topseg{margin:0 0 10px}
+.seg.topseg button{font-size:12.5px;letter-spacing:-.05em}
+
+/* 탐색탭 그리드 */
+.hub{margin:2px 0 10px}
+.hub-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 7px}
+.hub-head b{font-size:13px;font-weight:800;letter-spacing:-.03em}
+.hub-head span{font-size:10.5px;font-weight:600;color:var(--ink2);letter-spacing:-.02em}
+.hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.hub-tile{position:relative;display:block;aspect-ratio:1/1;padding:9px 9px 26px;border-radius:14px;text-align:left;overflow:hidden;transition:transform .15s}
+.hub-tile:active{transform:scale(.97)}
+.hub-tile .hk{display:block;font-size:8.5px;font-weight:800;letter-spacing:.01em;opacity:.62}
+.hub-tile .hh{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px;font-size:10.5px;font-weight:800;line-height:1.36;letter-spacing:-.05em;word-break:keep-all}
+.hub-tile .hn{position:absolute;right:7px;bottom:7px;display:inline-flex;align-items:center;height:16px;padding:0 6px;border-radius:99px;background:rgba(255,255,255,.7);font-size:9px;font-weight:800}
+.hub-tile.t1{background:linear-gradient(150deg,#EAF8F8 0%,#D9F0F0 100%);color:#1F6668;box-shadow:inset 0 0 0 1px rgba(86,188,195,.20)}
+.hub-tile.t2{background:linear-gradient(150deg,#FEF3E7 0%,#FAE4D0 100%);color:#875A34;box-shadow:inset 0 0 0 1px rgba(224,119,94,.16)}
+.hub-tile.t3{background:linear-gradient(150deg,#F2F1FB 0%,#E6E3F5 100%);color:#4B4775;box-shadow:inset 0 0 0 1px rgba(122,116,190,.16)}
+
+/* 준비 체크리스트 내부 탭 */
+.subtabs{display:flex;gap:6px;margin:0 0 10px;overflow-x:auto;scrollbar-width:none}
+.subtabs::-webkit-scrollbar{display:none}
+.subtabs button{flex:none;height:34px;padding:0 12px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:12.5px;font-weight:600;color:var(--ink2);white-space:nowrap;letter-spacing:-.03em}
+.subtabs button[aria-selected="true"]{background:var(--aqua-soft);color:var(--aqua-deep);font-weight:800;box-shadow:inset 0 0 0 1.5px var(--aqua)}
+
+/* 공통 */
+.g-sec{display:flex;align-items:baseline;gap:6px;margin:16px 2px 8px;font-size:13px;font-weight:800;letter-spacing:-.03em}
+.g-sec:first-child{margin-top:2px}
+.g-sec em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--ink2);letter-spacing:-.02em}
+.g-card{padding:12px 14px;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(29,30,34,.045)}
+
+/* 식순 타임라인 */
+.ord-row{display:flex;gap:10px;padding:9px 0;border-top:1px solid #F3F4F6}
+.ord-row:first-child{border-top:0;padding-top:2px}
+.ord-time{flex:none;width:56px;padding-top:2px;font-size:11px;font-weight:800;color:var(--aqua-deep);letter-spacing:-.03em}
+.ord-b{flex:1;min-width:0}
+.ord-b b{display:block;font-size:14px;font-weight:700;letter-spacing:-.03em}
+.ord-b span{display:block;margin-top:2px;font-size:12.5px;line-height:1.55;color:var(--ink2)}
+
+/* 복사 멘트 */
+.ment{margin-top:8px;padding:12px 13px;border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(29,30,34,.045)}
+.ment-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ment-top b{font-size:12px;font-weight:800;color:var(--aqua-deep);letter-spacing:-.02em}
+.ment-copy{flex:none;display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:99px;background:var(--fill);font-size:11.5px;font-weight:700;color:var(--aqua-deep);transition:transform .12s}
+.ment-copy:active{transform:scale(.95)}
+.ment-copy.ok{background:var(--aqua);color:#fff}
+.ment p{margin-top:7px;font-size:13px;line-height:1.72;color:var(--ink);white-space:pre-wrap;letter-spacing:-.01em}
+
+/* TOP5 가로 스와이프 */
+.t5{position:relative}
+.t5-track{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:1px 0 4px;scroll-behavior:smooth}
+.t5-track::-webkit-scrollbar{display:none}
+.t5-card{flex:0 0 88%;scroll-snap-align:start;display:flex;flex-direction:column;min-height:196px;padding:14px;border-radius:16px;background:#fff;box-shadow:0 2px 10px rgba(29,30,34,.06)}
+.t5-no{font-size:10px;font-weight:800;color:var(--aqua-deep);letter-spacing:.08em}
+.t5-card h4{margin-top:3px;font-size:16px;font-weight:800;line-height:1.3;letter-spacing:-.04em}
+.t5-meta{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.t5-meta span{padding:3px 8px;border-radius:8px;background:var(--fill);font-size:10.5px;font-weight:700;color:var(--ink2);letter-spacing:-.02em}
+.t5-body{margin-top:9px;font-size:12.5px;line-height:1.6;color:#3D3F45}
+.t5-tip{margin-top:auto;padding-top:10px;font-size:11.5px;font-weight:600;line-height:1.5;color:var(--aqua-deep)}
+.t5-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px}
+.t5-count{font-size:11px;font-weight:800;color:var(--ink2);letter-spacing:-.02em}
+.t5-count b{color:var(--ink)}
+.t5-dots{display:flex;align-items:center;gap:5px}
+.t5-dots i{width:5px;height:5px;border-radius:50%;background:#D6DADE;transition:width .2s,background .2s}
+.t5-dots i.on{width:15px;border-radius:99px;background:var(--aqua)}
+.t5-nav{display:flex;gap:5px}
+.t5-nav button{width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(29,30,34,.10);display:grid;place-items:center;color:var(--ink2)}
+.t5-nav button:active{transform:scale(.94)}
+
+/* 행운번호 추첨기 */
+.rc{padding:14px;border-radius:18px;background:linear-gradient(158deg,#FFFDF8 0%,#F3FBFC 100%);box-shadow:inset 0 0 0 1px rgba(86,188,195,.20)}
+.rc-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rc-head b{font-size:14.5px;font-weight:800;letter-spacing:-.03em}
+.rc-head span{flex:none;padding:4px 8px;border-radius:99px;background:var(--aqua-soft);font-size:9.5px;font-weight:800;color:var(--aqua-deep);letter-spacing:.02em}
+.rc-set{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;padding:8px 11px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.rc-set label{font-size:12.5px;font-weight:700;color:var(--ink2)}
+.rc-set .inp{display:flex;align-items:center;gap:4px}
+.rc-set input{width:58px;height:34px;padding:0 8px;border:0;border-radius:9px;background:var(--fill);text-align:right;font-size:15px;font-weight:800;outline:0}
+.rc-set input:focus{box-shadow:inset 0 0 0 1.5px var(--aqua)}
+.rc-set .unit{font-size:11.5px;font-weight:700;color:var(--ink2)}
+.rc-opt{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:0 2px;font-size:11.5px;font-weight:600;color:var(--ink2)}
+.rc-stage{margin-top:11px;padding:16px 10px 13px;border-radius:16px;background:#fff;text-align:center;box-shadow:inset 0 0 0 1px var(--line)}
+.rc-num{font-size:52px;font-weight:900;line-height:1;letter-spacing:-.06em;color:var(--aqua-deep);font-variant-numeric:tabular-nums}
+.rc-num.wait{color:#C9D3D4}
+.rc-num.roll{color:#B4C4C6}
+.rc-num.pop{animation:rcPop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes rcPop{0%{transform:scale(.62);opacity:.35}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.rc-sub{margin-top:7px;font-size:11.5px;font-weight:600;color:var(--ink2)}
+.rc-draw{width:100%;height:48px;margin-top:10px;border-radius:14px;background:var(--aqua);color:#fff;font-size:15px;font-weight:800;letter-spacing:-.02em;box-shadow:0 6px 16px rgba(86,188,195,.30)}
+.rc-draw:active{transform:scale(.99)}
+.rc-draw[disabled]{opacity:.5;box-shadow:none}
+.rc-hist{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:11px}
+.rc-empty{font-size:11px;color:#9AA0A6}
+.rc-chip{display:inline-flex;align-items:center;height:25px;padding:0 9px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1px rgba(86,188,195,.34);font-size:12px;font-weight:800;color:var(--aqua-deep);font-variant-numeric:tabular-nums}
+.rc-chip.last{background:var(--aqua);color:#fff;box-shadow:none}
+.rc-reset{display:inline-flex;align-items:center;gap:3px;margin-left:auto;height:25px;padding:0 9px;border-radius:99px;background:var(--aqua-soft);font-size:11px;font-weight:700;color:var(--aqua-deep)}
+
+/* 카드뉴스 뷰어 */
+.cn{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:linear-gradient(180deg,#F8FAFB 0%,#EDF2F3 100%);animation:cnIn .22s ease}
+.cn[hidden]{display:none}
+@keyframes cnIn{from{opacity:0}to{opacity:1}}
+.cn-bar{flex:none;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 14px 6px}
+.cn-x{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(29,30,34,.1);display:grid;place-items:center;color:var(--ink)}
+.cn-ttl{flex:1;min-width:0}
+.cn-ttl b{display:block;font-size:13px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cn-ttl span{display:block;font-size:10.5px;font-weight:600;color:var(--ink2);margin-top:1px;letter-spacing:-.02em}
+.cn-idx{flex:none;font-size:12px;font-weight:800;color:#A6ACB1;font-variant-numeric:tabular-nums}
+.cn-idx b{color:var(--ink)}
+.cn-track{--cnw:min(84vw,340px);flex:1;display:flex;align-items:center;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px calc((100% - var(--cnw))/2) 6px;scroll-behavior:smooth}
+.cn-track::-webkit-scrollbar{display:none}
+.cn-card{position:relative;flex:0 0 var(--cnw);aspect-ratio:4/5;scroll-snap-align:center;display:flex;flex-direction:column;padding:20px 20px 14px;border-radius:20px;background:#fff;box-shadow:0 12px 32px rgba(29,30,34,.10),0 1px 2px rgba(29,30,34,.05);overflow:hidden}
+.cn-card::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(125% 62% at 100% 0%,var(--tn-tint) 0%,rgba(255,255,255,0) 64%)}
+.cn-card.tn-mint{--tn-tint:#DFF4F4;--tn-accent:#2FA3AB;--tn-ink:#1D5B5D}
+.cn-card.tn-peach{--tn-tint:#FDEADA;--tn-accent:#C97C4B;--tn-ink:#7C4A26}
+.cn-card.tn-lilac{--tn-tint:#EAE7F9;--tn-accent:#6F66B8;--tn-ink:#443E70}
+.cn-card>*{position:relative}
+.cn-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cn-kick{font-size:9.5px;font-weight:800;letter-spacing:.08em;color:var(--tn-accent)}
+.cn-set{padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.72);font-size:9.5px;font-weight:800;color:var(--ink2);letter-spacing:-.02em;white-space:nowrap}
+.cn-cover .cn-mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:6px 0}
+.cn-eye{font-size:11px;font-weight:800;color:var(--tn-accent);letter-spacing:-.02em}
+.cn-cover h4{margin-top:9px;font-size:clamp(19px,5.6vw,24px);font-weight:900;line-height:1.36;letter-spacing:-.055em;color:var(--tn-ink);word-break:keep-all}
+.cn-cover p{margin-top:10px;font-size:12px;line-height:1.6;color:var(--ink2);letter-spacing:-.01em}
+.cn-h4{margin-top:11px;font-size:clamp(17px,5vw,21px);font-weight:900;line-height:1.34;letter-spacing:-.055em;color:var(--ink);word-break:keep-all}
+.cn-meta{margin-top:11px}
+.cn-meta div{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-top:1px solid #F2F3F5;font-size:11.5px;line-height:1.45}
+.cn-meta div:first-child{border-top:0;padding-top:0}
+.cn-meta dt{flex:none;width:44px;font-weight:700;color:var(--ink2)}
+.cn-meta dd{flex:1;min-width:0;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.cn-body{margin-top:9px;font-size:12px;line-height:1.72;color:#3D3F45;letter-spacing:-.01em}
+.cn-tip{margin-top:auto;display:flex;gap:5px;padding-top:9px;font-size:11px;font-weight:700;line-height:1.5;color:var(--tn-accent);letter-spacing:-.02em}
+.cn-foot{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px solid #F2F3F5;font-size:9px;font-weight:700;color:#AEB3B8;letter-spacing:-.01em}
+.cn-cover .cn-foot{margin-top:0}
+.cn-nav{flex:none;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 16px calc(12px + env(safe-area-inset-bottom))}
+.cn-nav button{width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(29,30,34,.10);display:grid;place-items:center;color:var(--ink)}
+.cn-nav button:active{transform:scale(.94)}
+.cn-nav button[disabled]{opacity:.32}
+.cn-dots{display:flex;align-items:center;gap:5px}
+.cn-dots i{width:5px;height:5px;border-radius:50%;background:#D3D8DC;transition:width .2s,background .2s}
+.cn-dots i.on{width:15px;border-radius:99px;background:var(--aqua)}
+@media (min-width:520px){.cn-track{--cnw:340px}}
+
 /* =========================================================
    💌 무료 모바일 초대장 — 에디토리얼 에디터 · 뷰어 (v2)
    화이트·크림 아이보리 기반 · 넉넉한 여백 · 세리프 영문 포인트
@@ -1055,11 +1205,11 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
         <span class="ib-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
       </button>
 
-      <button class="plan-banner" data-act="plan" aria-label="행사 준비 체크리스트와 당일 동선 열기">
+      <button class="plan-banner" data-act="plan" aria-label="체크리스트·식순·게임·행운번호 추첨기 열기">
         <span class="ib-emoji" aria-hidden="true">✅</span>
         <span class="ib-txt">
-          <b>돌잔치·행사 준비 체크리스트 &amp; 당일 동선</b>
-          <span id="planSub">준비는 3단계로 · 확정 업체는 당일 동선으로</span>
+          <b>체크리스트 · 식순 · 게임 · 추첨기</b>
+          <span id="planSub">소규모 식순·멘트 · 행운번호 추첨기</span>
         </span>
         <span class="ib-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
       </button>
@@ -11425,6 +11575,7 @@ function openSheet({ head, body, foot = '', full = false, label = '' }) {
   return sheet;
 }
 function closeSheet(instant) {
+  if (typeof closeCards === 'function') closeCards();
   if (!sheet) return;
   const { ov, sh, prevFocus } = sheet;
   sheet = null;
@@ -13639,7 +13790,8 @@ window.addEventListener('appinstalled', () => {
 const GUIDE_STEPS = [
   { emoji: '🔎', title: '8대 분야 탐색 · 지도', desc: '돌잔치·상차림·스냅·한복·헤메·답례품·케이크·사회까지 8개 분야를 한 화면에서 비교해요. 지도 탭에서는 우리 동네 가까운 곳만 골라 볼 수 있어요.' },
   { emoji: '💛', title: '찜하면 내 예산이 자동으로', desc: '마음에 드는 곳을 찜해 보세요. 분야마다 가장 저렴한 곳을 기준으로 예상 총액을 계산해 드려요.' },
-  { emoji: '✅', title: '준비 체크리스트 · 당일 동선', desc: '예약부터 잔금까지 3단계로 체크하고, 확정한 업체는 시간순으로 묶어 당일 동선을 한 장에 정리해요.' },
+  { emoji: '✅', title: '체크리스트 · 식순 · 게임', desc: '예약부터 잔금까지 3단계로 체크하고, 확정한 업체는 시간순으로 묶어 당일 동선을 한 장에 정리해요.' },
+  { emoji: '🎴', title: '꿀팁 카드뉴스 · 추첨기', desc: '소규모 돌잔치 식순과 바로 쓰는 멘트, 게임 5가지, 행운번호 추첨기를 카드뉴스처럼 넘겨 보며 그날 바로 써요.' },
   { emoji: '💌', title: '1분 무료 모바일 초대장', desc: '사진 한 장과 날짜만 넣으면 색감·음악·덕담까지 담긴 초대장이 바로 완성돼요. 링크로 보내면 스크롤하며 볼 수 있어요.' }
 ];
 function openGuideSheet() {
@@ -13652,7 +13804,7 @@ function openGuideSheet() {
           ${isStandalone() ? '' : installHowHTML()}
         </div>
       </div>
-      <p class="hint" style="margin-top:16px">네 가지만 알아두면 준비가 훨씬 가벼워져요.</p>
+      <p class="hint" style="margin-top:16px">다섯 가지만 알아두면 준비가 훨씬 가벼워져요.</p>
       <div class="guide">${GUIDE_STEPS.map((g, i) => `<div class="gstep">
         <span class="gi" aria-hidden="true">${g.emoji}</span>
         <div><b>${i + 1}. ${esc(g.title)}</b><p>${esc(g.desc)}</p></div>
@@ -13730,8 +13882,8 @@ function renderPlanBanner() {
   const sub = $('#planSub'); if (!sub) return;
   const done = planDone(), total = planTotal(), n = plan.vendors.length;
   sub.textContent = (!done && !n)
-    ? '준비는 3단계로 · 확정 업체는 당일 동선으로'
-    : `준비 ${done}/${total} 완료${n ? ` · 확정 업체 ${n}곳` : ''}`;
+    ? '소규모 식순·멘트 · 행운번호 추첨기'
+    : `준비 ${done}/${total} 완료${n ? ` · 동선 ${n}곳` : ''} · 멘트·추첨기`;
 }
 
 function vendorFormHTML(ui) {
@@ -13843,20 +13995,319 @@ function timeTabHTML(ui) {
       : `<div class="empty" style="margin-top:16px;padding:28px 20px"><p>아직 확정한 업체가 없어요.<br>문의해서 정한 업체를 시간과 함께 넣어 두면<br>당일 동선이 시간순으로 자동 정리돼요.</p></div>`}
     <p class="foot-note">시간이 비어 있으면 동선 맨 뒤로 가고, 금액·계약금·잔금은 합계에 바로 더해져요.</p>`;
 }
+/* =========================================================
+   꿀팁 카드뉴스 · 식순/멘트 · 게임/추첨기
+   ========================================================= */
+/* 식순 — 사회자 없는 40~50분 */
+const ORDER_ROWS = [
+  { time: '0~10분',  title: '입장 · 사진 촬영', desc: '들어오자마자 가족사진부터. 아기 컨디션이 제일 좋은 시간이에요.' },
+  { time: '10~20분', title: '간단 인사 · 식사 시작', desc: '1분 인사 뒤 바로 식사. 음식이 식기 전에 먼저 시작해요.' },
+  { time: '20~30분', title: '성장 영상 · 사진 구경', desc: '폰이나 태블릿으로 짧게. 1~2분짜리면 충분해요.' },
+  { time: '30~40분', title: '돌잡이', desc: '상 가운데를 비우고 물건은 5~6개만. 두 번까지 봐 주세요.' },
+  { time: '40~46분', title: '행운번호 추첨 · 선물', desc: '입장 때 나눈 번호로 뽑고, 맞힌 분께 작은 선물을 드려요.' },
+  { time: '46~50분', title: '감사 인사 · 답례품', desc: '30초 인사로 마무리하고 문 앞에서 답례품을 전해요.' }
+];
+/* 바로 복사하는 한 줄 멘트 */
+const MENTS = [
+  { label: '① 시작 인사말', text: '오늘 이렇게 와 주셔서 감사해요. 덕분에 지율이가 한 살이 됐네요. 크게 차린 자리는 아니고, 가족끼리 밥 먹으면서 인사드리려고 했어요. 편하게 드시고 사진도 많이 찍어 주세요.' },
+  { label: '② 돌잡이 진행 멘트', text: '이제 돌잡이 할게요. 지율이 앞에 물건을 놓고, 제일 먼저 잡는 걸로 봐요. 한 번에 안 잡으면 두 번째까지 봐 주세요. 자, 지율이 뭐 잡을까요?' },
+  { label: '③ 마무리 · 답례품 인사', text: '오늘 와 주셔서 정말 감사해요. 덕분에 즐거운 하루였어요. 작은 선물이에요, 받아 가시면서 조심히 들어가세요. 다음에 또 뵈어요.' },
+  { label: '④ 답례품 스티커 · 톡 문구', text: '지율이 첫돌을 함께해 주셔서 감사합니다. 작은 마음이에요. 늘 건강하시고 좋은 일만 가득하세요.' }
+];
+/* 게임·퀴즈 TOP 5 */
+const TOP5 = [
+  { title: '돌잡이 번호 맞추기', meta: [['인원', '8~20명'], ['준비물', '종이·펜']],
+    body: '돌잡이 전에 다들 아기가 뭘 잡을지 하나씩 적어요. 아기가 물건을 잡으면 순서대로 확인하고, 맞힌 분께 작은 선물을 드려요.',
+    tip: '돌잡이 한 번으로 다 같이 참여하는 순간이 생겨요.' },
+  { title: '아기 TMI O/X 퀴즈', meta: [['인원', '6~20명'], ['준비물', '없음']],
+    body: '태어날 때 몸무게, 첫 이가 난 달, 제일 좋아하는 반찬처럼 부모만 아는 문제 5개를 준비해요. 다들 손으로 O와 X를 만들어 답해요.',
+    tip: '정답보다 웃긴 오답이 더 오래 기억에 남아요.' },
+  { title: '행운번호 · 럭키드로우', meta: [['인원', '10명 이상'], ['준비물', '번호표 + 아래 추첨기']],
+    body: '입장할 때 번호표를 나눠 주고 식 마무리에 번호를 뽑아요. 아래 추첨기를 쓰면 이미 뽑힌 번호는 빼고 바로 뽑혀요.',
+    tip: '상품은 작아도 세 번 나눠 뽑으면 박수가 세 번 나와요.' },
+  { title: '가위바위보 패자부활', meta: [['인원', '5~30명'], ['준비물', '없음']],
+    body: '상품이 하나 남았을 때 마지막 한 판. 떨어진 분들끼리 한 번 더 붙여 주면 다 같이 웃고 끝나요.',
+    tip: '결승은 아기 사진 앞에서 하면 사진도 같이 남아요.' },
+  { title: '최연소 · 최고령 · 가장 멀리서 오신 분 상', meta: [['인원', '10명 이상'], ['준비물', '작은 상품 3개']],
+    body: '어르신까지 자연스럽게 상을 받는 순서예요. 답례품을 나눠 드리기 직전에 하면 흐름이 깔끔해요.',
+    tip: '가장 멀리서 오신 분은 미리 후보를 생각해 두면 빨라요.' }
+];
+/* 꿀팁 카드뉴스 3편 */
+const CN_SETS = [
+  {
+    id: 'game', emoji: '🎲', name: '게임 · 퀴즈', tone: 'mint', kicker: '잔치모아 꿀팁 01',
+    hook: '어른 10명 소규모 돌잔치,\n사회자 없이 뭐 하지?', eye: '어른 10~20명 · 40분',
+    sub: '사회자 없이도 흐름이 안 끊기는 게임 5가지',
+    cards: [
+      { kick: '게임 01', title: '돌잡이 번호 맞추기', meta: [['인원', '8~20명'], ['시간', '10분'], ['준비물', '종이, 펜']],
+        body: '돌잡이 전에 다들 아기가 뭘 잡을지 하나씩 적어 주세요. 아기가 물건을 잡으면 하나씩 확인하고, 맞힌 분께 작은 선물을 드려요.',
+        tip: '돌잡이 하나로 다 같이 참여하는 순간이 생겨요.' },
+      { kick: '게임 02', title: '아기 TMI O/X 퀴즈', meta: [['인원', '6~20명'], ['시간', '10분'], ['준비물', '없음']],
+        body: '태어날 때 몸무게, 첫 이가 난 달, 제일 좋아하는 반찬처럼 부모만 아는 문제 5개를 준비해요. 다들 손으로 O와 X를 만들어 답해요.',
+        tip: '정답보다 웃긴 오답이 더 오래 기억에 남아요.' },
+      { kick: '게임 03', title: '행운번호 럭키드로우', meta: [['인원', '10명 이상'], ['시간', '5분'], ['준비물', '번호표, 이 앱 추첨기']],
+        body: '입장할 때 번호표를 나눠 주고 식 마무리에 뽑아요. 이 앱의 추첨기를 쓰면 이미 뽑힌 번호는 빼고 바로 뽑혀요.',
+        tip: '상품은 작아도 세 번 나눠 뽑으면 박수가 세 번 나와요.' },
+      { kick: '게임 04', title: '마무리 5분, 이 두 판', meta: [['인원', '전체'], ['시간', '5분'], ['준비물', '작은 상품 1~3개']],
+        body: '상품이 하나 남았으면 가위바위보 패자부활로 정리해요. 이어서 최연소·최고령·가장 멀리서 오신 분께 작은 상을 드리면 어르신까지 다 웃고 끝나요.',
+        tip: '상을 받는 순간이 사진 찍기 제일 좋아요.' }
+    ]
+  },
+  {
+    id: 'order', emoji: '🕰️', name: '식순 · 멘트', tone: 'peach', kicker: '잔치모아 꿀팁 02',
+    hook: '안 하면 썰렁, 너무 하면 민망한\n돌잔치 식순 40분', eye: '사회자 없이 40~50분',
+    sub: '어른 10~14명, 작은 가족식사 기준 흐름',
+    cards: [
+      { kick: '식순 01', title: '0~10분 · 입장과 사진', meta: [['시간', '0~10분'], ['포인트', '사진 먼저']],
+        body: '문 열고 들어오면 먼저 사진부터 찍어요. 아기 얼굴이 아직 안 무너졌을 때가 제일 예뻐요. 자리 안내는 미리 정해 두면 인사가 짧아져요.',
+        tip: '가족사진은 이때 한 장씩 다 찍어 두세요. 나중엔 아기가 지쳐요.' },
+      { kick: '식순 02', title: '10~20분 · 인사, 식사 시작', meta: [['시간', '10~20분'], ['포인트', '1분 인사']],
+        body: '다 앉으면 아빠나 엄마가 1분 인사하고 바로 식사를 시작해요. 길게 말할수록 음식이 식어요. 감사하다는 한마디면 충분해요.',
+        tip: '인사는 서서 하지 말고 앉아서 편하게 해도 괜찮아요.' },
+      { kick: '식순 03', title: '20~35분 · 영상과 돌잡이', meta: [['시간', '20~35분'], ['포인트', '물건 5~6개']],
+        body: '식사가 반쯤 지나면 사진이나 성장 영상을 폰으로 같이 봐요. 이어서 상 가운데를 비우고 돌잡이를 해요. 물건은 5~6개만 놓아요.',
+        tip: '돌잡이는 두 번까지 봐 주세요. 세 번째부터는 아기가 싫어해요.' },
+      { kick: '식순 04', title: '35~50분 · 추첨, 답례품', meta: [['시간', '35~50분'], ['포인트', '30초 인사']],
+        body: '행운번호를 뽑고 답례품을 나눠 드려요. 마지막 인사는 30초로 짧게. 문 앞에서 한 명씩 인사하면 끝이 깔끔해요.',
+        tip: '답례품은 나갈 때 손에 들려 드리면 잊지 않아요.' }
+    ]
+  },
+  {
+    id: 'pack', emoji: '🧺', name: '준비물 체크', tone: 'lilac', kicker: '잔치모아 꿀팁 03',
+    hook: '돌잔치 당일, 엄마들이\n제일 많이 놓치는 준비물', eye: '당일 아침 10분 점검',
+    sub: '아기 가방 · 상 위 소품 · 엄마 가방',
+    cards: [
+      { kick: '준비물 01', title: '아기 가방', meta: [['여벌 옷', '2벌'], ['기저귀', '5장 + 물티슈'], ['기타', '수유용품, 손수건']],
+        body: '돌잡이 뒤에 옷을 갈아입히는 경우가 많아요. 겉옷은 한 장 더 챙기고, 여벌 옷은 차에 한 벌 따로 두세요.',
+        tip: '옷은 가방과 차, 두 군데로 나눠 두면 마음이 편해요.' },
+      { kick: '준비물 02', title: '상 위와 진행', meta: [['필수', '돌잡이 물건, 초, 라이터'], ['서류', '예약금 영수증, 잔금 봉투'], ['기타', '이름표, 답례품, 스티커']],
+        body: '케이크 초와 라이터는 의외로 제일 자주 빠져요. 사진 찍을 순서를 메모해 두면 그날 덜 헤매요.',
+        tip: '잔금은 현금이면 봉투에 미리 넣어 이름을 적어 두세요.' },
+      { kick: '준비물 03', title: '엄마 가방', meta: [['장비', '보조배터리, 립밤'], ['부탁', '컷 리스트 한 장'], ['기타', '편한 신발, 머리핀']],
+        body: '사진 찍어 줄 사람에게 미리 부탁할 컷을 한 장으로 적어 두세요. 당일엔 엄마 사진이 제일 없어요.',
+        tip: '찍어 달라고 먼저 부탁하는 사람이 사진을 제일 많이 남겨요.' }
+    ]
+  }
+];
+
+/* 행운번호 추첨기 상태 */
+const RAFFLE_KEY = STORE_KEY + '.raffle';
+const raffle = { max: 20, exclude: true, drawn: [] };
+function loadRaffle() {
+  try {
+    const r = JSON.parse(localStorage.getItem(RAFFLE_KEY) || 'null');
+    if (r && typeof r === 'object') {
+      const m = parseInt(r.max, 10);
+      raffle.max = Number.isFinite(m) ? Math.min(300, Math.max(2, m)) : 20;
+      raffle.exclude = r.exclude !== false;
+      raffle.drawn = Array.isArray(r.drawn) ? r.drawn.filter(n => Number.isInteger(n) && n >= 1) : [];
+    }
+  } catch (e) {}
+}
+function saveRaffle() {
+  try { localStorage.setItem(RAFFLE_KEY, JSON.stringify(raffle)); } catch (e) {}
+}
+function rafflePool() {
+  const out = [];
+  for (let i = 1; i <= raffle.max; i++) if (!raffle.exclude || raffle.drawn.indexOf(i) < 0) out.push(i);
+  return out;
+}
+function raffleHistHTML() {
+  if (!raffle.drawn.length) return '<span class="rc-empty">아직 뽑은 번호가 없어요</span>';
+  const last = raffle.drawn.length - 1;
+  return raffle.drawn.map((n, i) => `<span class="rc-chip num${i === last ? ' last' : ''}">${n}</span>`).join('')
+    + '<button class="rc-reset" data-p="reset">초기화</button>';
+}
+
+/* 탐색탭 그리드 */
+function hubHTML() {
+  return `<div class="hub">
+    <div class="hub-head"><b>꿀팁 카드뉴스</b><span>눌러서 옆으로 넘겨 보세요</span></div>
+    <div class="hub-grid">${CN_SETS.map((st, i) => `<button class="hub-tile t${i + 1}" data-p="cn" data-v="${st.id}" aria-label="${esc(st.name)} 카드뉴스 열기">
+      <span class="hk">${esc(st.name)}</span>
+      <span class="hh">${esc(st.hook).replace(/\n/g, ' ')}</span>
+      <span class="hn num">${st.cards.length + 1}장</span>
+    </button>`).join('')}</div>
+  </div>`;
+}
+
+/* ② 식순 · 멘트 */
+function orderTabHTML() {
+  return `<div class="g-sec">🕰️ 사회자 없는 40~50분 <em>어른 10~14명 기준</em></div>
+    <div class="g-card">${ORDER_ROWS.map(r => `<div class="ord-row">
+      <div class="ord-time num">${esc(r.time)}</div>
+      <div class="ord-b"><b>${esc(r.title)}</b><span>${esc(r.desc)}</span></div>
+    </div>`).join('')}</div>
+    <div class="g-sec">💬 바로 복사하는 한 줄 멘트 <em>이름만 바꿔 쓰세요</em></div>
+    ${MENTS.map((m, i) => `<div class="ment">
+      <div class="ment-top"><b>${esc(m.label)}</b><button class="ment-copy" data-p="copy" data-v="${i}">${ic('copy', 14)}복사</button></div>
+      <p>${esc(m.text)}</p>
+    </div>`).join('')}
+    <p class="foot-note">복사한 문구는 카톡·문자에 그대로 붙여넣으면 돼요.</p>`;
+}
+
+/* ③ 게임 · 추첨기 */
+function top5HTML() {
+  return `<div class="t5" id="swTop">
+    <div class="t5-track">${TOP5.map((g, i) => `<article class="t5-card">
+      <span class="t5-no num">0${i + 1}</span>
+      <h4>${esc(g.title)}</h4>
+      <div class="t5-meta">${g.meta.map(m => `<span>${esc(m[0])} · ${esc(m[1])}</span>`).join('')}</div>
+      <p class="t5-body">${esc(g.body)}</p>
+      <p class="t5-tip">💡 ${esc(g.tip)}</p>
+    </article>`).join('')}</div>
+    <div class="t5-bar">
+      <span class="t5-count num" id="swCount"><b>1</b> / ${TOP5.length}</span>
+      <div class="t5-dots" id="swDots">${TOP5.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>
+      <div class="t5-nav">
+        <button data-p="sw" data-v="-1" aria-label="이전 카드">${ic('left', 16)}</button>
+        <button data-p="sw" data-v="1" aria-label="다음 카드">${ic('right', 16)}</button>
+      </div>
+    </div>
+  </div>`;
+}
+function raffleHTML() {
+  return `<div class="rc">
+    <div class="rc-head"><b>🎉 행운번호 추첨기</b><span>럭키드로우</span></div>
+    <div class="rc-set">
+      <label for="rcMax">총 인원</label>
+      <div class="inp"><input id="rcMax" class="num" inputmode="numeric" value="${raffle.max}" aria-label="총 인원"><span class="unit">번까지</span></div>
+    </div>
+    <label class="ptoggle rc-opt"><input type="checkbox" id="rcExclude"${raffle.exclude ? ' checked' : ''}><span class="sw" aria-hidden="true"></span><span class="rc-opt-t">이미 뽑힌 번호는 빼고 뽑기</span></label>
+    <div class="rc-stage">
+      <div class="rc-num wait" id="rcNum">?</div>
+      <div class="rc-sub" id="rcSub">번호 뽑기를 누르면 시작해요</div>
+    </div>
+    <button class="rc-draw" data-p="draw">번호 뽑기</button>
+    <div class="rc-hist" id="rcHist">${raffleHistHTML()}</div>
+  </div>`;
+}
+function gameTabHTML() {
+  return `<div class="g-sec">🎮 어색하지 않은 요즘 게임 · 퀴즈 <em>옆으로 넘겨 보세요</em></div>
+    ${top5HTML()}
+    <div class="g-sec">🎉 행운번호 추첨기 <em>눌러서 바로 뽑기</em></div>
+    ${raffleHTML()}
+    <p class="foot-note">뽑힌 번호는 이 기기에 저장돼요. 초기화하면 처음부터 다시 뽑을 수 있어요.</p>`;
+}
+/* TOP5 스와이프 배지·점 */
+function wireTop5() {
+  const tr = document.querySelector('#swTop .t5-track');
+  if (!tr || tr.dataset.on) return;
+  tr.dataset.on = '1';
+  let raf = 0;
+  tr.addEventListener('scroll', () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      const card = tr.firstElementChild; if (!card) return;
+      const i = Math.max(0, Math.min(TOP5.length - 1, Math.round(tr.scrollLeft / (card.offsetWidth + 9))));
+      const c = document.getElementById('swCount'), d = document.getElementById('swDots');
+      if (c) c.innerHTML = `<b>${i + 1}</b> / ${TOP5.length}`;
+      if (d) Array.from(d.children).forEach((el, k) => el.classList.toggle('on', k === i));
+    });
+  }, { passive: true });
+}
+
+/* 카드뉴스 뷰어 */
+function cnCardHTML(st, c, n, total) {
+  return `<article class="cn-card tn-${st.tone}">
+    <div class="cn-top"><span class="cn-kick">${esc(c.kick)}</span><span class="cn-set">${st.emoji} ${esc(st.name)}</span></div>
+    <h4 class="cn-h4">${esc(c.title)}</h4>
+    <div class="cn-meta">${c.meta.map(m => `<div><dt>${esc(m[0])}</dt><dd>${esc(m[1])}</dd></div>`).join('')}</div>
+    <p class="cn-body">${esc(c.body)}</p>
+    ${c.tip ? `<p class="cn-tip"><span aria-hidden="true">💡</span>${esc(c.tip)}</p>` : ''}
+    <div class="cn-foot"><span>${esc(APP.name)} · ${esc(APP.region)} 가족행사</span><span class="num">${n} / ${total}</span></div>
+  </article>`;
+}
+function cnCoverHTML(st, total) {
+  return `<article class="cn-card cn-cover tn-${st.tone}">
+    <div class="cn-top"><span class="cn-kick">${esc(st.kicker)}</span><span class="cn-set">${st.emoji} ${esc(st.name)}</span></div>
+    <div class="cn-mid">
+      <p class="cn-eye">${esc(st.eye)}</p>
+      <h4>${esc(st.hook).replace(/\n/g, '<br>')}</h4>
+      <p>${esc(st.sub)}</p>
+    </div>
+    <div class="cn-foot"><span>${esc(APP.name)} · ${esc(APP.region)} 가족행사</span><span class="num">1 / ${total}</span></div>
+  </article>`;
+}
+function closeCards() {
+  const el = document.getElementById('cnRoot');
+  if (el) el.remove();
+}
+function openCards(id) {
+  const st = CN_SETS.find(x => x.id === id); if (!st) return;
+  closeCards();
+  const total = st.cards.length + 1;
+  const el = document.createElement('div');
+  el.id = 'cnRoot'; el.className = 'cn';
+  el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', st.name + ' 카드뉴스');
+  el.innerHTML = `<div class="cn-bar">
+      <button class="cn-x" data-cn="close" aria-label="카드뉴스 닫기">${ic('close', 20)}</button>
+      <div class="cn-ttl"><b>${st.emoji} ${esc(st.name)}</b><span>옆으로 넘겨 보세요 · 인스타 캡처용 4:5</span></div>
+      <span class="cn-idx num"><b id="cnNow">1</b> / ${total}</span>
+    </div>
+    <div class="cn-track">${cnCoverHTML(st, total)}${st.cards.map((c, i) => cnCardHTML(st, c, i + 2, total)).join('')}</div>
+    <div class="cn-nav">
+      <button data-cn="prev" aria-label="이전 카드" disabled>${ic('left', 18)}</button>
+      <div class="cn-dots">${Array.from({ length: total }, (_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>
+      <button data-cn="next" aria-label="다음 카드">${ic('right', 18)}</button>
+    </div>`;
+  document.body.append(el);
+  const tr = el.querySelector('.cn-track');
+  const now = el.querySelector('#cnNow');
+  const dots = el.querySelectorAll('.cn-dots i');
+  const prevB = el.querySelector('[data-cn="prev"]');
+  const nextB = el.querySelector('[data-cn="next"]');
+  const at = () => {
+    const card = tr.firstElementChild; if (!card) return 0;
+    return Math.max(0, Math.min(total - 1, Math.round(tr.scrollLeft / (card.offsetWidth + 12))));
+  };
+  const sync = () => {
+    const i = at();
+    now.textContent = i + 1;
+    dots.forEach((d, k) => d.classList.toggle('on', k === i));
+    prevB.disabled = i === 0; nextB.disabled = i === total - 1;
+  };
+  let raf = 0;
+  tr.addEventListener('scroll', () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; sync(); }); }, { passive: true });
+  const step2 = d => {
+    const card = tr.firstElementChild; if (!card) return;
+    tr.scrollTo({ left: (at() + d) * (card.offsetWidth + 12), behavior: 'smooth' });
+  };
+  el.addEventListener('click', e => {
+    const b = e.target.closest('[data-cn]'); if (!b) return;
+    const a = b.dataset.cn;
+    if (a === 'close') closeCards();
+    else if (a === 'prev') step2(-1);
+    else if (a === 'next') step2(1);
+  });
+  sync();
+  tr.focus && tr.focus({ preventScroll: true });
+}
+
 function openPlanSheet() {
-  const ui = { tab: 'check', form: false, editId: null, draft: null, pick: false };
-  const s = openSheet({ head: '<h3>행사 준비</h3>', label: '행사 준비 체크리스트와 당일 동선', body: '', full: true });
+  const ui = { tab: 'check', sub: 'check', form: false, editId: null, draft: null, pick: false };
+  const s = openSheet({ head: '<h3>행사 준비</h3>', label: '체크리스트 · 식순 · 게임 · 추첨기', body: '', full: true });
   const bodyEl = () => s.sh.querySelector('.sheet-body');
-  const html = () => `<div class="seg two subseg" role="tablist" aria-label="행사 준비">
-      <button role="tab" aria-selected="${ui.tab === 'check'}" data-p="tab" data-v="check">준비 체크리스트</button>
-      <button role="tab" aria-selected="${ui.tab === 'time'}" data-p="tab" data-v="time">확정 업체 · 당일 동선</button>
-    </div>` + (ui.tab === 'check' ? checkTabHTML() : timeTabHTML(ui));
+  const tabsHTML = () => `<div class="seg subseg topseg" role="tablist" aria-label="행사 준비">
+      <button role="tab" aria-selected="${ui.tab === 'check'}" data-p="tab" data-v="check">체크리스트</button>
+      <button role="tab" aria-selected="${ui.tab === 'order'}" data-p="tab" data-v="order">식순·멘트</button>
+      <button role="tab" aria-selected="${ui.tab === 'game'}" data-p="tab" data-v="game">게임·추첨기</button>
+    </div>`;
+  const html = () => hubHTML() + tabsHTML() + (ui.tab === 'check'
+    ? `<div class="subtabs" role="tablist" aria-label="체크리스트">
+        <button role="tab" aria-selected="${ui.sub === 'check'}" data-p="sub" data-v="check">준비 체크리스트</button>
+        <button role="tab" aria-selected="${ui.sub === 'time'}" data-p="sub" data-v="time">확정 업체 · 당일 동선</button>
+      </div>` + (ui.sub === 'check' ? checkTabHTML() : timeTabHTML(ui))
+    : ui.tab === 'order' ? orderTabHTML() : gameTabHTML());
   const render = keep => {
     const b = bodyEl(); if (!b) return;
     const y = keep ? b.scrollTop : 0;
     b.classList.toggle('ck-mode', ui.tab === 'check');
+    b.classList.toggle('guide', ui.tab !== 'check');
     b.innerHTML = html();
     b.scrollTop = y;
+    wireTop5();
   };
   const refreshProgress = () => {
     const pct = planPct();
@@ -13869,10 +14320,62 @@ function openPlanSheet() {
     if (state.view === 'my') renderMy();
   };
   render();
-  s.sh.addEventListener('click', e => {
+  s.sh.addEventListener('click', async e => {
     const b = e.target.closest('[data-p]'); if (!b) return;
     const a = b.dataset.p, id = b.dataset.id;
     if (a === 'tab') { ui.tab = b.dataset.v; ui.form = false; ui.pick = false; ui.editId = null; render(); return; }
+    if (a === 'sub') { ui.sub = b.dataset.v; ui.form = false; ui.pick = false; ui.editId = null; render(); return; }
+    if (a === 'cn') { openCards(b.dataset.v); return; }
+    if (a === 'copy') {
+      const m = MENTS[Number(b.dataset.v)]; if (!m) return;
+      const ok = await copyText(m.text);
+      if (!ok) { toast('복사하지 못했어요 · 문구를 길게 눌러 직접 복사해 주세요'); return; }
+      b.classList.add('ok');
+      b.innerHTML = `${ic('check', 14)}복사됨`;
+      toast('멘트를 복사했어요 · 카톡에 붙여넣으세요');
+      setTimeout(() => { if (b.isConnected) { b.classList.remove('ok'); b.innerHTML = `${ic('copy', 14)}복사`; } }, 1800);
+      return;
+    }
+    if (a === 'sw') {
+      const tr = s.sh.querySelector('#swTop .t5-track'); if (!tr) return;
+      const card = tr.firstElementChild; if (!card) return;
+      const step = card.offsetWidth + 9;
+      const i = Math.round(tr.scrollLeft / step) + Number(b.dataset.v);
+      tr.scrollTo({ left: Math.max(0, Math.min(TOP5.length - 1, i)) * step, behavior: 'smooth' });
+      return;
+    }
+    if (a === 'draw') {
+      const numEl = s.sh.querySelector('#rcNum'), subEl = s.sh.querySelector('#rcSub');
+      if (!numEl || b.disabled) return;
+      const pool = rafflePool();
+      if (!pool.length) { toast('모두 뽑았어요 · 초기화하면 다시 뽑을 수 있어요'); return; }
+      b.disabled = true;
+      numEl.classList.remove('wait', 'pop'); numEl.classList.add('roll');
+      subEl.textContent = '뽑는 중...';
+      const tick = setInterval(() => { numEl.textContent = String(1 + Math.floor(Math.random() * raffle.max)); }, 55);
+      setTimeout(() => {
+        clearInterval(tick);
+        if (!numEl.isConnected) return;
+        const n = pool[Math.floor(Math.random() * pool.length)];
+        raffle.drawn.push(n); saveRaffle();
+        numEl.classList.remove('roll'); numEl.textContent = String(n);
+        void numEl.offsetWidth; numEl.classList.add('pop');
+        subEl.textContent = '당첨!';
+        const h = s.sh.querySelector('#rcHist'); if (h) h.innerHTML = raffleHistHTML();
+        b.disabled = false;
+        toast(`${n}번 당첨!`);
+      }, 900);
+      return;
+    }
+    if (a === 'reset') {
+      raffle.drawn = []; saveRaffle();
+      const numEl = s.sh.querySelector('#rcNum'), subEl = s.sh.querySelector('#rcSub'), h = s.sh.querySelector('#rcHist');
+      if (numEl) { numEl.textContent = '?'; numEl.classList.add('wait'); numEl.classList.remove('pop', 'roll'); }
+      if (subEl) subEl.textContent = '번호 뽑기를 누르면 시작해요';
+      if (h) h.innerHTML = raffleHistHTML();
+      toast('추첨기를 초기화했어요');
+      return;
+    }
     if (a === 'check') {
       if (plan.checks[id]) delete plan.checks[id]; else plan.checks[id] = true;
       savePlan();
@@ -13944,8 +14447,14 @@ function openPlanSheet() {
     }
   });
   s.sh.addEventListener('change', e => {
-    if (e.target.id !== 'planDate') return;
-    plan.date = e.target.value; savePlan(); syncOutside();
+    if (e.target.id === 'planDate') { plan.date = e.target.value; savePlan(); syncOutside(); return; }
+    if (e.target.id === 'rcMax') {
+      const n = parseInt(String(e.target.value).replace(/[^0-9]/g, ''), 10);
+      raffle.max = Number.isFinite(n) ? Math.min(300, Math.max(2, n)) : 20;
+      e.target.value = raffle.max; saveRaffle();
+      return;
+    }
+    if (e.target.id === 'rcExclude') { raffle.exclude = e.target.checked; saveRaffle(); }
   });
   s.sh.addEventListener('keydown', e => {
     if (e.target.id === 'ckNew' && e.key === 'Enter') { e.preventDefault(); s.sh.querySelector('[data-p="add"]').click(); }
@@ -14001,9 +14510,15 @@ document.addEventListener('click', e => {
   }
 });
 document.addEventListener('keydown', e => {
+  const cn = document.getElementById('cnRoot');
+  if (cn) {
+    if (e.key === 'Escape') { e.stopPropagation(); closeCards(); return; }
+    if (e.key === 'ArrowRight') { const b = cn.querySelector('[data-cn="next"]'); if (b) b.click(); return; }
+    if (e.key === 'ArrowLeft') { const b = cn.querySelector('[data-cn="prev"]'); if (b) b.click(); return; }
+  }
   if (e.key === 'Escape' && sheet) { closeSheet(); return; }
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="button"][data-act]')) { e.preventDefault(); e.target.click(); }
-});
+}, true);
 $('#q').addEventListener('input', e => { state.q = e.target.value; renderList(); });
 $('#priceOnly').addEventListener('change', e => { state.priceOnly = e.target.checked; renderList(); });
 
@@ -14016,6 +14531,7 @@ $('#brand').textContent = APP.name;
 $('#searchIcon').outerHTML = ic('search', 20);
 load();
 loadPlan();
+loadRaffle();
 renderHome();
 setupGalleryPinch();
 renderDock();
