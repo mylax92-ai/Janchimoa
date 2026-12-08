@@ -11341,8 +11341,8 @@ function openPartnerSheet() {
       matchedId = it.id;
       $s('#pName').value = it.name;
       if (it.category) $s('#pCat').value = it.category;
-      const g = String(it.district || '').split(' ')[0];
-      if (GUGUN_AREAS.some(x => x[0] === g)) $s('#pGugun').value = g;
+      const g = GUGUN_AREAS.map(x => x[0]).find(n => String(it.district || '').includes(n));
+      if (g) $s('#pGugun').value = g;
       $s('#pMatch').hidden = true;
       if (it.phone) $s('#pContact').value = it.phone;
     }
