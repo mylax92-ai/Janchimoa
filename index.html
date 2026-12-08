@@ -621,7 +621,7 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .iv-cover-tag .iv-eye{font-size:9px;letter-spacing:.3em}
 .iv-dday{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 11px;border-radius:999px;font-family:var(--iv-display);font-size:11px;font-weight:600;letter-spacing:.14em;font-variant-numeric:tabular-nums;border:1px solid currentColor;opacity:.9}
 .iv-dday i{width:4px;height:4px;border-radius:50%;background:currentColor}
-.iv-name{font-family:var(--iv-serif);font-weight:400;letter-spacing:-.005em;line-height:1.3;white-space:nowrap;word-break:keep-all}
+.iv-name{font-family:var(--iv-serif);font-weight:400;letter-spacing:-.005em;line-height:1.3;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
 .iv-cover-date{font-family:var(--iv-display);font-size:12.5px;letter-spacing:.2em;text-indent:.2em;font-variant-numeric:lining-nums tabular-nums;text-transform:uppercase}
 .iv-cover-place{font-size:11.5px;letter-spacing:.02em;opacity:.78}
 .iv-scroll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--iv-display);font-size:8.5px;letter-spacing:.34em;text-indent:.34em;color:var(--iv-sub);z-index:3}
@@ -896,7 +896,7 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .iv-mini .mg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,12,8,.16),rgba(16,12,8,.02) 40%,rgba(16,12,8,.62))}
 .iv-mini .mg-txt{position:relative;margin-top:auto;color:#fff;z-index:2}
 .iv-mini .mg-txt .e{font-family:var(--iv-display);font-size:8px;letter-spacing:.24em;opacity:.9}
-.iv-mini .mg-txt b{display:block;font-family:var(--iv-serif);font-weight:400;font-size:20px;line-height:1.3;margin-top:5px;white-space:nowrap}
+.iv-mini .mg-txt b{display:block;font-family:var(--iv-serif);font-weight:400;font-size:20px;line-height:1.3;margin-top:5px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
 .iv-mini .mg-txt em{display:block;font-family:var(--iv-display);font-style:normal;font-size:9.5px;letter-spacing:.14em;margin-top:6px;opacity:.9}
 .iv-mini .ar{padding:22px 0 0;text-align:center;display:flex;flex-direction:column;align-items:center;flex:1}
 .iv-mini .ar .fr{position:relative;width:88px;height:112px;border-radius:56px 56px 3px 3px;overflow:hidden;background:var(--iv-soft)}
@@ -904,14 +904,14 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .iv-mini .ar .fr.is-plain{display:grid;place-items:center;font-family:var(--iv-serif);font-size:24px;color:var(--iv-accent)}
 .iv-mini .ar .fr.is-plain[data-sym="1st"],.iv-mini .mn .fr span[data-sym="1st"]{font-family:'Cormorant Garamond','Iowan Old Style','Times New Roman',serif;font-style:italic}
 .iv-mini .ar .fr.is-plain[data-sym="100"],.iv-mini .mn .fr span[data-sym="100"]{font-family:'Cormorant Garamond','Iowan Old Style','Times New Roman',serif;font-variant-numeric:lining-nums tabular-nums}
-.iv-mini .ar b{display:block;font-family:var(--iv-serif);font-weight:400;font-size:16px;margin-top:12px;white-space:nowrap}
+.iv-mini .ar b{display:block;font-family:var(--iv-serif);font-weight:400;font-size:16px;margin-top:12px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
 .iv-mini .ar em{display:block;font-family:var(--iv-display);font-style:normal;font-size:8.5px;letter-spacing:.16em;margin-top:5px;color:var(--iv-sub)}
 .iv-mini .mn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;text-align:center}
 .iv-mini .mn .fr{width:86px;height:104px;padding:4px;border:1px solid var(--iv-line);background:rgba(255,255,255,.4)}
 .iv-mini .mn .fr>div{position:relative;width:100%;height:100%;overflow:hidden;background:var(--iv-soft);display:grid;place-items:center}
 .iv-mini .mn .fr img{width:100%;height:100%;object-fit:cover}
 .iv-mini .mn .fr span{font-family:var(--iv-serif);font-size:22px;color:var(--iv-accent)}
-.iv-mini .mn b{display:block;font-family:var(--iv-serif);font-weight:400;font-size:15px;white-space:nowrap}
+.iv-mini .mn b{display:block;font-family:var(--iv-serif);font-weight:400;font-size:15px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
 .iv-mini .mn em{display:block;font-family:var(--iv-display);font-style:normal;font-size:8px;letter-spacing:.18em;color:var(--iv-sub)}
 .iv-mini-hint{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:9px;font-size:10.5px;color:#A8A294}
 
@@ -11760,7 +11760,7 @@ const invTrack  = k => INV_MUSIC.find(m => m.key === k) || INV_MUSIC[0];
 
 function invDefault() {
   return {
-    kind: 'dol', name: '', date: '', time: '12:00',
+    kind: 'dol', name: '', title: '', date: '', time: '12:00',
     venueName: '', venueAddr: '', venueId: '', lat: null, lng: null,
     msg: '', msgTouched: false, host: '', photos: [],
     style: 'arch', theme: 'hanji', fx: 'petal', music: 'piano', manual: false
@@ -11773,6 +11773,8 @@ function invLetter(kind, name) {
   return `${n}, 세상에 온 지 한 해가 지났습니다.\n\n잠 못 든 밤도, 첫 걸음마도\n함께해 주신 덕분이었습니다.\n\n작은 주인공의 첫 번째 생일,\n따뜻한 마음으로 함께해 주세요.`;
 }
 function invTitle(d) {
+  const custom = (d.title || '').trim();
+  if (custom) return custom;
   const name = (d.name || '').trim();
   const k = invKind(d.kind);
   if (k.key === 'family') return name ? name + ' 가족 잔치' : '가족 잔치';
@@ -11834,7 +11836,10 @@ function invNameSize(title) {
   if (n <= 5) return 36;
   if (n <= 7) return 32;
   if (n <= 9) return 28;
-  return 24;
+  if (n <= 14) return 24;
+  if (n <= 20) return 21;
+  if (n <= 28) return 19;
+  return 17;
 }
 
 /* ── 저장 ── */
@@ -12003,6 +12008,9 @@ function invEditorHTML(d) {
         <div class="iv-seg" role="group" aria-label="행사 종류">${kinds}</div>
         <label class="field-label" for="ivName" style="margin-top:14px">주인공 이름</label>
         <input class="input" id="ivName" data-field="name" maxlength="16" value="${esc(d.name)}" placeholder="예: 김지율">
+        <label class="field-label" for="ivTitle" style="margin-top:10px">초대장 제목 <span style="color:#B3AC9C;font-weight:500">· 비우면 자동</span></label>
+        <input class="input" id="ivTitle" data-field="title" maxlength="40" value="${esc(d.title || '')}" placeholder="${esc(invTitle(Object.assign({}, d, { title: '' })))}" autocomplete="off">
+        <p class="iv-ed-note">제목을 직접 쓰면 그대로 쓰여요. 지우면 이름과 행사 종류로 다시 만들어요.</p>
         <div class="iv-row2" style="margin-top:10px">
           <div><label class="field-label" for="ivDate">날짜</label><input class="input" id="ivDate" type="date" data-field="date" value="${d.date || ''}"></div>
           <div><label class="field-label" for="ivTime">시간</label><input class="input" id="ivTime" type="time" data-field="time" value="${d.time || '12:00'}"></div>
@@ -12612,7 +12620,7 @@ function invShareUrl(d) {
   const p = {
     v: 2, k: d.kind, n: d.name, dt: d.date, ti: d.time,
     vn: d.venueName, va: d.venueAddr, la: d.lat, ln: d.lng,
-    ms: d.msg, hs: d.host, st: d.style, th: d.theme, fx: d.fx, mu: d.music
+    ms: d.msg, hs: d.host, tt: d.title, st: d.style, th: d.theme, fx: d.fx, mu: d.music
   };
   return location.origin + location.pathname + '#invite=' + invB64(JSON.stringify(p));
 }
@@ -12623,6 +12631,7 @@ function invDecode(hash) {
     const d = invDefault();
     d.kind = invKind(j.k).key;
     d.name = String(j.n || '').slice(0, 16);
+    d.title = String(j.tt || '').slice(0, 40);
     d.date = /^\d{4}-\d{2}-\d{2}$/.test(j.dt || '') ? j.dt : '';
     d.time = /^\d{2}:\d{2}$/.test(j.ti || '') ? j.ti : '';
     d.venueName = String(j.vn || '').slice(0, 40);
@@ -12678,6 +12687,7 @@ function invPayload(d) {
     venueName: (d.venueName || '').slice(0, 40), venueAddr: (d.venueAddr || '').slice(0, 80),
     venueId: d.venueId || '', lat: d.lat, lng: d.lng,
     msg: (d.msg || '').slice(0, 420), host: (d.host || '').slice(0, 30),
+    title: (d.title || '').slice(0, 40),
     style: d.style, theme: d.theme, fx: d.fx, music: d.music
   };
 }
@@ -12730,6 +12740,7 @@ function invFromRemote(j) {
   const d = invDefault();
   d.kind = invKind(j.kind).key;
   d.name = String(j.name || '').slice(0, 16);
+  d.title = String(j.title || '').slice(0, 40);
   d.date = /^\d{4}-\d{2}-\d{2}$/.test(j.date || '') ? j.date : '';
   d.time = /^\d{2}:\d{2}$/.test(j.time || '') ? j.time : '';
   d.venueName = String(j.venueName || '').slice(0, 40);
@@ -12758,7 +12769,7 @@ async function invShare() {
   const d = invDraft;
   if (!d) return;
   if (invState.publishing) return;
-  const text = `${(d.name || '').trim() || '우리 아이'} 초대장이 도착했어요`;
+  const text = `${(d.title || '').trim() || (d.name || '').trim() || '우리 아이'} 초대장이 도착했어요`;
   let url = '';
   const hash = invHash(d);
   if (!(invState.remoteId && invState.remoteHash === hash)) {
@@ -12864,7 +12875,7 @@ function invClose() {
 function invFinish() {
   const d = invDraft;
   if (!d) return;
-  if (!(d.name || '').trim()) {
+  if (!(d.name || '').trim() && !(d.title || '').trim()) {
     toast('주인공 이름을 넣어 주세요');
     const i = $('#ivName');
     if (i) { i.focus(); i.scrollIntoView({ block: 'center' }); }
@@ -13049,6 +13060,10 @@ function invNewDraft() {
       invDraft.msg = invLetter(invDraft.kind, el.value);
       const ta = document.querySelector('#invRoot textarea[data-field="msg"]');
       if (ta && document.activeElement !== ta) ta.value = invDraft.msg;
+    }
+    if (f === 'name' || f === 'kind') {
+      const tt = document.querySelector('#invRoot input[data-field="title"]');
+      if (tt) tt.placeholder = invTitle(Object.assign({}, invDraft, { title: '' }));
     }
     invMiniUpdate();
     invSaveSoon();
