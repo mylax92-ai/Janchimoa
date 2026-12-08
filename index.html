@@ -724,6 +724,9 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .cn-kick{font-size:9.5px;font-weight:800;letter-spacing:.08em;color:var(--tn-accent)}
 .cn-set{padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.72);font-size:9.5px;font-weight:800;color:var(--ink2);letter-spacing:-.02em;white-space:nowrap}
 .cn-cover .cn-mid{flex:0 0 auto;display:flex;flex-direction:column;margin-top:auto;padding:0 0 6px}
+.cn-toc{margin-top:20px;display:flex;flex-direction:column;gap:8px}
+.cn-toc li{display:flex;align-items:baseline;gap:8px;font-size:11px;font-weight:700;color:var(--ink2);letter-spacing:-.03em;line-height:1.3}
+.cn-toc li b{flex:none;font-size:9.5px;font-weight:800;color:var(--tn-accent);font-variant-numeric:tabular-nums;letter-spacing:.04em}
 .cn-eye{font-size:11px;font-weight:800;color:var(--tn-accent);letter-spacing:-.02em}
 .cn-cover h4{margin-top:9px;font-size:clamp(19px,5.6vw,24px);font-weight:900;line-height:1.36;letter-spacing:-.055em;color:var(--tn-ink);word-break:keep-all}
 .cn-cover p{margin-top:10px;font-size:12px;line-height:1.6;color:var(--ink2);letter-spacing:-.01em}
@@ -14221,6 +14224,7 @@ function cnCardHTML(st, c, n, total) {
 function cnCoverHTML(st, total) {
   return `<article class="cn-card cn-cover tn-${st.tone}">
     <div class="cn-top"><span class="cn-kick">${esc(st.kicker)}</span><span class="cn-set">${st.emoji} ${esc(st.name)}</span></div>
+    <ul class="cn-toc">${st.cards.map((c, i) => `<li><b>0${i + 2}</b>${esc(c.title)}</li>`).join('')}</ul>
     <div class="cn-mid">
       <p class="cn-eye">${esc(st.eye)}</p>
       <h4>${esc(st.hook).replace(/\n/g, '<br>')}</h4>
