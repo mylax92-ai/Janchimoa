@@ -342,6 +342,7 @@ input,textarea{font:inherit;color:inherit}
 .link-btn svg{color:var(--aqua)}
 /* 입점 폼 */
 .req{color:var(--coral);margin-left:2px}
+.field-label .sub{font-weight:500;font-size:12px;color:#9AA0A6;margin-left:5px}
 select.input{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B6C72' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
 .form-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .photos{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
@@ -1271,7 +1272,7 @@ const naverMap  = q => 'https://map.naver.com/p/search/' + encodeURIComponent(q)
    price_text(카드·목록에 보일 가격 문구, 있으면 price_min보다 우선), price_note(상세에서 가격 앞에 붙는 설명),
    price_status('verified'=확인 / 'reported'=제보 / null=가격 문의),
    capacity_min, capacity_max, private_room, outside_dolsang, parking, phone,
-   photo(대표 사진 또는 null), photos(사진 배열), links({instagram, blog, place} 입력한 것만 버튼 노출),
+   photo(대표 사진 또는 null), photos(사진 배열), links({instagram, blog, place, kakao} 입력한 것만 버튼 노출 — kakao는 '카카오톡 문의' 버튼),
    blog([{title,url}] 최대 3개),
    tags({필터키:[값...]}) — 필터키는 아래 CATEGORY_FILTERS 참고
    ========================================================= */
@@ -9334,6 +9335,41 @@ const DATA = {
         "blog": [],
         "tags": {},
         "unit_price": null
+      },
+      {
+        "id": "snap-newold",
+        "lat": 35.14531,
+        "lng": 129.11344,
+        "name": "뉴올드스냅",
+        "owner_registered": true,
+        "area": "해운대·수영",
+        "district": "수영구 · 부산·경남 출장",
+        "summary": "경남권·부산 돌잔치 전문 아이폰 스냅, 뉴올드스냅입니다.",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": null,
+        "photo": "images/venues/snap-newold-1.webp",
+        "photos": [
+          "images/venues/snap-newold-1.webp",
+          "images/venues/snap-newold-2.webp",
+          "images/venues/snap-newold-3.webp"
+        ],
+        "links": {
+          "kakao": "http://pf.kakao.com/_Bxmegn"
+        },
+        "blog": [],
+        "tags": {},
+        "unit_price": null
       }
     ],
     "의상·한복": [
@@ -14974,6 +15010,7 @@ const SNAP_KINDS = {
   ,'snap-taehan': ['스튜디오']
   ,'snap-mimiland': ['스튜디오']
   ,'snap-babyu': ['스튜디오']
+  ,'snap-newold': ['아이폰', '출장스냅']
 };
 function snapKinds(it) {
   if (it.category !== '스냅·영상') return [];
@@ -15114,7 +15151,8 @@ const P = {
   lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/>',
   copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',
-  eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'
+  eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  chat: '<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.9 9.9 0 0 1-3.8-.8L3 20.5l1.4-4.2A8.4 8.4 0 0 1 3.6 11.5a8.4 8.4 0 0 1 9-8.4 8.4 8.4 0 0 1 8.4 8.4z"/>'
 };
 const ic = (name, size = 24, sw = 2) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name]}</svg>`;
 
@@ -15858,7 +15896,11 @@ function openDetail(id) {
     </div>
     <div class="acts" style="grid-template-columns:repeat(2,1fr)">
       <a class="act" href="${naverMap(query)}" target="_blank" rel="noopener">${ic('pin', 20)}네이버 지도</a>
-      <a class="act" ${it.phone ? `href="tel:${esc(it.phone.replace(/[^0-9+]/g, ''))}"` : 'aria-disabled="true"'}>${ic('phone', 20)}전화</a>
+      ${it.phone
+        ? `<a class="act" href="tel:${esc(it.phone.replace(/[^0-9+]/g, ''))}">${ic('phone', 20)}전화</a>`
+        : safeUrl((it.links || {}).kakao)
+          ? `<a class="act" href="${esc(safeUrl(it.links.kakao))}" target="_blank" rel="noopener">${ic('chat', 20)}카카오톡 문의</a>`
+          : `<a class="act" aria-disabled="true">${ic('phone', 20)}전화</a>`}
     </div>
     ${linkButtons(it)}
     <div id="dExtraBottom"></div>
@@ -15882,7 +15924,8 @@ function openDetail(id) {
 const LINK_TYPES = [
   { key: 'instagram', label: '인스타그램', icon: 'insta' },
   { key: 'blog', label: '블로그·홈', icon: 'globe' },
-  { key: 'place', label: '네이버 플레이스', icon: 'pin' }
+  { key: 'place', label: '네이버 플레이스', icon: 'pin' },
+  { key: 'kakao', label: '카카오톡 문의', icon: 'chat' }
 ];
 function linkButtons(it) {
   const lk = it.links || {};
@@ -15984,8 +16027,9 @@ function openPartnerSheet(preset) {
           <select class="input" id="pGugun"><option value="">선택</option>${GUGUN_AREAS.map(x => `<option>${esc(x[0])}</option>`).join('')}</select></div>
       </div>
 
-      <label class="field-label" for="pContact">연락처<span class="req">*</span></label>
-      <input class="input" id="pContact" placeholder="전화번호 · 인스타 · 카톡 아이디" autocomplete="tel">
+      <label class="field-label" for="pContact">연락처<span class="req">*</span><span class="sub">전화번호 또는 인스타 @아이디 · 카톡 채널</span></label>
+      <input class="input" id="pContact" placeholder="예: 010-0000-0000 · @아이디 · pf.kakao.com/..." autocomplete="tel">
+      <p class="hint" style="margin:8px 0 0">전화번호 공개가 부담되면 인스타 아이디나 카톡 채널만 적어 주세요. 상담은 그 채널로 안내해 드려요.</p>
 
       <section data-sec="new">
         <label class="field-label" for="pIntro">한 줄 소개</label>
@@ -18810,8 +18854,9 @@ function openOwnerNewVenue() {
       </div>
       <label class="field-label" for="nvSummary">한 줄 소개</label>
       <input class="input" id="nvSummary" maxlength="60" placeholder="예: 단독룸 4개 · 외부 돌상 반입 가능">
-      <label class="field-label" for="nvPhone">연락처</label>
-      <input class="input" id="nvPhone" inputmode="tel" placeholder="전화번호 · 인스타 아이디">
+      <label class="field-label" for="nvPhone">연락처<span class="sub">전화번호 또는 인스타 @아이디 · 카톡 채널</span></label>
+      <input class="input" id="nvPhone" placeholder="예: 010-0000-0000 · @아이디 · pf.kakao.com/...">
+      <p class="hint" style="margin:8px 0 0">전화번호 공개가 부담되면 인스타 아이디나 카톡 채널만 적어 주세요.</p>
       <label class="field-label" for="nvPrice">가격 (원)</label>
       <input class="input num" id="nvPrice" inputmode="numeric" placeholder="모르면 비워 두세요 → '가격 문의'">
       <label class="field-label" for="nvLink">인스타 · 블로그 · 홈페이지</label>
