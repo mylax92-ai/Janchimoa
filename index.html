@@ -712,7 +712,7 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .cn-ttl span{display:block;font-size:10.5px;font-weight:600;color:var(--ink2);margin-top:1px;letter-spacing:-.02em}
 .cn-idx{flex:none;font-size:12px;font-weight:800;color:#A6ACB1;font-variant-numeric:tabular-nums}
 .cn-idx b{color:var(--ink)}
-.cn-track{--cnw:min(84vw,340px);flex:1;display:flex;align-items:center;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px calc((100% - var(--cnw))/2) 6px;scroll-behavior:smooth}
+.cn-track{--cnw:calc(100% - 64px);flex:1;display:flex;align-items:center;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px calc((100% - var(--cnw))/2) 6px;scroll-behavior:smooth}
 .cn-track::-webkit-scrollbar{display:none}
 .cn-card{position:relative;flex:0 0 var(--cnw);aspect-ratio:4/5;scroll-snap-align:center;display:flex;flex-direction:column;padding:20px 20px 14px;border-radius:20px;background:#fff;box-shadow:0 12px 32px rgba(29,30,34,.10),0 1px 2px rgba(29,30,34,.05);overflow:hidden}
 .cn-card::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(125% 62% at 100% 0%,var(--tn-tint) 0%,rgba(255,255,255,0) 64%)}
@@ -744,7 +744,6 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .cn-dots{display:flex;align-items:center;gap:5px}
 .cn-dots i{width:5px;height:5px;border-radius:50%;background:#D3D8DC;transition:width .2s,background .2s}
 .cn-dots i.on{width:15px;border-radius:99px;background:var(--aqua)}
-@media (min-width:520px){.cn-track{--cnw:340px}}
 
 /* =========================================================
    💌 무료 모바일 초대장 — 에디토리얼 에디터 · 뷰어 (v2)
