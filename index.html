@@ -11573,9 +11573,10 @@ const INV_FX_ALIAS = { petal: 'petal', sparkle: 'glow', snow: 'none' };
 const INV_MUSIC = [
   { key: 'none',   name: '배경음악 없음',   desc: '조용한 초대장',           src: '' },
   { key: 'piano',  name: '잔잔한 피아노',   desc: '따뜻한 어쿠스틱 피아노',   src: 'audio/piano.mp3' },
-  { key: 'guitar', name: '포근한 오르골',   desc: '어쿠스틱 기타와 오르골',   src: 'audio/guitar.mp3' }
+  { key: 'guitar', name: '포근한 오르골',   desc: '어쿠스틱 기타와 오르골',   src: 'audio/guitar.mp3' },
+  { key: 'musicbox', name: '오르골의 느린 노래', desc: '느린 템포 · 맑은 오르골', src: 'audio/musicbox-slow.mp3' }
 ];
-const INV_MUSIC_ALIAS = { box: 'piano', waltz: 'guitar' };
+const INV_MUSIC_ALIAS = { box: 'piano', waltz: 'guitar', slowbox: 'musicbox', orggel: 'musicbox' };
 
 const invStyle  = k => INV_STYLES.find(s => s.key === k) || INV_STYLES[1];
 const invTheme  = k => INV_THEMES.find(t => t.key === k) || INV_THEMES[0];
