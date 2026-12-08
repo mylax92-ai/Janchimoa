@@ -12412,7 +12412,7 @@ async function invPublish(d, steps) {
     const path = id + '/' + (i + 1) + '.jpg';
     await sbFetch('/storage/v1/object/' + SB_BUCKET + '/' + path, {
       method: 'POST',
-      headers: { 'Content-Type': 'image/jpeg', 'x-upsert': 'true' },
+      headers: { 'Content-Type': 'image/jpeg' },
       body: blob
     });
     urls.push(SB_URL + '/storage/v1/object/public/' + SB_BUCKET + '/' + path);
