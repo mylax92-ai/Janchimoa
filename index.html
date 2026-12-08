@@ -15930,7 +15930,9 @@ const LINK_TYPES = [
 ];
 function linkButtons(it) {
   const lk = it.links || {};
-  const btns = LINK_TYPES.filter(t => safeUrl(lk[t.key]));
+  /* 전화번호가 없어 위 버튼이 '카카오톡 문의'인 경우 링크 목록에서 또 띄우지 않는다 */
+  const kakaoAlreadyShown = !it.phone && !!safeUrl(lk.kakao);
+  const btns = LINK_TYPES.filter(t => safeUrl(lk[t.key]) && !(t.key === 'kakao' && kakaoAlreadyShown));
   if (!btns.length) return '';
   return `<h3 class="d-sec">업체 링크</h3><div class="links">${btns.map(t =>
     `<a class="link-btn" href="${esc(safeUrl(lk[t.key]))}" target="_blank" rel="noopener">${ic(t.icon, 18)}${t.label}</a>`).join('')}</div>`;
