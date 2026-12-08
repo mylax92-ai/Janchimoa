@@ -270,6 +270,20 @@ input,textarea{font:inherit;color:inherit}
 .opt[aria-pressed="true"]{background:var(--aqua-soft);color:var(--aqua-deep);box-shadow:inset 0 0 0 1.5px var(--aqua)}
 .opt .n{font-size:12px;font-weight:600;color:#A6ABB1;margin-left:6px}
 .opt[aria-pressed="true"] .n{color:var(--aqua-deep)}
+/* 업체 등록 · 제휴 */
+.pkind{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pkind .opt{height:54px;padding:0 3px;font-size:13px;line-height:1.25;white-space:normal;text-align:center;display:grid;place-items:center;border-radius:14px;letter-spacing:-.02em}
+.pkind-hint{font-size:12.5px;color:var(--ink2);margin-top:9px;text-align:center}
+.pmatch{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.pmatch button{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;background:var(--fill);font-size:13.5px;font-weight:600;text-align:left}
+.pmatch button span{font-size:11.5px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.pdone{text-align:center;padding:24px 4px 10px}
+.pdone-ic{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--aqua-soft);color:var(--aqua-deep);margin:0 auto 16px}
+.pdone b{display:block;font-size:19px;font-weight:800;letter-spacing:-.03em}
+.pdone p{margin-top:10px;font-size:14px;line-height:1.65;color:var(--ink2)}
+.pdone .field-help{margin-top:14px;color:var(--coral)}
+.pdone-ref{display:inline-block;margin-top:18px;padding:9px 14px;border-radius:12px;background:var(--fill);font-size:12.5px;color:var(--ink2)}
+.pdone-ref b{display:inline;font-size:12.5px;letter-spacing:.04em;color:var(--ink)}
 .btn:disabled{opacity:.45;box-shadow:none;pointer-events:none}
 /* 초대장 준비 중 안내 */
 .soon{padding:14px 4px 6px;text-align:center}
@@ -11135,7 +11149,210 @@ function openFilterSheet(key) {
   });
 }
 
-/* 입점 신청 폼 → 승인 대기(pending) 저장 */
+/* ── 업체 등록 · 제휴 → Supabase(public.venue_submissions) 접수 ── */
+const GUGUN_AREAS = [
+  ['중구', '남포·서구·영도'], ['서구', '남포·서구·영도'], ['동구', '남포·서구·영도'], ['영도구', '남포·서구·영도'],
+  ['부산진구', '서면·동래'], ['동래구', '서면·동래'], ['연제구', '서면·동래'],
+  ['해운대구', '해운대·수영'], ['수영구', '해운대·수영'], ['남구', '해운대·수영'], ['기장군', '해운대·수영'],
+  ['북구', '북부'], ['금정구', '북부'],
+  ['사하구', '서부'], ['사상구', '서부'], ['강서구', '서부']
+];
+const areaOfGugun = g => (GUGUN_AREAS.find(x => x[0] === g) || [])[1] || '';
+const PARTNER_KINDS = [
+  { key: 'new',     label: '신규 무료 입점',  hint: '목록에 우리 업체를 새로 올려요' },
+  { key: 'edit',    label: '정보 · 사진 수정', hint: '이미 올라간 정보를 바꿔요' },
+  { key: 'partner', label: '제휴 · 기타 문의', hint: '협업 · 광고 · 그 밖의 이야기' }
+];
+function partnerRef() {
+  const d = new Date(), p = v => String(v).padStart(2, '0');
+  const r = Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, '0');
+  return 'JM' + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + '-' + r;
+}
+function openPartnerSheet() {
+  const MAX_PHOTOS = 3;
+  let photos = [], kind = 'new', busy = false, photoFail = false, matchedId = '';
+  const photosHTML = () => photos.map((src, i) =>
+      `<div class="ph-item"><img src="${src}" alt="첨부 사진 ${i + 1}"><button type="button" data-s="delphoto" data-i="${i}" aria-label="사진 ${i + 1} 빼기">${ic('close', 12, 3)}</button></div>`).join('')
+    + (photos.length < MAX_PHOTOS ? `<label class="ph-add" aria-label="사진 추가">${ic('camera', 22)}<input type="file" id="pFile" accept="image/*" multiple></label>` : '');
+  const s = openSheet({
+    head: '<h3>업체 등록 · 제휴</h3>', label: '업체 등록 · 제휴',
+    body: `
+      <p class="hint">등록은 <b>무료</b>예요. 남겨 주신 내용은 확인한 뒤 순서대로 반영해 드려요.</p>
+      <span class="field-label">어떤 이야기인가요?</span>
+      <div class="pkind" id="pKind">${PARTNER_KINDS.map(k => `<button type="button" class="opt" data-s="kind" data-v="${k.key}" aria-pressed="${k.key === 'new'}">${esc(k.label)}</button>`).join('')}</div>
+      <p class="pkind-hint" id="pKindHint">${esc(PARTNER_KINDS[0].hint)}</p>
+
+      <label class="field-label" for="pName">업체명<span class="req">*</span></label>
+      <input class="input" id="pName" maxlength="40" placeholder="예: OO한정식 서면점" autocomplete="organization">
+      <div class="pmatch" id="pMatch" hidden></div>
+
+      <div class="form-2" id="pCatRow">
+        <div><label class="field-label" for="pCat">분야</label>
+          <select class="input" id="pCat"><option value="">선택</option>${CATS.map(c => `<option>${esc(c.name)}</option>`).join('')}</select></div>
+        <div><label class="field-label" for="pGugun">지역 · 구군</label>
+          <select class="input" id="pGugun"><option value="">선택</option>${GUGUN_AREAS.map(x => `<option>${esc(x[0])}</option>`).join('')}</select></div>
+      </div>
+
+      <label class="field-label" for="pContact">연락처<span class="req">*</span></label>
+      <input class="input" id="pContact" placeholder="전화번호 · 인스타 · 카톡 아이디" autocomplete="tel">
+
+      <section data-sec="new">
+        <label class="field-label" for="pIntro">한 줄 소개</label>
+        <input class="input" id="pIntro" maxlength="60" placeholder="예: 단독룸 4개 · 외부 돌상 반입 가능">
+        <label class="field-label" for="pPrice">가격 (원)</label>
+        <input class="input num" id="pPrice" inputmode="numeric" placeholder="모르면 비워 두세요 → '가격 문의'">
+        <label class="field-label" for="pLink">인스타 · 블로그 · 홈페이지 주소</label>
+        <input class="input" id="pLink" inputmode="url" placeholder="https:// (선택)">
+      </section>
+
+      <section data-sec="edit">
+        <label class="field-label" for="pRequest">수정할 내용<span class="req">*</span></label>
+        <textarea class="input" id="pRequest" maxlength="500" rows="4" style="height:auto;min-height:96px;padding:13px 16px;resize:none;line-height:1.6" placeholder="예: 스냅 2시간 15만 원 → 18만 원으로 바꿔 주세요. 대표 사진도 새로 올렸어요."></textarea>
+      </section>
+
+      <section data-sec="partner">
+        <label class="field-label" for="pRequest2">문의 내용<span class="req">*</span></label>
+        <textarea class="input" id="pRequest2" maxlength="500" rows="4" style="height:auto;min-height:96px;padding:13px 16px;resize:none;line-height:1.6" placeholder="예: 돌잔치 시즌 단체 예약 제휴를 제안하고 싶어요."></textarea>
+      </section>
+
+      <section data-sec="new edit">
+        <span class="field-label">사진 <span class="num" id="pCount">0/${MAX_PHOTOS}</span></span>
+        <div class="photos" id="pPhotos">${photosHTML()}</div>
+        <p class="field-help">최대 ${MAX_PHOTOS}장 · 없으면 건너뛰어도 돼요</p>
+      </section>`,
+    foot: `<button class="btn btn-primary" data-s="submit">신청 보내기</button>`
+  });
+  const $s = q => s.sh.querySelector(q);
+  const setKind = k => {
+    kind = k;
+    s.sh.querySelectorAll('#pKind [data-s="kind"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === k)));
+    $s('#pKindHint').textContent = (PARTNER_KINDS.find(x => x.key === k) || {}).hint || '';
+    s.sh.querySelectorAll('[data-sec]').forEach(el => { el.hidden = el.dataset.sec.split(' ').indexOf(k) < 0; });
+    $s('#pCatRow').hidden = k === 'partner';
+    $s('#pMatch').hidden = k !== 'edit';
+  };
+  const syncPhotos = () => { $s('#pPhotos').innerHTML = photosHTML(); $s('#pCount').textContent = `${photos.length}/${MAX_PHOTOS}`; };
+
+  /* 기존 업체 정보 수정 — 이름 치면 목록에서 찾아 채워 줌 */
+  const matches = q => {
+    const t = q.replace(/\s+/g, '').toLowerCase();
+    if (t.length < 1) return [];
+    return ALL.filter(it => String(it.name || '').replace(/\s+/g, '').toLowerCase().includes(t)).slice(0, 4);
+  };
+  const renderMatch = () => {
+    const box = $s('#pMatch');
+    if (kind !== 'edit') { box.hidden = true; return; }
+    const list = matches($s('#pName').value.trim());
+    box.hidden = !list.length;
+    box.innerHTML = list.map(it => `<button type="button" data-s="pick" data-id="${esc(it.id)}">${esc(it.name)}<span>${esc(it.category)} · ${esc(regionText(it))}</span></button>`).join('');
+  };
+
+  $s('#pName').addEventListener('input', () => { matchedId = ''; renderMatch(); });
+  s.sh.addEventListener('change', async e => {
+    if (e.target.id !== 'pFile') return;
+    const files = [...e.target.files].filter(f => f.type.startsWith('image/'));
+    const room = MAX_PHOTOS - photos.length;
+    if (files.length > room) toast(`사진은 최대 ${MAX_PHOTOS}장까지예요. ${room}장만 추가했어요.`);
+    for (const f of files.slice(0, room)) {
+      try { photos.push(await shrinkImage(f, 900, 0.72)); } catch (err) { toast('사진 하나를 불러오지 못했어요'); }
+    }
+    syncPhotos();
+  });
+
+  const fail = (msg, sel) => { toast(msg); const el = sel && $s(sel); if (el) { el.focus(); } };
+  const showDone = (ref) => {
+    const body = s.sh.querySelector('.sheet-body');
+    body.innerHTML = `<div class="pdone">
+      <span class="pdone-ic">${ic('check', 26, 2.4)}</span>
+      <b>접수되었습니다!</b>
+      <p>확인 후 순차 반영해 드립니다.<br>필요하면 남겨 주신 연락처로 다시 연락드릴게요.</p>
+      <div class="pdone-ref">접수번호 <b>${esc(ref)}</b></div>
+      ${photoFail ? '<p class="field-help">사진은 전송되지 않았어요. 문자나 DM으로 보내주시면 더 정확하게 반영할 수 있어요.</p>' : ''}
+    </div>`;
+    s.sh.querySelector('.sheet-foot').innerHTML =
+      `<button class="btn btn-ghost" data-s="again" style="flex:0 0 118px">추가 접수</button><button class="btn btn-primary" data-s="done">닫기</button>`;
+    s.sh.querySelector('.sheet-body').scrollTop = 0;
+  };
+
+  const submit = async (btn) => {
+    if (busy) return;
+    const val = id => ($s(id) ? $s(id).value.trim() : '');
+    const name = val('#pName'), contact = val('#pContact');
+    const category = val('#pCat'), gugun = val('#pGugun');
+    const request = kind === 'edit' ? val('#pRequest') : kind === 'partner' ? val('#pRequest2') : '';
+    if (!name) return fail(kind === 'partner' ? '업체명(브랜드명)을 적어 주세요' : '업체명을 적어 주세요', '#pName');
+    if (kind !== 'partner' && !category) return fail('분야를 골라 주세요', '#pCat');
+    if (kind !== 'partner' && !gugun) return fail('지역(구·군)을 골라 주세요', '#pGugun');
+    if (!contact) return fail('연락처를 하나 적어 주세요', '#pContact');
+    if (kind !== 'new' && !request) return fail(kind === 'edit' ? '수정할 내용을 적어 주세요' : '문의 내용을 적어 주세요', kind === 'edit' ? '#pRequest' : '#pRequest2');
+    const rawLink = val('#pLink');
+    const link = rawLink ? safeUrl(rawLink) : '';
+    if (rawLink && !link) return fail('링크 주소를 다시 확인해 주세요', '#pLink');
+    const priceNum = parseInt(val('#pPrice').replace(/[^0-9]/g, ''), 10);
+    const price = Number.isFinite(priceNum) && priceNum > 0 ? priceNum : null;
+    const ref = partnerRef();
+
+    busy = true; photoFail = false;
+    btn.disabled = true; btn.textContent = '보내는 중…';
+    try {
+      const urls = [];
+      for (let i = 0; i < photos.length; i++) {
+        const blob = (typeof invDataUrlBlob === 'function') ? invDataUrlBlob(photos[i]) : null;
+        if (!blob) { photoFail = true; continue; }
+        const path = 'venue-submissions/' + ref + '/' + (i + 1) + '.jpg';
+        try {
+          await sbFetch('/storage/v1/object/' + SB_BUCKET + '/' + path, {
+            method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: blob
+          });
+          urls.push(SB_URL + '/storage/v1/object/public/' + SB_BUCKET + '/' + path);
+        } catch (e) { photoFail = true; }
+      }
+      const payload = {
+        ref, kind,
+        kind_label: (PARTNER_KINDS.find(x => x.key === kind) || {}).label || kind,
+        name, category: category || null, gugun: gugun || null, area: areaOfGugun(gugun) || null,
+        contact, intro: val('#pIntro') || null, price,
+        request: request || null,
+        link: link || null,
+        photos: urls,
+        venue_id: matchedId || null,
+        source: 'janchimoa-web', submitted_at: new Date().toISOString()
+      };
+      await sbFetch('/rest/v1/venue_submissions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify({ payload })
+      });
+      busy = false;
+      showDone(ref);
+    } catch (e) {
+      busy = false;
+      btn.disabled = false; btn.textContent = '신청 보내기';
+      toast('지금은 접수가 안 됐어요. 잠시 후 다시 시도해 주세요');
+    }
+  };
+
+  s.sh.addEventListener('click', e => {
+    const b = e.target.closest('[data-s]'); if (!b) return;
+    const a = b.dataset.s;
+    if (a === 'kind') setKind(b.dataset.v);
+    if (a === 'pick') {
+      const it = byId(b.dataset.id); if (!it) return;
+      matchedId = it.id;
+      $s('#pName').value = it.name;
+      if (it.category) $s('#pCat').value = it.category;
+      const g = String(it.district || '').split(' ')[0];
+      if (GUGUN_AREAS.some(x => x[0] === g)) $s('#pGugun').value = g;
+      $s('#pMatch').hidden = true;
+      if (it.phone) $s('#pContact').value = it.phone;
+    }
+    if (a === 'delphoto') { photos.splice(+b.dataset.i, 1); syncPhotos(); }
+    if (a === 'submit') submit(b);
+    if (a === 'done') closeSheet();
+    if (a === 'again') { closeSheet(); openPartnerSheet(); }
+  });
+  setKind('new');
+}
 async function shrinkImage(file, max = 960, quality = 0.78) {
   const url = URL.createObjectURL(file);
   try {
@@ -11148,113 +11365,6 @@ async function shrinkImage(file, max = 960, quality = 0.78) {
     ctx.drawImage(img, 0, 0, c.width, c.height);
     return c.toDataURL('image/jpeg', quality);
   } finally { URL.revokeObjectURL(url); }
-}
-function openPartnerSheet() {
-  const MAX_PHOTOS = 5;
-  let photos = [];
-  let purposes = TABS.map(t => t.key);
-  const purposeHTML = () => TABS.map(t => `<button type="button" class="opt" data-s="purpose" data-v="${t.key}" aria-pressed="${purposes.includes(t.key)}">${esc(t.label)}</button>`).join('');
-  const photosHTML = () => photos.map((src, i) =>
-      `<div class="ph-item"><img src="${src}" alt="첨부 사진 ${i + 1}"><button type="button" data-s="delphoto" data-i="${i}" aria-label="사진 ${i + 1} 빼기">${ic('close', 12, 3)}</button></div>`).join('')
-    + (photos.length < MAX_PHOTOS ? `<label class="ph-add" aria-label="사진 추가">${ic('camera', 22)}<input type="file" id="pFile" accept="image/*" multiple></label>` : '');
-  const s = openSheet({
-    head: `<h3>${esc(APP.name)} 입점 신청</h3>`, label: '입점 신청',
-    body: `<p class="hint">${esc(APP.region)}에서 가족행사를 준비하는 분들이 업체를 비교하는 곳이에요. 등록은 무료이고, 관리자 확인 후 목록에 보여요.</p>
-      <label class="field-label" for="pName">상호명<span class="req">*</span></label>
-      <input class="input" id="pName" maxlength="40" placeholder="예: OO한정식 서면점">
-      <div class="form-2">
-        <div><label class="field-label" for="pCat">분야<span class="req">*</span></label>
-          <select class="input" id="pCat"><option value="">선택</option>${CATS.map(c => `<option>${esc(c.name)}</option>`).join('')}</select></div>
-        <div><label class="field-label" for="pArea">권역<span class="req">*</span></label>
-          <select class="input" id="pArea"><option value="">선택</option>${AREAS.map(a => `<option>${esc(a.key)}</option>`).join('')}</select></div>
-      </div>
-      <label class="field-label" for="pDistrict">구 · 동</label>
-      <input class="input" id="pDistrict" maxlength="30" placeholder="예: 부산진구 부전동">
-      <label class="field-label" for="pSummary">한 줄 소개</label>
-      <input class="input" id="pSummary" maxlength="60" placeholder="예: 단독룸 4개 · 외부 돌상 반입 가능">
-      <span class="field-label">어떤 행사에 맞나요?</span>
-      <div class="opts" id="pPurpose">${purposeHTML()}</div>
-      <label class="field-label" for="pPrice" id="pPriceLabel">시작 가격 (원)</label>
-      <input class="input num" id="pPrice" inputmode="numeric" placeholder="모르면 비워 두세요 → '가격 문의'">
-      <label class="field-label" for="pPhone">업체 전화번호</label>
-      <input class="input num" id="pPhone" type="tel" inputmode="tel" placeholder="상세 화면에 보여요 (선택)">
-      <label class="field-label" for="pContact">담당자 연락처<span class="req">*</span></label>
-      <input class="input num" id="pContact" type="tel" inputmode="tel" placeholder="관리자만 봐요">
-
-      <span class="field-label">링크 (입력한 것만 상세 화면에 버튼으로 보여요)</span>
-      <div class="stack" style="gap:8px">
-        <input class="input" id="pInsta" inputmode="url" placeholder="인스타그램 URL (선택)" aria-label="인스타그램 URL">
-        <input class="input" id="pBlog" inputmode="url" placeholder="블로그 · 홈페이지 URL (선택)" aria-label="블로그 · 홈페이지 URL">
-        <input class="input" id="pPlace" inputmode="url" placeholder="네이버 플레이스 URL (선택)" aria-label="네이버 플레이스 URL">
-      </div>
-
-      <span class="field-label">사진 <span class="num" id="pCount">0/${MAX_PHOTOS}</span></span>
-      <div class="photos" id="pPhotos">${photosHTML()}</div>
-      <p class="field-help">최대 ${MAX_PHOTOS}장 · 첫 번째 사진이 대표 사진이 돼요</p>`,
-    foot: `<button class="btn btn-primary" data-s="submit">입점 신청하기</button>`
-  });
-  const $s = q => s.sh.querySelector(q);
-  const syncPhotos = () => { $s('#pPhotos').innerHTML = photosHTML(); $s('#pCount').textContent = `${photos.length}/${MAX_PHOTOS}`; };
-  $s('#pCat').addEventListener('change', e => {
-    $s('#pPriceLabel').textContent = e.target.value === VENUE ? '1인 식대 (원)' : e.target.value === '답례품' ? '개당 단가 (원)' : '시작 가격 (원)';
-  });
-  s.sh.addEventListener('change', async e => {
-    if (e.target.id !== 'pFile') return;
-    const files = [...e.target.files].filter(f => f.type.startsWith('image/'));
-    const room = MAX_PHOTOS - photos.length;
-    if (files.length > room) toast(`사진은 최대 ${MAX_PHOTOS}장까지예요. ${room}장만 추가했어요.`);
-    for (const f of files.slice(0, room)) {
-      try { photos.push(await shrinkImage(f)); } catch (err) { toast('사진 하나를 불러오지 못했어요'); }
-    }
-    syncPhotos();
-  });
-  s.sh.addEventListener('click', e => {
-    const b = e.target.closest('[data-s]'); if (!b) return;
-    const a = b.dataset.s;
-    if (a === 'purpose') {
-      const v = b.dataset.v;
-      purposes = purposes.includes(v) ? purposes.filter(x => x !== v) : [...purposes, v];
-      $s('#pPurpose').innerHTML = purposeHTML();
-    }
-    if (a === 'delphoto') { photos.splice(+b.dataset.i, 1); syncPhotos(); }
-    if (a === 'submit') {
-      const val = id => $s(id).value.trim();
-      const name = val('#pName'), category = val('#pCat'), area = val('#pArea'), contact = val('#pContact');
-      if (!name || !category || !area || !contact) { toast('상호명 · 분야 · 권역 · 담당자 연락처를 적어 주세요'); return; }
-      if (!purposes.length) { toast('맞는 행사를 하나 이상 골라 주세요'); return; }
-      const raw = { instagram: val('#pInsta'), blog: val('#pBlog'), place: val('#pPlace') };
-      const links = {};
-      for (const t of LINK_TYPES) {
-        if (!raw[t.key]) continue;
-        const u = safeUrl(raw[t.key]);
-        if (!u) { toast(`${t.label} 주소를 다시 확인해 주세요`); return; }
-        links[t.key] = u;
-      }
-      const priceNum = parseInt(val('#pPrice').replace(/[^0-9]/g, ''), 10);
-      const price = Number.isFinite(priceNum) && priceNum > 0 ? priceNum : null;
-      const isGift = category === '답례품';
-      const item = {
-        id: 'u' + Date.now().toString(36), status: 'pending', submitted_at: new Date().toISOString(),
-        name, category, area, district: val('#pDistrict'), summary: val('#pSummary') || `${category} · ${area}`,
-        purposes,
-        price_min: isGift ? null : price, unit_price: isGift ? price : null,
-        price_unit: category === VENUE ? 'person' : 'set', price_status: price && !isGift ? 'reported' : null,
-        capacity_min: null, capacity_max: null, private_room: null, outside_dolsang: null, parking: null,
-        phone: val('#pPhone') || null, contact,
-        photo: photos[0] || null, photos: photos.slice(),
-        links, blog: [], tags: {}
-      };
-      vendors.pending.push(item);
-      if (!saveVendors()) {
-        vendors.pending.pop();
-        toast('사진 용량이 커서 저장하지 못했어요. 사진 수를 줄여 주세요.');
-        return;
-      }
-      closeSheet();
-      toast('입점 신청이 접수됐어요. 관리자 승인 후 목록에 보여요.');
-      if (state.view === 'my') renderMy();
-    }
-  });
 }
 
 /* 관리자: 비밀번호 → 승인 대기 목록 */
