@@ -729,6 +729,25 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .iv-wishli footer b{font-family:var(--iv-serif);font-weight:400;font-size:11.5px;letter-spacing:.02em;color:var(--iv-ink)}
 .iv-wish-empty{padding:26px 10px 4px;font-size:11.5px;line-height:1.9;color:var(--iv-sub)}
 .iv-tiny{margin-top:22px;font-size:9.5px;letter-spacing:.03em;color:var(--iv-sub);opacity:.75}
+/* ── 서버 초대장 로딩 ── */
+.iv-loading{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-height:100vh;padding:40px 28px;text-align:center;background:var(--iv-bg);font-family:var(--iv-serif);font-size:12.5px;line-height:1.95;color:var(--iv-sub)}
+.iv-loading .sp{width:22px;height:22px;border:1.5px solid var(--iv-line);border-top-color:var(--iv-accent);border-radius:50%;animation:ivSpin .9s linear infinite}
+@keyframes ivSpin{to{transform:rotate(360deg)}}
+.iv-loading-btn{display:inline-flex;align-items:center;height:40px;padding:0 20px;border:1px solid var(--iv-line);background:transparent;color:var(--iv-ink);font-family:var(--iv-serif);font-size:11.5px;letter-spacing:.04em}
+.iv-wish-form button[disabled]{opacity:.55}
+/* ── 초대장 링크 시트 ── */
+.iv-sheet{position:fixed;inset:0;z-index:66;display:flex;align-items:flex-end;justify-content:center;background:rgba(20,17,13,0);transition:background .25s ease}
+.iv-sheet.on{background:rgba(20,17,13,.42)}
+.iv-sheet-in{position:relative;width:min(100%,480px);padding:26px 22px calc(22px + env(safe-area-inset-bottom));background:var(--iv-bg);border-radius:18px 18px 0 0;transform:translateY(14px);opacity:0;transition:transform .28s ease,opacity .28s ease;box-shadow:0 -14px 40px rgba(20,16,10,.22)}
+.iv-sheet.on .iv-sheet-in{transform:none;opacity:1}
+.iv-sheet-eye{font-family:var(--iv-display);font-size:9.5px;letter-spacing:.3em;text-indent:.3em;color:var(--iv-sub)}
+.iv-sheet-ttl{margin-top:8px;font-family:var(--iv-serif);font-size:14px;color:var(--iv-ink)}
+.iv-sheet-url{width:100%;margin-top:14px;height:42px;padding:0 12px;border:1px solid var(--iv-line);border-radius:8px;background:var(--iv-soft);color:var(--iv-ink);font-size:11px}
+.iv-sheet-btns{display:flex;gap:8px;margin-top:12px}
+.iv-sheet-btns button{flex:1;height:44px;border-radius:10px;font-size:12px;font-weight:600}
+.iv-sheet-btns .copy{background:var(--iv-soft);color:var(--iv-ink);border:1px solid var(--iv-line)}
+.iv-sheet-btns .share{background:#28251F;color:#FBF8F1}
+.iv-sheet-x{position:absolute;top:14px;right:14px;width:28px;height:28px;display:grid;place-items:center;color:var(--iv-sub)}
 
 /* ── 푸터 ── */
 .iv-foot{padding:52px 26px calc(46px + env(safe-area-inset-bottom));text-align:center;border-top:1px solid var(--iv-line)}
@@ -11376,6 +11395,48 @@ const INV_KEY = 'janchimoa.invite.v1';
 const INV_WISH_KEY = 'janchimoa.invite.wishes.v1';
 const INV_MAX_PHOTOS = 9;              /* 대표 1 + 갤러리 8 */
 
+/* ── Supabase (초대장 본문 · 사진 · 덕담) ── */
+const SB_URL = 'https://ohlcumwyiesyingdadvg.supabase.co';
+const SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9obGN1bXd5aWVzeWluZ2RhZHZnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2Nzg0MjIsImV4cCI6MjExMjI1NDQyMn0.iUXnrCvon9AciYZwFquDqnVOn8Nc9ba2AxdBvSBRlQg';
+const SB_BUCKET = 'invitation-photos';
+const INV_LINK_KEY = 'janchimoa.invite.link.v1';
+
+async function sbFetch(path, opts) {
+  const o = opts || {};
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, 20000);
+  try {
+    const headers = Object.assign({ apikey: SB_ANON, Authorization: 'Bearer ' + SB_ANON }, o.headers || {});
+    const res = await fetch(SB_URL + path, {
+      method: o.method || 'GET', headers, body: o.body, signal: ctrl.signal, cache: 'no-store'
+    });
+    const text = await res.text();
+    if (!res.ok) {
+      const err = new Error('supabase ' + res.status);
+      err.status = res.status; err.body = text;
+      throw err;
+    }
+    if (!text) return null;
+    try { return JSON.parse(text); } catch (e) { return text; }
+  } finally { clearTimeout(timer); }
+}
+function invNewId() {
+  const bytes = new Uint8Array(9);
+  try { crypto.getRandomValues(bytes); }
+  catch (e) { for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256); }
+  return Array.from(bytes).map(b => (b % 36).toString(36)).join('');
+}
+function invShareParam() {
+  try {
+    const q = new URLSearchParams(location.search).get('invite');
+    if (q && /^[A-Za-z0-9]{6,40}$/.test(q)) return q;
+  } catch (e) {}
+  return '';
+}
+function invShortUrl(id) {
+  return location.origin + location.pathname + '?invite=' + encodeURIComponent(id);
+}
+
 const INV_STYLES = [
   { key: 'maga', name: '에디토리얼', desc: '사진 위 타이포' },
   { key: 'arch', name: '아치 포토북', desc: '아이보리 여백' },
@@ -11492,7 +11553,7 @@ function invNameSize(title) {
 
 /* ── 저장 ── */
 let invDraft = null;
-let invState = { mode: null, shared: false };
+let invState = { mode: null, shared: false, remoteId: '', remoteHash: '', publishing: false };
 let invQuery = '';
 let invSaveTimer = 0;
 let invGallery = [];
@@ -11920,7 +11981,7 @@ function invWishHTML() {
         <button type="submit">덕담 남기기</button>
       </form>
       <div id="ivWishList" class="iv-list"></div>
-      <p class="iv-tiny">덕담은 지금은 이 기기에만 저장돼요</p>
+      <p class="iv-tiny" id="ivWishNote">${invWishNote()}</p>
     </section>`;
 }
 function invViewerHTML(d, shared) {
@@ -11968,34 +12029,80 @@ function invWishLoad(d) {
 function invWishSave(d, list) {
   try { localStorage.setItem(invWishKey(d), JSON.stringify(list)); return true; } catch (e) { return false; }
 }
-function invWishRender(d) {
-  const box = document.getElementById('ivWishList');
-  if (!box) return;
-  const list = invWishLoad(d);
-  if (!list.length) {
-    box.innerHTML = `<p class="iv-wish-empty">아직 덕담이 없어요.<br>첫 번째 축하를 남겨 주세요.</p>`;
-    return;
-  }
-  box.innerHTML = list.map(w => {
+function invWishListHTML(list) {
+  if (!list.length) return `<p class="iv-wish-empty">아직 덕담이 없어요.<br>첫 번째 축하를 남겨 주세요.</p>`;
+  return list.map(w => {
     const dt = new Date(w.c || Date.now());
     const when = `${dt.getMonth() + 1}.${dt.getDate()}`;
     return `<article class="iv-wishli"><p>${esc(w.t)}</p><footer><b>${esc(w.n || '익명')}</b><span>${when}</span></footer></article>`;
   }).join('');
 }
-function invWishAdd(d) {
+function invWishNote() {
+  return invState.remoteId
+    ? '덕담은 이 초대장에 함께 저장돼요 · 링크를 연 사람이면 누구나 볼 수 있어요'
+    : '덕담은 지금은 이 기기에만 저장돼요';
+}
+function invWishRender(d) {
+  const box = document.getElementById('ivWishList');
+  if (!box) return;
+  box.innerHTML = invWishListHTML(invWishLoad(d));
+  const note = document.getElementById('ivWishNote');
+  if (note) note.textContent = invWishNote();
+}
+async function invWishFetch(id) {
+  const rows = await sbFetch('/rest/v1/invitation_guestbook?invitation_id=eq.' + encodeURIComponent(id) +
+    '&select=author,message,created_at&order=created_at.desc&limit=60');
+  return Array.isArray(rows) ? rows.map(r => ({ n: r.author, t: r.message, c: Date.parse(r.created_at) || Date.now() })) : [];
+}
+async function invWishRefresh(d) {
+  const box = document.getElementById('ivWishList');
+  if (!box) return;
+  if (!invState.remoteId) { invWishRender(d); return; }
+  try {
+    const list = await invWishFetch(invState.remoteId);
+    if (box !== document.getElementById('ivWishList')) return;
+    box.innerHTML = invWishListHTML(list);
+  } catch (e) {
+    box.innerHTML = `<p class="iv-wish-empty">덕담을 불러오지 못했어요.<br>잠시 뒤 다시 열어 주세요.</p>`;
+  }
+  const note = document.getElementById('ivWishNote');
+  if (note) note.textContent = invWishNote();
+}
+async function invWishAdd(d) {
   const root = $('#invRoot');
   const nEl = root.querySelector('#ivWishName');
   const tEl = root.querySelector('#ivWishText');
   if (!tEl) return;
   const text = (tEl.value || '').trim();
   if (!text) { toast('축하의 한마디를 적어 주세요'); tEl.focus(); return; }
-  const list = invWishLoad(d);
-  list.unshift({ n: (nEl.value || '').trim().slice(0, 12) || '익명', t: text.slice(0, 120), c: Date.now() });
-  invWishSave(d, list.slice(0, 60));
-  nEl.value = '';
-  tEl.value = '';
-  invWishRender(d);
-  toast('덕담을 남겼어요');
+  const author = (nEl.value || '').trim().slice(0, 12) || '익명';
+  if (!invState.remoteId) {
+    const list = invWishLoad(d);
+    list.unshift({ n: author, t: text.slice(0, 120), c: Date.now() });
+    invWishSave(d, list.slice(0, 60));
+    if (nEl) nEl.value = '';
+    tEl.value = '';
+    invWishRender(d);
+    toast('덕담을 남겼어요');
+    return;
+  }
+  const btn = root.querySelector('#ivWishForm button[type="submit"]');
+  if (btn) btn.disabled = true;
+  try {
+    await sbFetch('/rest/v1/invitation_guestbook', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({ invitation_id: invState.remoteId, author, message: text.slice(0, 120) })
+    });
+    if (nEl) nEl.value = '';
+    tEl.value = '';
+    toast('덕담을 남겼어요');
+    await invWishRefresh(d);
+  } catch (e) {
+    toast('덕담을 보내지 못했어요 · 잠시 뒤 다시 눌러 주세요');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
 }
 
 /* ── 지도 ── */
@@ -12070,7 +12177,7 @@ function invSetupView(d, shared) {
       mo.observe(mapEl);
     } else invMapInit(d);
   }
-  invWishRender(d);
+  invWishRefresh(d);
   const form = root.querySelector('#ivWishForm');
   if (form) form.addEventListener('submit', e => { e.preventDefault(); invWishAdd(d); });
   if (d.music !== 'none') {
@@ -12251,27 +12358,177 @@ async function invCopyText(text) {
   }
   return invLegacyCopy(text);
 }
+
+/* ── Supabase에 올리기 (사진 → 초대장 본문) ── */
+function invDataUrlBlob(dataUrl) {
+  const s = String(dataUrl || '');
+  const i = s.indexOf(',');
+  if (i < 0) return null;
+  const mime = (s.slice(0, i).match(/:(.*?);/) || [])[1] || 'image/jpeg';
+  try {
+    const bin = atob(s.slice(i + 1));
+    const arr = new Uint8Array(bin.length);
+    for (let n = 0; n < bin.length; n++) arr[n] = bin.charCodeAt(n);
+    return new Blob([arr], { type: mime });
+  } catch (e) { return null; }
+}
+function invPayload(d) {
+  return {
+    v: 2,
+    kind: d.kind, name: (d.name || '').slice(0, 16), date: d.date || '', time: d.time || '',
+    venueName: (d.venueName || '').slice(0, 40), venueAddr: (d.venueAddr || '').slice(0, 80),
+    venueId: d.venueId || '', lat: d.lat, lng: d.lng,
+    msg: (d.msg || '').slice(0, 420), host: (d.host || '').slice(0, 30),
+    style: d.style, theme: d.theme, fx: d.fx, music: d.music
+  };
+}
+function invHash(d) {
+  const s = JSON.stringify(invPayload(d)) + '|' +
+    (d.photos || []).map(x => (x || '').length + ':' + (x || '').slice(-28)).join(',');
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+  return h.toString(36) + '_' + s.length.toString(36);
+}
+function invLinkLoad() {
+  try {
+    const j = JSON.parse(localStorage.getItem(INV_LINK_KEY) || 'null');
+    return j && j.id && j.h ? j : null;
+  } catch (e) { return null; }
+}
+function invLinkSave(h, id) {
+  try { localStorage.setItem(INV_LINK_KEY, JSON.stringify({ h, id })); } catch (e) {}
+}
+async function invPublish(d, steps) {
+  const id = invNewId();
+  const photos = (d.photos || []).slice(0, INV_MAX_PHOTOS);
+  const urls = [];
+  for (let i = 0; i < photos.length; i++) {
+    const p = photos[i];
+    if (!p) continue;
+    if (!/^data:/.test(p)) { urls.push(p); continue; }
+    if (steps) steps('사진을 올리는 중이에요 · ' + (i + 1) + '/' + photos.length);
+    const blob = invDataUrlBlob(p);
+    if (!blob) continue;
+    const path = id + '/' + (i + 1) + '.jpg';
+    await sbFetch('/storage/v1/object/' + SB_BUCKET + '/' + path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'image/jpeg', 'x-upsert': 'true' },
+      body: blob
+    });
+    urls.push(SB_URL + '/storage/v1/object/public/' + SB_BUCKET + '/' + path);
+  }
+  if (steps) steps('초대장을 저장하는 중이에요');
+  const data = Object.assign(invPayload(d), { photos: urls });
+  await sbFetch('/rest/v1/invitations', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+    body: JSON.stringify({ id, data })
+  });
+  return id;
+}
+function invFromRemote(j) {
+  if (!j || typeof j !== 'object') return null;
+  const d = invDefault();
+  d.kind = invKind(j.kind).key;
+  d.name = String(j.name || '').slice(0, 16);
+  d.date = /^\d{4}-\d{2}-\d{2}$/.test(j.date || '') ? j.date : '';
+  d.time = /^\d{2}:\d{2}$/.test(j.time || '') ? j.time : '';
+  d.venueName = String(j.venueName || '').slice(0, 40);
+  d.venueAddr = String(j.venueAddr || '').slice(0, 80);
+  d.venueId = String(j.venueId || '');
+  d.lat = typeof j.lat === 'number' ? j.lat : null;
+  d.lng = typeof j.lng === 'number' ? j.lng : null;
+  d.msg = String(j.msg || '').slice(0, 420);
+  d.msgTouched = !!d.msg;
+  d.host = String(j.host || '').slice(0, 30);
+  d.style = INV_STYLES.some(s => s.key === j.style) ? j.style : 'arch';
+  d.theme = invTheme(INV_THEME_ALIAS[j.theme] || j.theme).key;
+  d.fx = INV_FX.some(f => f.key === (INV_FX_ALIAS[j.fx] || j.fx)) ? (INV_FX_ALIAS[j.fx] || j.fx) : 'petal';
+  d.music = invTrack(INV_MUSIC_ALIAS[j.music] || j.music).key;
+  d.photos = Array.isArray(j.photos)
+    ? j.photos.filter(p => typeof p === 'string' && /^https?:\/\//.test(p)).slice(0, INV_MAX_PHOTOS)
+    : [];
+  return d;
+}
+async function invLoadRemote(id) {
+  const rows = await sbFetch('/rest/v1/invitations?id=eq.' + encodeURIComponent(id) + '&select=data&limit=1');
+  if (!Array.isArray(rows) || !rows.length) return null;
+  return invFromRemote(rows[0].data);
+}
 async function invShare() {
   const d = invDraft;
   if (!d) return;
-  const url = invShareUrl(d);
+  if (invState.publishing) return;
   const text = `${(d.name || '').trim() || '우리 아이'} 초대장이 도착했어요`;
-  if (navigator.share) {
+  let url = '';
+  const hash = invHash(d);
+  if (!(invState.remoteId && invState.remoteHash === hash)) {
+    const lk = invLinkLoad();
+    if (lk && lk.h === hash) { invState.remoteId = lk.id; invState.remoteHash = hash; }
+  }
+  if (invState.remoteId && invState.remoteHash === hash) {
+    url = invShortUrl(invState.remoteId);
+  } else {
+    invState.publishing = true;
+    const fab = document.querySelector('#invRoot .iv-fab');
+    if (fab) { fab.disabled = true; fab.textContent = '저장 중…'; }
     try {
-      await navigator.share({ title: '모바일 초대장', text, url });
-      return;
+      const id = await invPublish(d, msg => toast(msg));
+      invState.remoteId = id;
+      invState.remoteHash = hash;
+      invLinkSave(hash, id);
+      url = invShortUrl(id);
+      invWishRefresh(d);
     } catch (e) {
-      if (e && e.name === 'AbortError') return;
+      url = invShareUrl(d);
+      toast('서버에 저장하지 못해 임시 링크를 만들었어요');
+    } finally {
+      invState.publishing = false;
+      if (fab) { fab.disabled = false; fab.innerHTML = ic('link', 14) + '초대장 링크 복사'; }
     }
   }
-  const ok = await invCopyText(url);
-  toast(ok ? '링크를 복사했어요 · 사진은 이 기기에만 저장돼 링크에는 안 담겨요' : '링크를 복사하지 못했어요 · 잠시 뒤 다시 눌러 주세요');
+  if (!url) return;
+  invLinkSheet(url, text);
+  toast('초대장 링크가 준비됐어요');
+}
+function invLinkSheet(url, text) {
+  const root = $('#invRoot');
+  if (!root) return;
+  const old = document.getElementById('ivLinkSheet');
+  if (old) old.remove();
+  const el = document.createElement('div');
+  el.id = 'ivLinkSheet';
+  el.className = 'iv-sheet';
+  el.innerHTML = `<div class="iv-sheet-in">
+      <p class="iv-sheet-eye">INVITATION LINK</p>
+      <p class="iv-sheet-ttl">초대장 링크가 준비됐어요</p>
+      <input class="iv-sheet-url" id="ivSheetUrl" readonly value="${esc(url)}" aria-label="초대장 링크">
+      <div class="iv-sheet-btns">
+        <button type="button" class="copy" data-iv="copylink">링크 복사</button>
+        <button type="button" class="share" data-iv="sharelink">공유하기</button>
+      </div>
+      <button type="button" class="iv-sheet-x" data-iv="closesheet" aria-label="닫기">${ic('close', 14)}</button>
+    </div>`;
+  el._url = url;
+  el._text = text;
+  root.appendChild(el);
+  const inp = el.querySelector('#ivSheetUrl');
+  if (inp) inp.addEventListener('focus', () => { try { inp.select(); } catch (e) {} });
+  requestAnimationFrame(() => el.classList.add('on'));
+}
+function invLinkSheetClose() {
+  const el = document.getElementById('ivLinkSheet');
+  if (!el) return;
+  el.classList.remove('on');
+  setTimeout(() => { if (el.parentNode) el.remove(); }, 240);
 }
 
 /* ── 열기 · 닫기 ── */
 function openInvite() {
   closeSheet(true);
   invPauseAudio();
+  invState.remoteId = '';
+  invState.remoteHash = '';
   invDraft = invLoad();
   const root = $('#invRoot');
   if (!root) return;
@@ -12293,6 +12550,8 @@ function invClose() {
   invPauseAudio();
   invMapDestroy();
   invLbClose(true);
+  const sheet = document.getElementById('ivLinkSheet');
+  if (sheet) sheet.remove();
   const root = $('#invRoot');
   if (root) { root.innerHTML = ''; root.hidden = true; }
   document.body.classList.remove('lock');
@@ -12320,6 +12579,8 @@ function invFinish() {
 function invNewDraft() {
   invPauseAudio();
   invMapDestroy();
+  invState.remoteId = '';
+  invState.remoteHash = '';
   invDraft = invDefault();
   invDraft.msg = '';
   invDraft.msgTouched = false;
@@ -12336,6 +12597,7 @@ function invNewDraft() {
 
   root.addEventListener('click', async e => {
     if (e.target.id === 'ivLb') { invLbClose(); return; }
+    if (e.target.id === 'ivLinkSheet') { invLinkSheetClose(); return; }
     const lbFig = e.target.closest('[data-lb]');
     if (lbFig) { invLbOpen(Number(lbFig.dataset.lb)); return; }
     const el = e.target.closest('[data-iv]');
@@ -12448,6 +12710,24 @@ function invNewDraft() {
         break;
       }
       case 'lbclose': invLbClose(); break;
+      case 'copylink': {
+        const sh = document.getElementById('ivLinkSheet');
+        const v = sh ? sh._url : '';
+        if (!v) break;
+        toast(await invCopyText(v) ? '링크를 복사했어요 · 붙여넣기해서 보내 주세요' : '링크를 복사하지 못했어요 · 주소를 길게 눌러 복사해 주세요');
+        break;
+      }
+      case 'sharelink': {
+        const sh = document.getElementById('ivLinkSheet');
+        const v = sh ? sh._url : '';
+        if (!v) break;
+        if (navigator.share) {
+          try { await navigator.share({ title: '모바일 초대장', text: (sh._text || ''), url: v }); break; } catch (err) {}
+        }
+        toast(await invCopyText(v) ? '링크를 복사했어요 · 붙여넣기해서 보내 주세요' : '링크를 복사하지 못했어요 · 주소를 길게 눌러 복사해 주세요');
+        break;
+      }
+      case 'closesheet': invLinkSheetClose(); break;
       case 'lbprev': invLbStep(-1); break;
       case 'lbnext': invLbStep(1); break;
     }
@@ -12565,6 +12845,30 @@ window.addEventListener('hashchange', () => {
   invBehind(true);
   invOpenViewer(true);
   if (typeof hideSplash === 'function') hideSplash();
+})();
+/* 서버에 저장된 초대장 링크로 바로 열기 (?invite=xxxx) */
+(function invBootRemote() {
+  const id = invShareParam();
+  if (!id) return;
+  const root = $('#invRoot');
+  if (!root) return;
+  invDraft = invDefault();
+  invState.mode = 'view';
+  invState.shared = true;
+  invState.remoteId = id;
+  root.hidden = false;
+  document.body.classList.add('lock');
+  invBehind(true);
+  root.innerHTML = `<div class="iv-loading"><span class="sp"></span><p>초대장을 불러오는 중이에요</p></div>`;
+  const sp = $('#splash'); if (sp) sp.remove();
+  if (typeof hideSplash === 'function') hideSplash();
+  invLoadRemote(id).then(d => {
+    if (!d) throw new Error('not-found');
+    invDraft = d;
+    invOpenViewer(true);
+  }).catch(() => {
+    root.innerHTML = `<div class="iv-loading"><p>초대장을 찾지 못했어요.<br>링크가 정확한지 다시 확인해 주세요.</p><button type="button" class="iv-loading-btn" data-iv="close">닫기</button></div>`;
+  });
 })();
 /* =========================================================
    홈 화면에 추가 (앱처럼 쓰기)
