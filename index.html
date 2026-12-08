@@ -1168,6 +1168,7 @@ const naverMap  = q => 'https://map.naver.com/p/search/' + encodeURIComponent(q)
    업체 1곳 필드:
    id, name, lat, lng(지도 좌표), area(권역: 문자열 또는 배열), district, summary,
    purposes(['baek','family','rent'] 중 해당 목적),
+   owner_registered(true = 사장님이 직접 신청·등록한 업체 — 추천순에서 최상단),
    price_min(원, 모르면 null), price_unit('person'=1인 / 'set'=건당), unit_price(답례품 개당 단가),
    price_text(카드·목록에 보일 가격 문구, 있으면 price_min보다 우선), price_note(상세에서 가격 앞에 붙는 설명),
    price_status('verified'=확인 / 'reported'=제보 / null=가격 문의),
@@ -7382,6 +7383,7 @@ const DATA = {
         "lat": 35.1876,
         "lng": 129.0691,
         "name": "포토K스냅",
+        "owner_registered": true,
         "area": [
           "서면·동래",
           "남포·서구·영도",
@@ -10661,7 +10663,8 @@ const ALL = [];
 function rebuildAll() {
   ALL.length = 0;
   Object.entries(DATA.categories).forEach(([category, list]) => list.forEach(it => ALL.push({ ...it, category })));
-  vendors.approved.forEach(v => ALL.push({ ...v }));
+  /* 입점 신청 폼으로 사장님이 직접 올린 업체도 직접 등록으로 취급 */
+  vendors.approved.forEach(v => ALL.push({ ...v, owner_registered: true }));
 }
 loadVendors();
 rebuildAll();
@@ -10860,7 +10863,8 @@ function renderSortBtn() {
   b.innerHTML = esc(sortLabel()) + ic('down', 14);
   b.classList.toggle('on', state.sort !== 'rec');
 }
-/* 추천순 = 가격 확인 여부 + 후기(모아둔 불로그 수) + 정보 충실도 */
+/* 추천순 = 사장님 직접 등록 업체 우선 → 가격 확인 여부 + 후기(모아둔 불로그 수) + 정보 충실도 */
+const isOwnerRegistered = it => it.owner_registered === true;
 function recScore(it) {
   let s = 0;
   if (it.price_min != null) s += it.price_status === 'verified' ? 40 : 32;
@@ -10891,7 +10895,9 @@ function distLabel(it) {
 }
 function sortedItems(items) {
   const arr = items.slice();
-  const rec = (a, b) => recScore(b) - recScore(a) || a.name.localeCompare(b.name, 'ko');
+  /* 직접 등록 업체는 점수와 상관없이 먼저 — 그들끼리는 추천 점수 순 */
+  const rec = (a, b) => (isOwnerRegistered(b) - isOwnerRegistered(a))
+    || recScore(b) - recScore(a) || a.name.localeCompare(b.name, 'ko');
   if (state.sort === 'price') {
     arr.sort((a, b) => {
       const av = estPrice(a), bv = estPrice(b);
@@ -10925,7 +10931,7 @@ function requestGeo(then, silent) {
 function openSortSheet() {
   const body = () => `<p class="hint">보고 싶은 순서대로 골라 주세요.</p>
     <div class="sort-list">${SORTS.map(s => `<button class="sort-row ${state.sort === s.key ? 'on' : ''}" data-s="sort" data-v="${s.key}" aria-pressed="${state.sort === s.key}"><span>${s.label}</span>${state.sort === s.key ? ic('check', 18, 2.5) : ''}</button>`).join('')}</div>
-    <p class="hint" style="margin:14px 0 0">추천순은 가격 확인 여부·후기·정보가 얼마나 채워졌는지를 보고, 거리순은 서면을 기준으로 계산해요. 위치를 허용하면 지금 있는 자리에서 가까운 순서로 바뀌어요.</p>`;
+    <p class="hint" style="margin:14px 0 0">추천순은 사장님이 직접 등록한 곳을 먼저 보여드리고, 그다음 가격 확인 여부·후기·정보가 얼마나 채워졌는지를 봐요. 거리순은 서면을 기준으로 계산하고, 위치를 허용하면 지금 있는 자리에서 가까운 순서로 바뀌어요.</p>`;
   const s = openSheet({ head: '<h3>정렬</h3>', label: '정렬 방식', body: body() });
   s.sh.addEventListener('click', e => {
     const b = e.target.closest('[data-s="sort"]'); if (!b) return;
