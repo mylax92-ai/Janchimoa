@@ -360,6 +360,35 @@ select.input{appearance:none;-webkit-appearance:none;background-image:url("data:
 .adm-btns .btn{height:44px;font-size:15px}
 .adm-sec{font-size:14px;font-weight:700;margin:18px 0 10px;color:var(--ink2)}
 .adm-sec:first-child{margin-top:4px}
+/* 관리자 대시보드 */
+.adm-link{display:block;width:100%;margin:26px 0 4px;text-align:center;font-size:11px;color:#C6C9CE;letter-spacing:.02em}
+.adm-link:active{color:var(--ink2)}
+.adm-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 12px}
+.adm-live{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--aqua-deep)}
+.adm-live i{width:6px;height:6px;border-radius:50%;background:var(--aqua);animation:admPulse 1.8s infinite}
+@keyframes admPulse{0%,100%{opacity:1}50%{opacity:.25}}
+.adm-when{font-size:11px;color:#9EA1A7}
+.adm-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.adm-stat{padding:14px 14px 12px;border-radius:16px;background:linear-gradient(160deg,#F6FAFB,#F1F7F8)}
+.adm-stat b{display:block;font-size:25px;font-weight:800;letter-spacing:-.05em;line-height:1.1}
+.adm-stat b small{font-size:12px;font-weight:700;color:var(--ink2);margin-left:2px;letter-spacing:0}
+.adm-stat span{display:block;font-size:12px;font-weight:600;color:var(--ink2);margin-top:5px}
+.adm-stat em{display:block;font-style:normal;font-size:11px;color:#9EA1A7;margin-top:3px}
+.adm-chart{display:flex;align-items:flex-end;gap:5px;height:140px;margin-top:2px}
+.adm-chart .bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
+.adm-chart .bar b{font-size:10.5px;font-weight:700;color:var(--ink2)}
+.adm-chart .bar i{display:block;width:100%;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#A6DFE3,#56BCC3);min-height:3px;transition:height .4s}
+.adm-chart .bar em{font-style:normal;font-size:10.5px;color:#9EA1A7}
+.adm-chart .bar.today b{color:var(--ink)}
+.adm-chart .bar.today i{background:linear-gradient(180deg,#F8CE86,#E5A34C)}
+.adm-chart .bar.today em{color:var(--ink);font-weight:700}
+.adm-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.adm-tag{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:700;background:var(--aqua-soft);color:var(--aqua-deep)}
+.adm-tag.k-edit{background:#FFF4E4;color:#B77A22}
+.adm-tag.k-partner{background:#FBEDEA;color:#B85C46}
+.adm-empty{padding:20px 4px;text-align:center;font-size:13px;color:var(--ink2)}
+.adm-foot-link{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;margin-top:14px;border-radius:999px;background:var(--fill);font-size:13px;font-weight:600;color:var(--ink2)}
+.adm-src{font-size:11px;color:#9EA1A7;text-align:center;margin-top:10px;line-height:1.6}
 .badge-n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--coral);color:#fff;font-size:11px;font-weight:800;margin-left:6px}
 .foot-heart{width:52px;height:52px;flex:none;border-radius:50%;background:var(--fill);display:grid;place-items:center;color:#C6C9CD}
 .foot-heart.on{color:var(--coral)}
@@ -10254,7 +10283,6 @@ const CATEGORY_FILTERS = {
    ========================================================= */
 /* 입점 신청 업체 (백엔드 없음 → 이 기기 localStorage에 저장) */
 const VENDOR_KEY = STORE_KEY + '.vendors';
-const ADMIN_PIN = '0713'; // 화면용 잠금일 뿐, 실제 보안은 아니에요
 const vendors = { pending: [], approved: [] };
 function loadVendors() {
   try {
@@ -10940,10 +10968,10 @@ function renderMy() {
       <button data-act="nav" data-view="saved">찜 목록 <span class="num" style="color:var(--ink2);font-weight:500">${state.saved.length}곳 ${ic('right', 16)}</span></button>
       <button data-act="partner">업체 등록 · 제휴 ${ic('right', 16)}</button>
       <button data-act="share-app">🔗 잔치모아 앱 공유하기 ${ic('share', 16)}</button>
-      <button data-act="admin"><span>관리자${vendors.pending.length ? `<span class="badge-n num">${vendors.pending.length}</span>` : ''}</span>${ic('lock', 16)}</button>
       <div class="row">정보 기준일 <span class="num">${fmtDate(DATA.meta.verified_date)}</span></div>
       <button class="danger" data-act="clear-data">찜 · 비교 목록 지우기</button>
     </div>
+    <button class="adm-link" data-act="admin">관리자</button>
   </div>`;
 }
 
@@ -11368,76 +11396,188 @@ async function shrinkImage(file, max = 960, quality = 0.78) {
   } finally { URL.revokeObjectURL(url); }
 }
 
-/* 관리자: 비밀번호 → 승인 대기 목록 */
+/* =========================================================
+   방문자 집계 (익명) · 숨은 관리자 대시보드
+   ========================================================= */
+const JM_VID_KEY = 'jm_vid';
+const JM_ADMIN_KEY = 'jm_is_admin';
+const ADMIN_PIN = '2612';
+
+/* 익명 방문자 ID — 이 브라우저에만 저장되는 랜덤 문자열 */
+function jmVisitorId() {
+  let v = '';
+  try { v = localStorage.getItem(JM_VID_KEY) || ''; } catch (e) {}
+  if (/^[A-Za-z0-9_-]{8,64}$/.test(v)) return v;
+  v = 'v' + Date.now().toString(36) + invNewId() + invNewId().slice(0, 4);
+  try { localStorage.setItem(JM_VID_KEY, v); } catch (e) {}
+  return v;
+}
+function jmReferrerHost() {
+  try {
+    if (!document.referrer) return 'direct';
+    const h = new URL(document.referrer).hostname.replace(/^www\./, '');
+    if (!h) return 'direct';
+    return h === location.hostname.replace(/^www\./, '') ? 'internal' : h.slice(0, 80);
+  } catch (e) { return 'direct'; }
+}
+/* 탭(세션)당 1회만 기록 · 관리자로 들어온 브라우저는 집계에서 제외 */
+async function jmTrackView() {
+  try {
+    if (localStorage.getItem(JM_ADMIN_KEY) === '1') return;
+    if (sessionStorage.getItem('jm_counted')) return;
+    sessionStorage.setItem('jm_counted', '1');
+    await sbFetch('/rest/v1/page_views', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({
+        visitor_id: jmVisitorId(),
+        page_type: invShareParam() ? 'invite' : 'home',
+        referrer: jmReferrerHost()
+      })
+    });
+  } catch (e) { /* 집계가 실패해도 화면은 그대로 쓸 수 있어요 */ }
+}
+
 let adminOK = false;
+let adminPin = '';
+let adminData = null;
+let adminTimer = 0;
+
+function adminStats(pin) {
+  return sbFetch('/rest/v1/rpc/admin_dashboard_stats', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_pin: pin })
+  });
+}
+
+/* 관리자 진입 — 4자리 PIN */
 function openAdmin() {
-  if (adminOK) { openAdminSheet(); return; }
+  if (adminOK && adminData) { openAdminSheet(); return; }
   const s = openSheet({
-    head: '<h3>관리자</h3>', label: '관리자 비밀번호',
-    body: `<label class="field-label" for="aPin">비밀번호</label>
-      <input class="input num" id="aPin" type="password" inputmode="numeric" autocomplete="off" maxlength="12">`,
-    foot: `<button class="btn btn-primary" data-s="enter">확인</button>`
+    head: '<h3>관리자</h3>', label: '관리자 인증',
+    body: `<p class="hint">잔치모아 운영자만 보는 화면이에요.<br>숫자 4자리를 입력해 주세요.</p>
+      <label class="field-label" for="aPin">비밀번호</label>
+      <input class="input num" id="aPin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••" style="height:58px;text-align:center;font-size:22px;letter-spacing:.5em;padding-left:calc(16px + .5em)">`,
+    foot: `<button class="btn btn-primary" data-s="enter">들어가기</button>`
   });
   const input = s.sh.querySelector('#aPin');
-  const tryEnter = () => {
-    if (input.value === ADMIN_PIN) { adminOK = true; closeSheet(true); openAdminSheet(); }
-    else { toast('비밀번호가 맞지 않아요'); input.value = ''; input.focus(); }
+  const btn = s.sh.querySelector('[data-s="enter"]');
+  let busy = false;
+  const tryEnter = async () => {
+    const pin = input.value.trim();
+    if (!/^\d{4}$/.test(pin)) { toast('숫자 4자리를 입력해 주세요'); input.focus(); return; }
+    if (busy) return;
+    busy = true;
+    btn.disabled = true; btn.textContent = '확인 중…';
+    try {
+      const d = await adminStats(pin);
+      adminOK = true; adminPin = pin; adminData = d;
+      try { localStorage.setItem(JM_ADMIN_KEY, '1'); } catch (e) {}
+      closeSheet(true);
+      openAdminSheet();
+    } catch (e) {
+      toast('비밀번호가 맞지 않아요');
+      input.value = '';
+      input.style.borderColor = '#E9B4A6';
+      input.focus();
+      busy = false;
+      btn.disabled = false; btn.textContent = '들어가기';
+    }
   };
-  setTimeout(() => input.focus(), 320);
+  input.addEventListener('input', () => { input.style.borderColor = ''; if (/^\d{4}$/.test(input.value)) tryEnter(); });
   input.addEventListener('keydown', e => { if (e.key === 'Enter') tryEnter(); });
   s.sh.addEventListener('click', e => { if (e.target.closest('[data-s="enter"]')) tryEnter(); });
+  setTimeout(() => input.focus(), 320);
 }
-function adminItemHTML(v, mode) {
-  const lk = v.links || {};
-  const price = v.unit_price ? `개당 ${v.unit_price.toLocaleString('ko-KR')}원` : priceLabel(v);
+
+const ADM_WD = ['일', '월', '화', '수', '목', '금', '토'];
+const ADM_KIND = { new: '신규 입점', edit: '정보 · 사진 수정', partner: '제휴 · 문의' };
+function admNum(n) { return (Number(n) || 0).toLocaleString('ko-KR'); }
+function admWhen(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return '';
+  const p = v => String(v).padStart(2, '0');
+  return `${p(d.getMonth() + 1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function admSubHTML(v) {
+  const kind = String(v.kind || 'new');
+  const photos = Array.isArray(v.photos) ? v.photos.filter(Boolean) : [];
+  const meta = [v.category, v.region].filter(Boolean).join(' · ');
   return `<div class="adm-item">
-    ${(v.photos || []).length ? `<div class="adm-photos">${v.photos.map(src => `<img src="${esc(src)}" alt="">`).join('')}</div>` : ''}
-    <h4>${esc(v.name)}</h4>
-    <p class="adm-meta">${esc(v.category)} · ${esc(v.area)}${v.district ? ' · ' + esc(v.district) : ''}</p>
+    <div class="adm-row">
+      <span class="adm-tag k-${esc(kind)}">${esc(ADM_KIND[kind] || v.kind_label || '신청')}</span>
+      <span class="adm-when">${admWhen(v.created_at)}</span>
+    </div>
+    <h4>${esc(v.venue_name || '(상호 없음)')}</h4>
+    ${meta ? `<p class="adm-meta">${esc(meta)}</p>` : ''}
     <div class="adm-kv">
-      <div><span>소개</span>${esc(v.summary)}</div>
-      <div><span>가격</span>${esc(price)}</div>
-      <div><span>행사</span>${(v.purposes || []).map(k => esc((TABS.find(t => t.key === k) || {}).label || k)).join(', ')}</div>
-      <div><span>담당자</span>${esc(v.contact || '-')}${v.phone ? ` · 업체 ${esc(v.phone)}` : ''}</div>
-      ${LINK_TYPES.filter(t => lk[t.key]).map(t => `<div><span>${t.label}</span><a href="${esc(lk[t.key])}" target="_blank" rel="noopener" style="color:var(--aqua-deep)">${esc(lk[t.key])}</a></div>`).join('')}
-      <div><span>신청일</span>${esc((v.submitted_at || '').slice(0, 10).replace(/-/g, '.'))}</div>
+      <div><span>연락처</span>${esc(v.contact || '-')}</div>
+      ${v.message ? `<div><span>메모</span>${esc(v.message)}</div>` : ''}
     </div>
-    <div class="adm-btns">
-      ${mode === 'pending'
-        ? `<button class="btn btn-ghost" data-s="reject" data-id="${v.id}">반려</button><button class="btn btn-primary" data-s="approve" data-id="${v.id}">승인</button>`
-        : `<button class="btn btn-ghost" data-s="unpublish" data-id="${v.id}">노출 내리기</button>`}
-    </div>
+    ${photos.length ? `<div class="adm-photos" style="margin-top:10px;margin-bottom:0">${photos.slice(0, 6).map(src => `<a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="첨부 사진" loading="lazy"></a>`).join('')}</div>` : ''}
   </div>`;
 }
+function adminBody(d) {
+  const daily = Array.isArray(d.daily_7d) ? d.daily_7d : [];
+  const maxV = Math.max(1, ...daily.map(x => Number(x.views) || 0));
+  const todayKey = daily.length ? daily[daily.length - 1].date : '';
+  const chart = daily.map(x => {
+    const v = Number(x.views) || 0, uv = Number(x.visitors) || 0;
+    const h = Math.min(74, Math.max(3, Math.round((v / maxV) * 74)));
+    const dt = new Date(x.date + 'T00:00:00');
+    const wd = isNaN(dt.getTime()) ? '' : ADM_WD[dt.getDay()];
+    const isToday = x.date === todayKey;
+    return `<div class="bar${isToday ? ' today' : ''}" title="${esc(x.date)} · 방문자 ${uv}명 · 조회 ${v}회">
+      <b>${v ? admNum(v) : ''}</b><i style="height:${h}%"></i><em>${wd}</em></div>`;
+  }).join('');
+  const subs = Array.isArray(d.submissions) ? d.submissions : [];
+  const subCount = d.submissions_count != null ? d.submissions_count : subs.length;
+  return `
+    <div class="adm-top">
+      <span class="adm-live"><i></i>실시간</span>
+      <span class="adm-when">업데이트 ${admWhen(new Date().toISOString())}</span>
+    </div>
+    <div class="adm-stats">
+      <div class="adm-stat"><b>${admNum(d.today_visitors)}<small>명</small></b><span>오늘 방문자</span><em>오늘 조회 ${admNum(d.today_views)}회</em></div>
+      <div class="adm-stat"><b>${admNum(d.total_visitors)}<small>명</small></b><span>누적 방문자</span><em>누적 조회 ${admNum(d.total_views)}회</em></div>
+      <div class="adm-stat"><b>${admNum(d.invitations_count)}<small>건</small></b><span>만들어진 초대장</span><em>덕담 ${admNum(d.guestbook_count)}개</em></div>
+      <div class="adm-stat"><b>${admNum(subCount)}<small>건</small></b><span>입점 · 수정 신청</span><em>최근 30건 표시</em></div>
+    </div>
+    <p class="adm-sec">최근 7일 방문 추이</p>
+    <div class="adm-chart">${chart || '<p class="adm-empty">아직 기록이 없어요.</p>'}</div>
+    <p class="adm-sec">최근 입점 · 수정 · 제휴 신청${subs.length ? ` ${subs.length}건` : ''}</p>
+    ${subs.length ? subs.map(admSubHTML).join('') : '<p class="adm-empty">아직 들어온 신청이 없어요.</p>'}
+    <a class="adm-foot-link" href="https://vercel.com/dashboard" target="_blank" rel="noopener">${ic('share', 15)}Vercel Analytics 전체 통계 보러 가기</a>
+    <p class="adm-src">방문자는 브라우저별 익명 ID로 세요 · 새로고침 중복 제외<br>관리자로 들어온 브라우저는 집계에서 빠져요</p>`;
+}
 function openAdminSheet() {
-  const body = () => `
-    <p class="adm-sec">승인 대기 ${vendors.pending.length}곳</p>
-    ${vendors.pending.length ? vendors.pending.map(v => adminItemHTML(v, 'pending')).join('') : '<p class="hint">대기 중인 신청이 없어요.</p>'}
-    <p class="adm-sec">승인된 업체 ${vendors.approved.length}곳</p>
-    ${vendors.approved.length ? vendors.approved.map(v => adminItemHTML(v, 'approved')).join('') : '<p class="hint">아직 승인한 업체가 없어요.</p>'}`;
-  const s = openSheet({ head: '<h3>입점 신청 관리</h3>', label: '입점 신청 관리', body: body() });
-  const rerender = () => { s.sh.querySelector('.sheet-body').innerHTML = body(); };
-  s.sh.addEventListener('click', e => {
-    const b = e.target.closest('[data-s]'); if (!b) return;
-    const id = b.dataset.id, a = b.dataset.s;
-    if (a === 'approve') {
-      const i = vendors.pending.findIndex(v => v.id === id); if (i < 0) return;
-      const [v] = vendors.pending.splice(i, 1);
-      v.status = 'approved'; v.approved_at = new Date().toISOString();
-      vendors.approved.push(v);
-      toast(`'${v.name}' 승인 · 전체 목록에 보여요`);
-    }
-    if (a === 'reject') {
-      vendors.pending = vendors.pending.filter(v => v.id !== id);
-      toast('반려하고 신청을 삭제했어요');
-    }
-    if (a === 'unpublish') {
-      vendors.approved = vendors.approved.filter(v => v.id !== id);
-      state.saved = state.saved.filter(x => x !== id); state.compare = state.compare.filter(x => x !== id); save();
-      toast('목록에서 내렸어요');
-    }
-    saveVendors(); rebuildAll(); rerender(); renderList(); renderView();
+  if (!adminData) return;
+  clearInterval(adminTimer);
+  const s = openSheet({
+    head: '<h3>관리자 대시보드</h3>', label: '관리자 대시보드', full: true, body: adminBody(adminData),
+    foot: `<button class="btn btn-ghost" data-s="refresh" style="flex:0 0 116px">새로고침</button><button class="btn btn-primary" data-act="close">닫기</button>`
   });
+  const reload = async (manual) => {
+    const btn = s.sh.querySelector('[data-s="refresh"]');
+    if (manual && btn) { btn.disabled = true; btn.textContent = '불러오는 중…'; }
+    try {
+      adminData = await adminStats(adminPin);
+      const b = s.sh.querySelector('.sheet-body');
+      if (b) { const top = b.scrollTop; b.innerHTML = adminBody(adminData); b.scrollTop = top; }
+    } catch (e) {
+      if (manual) toast('새로고침이 안 됐어요. 잠시 후 다시 시도해 주세요');
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = '새로고침'; }
+    }
+  };
+  s.sh.addEventListener('click', e => { if (e.target.closest('[data-s="refresh"]')) reload(true); });
+  /* 열려 있는 동안 30초마다 조용히 새로고침 */
+  adminTimer = setInterval(() => {
+    if (!s.sh.isConnected) { clearInterval(adminTimer); return; }
+    reload(false);
+  }, 30000);
 }
 
 /* 비교견적 신청 시트 */
@@ -13439,6 +13579,10 @@ renderHome();
 setupGalleryPinch();
 renderDock();
 refreshInstallBar();
+
+/* 방문자 집계(익명) · ?admin=1 로 관리자 화면 바로 열기 */
+jmTrackView();
+if (new URLSearchParams(location.search).get('admin') === '1') setTimeout(() => openAdmin(), 1500);
 
 /* ── 스플래시: 탭하면 바로, 안 건드리면 1.3초 뒤 부드럽게 사라짐 ── */
 function hideSplash() {
