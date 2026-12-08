@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400;1,500&display=swap">
 <!-- 지도 탭 전용 예외: Leaflet -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -655,6 +655,9 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .iv-cover.st-maga .iv-scroll{display:none}
 .iv-initial{display:none;position:relative;z-index:2;margin:0 auto;padding-top:0;flex-direction:column;align-items:center}
 .iv-initial span{display:grid;place-items:center;width:112px;height:112px;border:1px solid var(--iv-line);border-radius:50%;font-family:var(--iv-serif);font-size:40px;line-height:1;color:var(--iv-accent);background:rgba(255,255,255,.38);box-shadow:0 26px 52px -34px rgba(64,48,32,.55)}
+.iv-initial span[data-sym="1st"]{font-family:var(--iv-display);font-weight:500;font-style:italic;font-size:39px;letter-spacing:.01em}
+.iv-initial span[data-sym="100"]{font-family:var(--iv-display);font-weight:500;font-size:36px;letter-spacing:.03em;font-variant-numeric:lining-nums tabular-nums;text-indent:.03em}
+.iv-initial span[data-sym="♡"]{font-size:38px;letter-spacing:0}
 .iv-initial em{font-style:normal;margin-top:16px;font-family:var(--iv-display);font-size:9px;letter-spacing:.32em;text-indent:.32em;color:var(--iv-sub)}
 .iv-cover.st-maga.is-plain{justify-content:flex-start}
 .iv-cover.st-maga.is-plain .iv-initial{display:flex;margin-top:auto;margin-bottom:auto}
@@ -669,6 +672,9 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .iv-arch-frame .iv-mono{display:none;flex-direction:column;align-items:center;gap:13px}
 .iv-arch-frame.is-plain .iv-mono{display:flex}
 .iv-arch-frame .iv-mono b{font-family:var(--iv-serif);font-weight:400;font-size:46px;line-height:1;color:var(--iv-accent)}
+.iv-arch-frame .iv-mono b[data-sym="1st"]{font-family:var(--iv-display);font-weight:500;font-style:italic;font-size:58px;letter-spacing:.01em}
+.iv-arch-frame .iv-mono b[data-sym="100"]{font-family:var(--iv-display);font-weight:500;font-size:52px;letter-spacing:.03em;font-variant-numeric:lining-nums tabular-nums;text-indent:.03em}
+.iv-arch-frame .iv-mono b[data-sym="♡"]{font-size:44px;letter-spacing:0}
 .iv-arch-frame .iv-mono i{display:block;width:30px;height:1px;background:var(--iv-line)}
 .iv-arch-frame .iv-mono em{font-style:normal;font-family:var(--iv-display);font-size:9px;letter-spacing:.3em;text-indent:.3em;color:var(--iv-sub)}
 .iv-arch-txt{margin-top:30px;position:relative;z-index:2}
@@ -691,6 +697,9 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .iv-min-photo .iv-mono{display:none;flex-direction:column;align-items:center;gap:13px}
 .iv-min-photo.is-plain .iv-mono{display:flex}
 .iv-min-photo .iv-mono b{font-family:var(--iv-serif);font-weight:400;font-size:44px;line-height:1;color:var(--iv-accent)}
+.iv-min-photo .iv-mono b[data-sym="1st"]{font-family:var(--iv-display);font-weight:500;font-style:italic;font-size:54px;letter-spacing:.01em}
+.iv-min-photo .iv-mono b[data-sym="100"]{font-family:var(--iv-display);font-weight:500;font-size:48px;letter-spacing:.03em;font-variant-numeric:lining-nums tabular-nums;text-indent:.03em}
+.iv-min-photo .iv-mono b[data-sym="♡"]{font-size:42px;letter-spacing:0}
 .iv-min-photo .iv-mono i{display:block;width:28px;height:1px;background:var(--iv-line)}
 .iv-min-photo .iv-mono em{font-style:normal;font-family:var(--iv-display);font-size:9px;letter-spacing:.3em;text-indent:.3em;color:var(--iv-sub)}
 .iv-min-txt{margin-top:34px;position:relative;z-index:2}
@@ -893,6 +902,8 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .iv-mini .ar .fr{position:relative;width:88px;height:112px;border-radius:56px 56px 3px 3px;overflow:hidden;background:var(--iv-soft)}
 .iv-mini .ar .fr img{width:100%;height:100%;object-fit:cover}
 .iv-mini .ar .fr.is-plain{display:grid;place-items:center;font-family:var(--iv-serif);font-size:24px;color:var(--iv-accent)}
+.iv-mini .ar .fr.is-plain[data-sym="1st"],.iv-mini .mn .fr span[data-sym="1st"]{font-family:'Cormorant Garamond','Iowan Old Style','Times New Roman',serif;font-style:italic}
+.iv-mini .ar .fr.is-plain[data-sym="100"],.iv-mini .mn .fr span[data-sym="100"]{font-family:'Cormorant Garamond','Iowan Old Style','Times New Roman',serif;font-variant-numeric:lining-nums tabular-nums}
 .iv-mini .ar b{display:block;font-family:var(--iv-serif);font-weight:400;font-size:16px;margin-top:12px;white-space:nowrap}
 .iv-mini .ar em{display:block;font-family:var(--iv-display);font-style:normal;font-size:8.5px;letter-spacing:.16em;margin-top:5px;color:var(--iv-sub)}
 .iv-mini .mn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;text-align:center}
@@ -11742,6 +11753,9 @@ const INV_MUSIC_ALIAS = { box: 'piano', waltz: 'guitar', slowbox: 'musicbox', or
 const invStyle  = k => INV_STYLES.find(s => s.key === k) || INV_STYLES[1];
 const invTheme  = k => INV_THEMES.find(t => t.key === k) || INV_THEMES[0];
 const invKind   = k => INV_KINDS.find(t => t.key === k) || INV_KINDS[0];
+/* 표지 모노그램 — 성씨 한 글자 대신 행사 성격을 담은 심볼 */
+const INV_MARK = { dol: '1st', baek: '100', family: '♡' };
+const invMark  = k => INV_MARK[k] || INV_MARK.family;
 const invTrack  = k => INV_MUSIC.find(m => m.key === k) || INV_MUSIC[0];
 
 function invDefault() {
@@ -11874,8 +11888,7 @@ function invMiniHTML(d) {
   const t = invTheme(d.theme), k = invKind(d.kind), dp = invDateParts(d);
   const cover = invViewPhotos(d)[0];
   const dday = invDday(d);
-  const nm0 = (d.name || '').trim();
-  const initial = esc(nm0 ? nm0.slice(0, 1) : invKind(d.kind).word);
+  const mark = invMark(d.kind);
   const dateTxt = dp.cover || '날짜를 골라 주세요';
   let inner = '';
   if (d.style === 'maga') {
@@ -11883,12 +11896,12 @@ function invMiniHTML(d) {
       <div class="mg-txt"><span class="e">${k.eye}</span><b>${esc(invTitle(d))}</b><em>${esc(dateTxt)}</em></div>`;
   } else if (d.style === 'min') {
     inner = `<div class="mn">
-        <div class="fr"><div>${cover ? `<img src="${cover}" alt="">` : `<span>${initial}</span>`}</div></div>
+        <div class="fr"><div>${cover ? `<img src="${cover}" alt="">` : `<span data-sym="${mark}">${mark}</span>`}</div></div>
         <b>${esc(invTitle(d))}</b><em>${esc(dp.cover || 'DATE TBD')}</em>
       </div>`;
   } else {
     inner = `<div class="ar">
-        <div class="fr ${cover ? '' : 'is-plain'}">${cover ? `<img src="${cover}" alt="">` : initial}</div>
+        <div class="fr ${cover ? '' : 'is-plain'}" data-sym="${mark}">${cover ? `<img src="${cover}" alt="">` : mark}</div>
         <b>${esc(invTitle(d))}</b><em>${esc(dateTxt)}</em>
       </div>`;
   }
@@ -12144,9 +12157,8 @@ function invCoverHTML(d, shared) {
   const title = invTitle(d);
   const size = invNameSize(title);
   const dday = invDday(d);
-  const nm0 = (d.name || '').trim();
-  const initial = esc(nm0 ? nm0.slice(0, 1) : invKind(d.kind).word.slice(0, 1));
-  const mono = `<span class="iv-mono"><b>${initial}</b><i></i><em>${esc(k.word)}</em></span>`;
+  const mark = invMark(d.kind);
+  const mono = `<span class="iv-mono"><b data-sym="${mark}">${mark}</b><i></i><em>${esc(k.word)}</em></span>`;
   const dateTxt = dp.cover || '날짜를 정해 주세요';
   const clock = invClock(d.time);
   const place = (d.venueName || '').trim();
@@ -12157,7 +12169,7 @@ function invCoverHTML(d, shared) {
     return `<section class="iv-cover st-maga ${cover ? '' : 'is-plain'}">
       <div class="iv-photo">${cover ? `<img src="${cover}" alt="${esc(title)} 사진" onerror="ivCoverFail(this)">` : ''}${invGlowHTML(d.fx)}</div>
       ${tag}
-      <div class="iv-initial" aria-hidden="true"><span>${initial}</span><em>${esc(k.word)}</em></div>
+      <div class="iv-initial" aria-hidden="true"><span data-sym="${mark}">${mark}</span><em>${esc(k.word)}</em></div>
       <div class="iv-maga-body">
         <p class="iv-eye">${k.eye}</p>
         <h1 class="iv-name" style="font-size:${size}px">${esc(title)}</h1>
