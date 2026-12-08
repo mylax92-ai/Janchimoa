@@ -271,8 +271,8 @@ input,textarea{font:inherit;color:inherit}
 .opt .n{font-size:12px;font-weight:600;color:#A6ABB1;margin-left:6px}
 .opt[aria-pressed="true"] .n{color:var(--aqua-deep)}
 /* 업체 등록 · 제휴 */
-.pkind{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.pkind .opt{height:54px;padding:0 3px;font-size:13px;line-height:1.25;white-space:normal;text-align:center;display:grid;place-items:center;border-radius:14px;letter-spacing:-.02em}
+.pkind{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pkind .opt{height:54px;min-width:0;padding:0 3px;font-size:13px;line-height:1.25;white-space:normal;text-align:center;display:grid;place-items:center;border-radius:14px;letter-spacing:-.02em}
 .pkind-hint{font-size:12.5px;color:var(--ink2);margin-top:9px;text-align:center}
 .pmatch{display:flex;flex-direction:column;gap:6px;margin-top:8px}
 .pmatch button{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;background:var(--fill);font-size:13.5px;font-weight:600;text-align:left}
