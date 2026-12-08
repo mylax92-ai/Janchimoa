@@ -7376,6 +7376,43 @@ const DATA = {
         "blog": [],
         "tags": {},
         "unit_price": null
+      },
+      {
+        "id": "snap-photok",
+        "lat": 35.1876,
+        "lng": 129.0691,
+        "name": "포토K스냅",
+        "area": [
+          "서면·동래",
+          "남포·서구·영도",
+          "해운대·수영",
+          "북부",
+          "서부"
+        ],
+        "district": "부산 연제구 거제동",
+        "summary": "연제구 거제동 기반 출장 스냅 — 돌스냅·칠순스냅·야외스냅, 부산·경남 전역(더파티·농심호텔·아난티 등)",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": null,
+        "photo": null,
+        "photos": [],
+        "links": {
+          "instagram": "https://www.instagram.com/photo_k_snap/",
+          "blog": "http://www.photo-k.co.kr/"
+        },
+        "blog": [],
+        "tags": {},
+        "unit_price": null
       }
     ],
     "의상·한복": [
@@ -11518,6 +11555,10 @@ const GUGUN_AREAS = [
   ['사하구', '서부'], ['사상구', '서부'], ['강서구', '서부']
 ];
 const areaOfGugun = g => (GUGUN_AREAS.find(x => x[0] === g) || [])[1] || '';
+/* 업체 등록 사진은 800px·품질 0.68로 가볍게 — 인스타 인앱 브라우저 같은 느린 모바일에서도 변환·업로드가 오래 걸리지 않게 */
+const PARTNER_PHOTO_MAX = 800;
+const PARTNER_PHOTO_QUALITY = 0.68;
+const PARTNER_UPLOAD_TIMEOUT = 8000;   /* 사진 한 장이 8초를 넘기면 건너뛰고 텍스트를 먼저 저장해요 */
 const PARTNER_KINDS = [
   { key: 'new',     label: '신규 무료 입점',  hint: '목록에 우리 업체를 새로 올려요' },
   { key: 'edit',    label: '정보 · 사진 수정 / 삭제', hint: '이미 올라간 정보를 바꾸거나, 사진·목록 삭제를 요청해요' },
@@ -11614,7 +11655,7 @@ function openPartnerSheet(preset) {
     const room = MAX_PHOTOS - photos.length;
     if (files.length > room) toast(`사진은 최대 ${MAX_PHOTOS}장까지예요. ${room}장만 추가했어요.`);
     for (const f of files.slice(0, room)) {
-      try { photos.push(await shrinkImage(f, 900, 0.72)); } catch (err) { toast('사진 하나를 불러오지 못했어요'); }
+      try { photos.push(await shrinkImage(f, PARTNER_PHOTO_MAX, PARTNER_PHOTO_QUALITY)); } catch (err) { toast('사진 하나를 불러오지 못했어요'); }
     }
     syncPhotos();
   });
@@ -11653,31 +11694,43 @@ function openPartnerSheet(preset) {
     const ref = partnerRef();
 
     busy = true; photoFail = false;
-    btn.disabled = true; btn.textContent = '보내는 중…';
+    btn.disabled = true; btn.textContent = photos.length ? '사진 보내는 중…' : '보내는 중…';
+
+    /* 1) 사진 — 병렬로 올리고 한 장당 8초까지만 기다려요.
+          느린 모바일에서 사진이 밀려도 여기서 멈추지 않고 아래 저장으로 넘어갑니다. */
+    const urls = [];
+    if (photos.length) {
+      try {
+        const results = await Promise.allSettled(photos.map((src, i) => {
+          const blob = (typeof invDataUrlBlob === 'function') ? invDataUrlBlob(src) : null;
+          if (!blob) return Promise.reject(new Error('사진 변환 실패'));
+          const path = 'venue-submissions/' + ref + '/' + (i + 1) + '.jpg';
+          return sbFetch('/storage/v1/object/' + SB_BUCKET + '/' + path, {
+            method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: blob,
+            timeout: PARTNER_UPLOAD_TIMEOUT
+          }).then(() => SB_URL + '/storage/v1/object/public/' + SB_BUCKET + '/' + path);
+        }));
+        results.forEach(r => {
+          if (r.status === 'fulfilled' && r.value) urls.push(r.value);
+          else photoFail = true;
+        });
+      } catch (e) { photoFail = true; }
+    }
+
+    /* 2) 업체명·지역·연락처·소개는 사진과 따로 저장 — 사진이 전부 실패해도 접수는 남아요 */
+    btn.textContent = '저장 중…';
+    const payload = {
+      ref, kind,
+      kind_label: (PARTNER_KINDS.find(x => x.key === kind) || {}).label || kind,
+      name, category: category || null, gugun: gugun || null, area: areaOfGugun(gugun) || null,
+      contact, intro: val('#pIntro') || null, price,
+      request: request || null,
+      link: link || null,
+      photos: urls,
+      venue_id: matchedId || null,
+      source: 'janchimoa-web', submitted_at: new Date().toISOString()
+    };
     try {
-      const urls = [];
-      for (let i = 0; i < photos.length; i++) {
-        const blob = (typeof invDataUrlBlob === 'function') ? invDataUrlBlob(photos[i]) : null;
-        if (!blob) { photoFail = true; continue; }
-        const path = 'venue-submissions/' + ref + '/' + (i + 1) + '.jpg';
-        try {
-          await sbFetch('/storage/v1/object/' + SB_BUCKET + '/' + path, {
-            method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: blob
-          });
-          urls.push(SB_URL + '/storage/v1/object/public/' + SB_BUCKET + '/' + path);
-        } catch (e) { photoFail = true; }
-      }
-      const payload = {
-        ref, kind,
-        kind_label: (PARTNER_KINDS.find(x => x.key === kind) || {}).label || kind,
-        name, category: category || null, gugun: gugun || null, area: areaOfGugun(gugun) || null,
-        contact, intro: val('#pIntro') || null, price,
-        request: request || null,
-        link: link || null,
-        photos: urls,
-        venue_id: matchedId || null,
-        source: 'janchimoa-web', submitted_at: new Date().toISOString()
-      };
       await sbFetch('/rest/v1/venue_submissions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' },
@@ -12008,7 +12061,8 @@ const INV_LINK_KEY = 'janchimoa.invite.link.v1';
 async function sbFetch(path, opts) {
   const o = opts || {};
   const ctrl = new AbortController();
-  const timer = setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, 20000);
+  const wait = Number(o.timeout) > 0 ? Number(o.timeout) : 20000;   /* 기본 20초, 사진 업로드는 더 짧게 */
+  const timer = setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, wait);
   try {
     const headers = Object.assign({ apikey: SB_ANON, Authorization: 'Bearer ' + SB_ANON }, o.headers || {});
     const res = await fetch(SB_URL + path, {
