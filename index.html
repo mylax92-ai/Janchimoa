@@ -514,6 +514,13 @@ select.input{appearance:none;-webkit-appearance:none;background-image:url("data:
 .chip.sort.on{background:var(--aqua-soft);box-shadow:inset 0 0 0 1.5px var(--aqua);color:var(--aqua-deep)}
 .chip.sort.on svg{color:var(--aqua-deep)}
 .filter-sub{display:flex;margin-top:8px}
+/* 분위기 칩 줄 — 장소·룸 · 스냅·영상에서만 나오는 줄 */
+.filter-row.moods{margin-top:10px}
+.filter-row.moods[hidden]{display:none}
+.mood-lh{flex:none;font-size:11.5px;font-weight:800;letter-spacing:-.01em;color:var(--ink2)}
+.chips.moods{flex-wrap:wrap;overflow:visible;margin:0;padding:0;gap:6px;-webkit-mask-image:none;mask-image:none}
+.chip.mood{height:31px;padding:0 11px;font-size:12.5px;font-weight:700;box-shadow:0 2px 8px rgba(29,30,34,.05)}
+.chip.mood.on{background:var(--aqua-soft);box-shadow:inset 0 0 0 1.5px var(--aqua);color:var(--aqua-deep)}
 .sort-list{display:flex;flex-direction:column;gap:6px}
 .sort-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px;border-radius:14px;background:var(--fill);font-size:15px;font-weight:600;text-align:left}
 .sort-row.on{background:var(--aqua-soft);color:var(--aqua-deep);box-shadow:inset 0 0 0 1.5px var(--aqua)}
@@ -1243,6 +1250,10 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
         <button class="chip sort" id="sortBtn" data-act="sort" aria-label="정렬 방식 바꾸기"></button>
         <div class="chips" id="chips"></div>
       </div>
+      <div class="filter-row moods" id="moodRow" hidden>
+        <span class="mood-lh" aria-hidden="true">분위기</span>
+        <div class="chips moods" id="moodChips" role="group" aria-label="분위기로 고르기"></div>
+      </div>
       <div class="filter-sub">
         <label class="ptoggle">
           <input type="checkbox" id="priceOnly">
@@ -1393,6 +1404,10 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "호텔·모던",
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -1433,6 +1448,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -1472,6 +1490,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -1513,6 +1534,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -1556,6 +1580,10 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "호텔·모던",
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -1595,6 +1623,10 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "오션뷰",
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -1635,6 +1667,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -1676,6 +1711,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -1716,6 +1754,10 @@ const DATA = {
             "야외"
           ]
         },
+        "moods": [
+          "소규모·프라이빗",
+          "야외·가든"
+        ],
         "unit_price": null
       },
       {
@@ -1757,6 +1799,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "호텔·모던"
+        ],
         "unit_price": null
       },
       {
@@ -1797,6 +1842,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -1837,6 +1885,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "호텔·모던"
+        ],
         "unit_price": null
       },
       {
@@ -1878,6 +1929,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -1919,6 +1973,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -1961,6 +2018,11 @@ const DATA = {
             "야외"
           ]
         },
+        "moods": [
+          "호텔·모던",
+          "소규모·프라이빗",
+          "야외·가든"
+        ],
         "unit_price": null
       },
       {
@@ -2001,6 +2063,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -2043,6 +2108,10 @@ const DATA = {
             "야외"
           ]
         },
+        "moods": [
+          "소규모·프라이빗",
+          "야외·가든"
+        ],
         "unit_price": null
       },
       {
@@ -2083,6 +2152,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "호텔·모던"
+        ],
         "unit_price": null
       },
       {
@@ -2124,6 +2196,11 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "오션뷰",
+          "호텔·모던",
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -2166,6 +2243,10 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "호텔·모던",
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -2208,6 +2289,11 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "오션뷰",
+          "호텔·모던",
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -2249,6 +2335,10 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "호텔·모던",
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -2291,6 +2381,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -2332,6 +2425,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -2372,6 +2468,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "호텔·모던"
+        ],
         "unit_price": null
       },
       {
@@ -2412,6 +2511,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -2453,6 +2555,10 @@ const DATA = {
             "야외"
           ]
         },
+        "moods": [
+          "오션뷰",
+          "야외·가든"
+        ],
         "unit_price": null
       },
       {
@@ -2493,6 +2599,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -2536,6 +2645,10 @@ const DATA = {
             "야외"
           ]
         },
+        "moods": [
+          "오션뷰",
+          "야외·가든"
+        ],
         "unit_price": null
       },
       {
@@ -2575,6 +2688,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "오션뷰"
+        ],
         "unit_price": null
       },
       {
@@ -2616,6 +2732,11 @@ const DATA = {
             "야외"
           ]
         },
+        "moods": [
+          "한옥·전통",
+          "야외·가든",
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -2655,6 +2776,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -2695,6 +2819,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -2734,6 +2861,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -2776,6 +2906,10 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "오션뷰",
+          "호텔·모던"
+        ],
         "unit_price": null
       },
       {
@@ -2818,6 +2952,10 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "오션뷰",
+          "호텔·모던"
+        ],
         "unit_price": null
       },
       {
@@ -2860,6 +2998,10 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "오션뷰",
+          "호텔·모던"
+        ],
         "unit_price": null
       },
       {
@@ -2903,6 +3045,11 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "오션뷰",
+          "호텔·모던",
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -2946,6 +3093,10 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "오션뷰",
+          "호텔·모던"
+        ],
         "unit_price": null
       },
       {
@@ -2989,6 +3140,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "호텔·모던"
+        ],
         "unit_price": null
       },
       {
@@ -3032,6 +3186,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "호텔·모던"
+        ],
         "unit_price": null
       },
       {
@@ -3075,6 +3232,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "호텔·모던"
+        ],
         "unit_price": null
       },
       {
@@ -3118,6 +3278,11 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "오션뷰",
+          "호텔·모던",
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -3160,6 +3325,10 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "오션뷰",
+          "호텔·모던"
+        ],
         "unit_price": null
       },
       {
@@ -3203,6 +3372,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "호텔·모던"
+        ],
         "unit_price": null
       },
       {
@@ -3246,6 +3418,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "호텔·모던"
+        ],
         "unit_price": null
       },
       {
@@ -3289,6 +3464,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "호텔·모던"
+        ],
         "unit_price": null
       },
       {
@@ -3331,6 +3509,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "호텔·모던"
+        ],
         "unit_price": null
       },
       {
@@ -3373,6 +3554,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "호텔·모던"
+        ],
         "unit_price": null
       },
       {
@@ -3416,6 +3600,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "호텔·모던"
+        ],
         "unit_price": null
       },
       {
@@ -3459,6 +3646,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "호텔·모던"
+        ],
         "unit_price": null
       },
       {
@@ -3502,6 +3692,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "호텔·모던"
+        ],
         "unit_price": null
       },
       {
@@ -3544,6 +3737,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "호텔·모던"
+        ],
         "unit_price": null
       },
       {
@@ -3586,6 +3782,10 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "오션뷰",
+          "호텔·모던"
+        ],
         "unit_price": null
       },
       {
@@ -3625,6 +3825,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -3664,6 +3867,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -3703,6 +3909,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -3739,6 +3948,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -3781,6 +3993,10 @@ const DATA = {
             "야외"
           ]
         },
+        "moods": [
+          "한옥·전통",
+          "야외·가든"
+        ],
         "unit_price": null
       },
       {
@@ -3816,6 +4032,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -3854,6 +4073,10 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "오션뷰",
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -3890,6 +4113,10 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "오션뷰",
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -3928,6 +4155,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -3970,6 +4200,10 @@ const DATA = {
             "야외"
           ]
         },
+        "moods": [
+          "오션뷰",
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -4006,6 +4240,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -4046,6 +4283,10 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "오션뷰",
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -4082,6 +4323,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -4120,6 +4364,10 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "오션뷰",
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -4158,6 +4406,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -4194,6 +4445,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -4235,6 +4489,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -4276,6 +4533,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -4317,6 +4577,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -4358,6 +4621,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -4399,6 +4665,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -4439,6 +4708,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -4478,6 +4750,7 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [],
         "unit_price": null
       },
       {
@@ -4517,6 +4790,7 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [],
         "unit_price": null
       },
       {
@@ -4556,6 +4830,7 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [],
         "unit_price": null
       },
       {
@@ -4595,6 +4870,7 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [],
         "unit_price": null
       },
       {
@@ -4634,6 +4910,7 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [],
         "unit_price": null
       },
       {
@@ -4676,6 +4953,10 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "오션뷰",
+          "호텔·모던"
+        ],
         "unit_price": null
       },
       {
@@ -4717,6 +4998,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "호텔·모던"
+        ],
         "unit_price": null
       },
       {
@@ -4758,6 +5042,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "호텔·모던"
+        ],
         "unit_price": null
       },
       {
@@ -4798,6 +5085,10 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "오션뷰",
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -4837,6 +5128,7 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [],
         "unit_price": null
       },
       {
@@ -4876,6 +5168,7 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [],
         "unit_price": null
       },
       {
@@ -4918,6 +5211,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "호텔·모던"
+        ],
         "unit_price": null
       },
       {
@@ -4958,6 +5254,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "호텔·모던"
+        ],
         "unit_price": null
       },
       {
@@ -5000,6 +5299,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "호텔·모던"
+        ],
         "unit_price": null
       },
       {
@@ -5039,6 +5341,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -5077,6 +5382,7 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [],
         "unit_price": null
       },
       {
@@ -5118,6 +5424,10 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "오션뷰",
+          "호텔·모던"
+        ],
         "unit_price": null
       },
       {
@@ -5161,6 +5471,10 @@ const DATA = {
             "야외"
           ]
         },
+        "moods": [
+          "야외·가든",
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -5203,6 +5517,10 @@ const DATA = {
             "야외"
           ]
         },
+        "moods": [
+          "야외·가든",
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -5244,6 +5562,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -5283,6 +5604,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -5324,6 +5648,10 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "오션뷰",
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -5365,6 +5693,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -5406,6 +5737,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -5445,6 +5779,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -5484,6 +5821,10 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "오션뷰",
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -5525,6 +5866,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -5568,6 +5912,10 @@ const DATA = {
             "야외"
           ]
         },
+        "moods": [
+          "야외·가든",
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -5603,6 +5951,9 @@ const DATA = {
             "한식"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -5644,6 +5995,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -5683,6 +6037,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -5726,6 +6083,10 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "야외·가든",
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -5765,6 +6126,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -5800,6 +6164,7 @@ const DATA = {
             "한식"
           ]
         },
+        "moods": [],
         "unit_price": null
       },
       {
@@ -5839,6 +6204,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -5880,6 +6248,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -5921,6 +6292,7 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [],
         "unit_price": null
       },
       {
@@ -5960,6 +6332,9 @@ const DATA = {
             "뷔페"
           ]
         },
+        "moods": [
+          "오션뷰"
+        ],
         "unit_price": null
       },
       {
@@ -5998,6 +6373,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -6034,6 +6412,7 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [],
         "unit_price": null
       },
       {
@@ -6070,6 +6449,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -6108,6 +6490,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -6147,6 +6532,7 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [],
         "unit_price": null
       },
       {
@@ -6184,6 +6570,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -6221,6 +6610,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -6259,6 +6651,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -6297,6 +6692,10 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "한옥·전통",
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -6334,6 +6733,10 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "오션뷰",
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -6366,6 +6769,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -6405,6 +6811,7 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [],
         "unit_price": null
       },
       {
@@ -6447,6 +6854,9 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "호텔·모던"
+        ],
         "unit_price": null
       },
       {
@@ -6484,6 +6894,7 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [],
         "unit_price": null
       },
       {
@@ -6519,6 +6930,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -6555,6 +6969,10 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "한옥·전통",
+          "야외·가든"
+        ],
         "unit_price": null
       },
       {
@@ -6590,6 +7008,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "호텔·모던"
+        ],
         "unit_price": null
       },
       {
@@ -6621,6 +7042,7 @@ const DATA = {
         "links": {},
         "blog": [],
         "tags": {},
+        "moods": [],
         "unit_price": null
       },
       {
@@ -6657,6 +7079,7 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [],
         "unit_price": null
       },
       {
@@ -6691,6 +7114,7 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [],
         "unit_price": null
       },
       {
@@ -6727,6 +7151,7 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [],
         "unit_price": null
       },
       {
@@ -6761,6 +7186,7 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [],
         "unit_price": null
       },
       {
@@ -6797,6 +7223,7 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [],
         "unit_price": null
       },
       {
@@ -6828,6 +7255,7 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [],
         "unit_price": null
       },
       {
@@ -6870,6 +7298,10 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "호텔·모던",
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -6912,6 +7344,10 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "호텔·모던",
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -6950,6 +7386,10 @@ const DATA = {
             "실내"
           ]
         },
+        "moods": [
+          "호텔·모던",
+          "소규모·프라이빗"
+        ],
         "unit_price": null
       },
       {
@@ -6985,6 +7425,7 @@ const DATA = {
             "뷔페"
           ]
         },
+        "moods": [],
         "unit_price": null
       }
     ],
@@ -7739,6 +8180,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "야외·출장스냅"
+        ],
         "unit_price": null
       },
       {
@@ -7780,6 +8224,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "야외·출장스냅"
+        ],
         "unit_price": null
       },
       {
@@ -7816,6 +8263,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "야외·출장스냅"
+        ],
         "unit_price": null
       },
       {
@@ -7853,6 +8303,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "야외·출장스냅"
+        ],
         "unit_price": null
       },
       {
@@ -7896,6 +8349,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "야외·출장스냅"
+        ],
         "unit_price": null
       },
       {
@@ -7935,6 +8391,10 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "야외·출장스냅",
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -7976,6 +8436,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "야외·출장스냅"
+        ],
         "unit_price": null
       },
       {
@@ -8008,6 +8471,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -8051,6 +8517,9 @@ const DATA = {
             "3주 이상"
           ]
         },
+        "moods": [
+          "야외·출장스냅"
+        ],
         "unit_price": null
       },
       {
@@ -8085,6 +8554,9 @@ const DATA = {
         "links": {},
         "blog": [],
         "tags": {},
+        "moods": [
+          "야외·출장스냅"
+        ],
         "unit_price": null
       },
       {
@@ -8120,6 +8592,11 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "야외·출장스냅",
+          "한옥·전통",
+          "감성·자연광"
+        ],
         "unit_price": null
       },
       {
@@ -8159,6 +8636,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "야외·출장스냅"
+        ],
         "unit_price": null
       },
       {
@@ -8195,6 +8675,9 @@ const DATA = {
             "1주 이내"
           ]
         },
+        "moods": [
+          "영상·하이라이트"
+        ],
         "unit_price": null
       },
       {
@@ -8227,6 +8710,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "영상·하이라이트"
+        ],
         "unit_price": null
       },
       {
@@ -8257,6 +8743,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "영상·하이라이트"
+        ],
         "unit_price": null
       },
       {
@@ -8287,6 +8776,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "영상·하이라이트"
+        ],
         "unit_price": null
       },
       {
@@ -8326,6 +8818,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "영상·하이라이트"
+        ],
         "unit_price": null
       },
       {
@@ -8366,6 +8861,9 @@ const DATA = {
             "3주 이상"
           ]
         },
+        "moods": [
+          "야외·출장스냅"
+        ],
         "unit_price": null
       },
       {
@@ -8402,6 +8900,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "야외·출장스냅"
+        ],
         "unit_price": null
       },
       {
@@ -8438,6 +8939,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "야외·출장스냅"
+        ],
         "unit_price": null
       },
       {
@@ -8479,6 +8983,9 @@ const DATA = {
             "2주 이내"
           ]
         },
+        "moods": [
+          "야외·출장스냅"
+        ],
         "unit_price": null
       },
       {
@@ -8511,6 +9018,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -8544,6 +9054,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -8578,6 +9091,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -8610,6 +9126,9 @@ const DATA = {
         "links": {},
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -8642,6 +9161,10 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "야외·출장스냅",
+          "한옥·전통"
+        ],
         "unit_price": null
       },
       {
@@ -8676,6 +9199,10 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "한옥·전통",
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -8719,6 +9246,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "야외·출장스냅"
+        ],
         "unit_price": null
       },
       {
@@ -8749,6 +9279,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -8783,6 +9316,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -8813,6 +9349,9 @@ const DATA = {
         "links": {},
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -8848,6 +9387,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -8882,6 +9424,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -8914,6 +9459,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -8947,6 +9495,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -8981,6 +9532,10 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "한옥·전통",
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -9018,6 +9573,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -9051,6 +9609,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -9084,6 +9645,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -9116,6 +9680,9 @@ const DATA = {
         "links": {},
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -9149,6 +9716,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -9179,6 +9749,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -9212,6 +9785,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -9246,6 +9822,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -9280,6 +9859,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -9313,6 +9895,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -9346,6 +9931,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -9378,6 +9966,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -9411,6 +10002,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -9443,6 +10037,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -9479,6 +10076,9 @@ const DATA = {
         },
         "blog": [],
         "tags": {},
+        "moods": [
+          "야외·출장스냅"
+        ],
         "unit_price": null
       },
       {
@@ -9517,6 +10117,10 @@ const DATA = {
         "photo": "images/venues/snap-gudamok-busan-1.webp",
         "blog": [],
         "tags": {},
+        "moods": [
+          "한옥·전통",
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -9555,6 +10159,10 @@ const DATA = {
         "photo": "images/venues/snap-evenment-1.webp",
         "blog": [],
         "tags": {},
+        "moods": [
+          "한옥·전통",
+          "감성·자연광"
+        ],
         "unit_price": null
       },
       {
@@ -9592,6 +10200,10 @@ const DATA = {
         "photo": "images/venues/snap-soyunchae-1.webp",
         "blog": [],
         "tags": {},
+        "moods": [
+          "한옥·전통",
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -9627,6 +10239,10 @@ const DATA = {
         "photo": "images/venues/snap-raonjae-gimhae-1.webp",
         "blog": [],
         "tags": {},
+        "moods": [
+          "한옥·전통",
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -9661,6 +10277,9 @@ const DATA = {
         "photo": "images/venues/snap-little-heritage-1.webp",
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -9698,6 +10317,10 @@ const DATA = {
         "photo": "images/venues/snap-lapang-1.webp",
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오",
+          "감성·자연광"
+        ],
         "unit_price": null
       },
       {
@@ -9735,6 +10358,10 @@ const DATA = {
         "photo": "images/venues/snap-camer-atelier-1.webp",
         "blog": [],
         "tags": {},
+        "moods": [
+          "감성·자연광",
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -9773,6 +10400,9 @@ const DATA = {
         "photo": "images/venues/snap-babyroi-1.webp",
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -9810,6 +10440,9 @@ const DATA = {
         "photo": "images/venues/snap-gieokanna-1.webp",
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -9844,6 +10477,9 @@ const DATA = {
         "photo": "images/venues/snap-sajinzip-1.webp",
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -9880,6 +10516,10 @@ const DATA = {
         "photo": "images/venues/snap-sarangil-1.webp",
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오",
+          "야외·출장스냅"
+        ],
         "unit_price": null
       },
       {
@@ -9917,6 +10557,9 @@ const DATA = {
         "photo": "images/venues/snap-milkb-1.webp",
         "blog": [],
         "tags": {},
+        "moods": [
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -9954,6 +10597,10 @@ const DATA = {
         "photo": "images/venues/snap-zibra-1.webp",
         "blog": [],
         "tags": {},
+        "moods": [
+          "한옥·전통",
+          "인물·스튜디오"
+        ],
         "unit_price": null
       },
       {
@@ -9992,6 +10639,10 @@ const DATA = {
         "photo": "images/venues/snap-white-studio-yangsan-1.webp",
         "blog": [],
         "tags": {},
+        "moods": [
+          "한옥·전통",
+          "인물·스튜디오"
+        ],
         "unit_price": null
       }
     ],
@@ -16026,6 +16677,14 @@ const PRICE_COST  = F.price('비용', [['20만 이하', 200000], ['20~40만', 40
 const PRICE_GIFT  = F.price('개당 단가', [['5천 원 이하', 5000], ['5천~1만', 10000], ['1만 이상', Infinity]], it => it.unit_price ?? null);
 const PRICE_SNAP  = F.price('비용', [['30만 이하', 300000], ['30~60만', 600000], ['60만 이상', Infinity]]);
 
+/* 분위기 — 분야마다 다른 라벨. 장소·룸과 스냅·영상에서만 노출 */
+const MOODS = {
+  '장소·룸':   ['오션뷰', '한옥·전통', '호텔·모던', '소규모·프라이빗', '야외·가든'],
+  '스냅·영상': ['한옥·전통', '야외·출장스냅', '감성·자연광', '인물·스튜디오', '영상·하이라이트']
+};
+const moodsOf = it => [].concat(it.moods || []).filter(m => (MOODS[it.category] || []).includes(m));
+const moodDef = cat => ({ key: 'mood', label: '분위기', options: MOODS[cat] || [], get: moodsOf });
+
 /* 스냅·영상 — 종류 분류(업체 소개 기준) · 부산 전역 출장 여부 */
 const SNAP_KINDS = {
   'snap-howdoes': ['아이폰', '출장스냅'],
@@ -16099,9 +16758,9 @@ const SNAP_AREA = { key: 'area', label: '지역', options: [...ALL_AREAS, '출�
   get: it => [...[].concat(it.area || []), ...snapTravel(it)] };
 const SNAP_TYPE = { key: 'kind', label: '종류', options: ['출장스냅', '스튜디오', '아이폰', '영상제작'], get: snapKinds };
 const CATEGORY_FILTERS = {
-  '장소·룸':     [F.area(), F.tag('type', '종류', ['한정식', '뷔페', '호텔', '파티룸', '별채']), F.tag('room', '룸', ['단독', '실내', '야외']), F.people(), PRICE_VENUE],
+  '장소·룸':     [F.area(), F.tag('type', '종류', ['한정식', '뷔페', '호텔', '파티룸', '별채']), F.tag('room', '룸', ['단독', '실내', '야외']), F.people(), PRICE_VENUE, moodDef('장소·룸')],
   '상차림':      [F.area(), F.tag('type', '종류', ['출장 돌상', '백일상', '칠순상']), PRICE_COST, F.tag('install', '설치 가능일', ['평일', '주말', '공휴일'])],
-  '스냅·영상':   [SNAP_AREA, SNAP_TYPE, PRICE_SNAP],
+  '스냅·영상':   [SNAP_AREA, SNAP_TYPE, PRICE_SNAP, moodDef('스냅·영상')],
   '의상·한복':   [F.area(), F.tag('size', '사이즈', ['아기', '아동', '성인 여성', '성인 남성']), F.tag('period', '대여 기간', ['당일', '1박 2일', '2박 3일']), F.tag('fitting', '피팅 가능', ['피팅 가능', '방문 피팅']), PRICE_COST],
   '헤메':        [F.area('출장 지역'), F.tag('duration', '소요 시간', ['1시간 이내', '1~2시간', '2시간 이상']), F.tag('headcount', '인원', ['1인', '2~3인', '4인 이상']), PRICE_COST],
   '답례품':      [F.tag('qty', '수량', ['30개부터', '50개부터', '100개부터']), PRICE_GIFT, F.tag('lead', '제작 기간', ['3일 이내', '1주 이내', '2주 이상'])],
@@ -16278,7 +16937,7 @@ const tabCats = () => { const t = TABS[state.tab]; return t.cats ? t.cats.map(i 
 const activeFilters = () => state.filters[catKey()] || {};
 function haystack(it) {
   return [it.name, it.summary, it.category, it.district, ...[].concat(it.area || []),
-    ...Object.values(it.tags || {}).flat(), it.private_room ? '단독룸' : ''].join(' ').toLowerCase();
+    ...Object.values(it.tags || {}).flat(), ...moodsOf(it), it.private_room ? '단독룸' : ''].join(' ').toLowerCase();
 }
 function filtered(override) {
   const tab = TABS[state.tab];
@@ -16468,11 +17127,33 @@ function renderChips() {
   const any = Object.values(cur).some(v => v && v.length);
   $('#chips').innerHTML =
     (any ? `<button class="chip reset" data-act="reset-filters" aria-label="필터 초기화">${ic('reset', 15)}</button>` : '') +
-    defs.map(d => {
+    defs.filter(d => d.key !== 'mood').map(d => {
       const v = cur[d.key] || [];
       const label = v.length === 1 ? v[0] : v.length > 1 ? `${d.label} ${v.length}` : d.label;
       return `<button class="chip ${v.length ? 'on' : ''}" data-act="filter" data-key="${d.key}">${esc(label)}${ic('down', 14)}</button>`;
     }).join('');
+  renderMoods();
+}
+/* 분위기 칩 — 장소·룸 · 스냅·영상에서만, 목록 위에서 한 번에 고르는 줄 */
+function renderMoods() {
+  const row = $('#moodRow'), box = $('#moodChips');
+  if (!row || !box) return;
+  const cat = state.cat;
+  const defs = cat ? (CATEGORY_FILTERS[cat] || []) : [];
+  const def = defs.find(d => d.key === 'mood');
+  if (!def) { row.hidden = true; box.innerHTML = ''; return; }
+  /* 지금 탭·분야에 실제로 있는 분위기만 남깁니다 (0곳짜리 칩은 안 보이게) */
+  const counts = countOptions(def, scopeItems());
+  const valid = def.options.filter(o => counts[o] > 0);
+  const cur = state.filters[cat] || (state.filters[cat] = {});
+  const sel = (cur.mood || []).filter(m => valid.includes(m));
+  if (sel.length) cur.mood = sel; else delete cur.mood;
+  if (!valid.length) { row.hidden = true; box.innerHTML = ''; return; }
+  row.hidden = false;
+  const keep = box.scrollLeft;
+  box.innerHTML = valid.map(m =>
+    `<button class="chip mood ${sel.includes(m) ? 'on' : ''}" data-act="mood" data-v="${esc(m)}" aria-pressed="${sel.includes(m)}">${esc(m)}</button>`).join('');
+  box.scrollLeft = keep;
 }
 function tileHTML(it) {
   const d = state.sort === 'dist' ? distLabel(it) : '';
@@ -19701,6 +20382,16 @@ document.addEventListener('click', e => {
     case 'layout': state.layout = el.dataset.v; save(); renderLayoutToggle(); renderColToggle(); renderList(); break;
     case 'cols': state.gridCols = state.gridCols === 2 ? 3 : 2; save(); renderColToggle(); renderList(); break;
     case 'filter': openFilterSheet(el.dataset.key); break;
+    case 'mood': {
+      const cat = state.cat; if (!MOODS[cat]) break;
+      const v = el.dataset.v;
+      const cur = { ...(state.filters[cat] || {}) };
+      const sel = new Set(cur.mood || []);
+      sel.has(v) ? sel.delete(v) : sel.add(v);
+      if (sel.size) cur.mood = [...sel]; else delete cur.mood;
+      state.filters[cat] = cur;
+      renderMoods(); renderList(); break;
+    }
     case 'reset-filters': state.filters[catKey()] = {}; renderChips(); renderList(); break;
     case 'reset-all': state.filters = {}; state.cat = null; state.q = ''; state.priceOnly = false;
       $('#q').value = ''; $('#priceOnly').checked = false; renderHome(); break;
