@@ -9007,7 +9007,10 @@ const DATA = {
           "images/venues/snap-hobaknamu-1.webp",
           "images/venues/snap-hobaknamu-2.webp"
         ],
-        "links": {},
+        "links": {
+          "place": "https://map.naver.com/p/entry/place/11579538",
+          "kakaomap": "http://place.map.kakao.com/123889464"
+        },
         "blog": [],
         "tags": {},
         "unit_price": null
@@ -16934,16 +16937,23 @@ function openDetail(id) {
     ['전화', it.phone ? `<a class="num" href="tel:${esc(it.phone.replace(/[^0-9+]/g, ''))}">${esc(it.phone)}</a>` : '문의']
   ];
   const blogs = (it.blog || []).slice(0, 3);
-  const query = `${APP.region} ${it.name}`;
-  /* 상단 액션 — 좌표가 없는 온라인·택배 업체는 지도 대신 문의 채널을 보여줘요 */
+  /* 지도 링크 — 네이버 플레이스 주소(links.place)가 있으면 그 장소로 바로 보내고,
+     없으면 상호 검색으로. map_query를 넣어두면 검색어만 따로 지정할 수 있어요. */
   const lk = it.links || {};
+  const placeUrl = safeUrl(lk.place);
+  const mapHref = placeUrl || naverMap(it.map_query || `${APP.region} ${it.name}`);
+  /* 상단 액션 — 좌표가 없는 온라인·택배 업체는 지도 대신 문의 채널을 보여줘요 */
   const topActs = [];
   let topLinkKey = '';
-  if (it.lat != null && it.lng != null) topActs.push(`<a class="act" href="${naverMap(query)}" target="_blank" rel="noopener">${ic('pin', 20)}네이버 지도</a>`);
+  if (it.lat != null && it.lng != null) topActs.push(`<a class="act" href="${esc(mapHref)}" target="_blank" rel="noopener">${ic('pin', 20)}네이버 지도</a>`);
   if (it.phone) topActs.push(`<a class="act" href="tel:${esc(it.phone.replace(/[^0-9+]/g, ''))}">${ic('phone', 20)}전화</a>`);
   else if (safeUrl(lk.kakao)) { topLinkKey = 'kakao'; topActs.push(`<a class="act" href="${esc(safeUrl(lk.kakao))}" target="_blank" rel="noopener">${ic('chat', 20)}카카오톡 문의</a>`); }
   else if (safeUrl(lk.instagram)) { topLinkKey = 'instagram'; topActs.push(`<a class="act" href="${esc(safeUrl(lk.instagram))}" target="_blank" rel="noopener">${ic('insta', 20)}인스타그램 문의</a>`); }
   else topActs.push(`<a class="act" aria-disabled="true">${ic('phone', 20)}전화</a>`);
+  /* 위 지도 버튼이 이미 플레이스로 가면 아래 링크 목록에서 또 띄우지 않아요 */
+  const skipKeys = [];
+  if (placeUrl && it.lat != null && it.lng != null) skipKeys.push('place');
+  if (topLinkKey) skipKeys.push(topLinkKey);
   /* 후기 검색어 — 지금 보고 있는 목적 탭에 맞춰 바꿔요 */
   const reviewQuery = (() => {
     const k = (TABS[state.tab] || {}).key;
@@ -16971,7 +16981,7 @@ function openDetail(id) {
            <a class="blog" href="${naverBlog(reviewQuery)}" target="_blank" rel="noopener"><span>네이버 블로그에서 후기 찾아보기</span>${ic('right', 16)}</a>`}
     </div>
     <div class="acts" style="grid-template-columns:repeat(${topActs.length},1fr)">${topActs.join('')}</div>
-    ${linkButtons(it, topLinkKey)}
+    ${linkButtons(it, skipKeys)}
     <div id="dExtraBottom"></div>
     <div class="d-src">
       <p>업체 공식 공개 자료를 바탕으로 정리했으며, 정보·사진 수정 또는 삭제 요청 시 즉시 반영합니다.</p>
@@ -17005,12 +17015,14 @@ const LINK_TYPES = [
   { key: 'instagram', label: '인스타그램', icon: 'insta' },
   { key: 'blog', label: '블로그·홈', icon: 'globe' },
   { key: 'place', label: '네이버 플레이스', icon: 'pin' },
+  { key: 'kakaomap', label: '카카오맵', icon: 'map' },
   { key: 'kakao', label: '카카오톡 문의', icon: 'chat' }
 ];
 function linkButtons(it, skipKey) {
   const lk = it.links || {};
-  /* 위 상단 액션에 이미 쓴 문의 채널은 링크 목록에서 또 띄우지 않는다 */
-  const btns = LINK_TYPES.filter(t => safeUrl(lk[t.key]) && t.key !== skipKey);
+  /* 위 상단 액션에 이미 쓴 채널은 링크 목록에서 또 띄우지 않는다 */
+  const skip = Array.isArray(skipKey) ? skipKey : (skipKey ? [skipKey] : []);
+  const btns = LINK_TYPES.filter(t => safeUrl(lk[t.key]) && skip.indexOf(t.key) < 0);
   if (!btns.length) return '';
   return `<h3 class="d-sec">업체 링크</h3><div class="links">${btns.map(t =>
     `<a class="link-btn" href="${esc(safeUrl(lk[t.key]))}" target="_blank" rel="noopener">${ic(t.icon, 18)}${t.label}</a>`).join('')}</div>`;
