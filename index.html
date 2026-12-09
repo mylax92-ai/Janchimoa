@@ -1113,7 +1113,7 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 
 /* 찜 개수 */
 .foot-heart{width:auto;min-width:52px;padding:0 14px;gap:6px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center}
-/* 사장님 본인 업체 화면 — 받은 하트 수(작고 은은한 회색 글씨, 방문자에게는 안 보임) */
+/* 받은 하트 수 — 상세 화면 업체명·지역 아래 작고 은은한 회색 한 줄(모든 방문자·사장님 공통) */
 .own-like{display:block;font-size:12px;font-weight:500;color:#8E9599;letter-spacing:.01em;margin:4px 0 0;line-height:1.5}
 .own-like b{font-weight:600;color:#8E9599;font-variant-numeric:tabular-nums}
 /* 내 업체 관리 카드 안에서도 같은 톤의 작은 회색 한 줄 */
@@ -16041,7 +16041,7 @@ function openDetail(id) {
     <div id="dExtraTop"></div>
     <h2 class="d-title">${esc(it.name)}</h2>
     <p class="d-sub">${esc(regionText(it))} · ${esc(it.category)}</p>
-    ${jmIsOwner(it.id) ? `<p class="own-like" data-ownlike="${esc(it.id)}">받은 하트 <b class="num">${likeCount(it.id)}</b>개</p>` : ''}
+    <p class="own-like" data-ownlike="${esc(it.id)}">받은 하트 <b class="num">${likeCount(it.id)}</b>개</p>
     <div class="d-price"><b class="num">${esc(priceLabel(it))}</b>${badge}</div>
     <h3 class="d-sec">기본 정보</h3>
     <dl class="info">${info.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
@@ -18926,7 +18926,7 @@ async function jmLoadOwnerVenues() {
   } catch (e) { /* 목록을 못 받아도 앱은 그대로 써요 */ }
 }
 
-/* ── 찜(하트) 누적 — 숫자는 방문자 화면에 그리지 않고 추천순·사장님 화면에만 ── */
+/* ── 찜(하트) 누적 — 목록 카드에는 숫자를 그리지 않고, 상세 화면 한 줄·추천순에만 반영 ── */
 async function jmLoadLikes() {
   try {
     const map = await sbFetch('/rest/v1/rpc/venue_like_counts', {
@@ -18940,7 +18940,7 @@ async function jmLoadLikes() {
   } catch (e) {}
 }
 function jmPaintLikes() {
-  /* 사장님 본인 업체 화면의 '받은 하트 N개'만 갱신 (방문자·타 업체 화면에는 숫자 없음) */
+  /* 상세 화면·사장님 카드의 '받은 하트 N개'를 모두 갱신 (하트를 누르거나 취소하면 즉시 반영) */
   document.querySelectorAll('[data-ownlike]').forEach(el => {
     const b = el.querySelector('b');
     if (b) b.textContent = String(likeCount(el.dataset.ownlike));
@@ -19808,7 +19808,7 @@ function adminLikesHTML() {
           <div class="nm">${esc(it ? it.name : v.venue_id)}${it ? `<em>${esc(it.category)}</em>` : '<em>목록에 없는 업체</em>'}</div>
           <b class="num">${admNum(v.count)}</b>
         </div>`;
-      }).join('') : '<p class="adm-empty">아직 받은 하트가 없어요. 방문자 화면에는 하트 수가 보이지 않고, 사장님은 내 업체 화면에서만 확인해요.</p>'}
+      }).join('') : '<p class="adm-empty">아직 받은 하트가 없어요. 상세 화면에는 업체명 아래에 작은 회색 글씨로 숫자가 보여요.</p>'}
     </div>`;
 }
 
