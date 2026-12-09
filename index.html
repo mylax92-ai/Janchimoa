@@ -1115,6 +1115,36 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .adm-act{display:flex;justify-content:flex-end;margin-top:10px}
 .adm-done{height:32px;padding:0 13px;border-radius:999px;background:var(--fill);color:var(--ink2);font-size:11.5px;font-weight:700}
 .adm-done:active{background:var(--aqua-soft);color:var(--aqua-deep)}
+/* 사장님 상품 · 코스 · 상품 사진첩 */
+.pk-wrap{display:block}
+.pk-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 0 0}
+.pk-head .pk-h{margin:0}
+.pk-add{display:inline-flex;align-items:center;gap:3px;height:30px;padding:0 11px;border-radius:999px;background:var(--aqua-soft);color:var(--aqua-deep);font-size:11.5px;font-weight:700;flex:none}
+.pk-add:active{background:#DFF3F5}
+.pk-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.pk-card{display:flex;gap:11px;padding:11px;border-radius:16px;background:var(--surface);box-shadow:var(--shadow);align-items:flex-start}
+.pk-photo{width:88px;height:88px;flex:none;border-radius:12px;overflow:hidden;background:var(--fill)}
+.pk-photo img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.pk-body{flex:1;min-width:0}
+.pk-title{font-size:14.5px;font-weight:800;letter-spacing:-.03em;line-height:1.35}
+.pk-price{margin-top:3px;font-size:15px;font-weight:800;color:var(--aqua-deep);letter-spacing:-.02em}
+.pk-desc{margin-top:6px;font-size:12px;line-height:1.55;color:var(--ink2);white-space:pre-line}
+.pk-acts{display:flex;gap:6px;margin-top:9px}
+.pk-acts button{height:28px;padding:0 11px;border-radius:999px;background:var(--fill);font-size:11.5px;font-weight:700;color:var(--ink2)}
+.pk-acts button.del{background:#FEEFEB;color:#C2543C}
+.pk-empty{margin-top:10px;padding:13px 14px;border-radius:13px;background:var(--fill);font-size:12px;line-height:1.5;color:var(--ink2);text-align:center}
+.pf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.pf-item{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--fill);min-width:0;cursor:zoom-in}
+.pf-item img{width:100%;height:100%;object-fit:cover;display:block;min-width:0}
+.pf-item .cap{position:absolute;left:0;right:0;bottom:0;padding:14px 8px 6px;font-size:10px;line-height:1.3;color:#fff;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.58) 100%);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pf-del{position:absolute;top:5px;right:5px;width:22px;height:22px;border-radius:50%;background:rgba(29,30,34,.55);color:#fff;display:grid;place-items:center}
+.jm-photos.one{grid-template-columns:1fr}
+.jm-photos.one .it,.jm-photos.one .add{aspect-ratio:16/10}
+.jm-viewer{position:fixed;inset:0;z-index:60;background:rgba(12,13,15,.93);display:grid;place-items:center;padding:16px;animation:up .18s ease}
+.jm-viewer img{max-width:100%;max-height:88vh;border-radius:12px;object-fit:contain}
+.jm-viewer button{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center}
+.jm-viewer .cap{position:absolute;left:20px;right:20px;bottom:calc(22px + env(safe-area-inset-bottom));font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.82);text-align:center}
+.adm-noimg{width:72px;height:72px;border-radius:10px;background:var(--fill);color:#B9BCC1;display:grid;place-items:center;flex:none}
 
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -15948,6 +15978,7 @@ function openDetail(id) {
     <div class="d-price"><b class="num">${esc(priceLabel(it))}</b>${badge}</div>
     <h3 class="d-sec">기본 정보</h3>
     <dl class="info">${info.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+    <div id="dCatalog"></div>
     <h3 class="d-sec">네이버 블로그 후기</h3>
     <div class="blogs">
       ${blogs.length ? blogs.map(b => `<a class="blog" href="${esc(b.url)}" target="_blank" rel="noopener"><span>${esc(b.title)}</span>${ic('right', 16)}</a>`).join('')
@@ -15971,6 +16002,8 @@ function openDetail(id) {
   s.update = () => { const f = s.sh.querySelector('.sheet-foot'); if (f) f.innerHTML = foot(); };
   /* 사장님 태그 사진 · 이 장소에서 진행한 추천 업체 (비동기로 붙임) */
   jmHydrateDetail(it, s);
+  /* 상품 · 코스 구성 + 상품 사진첩 */
+  jmHydrateCatalog(it, s);
 }
 
 /* 사장님이 입력한 링크만 버튼으로 */
@@ -16440,6 +16473,7 @@ function adminBody(d) {
     <p class="adm-sec">최근 입점 · 수정 · 제휴 신청${subs.length ? ` ${subs.length}건` : ''}</p>
     ${subs.length ? subs.map(admSubHTML).join('') : '<p class="adm-empty">아직 들어온 신청이 없어요.</p>'}
     ${adminPhotoHTML()}
+    ${adminCatalogHTML()}
     <a class="adm-foot-link" href="https://vercel.com/dashboard" target="_blank" rel="noopener">${ic('share', 15)}Vercel Analytics 전체 통계 보러 가기</a>
     <p class="adm-src">방문자는 브라우저별 익명 ID로 세요 · 새로고침 중복 제외<br>관리자로 들어온 브라우저는 집계에서 빠져요</p>`;
 }
@@ -16452,6 +16486,12 @@ async function openAdminSheet() {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_pin: adminPin })
     });
   } catch (e) { adminPhotoData = null; }
+  /* 사장님 상품 · 코스 · 상품 사진첩 */
+  try {
+    adminCatalogData = await sbFetch('/rest/v1/rpc/admin_catalog_dashboard', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_pin: adminPin })
+    });
+  } catch (e) { adminCatalogData = null; }
   const s = openSheet({
     head: '<h3>관리자 대시보드</h3>', label: '관리자 대시보드', full: true, body: adminBody(adminData),
     foot: `<button class="btn btn-ghost" data-s="refresh" style="flex:0 0 116px">새로고침</button><button class="btn btn-primary" data-act="close">닫기</button>`
@@ -16466,6 +16506,11 @@ async function openAdminSheet() {
           method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_pin: adminPin })
         });
       } catch (e2) {}
+      try {
+        adminCatalogData = await sbFetch('/rest/v1/rpc/admin_catalog_dashboard', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_pin: adminPin })
+        });
+      } catch (e3) {}
       const b = s.sh.querySelector('.sheet-body');
       if (b) { const top = b.scrollTop; b.innerHTML = adminBody(adminData); b.scrollTop = top; }
     } catch (e) {
@@ -16512,6 +16557,40 @@ async function openAdminSheet() {
         toast('사진을 삭제했어요');
       } catch (err) {
         del.disabled = false; del.textContent = '삭제';
+        toast('삭제가 안 됐어요. 잠시 후 다시 시도해 주세요');
+      }
+      return;
+    }
+    const delPkg = e.target.closest('[data-s="delpkg"]');
+    if (delPkg) {
+      if (!confirm('이 상품 · 코스를 바로 삭제할까요? 되돌릴 수 없어요.')) return;
+      delPkg.disabled = true; delPkg.textContent = '삭제 중…';
+      try {
+        await sbFetch('/rest/v1/rpc/admin_catalog_delete_package', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_pin: adminPin, p_id: delPkg.dataset.id })
+        });
+        await reload(false);
+        toast('상품 · 코스를 삭제했어요');
+      } catch (err) {
+        delPkg.disabled = false; delPkg.textContent = '삭제';
+        toast('삭제가 안 됐어요. 잠시 후 다시 시도해 주세요');
+      }
+      return;
+    }
+    const delPf = e.target.closest('[data-s="delpf"]');
+    if (delPf) {
+      if (!confirm('이 사진을 바로 삭제할까요? 되돌릴 수 없어요.')) return;
+      delPf.disabled = true; delPf.textContent = '삭제 중…';
+      try {
+        await sbFetch('/rest/v1/rpc/admin_catalog_delete_photo', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_pin: adminPin, p_id: Number(delPf.dataset.id) })
+        });
+        await reload(false);
+        toast('사진을 삭제했어요');
+      } catch (err) {
+        delPf.disabled = false; delPf.textContent = '삭제';
         toast('삭제가 안 됐어요. 잠시 후 다시 시도해 주세요');
       }
     }
@@ -18535,6 +18614,13 @@ document.addEventListener('click', e => {
     case 'owner': if (JM_SESSION) openOwnerPanel(); else openOwnerAuth('login'); break;
     case 'owner-photo': openTagPhotoSheet(); break;
     case 'report-photo': openPhotoReport(id); break;
+    case 'pkg-add': openPackageSheet(id); break;
+    case 'pkg-edit': openPackageSheet(id, el.dataset.pkg); break;
+    case 'pkg-del': jmDeletePackage(id, el.dataset.pkg); break;
+    case 'pf-add': openPortfolioSheet(id); break;
+    case 'pf-del': jmDeletePortfolioPhoto(id, el.dataset.photo); break;
+    case 'pk-view': jmOpenPhoto(el.dataset.src, ''); break;
+    case 'pf-view': jmOpenPhoto(el.dataset.src, el.dataset.cap || ''); break;
   }
 });
 document.addEventListener('keydown', e => {
@@ -18552,6 +18638,7 @@ var LIKES = {};             /* venue_id → 누적 찜 수 */
 var JM_SESSION = null;      /* Supabase Auth 세션 */
 var JM_LINK = null;         /* { venue_id, venue_name } 내 업체 연결 */
 var adminPhotoData = null;  /* 관리자 — 태그 사진/신고 */
+var adminCatalogData = null; /* 관리자 — 상품·코스/상품 사진첩 */
 
 const JM_SESSION_KEY = 'jm_owner_session_v1';
 const JM_POPUP_KEY = 'jm_open500_hidden_v1';
@@ -19002,18 +19089,22 @@ function openOwnerPanel() {
         <div class="mail">${esc(JM_SESSION.email || '')}</div>
       </div>`}
       <div class="jm-menu">
-        ${JM_LINK ? `<button class="primary" data-s="photo">장소 태그하고 사진 올리기 <span>${ic('camera', 16)}</span></button>` : ''}
+        ${JM_LINK ? `<button class="primary" data-s="catalog">상품 · 코스 만들기 <span>가격표 ${ic('plus', 13, 2.6)}</span></button>` : ''}
+        ${JM_LINK ? `<button data-s="portfolio">상품 사진첩 올리기 <span>${ic('camera', 15)}</span></button>` : ''}
+        ${JM_LINK ? `<button data-s="photo">장소 태그하고 사진 올리기 <span>${ic('camera', 16)}</span></button>` : ''}
         ${JM_LINK && v ? `<button data-s="view">내 업체 상세 보기 ${ic('right', 16)}</button>` : ''}
         <button data-s="relink">${JM_LINK ? '내 업체 변경' : '내 업체 연결하기'} ${ic('right', 16)}</button>
         <button data-s="logout">로그아웃</button>
       </div>
-      <p class="jm-note">사진을 올리면 <b>내 업체 상세</b>와 <b>태그한 장소 상세</b>에 동시에 공개되고, 그 장소 페이지에 '추천 업체'로 함께 소개돼요. 바로 공개되며, 신고가 들어오면 관리자가 확인 후 내려요.</p>`,
-    foot: `<button class="btn btn-primary" data-s="photo2">사진 올리기</button>`
+      <p class="jm-note">소개 아래 <b>상품 · 코스</b>와 <b>상품 사진첩</b>을 채우면 방문자가 가격대를 한눈에 비교해요. 장소 태그 사진은 태그한 장소 페이지에 '추천 업체'로도 함께 소개되고요. 바로 공개되며, 신고가 들어오면 관리자가 확인 후 내려요.</p>`,
+    foot: `<button class="btn btn-primary" data-s="catalog2">상품 · 코스 만들기</button>`
   });
   s.sh.addEventListener('click', e => {
     const b = e.target.closest('[data-s]'); if (!b) return;
     const a = b.dataset.s;
     if (a === 'photo' || a === 'photo2') { closeSheet(true); openTagPhotoSheet(); }
+    if (a === 'catalog' || a === 'catalog2') { const vid = JM_LINK.venue_id; closeSheet(true); JM_SCROLL_CATALOG = true; openDetail(vid); }
+    if (a === 'portfolio') { closeSheet(true); openPortfolioSheet(JM_LINK.venue_id); }
     if (a === 'view') { const id = JM_LINK.venue_id; closeSheet(true); openDetail(id); }
     if (a === 'relink') { closeSheet(true); openOwnerVenuePick(); }
     if (a === 'logout') { jmClearSession(); closeSheet(true); toast('로그아웃했어요'); }
@@ -19151,6 +19242,295 @@ function jmShowUploadDone(owner, place, n) {
   });
 }
 
+/* ── 사장님 상품 · 코스 구성 · 상품 사진첩 ────────────── */
+var JM_CATALOG = {};          /* venue_id → { pkgs, photos } */
+var JM_SCROLL_CATALOG = false; /* 내 업체 관리에서 들어오면 이 섹션으로 스크롤 */
+const JM_MAX_PORTFOLIO = 8;
+
+function jmIsOwner(id) { return !!(JM_SESSION && JM_LINK && String(JM_LINK.venue_id) === String(id)); }
+
+async function jmFetchCatalog(venueId) {
+  const q = encodeURIComponent(venueId);
+  const [pkgs, photos] = await Promise.all([
+    sbFetch('/rest/v1/venue_packages_public?venue_id=eq.' + q +
+      '&select=id,title,price_text,description,photo_url,sort_order&order=sort_order.asc,created_at.asc&limit=40').catch(() => []),
+    sbFetch('/rest/v1/venue_portfolio_photos_public?venue_id=eq.' + q +
+      '&select=id,caption,url,sort_order&order=sort_order.asc,created_at.asc&limit=60').catch(() => [])
+  ]);
+  return { pkgs: Array.isArray(pkgs) ? pkgs : [], photos: Array.isArray(photos) ? photos : [] };
+}
+
+function jmCatalogHTML(it, data) {
+  const owner = jmIsOwner(it.id);
+  const pkgs = (data && data.pkgs) || [], photos = (data && data.photos) || [];
+  /* 방문자에게는 내용이 있을 때만 — 편집 버튼은 본인 업체 사장님에게만 */
+  if (!owner && !pkgs.length && !photos.length) return '';
+  let h = '';
+  if (owner || pkgs.length) {
+    h += `<div class="pk-head">
+      <h3 class="d-sec pk-h">상품 · 코스${pkgs.length ? ` <span class="num">${pkgs.length}</span>` : ''}</h3>
+      ${owner ? `<button type="button" class="pk-add" data-act="pkg-add" data-id="${esc(it.id)}">${ic('plus', 13, 2.8)}코스 추가</button>` : ''}
+    </div>`;
+    h += pkgs.length
+      ? `<div class="pk-list">${pkgs.map(p => `
+        <article class="pk-card">
+          ${p.photo_url ? `<div class="pk-photo"><img src="${esc(p.photo_url)}" alt="${esc(p.title)} 사진" loading="lazy" data-act="pk-view" data-src="${esc(p.photo_url)}" role="button" tabindex="0"></div>` : ''}
+          <div class="pk-body">
+            <div class="pk-title">${esc(p.title)}</div>
+            <div class="pk-price num">${esc(p.price_text)}</div>
+            ${p.description ? `<p class="pk-desc">${esc(p.description)}</p>` : ''}
+            ${owner ? `<div class="pk-acts">
+              <button type="button" data-act="pkg-edit" data-id="${esc(it.id)}" data-pkg="${esc(p.id)}">수정</button>
+              <button type="button" class="del" data-act="pkg-del" data-id="${esc(it.id)}" data-pkg="${esc(p.id)}">삭제</button>
+            </div>` : ''}
+          </div>
+        </article>`).join('')}</div>`
+      : `<p class="pk-empty">${owner ? 'A코스 · B코스처럼 가격대별 구성을 추가해 보세요.' : '아직 등록된 코스가 없어요.'}</p>`;
+  }
+  if (owner || photos.length) {
+    h += `<div class="pk-head">
+      <h3 class="d-sec pk-h">상품 사진첩${photos.length ? ` <span class="num">${photos.length}</span>` : ''}</h3>
+      ${owner ? `<button type="button" class="pk-add" data-act="pf-add" data-id="${esc(it.id)}">${ic('plus', 13, 2.8)}사진 올리기</button>` : ''}
+    </div>`;
+    h += photos.length
+      ? `<div class="pf-grid">${photos.map(p => `
+        <div class="pf-item" data-act="pf-view" data-src="${esc(p.url)}" data-cap="${esc(p.caption || '')}" role="button" tabindex="0">
+          <img src="${esc(p.url)}" alt="${esc(p.caption || '상품 사진')}" loading="lazy">
+          ${p.caption ? `<span class="cap">${esc(p.caption)}</span>` : ''}
+          ${owner ? `<button type="button" class="pf-del" data-act="pf-del" data-id="${esc(it.id)}" data-photo="${p.id}" aria-label="사진 삭제">${ic('close', 11, 3)}</button>` : ''}
+        </div>`).join('')}</div>`
+      : `<p class="pk-empty">${owner ? '작업 사진을 여러 장 올려 두면 방문자가 한눈에 봐요.' : '아직 올린 사진이 없어요.'}</p>`;
+  }
+  return `<section class="pk-wrap">${h}</section>`;
+}
+
+async function jmHydrateCatalog(it, s) {
+  const host = s && s.sh ? s.sh.querySelector('#dCatalog') : null;
+  if (!host) return;
+  const data = await jmFetchCatalog(it.id);
+  JM_CATALOG[String(it.id)] = data;
+  if (!host.isConnected) return;
+  host.innerHTML = jmCatalogHTML(it, data);
+  if (JM_SCROLL_CATALOG) {
+    JM_SCROLL_CATALOG = false;
+    setTimeout(() => { try { host.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {} }, 160);
+  }
+}
+
+async function jmRefreshCatalog(venueId) {
+  const it = byId(venueId);
+  const host = document.querySelector('#dCatalog');
+  if (!it || !host) return;
+  const data = await jmFetchCatalog(venueId);
+  JM_CATALOG[String(venueId)] = data;
+  if (host.isConnected) host.innerHTML = jmCatalogHTML(it, data);
+}
+
+/* 사진 크게 보기 */
+function jmOpenPhoto(url, caption) {
+  if (!url || document.querySelector('.jm-viewer')) return;
+  const ov = document.createElement('div');
+  ov.className = 'jm-viewer';
+  ov.setAttribute('role', 'dialog');
+  ov.setAttribute('aria-label', '사진 크게 보기');
+  ov.innerHTML = `<img src="${esc(url)}" alt="${esc(caption || '사진')}"><button type="button" aria-label="닫기">${ic('close', 22)}</button>${caption ? `<p class="cap">${esc(caption)}</p>` : ''}`;
+  document.body.append(ov);
+  const onKey = e => { if (e.key === 'Escape') close(); };
+  const close = () => { ov.remove(); document.removeEventListener('keydown', onKey); };
+  ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('button')) close(); });
+  document.addEventListener('keydown', onKey);
+}
+
+/* 코스 · 상품 추가/수정 */
+function openPackageSheet(venueId, pkgId) {
+  if (!JM_SESSION) { openOwnerAuth('login'); return; }
+  if (!jmIsOwner(venueId)) return;
+  const list = ((JM_CATALOG[String(venueId)] || {}).pkgs) || [];
+  const pkg = pkgId ? list.find(p => String(p.id) === String(pkgId)) : null;
+  let photoUrl = (pkg && pkg.photo_url) || '';
+  let pending = null;   /* 새로 고른 사진 { data, mime, ext } */
+  let busy = false;
+
+  const shotBox = () => pending
+    ? `<div class="it"><img src="${pending.data}" alt="코스 사진"><button type="button" data-s="unphoto" aria-label="사진 빼기">${ic('close', 11, 3)}</button></div>`
+    : photoUrl
+      ? `<div class="it"><img src="${esc(photoUrl)}" alt="코스 사진"><button type="button" data-s="unphoto" aria-label="사진 빼기">${ic('close', 11, 3)}</button></div>`
+      : `<label class="add" aria-label="코스 사진 올리기">${ic('camera', 20)}<input type="file" id="pkFile" accept="image/*"></label>`;
+
+  const s = openSheet({
+    head: `<h3>${pkg ? '코스 수정' : '코스 · 상품 추가'}</h3>`, label: '코스 · 상품',
+    body: `
+      <p class="hint">방문자에게 <b>사진 · 코스명 · 가격 · 구성</b> 순서로 보여요. 사진은 없어도 돼요.</p>
+      <span class="field-label">사진 <span class="sub">선택</span></span>
+      <div class="jm-photos one" id="pkShot">${shotBox()}</div>
+      <label class="field-label" for="pkTitle">코스명<span class="req">*</span></label>
+      <input class="input" id="pkTitle" maxlength="40" placeholder="예: A코스 · 기본 스냅" value="${pkg ? esc(pkg.title) : ''}">
+      <label class="field-label" for="pkPrice">가격<span class="req">*</span></label>
+      <input class="input num" id="pkPrice" maxlength="30" placeholder="예: 250,000원 · 9만 원~" value="${pkg ? esc(pkg.price_text) : ''}">
+      <label class="field-label" for="pkDesc">구성 설명</label>
+      <textarea class="input" id="pkDesc" maxlength="500" rows="4" style="height:auto;min-height:92px;padding:13px 16px;resize:none;line-height:1.6" placeholder="예: 원본 30장 + 보정본 15장 · 2시간 촬영 · 돌상 대여 포함">${pkg ? esc(pkg.description || '') : ''}</textarea>`,
+    foot: `<button class="btn btn-primary" data-s="save">${pkg ? '수정 저장' : '코스 추가'}</button>`
+  });
+
+  const drawShot = () => { const b = s.sh.querySelector('#pkShot'); if (b) b.innerHTML = shotBox(); };
+  const val = q => { const el = s.sh.querySelector(q); return el ? el.value.trim() : ''; };
+
+  s.sh.addEventListener('change', async e => {
+    if (e.target.id !== 'pkFile') return;
+    const f = (e.target.files || [])[0];
+    if (!f || !f.type.startsWith('image/')) return;
+    try { pending = await jmShrinkPhoto(f, 1400, 0.72); } catch (err) { toast('사진을 불러오지 못했어요'); }
+    drawShot();
+  });
+
+  const save = async (btn) => {
+    if (busy) return;
+    const title = val('#pkTitle'), price = val('#pkPrice'), desc = val('#pkDesc');
+    if (!title) { toast('코스명을 적어 주세요'); s.sh.querySelector('#pkTitle').focus(); return; }
+    if (!price) { toast('가격을 적어 주세요'); s.sh.querySelector('#pkPrice').focus(); return; }
+    busy = true; btn.disabled = true; btn.textContent = '저장 중…';
+    try {
+      let url = photoUrl || null, path;
+      if (pending) {
+        const up = await jmUploadPhoto(pending, 0);
+        url = up.url; path = up.path;
+      } else if (!photoUrl) {
+        path = null;   /* 기존 사진을 뺐어요 */
+      }
+      const body = { title, price_text: price, description: desc || null, photo_url: url };
+      if (path !== undefined) body.photo_path = path;
+      if (pkg) {
+        await sbAuthFetch('/rest/v1/venue_packages?id=eq.' + encodeURIComponent(pkg.id), {
+          method: 'PATCH', headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify(body)
+        });
+      } else {
+        await sbAuthFetch('/rest/v1/venue_packages', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+          body: JSON.stringify({ ...body, venue_id: venueId, user_id: JM_SESSION.uid, sort_order: list.length })
+        });
+      }
+      busy = false;
+      closeSheet(true);
+      await jmRefreshCatalog(venueId);
+      toast(pkg ? '코스를 수정했어요' : '코스를 추가했어요');
+    } catch (err) {
+      busy = false; btn.disabled = false; btn.textContent = pkg ? '수정 저장' : '코스 추가';
+      if (String(err && err.status) === '401') toast('로그인이 풀렸어요. 다시 로그인해 주세요');
+      else toast('저장이 안 됐어요. 잠시 후 다시 시도해 주세요');
+    }
+  };
+
+  s.sh.addEventListener('click', e => {
+    const b = e.target.closest('[data-s]'); if (!b) return;
+    if (b.dataset.s === 'unphoto') { pending = null; photoUrl = ''; drawShot(); return; }
+    if (b.dataset.s === 'save') save(b);
+  });
+}
+
+/* 상품 사진첩 여러 장 올리기 */
+function openPortfolioSheet(venueId) {
+  if (!JM_SESSION) { openOwnerAuth('login'); return; }
+  if (!jmIsOwner(venueId)) return;
+  const owner = byId(venueId) || { name: JM_LINK.venue_name || '내 업체' };
+  const have = (((JM_CATALOG[String(venueId)] || {}).photos) || []).length;
+  const room = Math.max(1, JM_MAX_PORTFOLIO - have);
+  let shots = [], busy = false;
+
+  const gridHTML = () => shots.map((p, i) =>
+      `<div class="it"><img src="${p.data}" alt="올릴 사진 ${i + 1}"><button type="button" data-s="del" data-i="${i}" aria-label="사진 빼기">${ic('close', 11, 3)}</button></div>`).join('')
+    + (shots.length < room ? `<label class="add" aria-label="사진 추가">${ic('camera', 20)}<input type="file" id="pfFile" accept="image/*" multiple></label>` : '');
+
+  const s = openSheet({
+    head: '<h3>상품 사진첩 올리기</h3>', label: '상품 사진첩',
+    body: `
+      <p class="hint"><b>${esc(owner.name)}</b> 사진첩이에요. 한 번에 여러 장 고를 수 있고, 장소 태그 없이 내 업체에만 보여요.</p>
+      <span class="field-label">사진 <span class="num" id="pfCount">0/${room}</span></span>
+      <div class="jm-photos" id="pfShots">${gridHTML()}</div>
+      <p class="field-help">사진은 자동으로 가볍게(WebP) 줄여서 올라가요</p>
+      <label class="field-label" for="pfCap">한 줄 설명 <span class="sub">선택 · 고른 사진 모두에 붙어요</span></label>
+      <input class="input" id="pfCap" maxlength="60" placeholder="예: 2026 돌잔치 스냅">`,
+    foot: `<button class="btn btn-primary" data-s="up">사진 올리기</button>`
+  });
+
+  const draw = () => {
+    const box = s.sh.querySelector('#pfShots'); if (box) box.innerHTML = gridHTML();
+    const c = s.sh.querySelector('#pfCount'); if (c) c.textContent = shots.length + '/' + room;
+  };
+
+  s.sh.addEventListener('change', async e => {
+    if (e.target.id !== 'pfFile') return;
+    const files = [...e.target.files].filter(f => f.type.startsWith('image/'));
+    const left = room - shots.length;
+    if (files.length > left) toast('사진은 ' + room + '장까지 올릴 수 있어요. ' + left + '장만 담았어요');
+    for (const f of files.slice(0, Math.max(0, left))) {
+      try { shots.push(await jmShrinkPhoto(f, 1400, 0.72)); } catch (err) { toast('사진 하나를 불러오지 못했어요'); }
+    }
+    draw();
+  });
+
+  const submit = async (btn) => {
+    if (busy) return;
+    if (!shots.length) { toast('사진을 한 장 이상 골라 주세요'); return; }
+    const caption = (s.sh.querySelector('#pfCap').value || '').trim();
+    busy = true; btn.disabled = true;
+    try {
+      const rows = [];
+      for (let i = 0; i < shots.length; i++) {
+        btn.textContent = '올리는 중… ' + (i + 1) + '/' + shots.length;
+        const up = await jmUploadPhoto(shots[i], i);
+        rows.push({
+          venue_id: venueId, user_id: JM_SESSION.uid,
+          caption: caption || null, path: up.path, url: up.url, sort_order: have + i
+        });
+      }
+      btn.textContent = '저장 중…';
+      await sbAuthFetch('/rest/v1/venue_portfolio_photos', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+        body: JSON.stringify(rows)
+      });
+      busy = false;
+      const n = rows.length;
+      closeSheet(true);
+      await jmRefreshCatalog(venueId);
+      toast('사진 ' + n + '장을 올렸어요');
+    } catch (err) {
+      busy = false; btn.disabled = false; btn.textContent = '사진 올리기';
+      if (String(err && err.status) === '401') toast('로그인이 풀렸어요. 다시 로그인해 주세요');
+      else toast('업로드가 안 됐어요. 잠시 후 다시 시도해 주세요');
+    }
+  };
+
+  s.sh.addEventListener('click', e => {
+    const b = e.target.closest('[data-s]'); if (!b) return;
+    if (b.dataset.s === 'del') { shots.splice(+b.dataset.i, 1); draw(); return; }
+    if (b.dataset.s === 'up') submit(b);
+  });
+}
+
+async function jmDeletePackage(venueId, pkgId) {
+  if (!pkgId || !jmIsOwner(venueId)) return;
+  if (!confirm('이 코스를 삭제할까요? 되돌릴 수 없어요.')) return;
+  try {
+    await sbAuthFetch('/rest/v1/rpc/my_package_delete', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_id: pkgId })
+    });
+    await jmRefreshCatalog(venueId);
+    toast('코스를 삭제했어요');
+  } catch (err) { toast('삭제가 안 됐어요. 잠시 후 다시 시도해 주세요'); }
+}
+
+async function jmDeletePortfolioPhoto(venueId, photoId) {
+  if (!photoId || !jmIsOwner(venueId)) return;
+  if (!confirm('이 사진을 삭제할까요? 되돌릴 수 없어요.')) return;
+  try {
+    await sbAuthFetch('/rest/v1/rpc/my_portfolio_photo_delete', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_id: Number(photoId) })
+    });
+    await jmRefreshCatalog(venueId);
+    toast('사진을 삭제했어요');
+  } catch (err) { toast('삭제가 안 됐어요. 잠시 후 다시 시도해 주세요'); }
+}
+
 /* ── 상세 화면 사진 · 추천 업체 · 신고 ─────────────────── */
 function jmPhotoCard(p, own) {
   return `<div class="jm-gal${own ? ' own' : ''}">
@@ -19251,6 +19631,39 @@ function adminPhotoHTML() {
       <div class="adm-row"><span class="adm-tag k-edit">신고</span><span class="adm-when">${admWhen(r.at)}</span></div>
       <h4 style="font-size:14px">${esc(r.owner_name || '업체')}${r.place_name ? ' · ' + esc(r.place_name) : ''}</h4>
       <p class="adm-meta">${esc(r.reason || '')} · 사진 #${esc(r.photo_id)}</p>
+    </div>`).join('') : ''}`;
+}
+
+/* ── 관리자 — 사장님 상품 · 코스 · 상품 사진첩 ─────────── */
+function adminCatalogVenueName(venueId, fallback) {
+  const it = byId(venueId);
+  return it ? it.name : (fallback || venueId || '업체');
+}
+function adminCatalogHTML() {
+  const d = adminCatalogData;
+  if (!d) return '<p class="adm-sec">사장님 상품 · 사진첩</p><p class="adm-empty">불러오는 중…</p>';
+  const pkgs = Array.isArray(d.packages) ? d.packages : [];
+  const photos = Array.isArray(d.photos) ? d.photos : [];
+  return `
+    <p class="adm-sec">사장님 상품 · 코스 ${admNum(d.package_count)}개 · 상품 사진첩 ${admNum(d.photo_count)}장</p>
+    ${pkgs.length ? pkgs.map(p => `<div class="adm-photo">
+      ${p.photo_url ? `<img src="${esc(p.photo_url)}" alt="" loading="lazy">` : `<div class="adm-noimg">${ic('grid', 20)}</div>`}
+      <div class="tx">
+        <b>${esc(adminCatalogVenueName(p.venue_id, p.owner_name))}</b>
+        <div><strong>${esc(p.title)}</strong> · ${esc(p.price_text)}</div>
+        ${p.description ? `<div>${esc(String(p.description).slice(0, 70))}</div>` : ''}
+        <div>${admWhen(p.created_at)}</div>
+      </div>
+      <button class="adm-del" data-s="delpkg" data-id="${esc(p.id)}">삭제</button>
+    </div>`).join('') : '<p class="adm-empty">아직 등록된 코스가 없어요.</p>'}
+    ${photos.length ? `<p class="adm-sec">상품 사진첩 ${photos.length}장</p>` + photos.map(p => `<div class="adm-photo">
+      <img src="${esc(p.url)}" alt="" loading="lazy">
+      <div class="tx">
+        <b>${esc(adminCatalogVenueName(p.venue_id, p.owner_name))}</b>
+        ${p.caption ? `<div>${esc(p.caption)}</div>` : ''}
+        <div>${admWhen(p.created_at)}</div>
+      </div>
+      <button class="adm-del" data-s="delpf" data-id="${p.id}">삭제</button>
     </div>`).join('') : ''}`;
 }
 
