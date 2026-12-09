@@ -396,6 +396,13 @@ select.input{appearance:none;-webkit-appearance:none;background-image:url("data:
 .adm-stat b small{font-size:12px;font-weight:700;color:var(--ink2);margin-left:2px;letter-spacing:0}
 .adm-stat span{display:block;font-size:12px;font-weight:600;color:var(--ink2);margin-top:5px}
 .adm-stat em{display:block;font-style:normal;font-size:11px;color:#9EA1A7;margin-top:3px}
+.adm-stat.wide{grid-column:1/-1;padding:15px 15px 13px;background:linear-gradient(160deg,#EBF8F9,#F4FBFB)}
+.adm-rate-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.adm-rate-top > div:first-child{flex:0 0 auto}
+.adm-rate-sub{text-align:right;min-width:0}
+.adm-rate-sub em{margin-top:2px}
+.adm-rate{height:6px;border-radius:var(--r-pill);background:#DCEBEC;margin-top:10px;overflow:hidden}
+.adm-rate i{display:block;height:100%;border-radius:var(--r-pill);background:linear-gradient(90deg,#A6DFE3,#56BCC3);transition:width .45s}
 .adm-chart{display:flex;align-items:flex-end;gap:5px;height:140px;margin-top:2px}
 .adm-chart .bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
 .adm-chart .bar b{font-size:10.5px;font-weight:700;color:var(--ink2)}
@@ -16607,6 +16614,14 @@ function adminBody(d) {
   }).join('');
   const subs = Array.isArray(d.submissions) ? d.submissions : [];
   const subCount = d.submissions_count != null ? d.submissions_count : subs.length;
+  /* 재방문 — 같은 날 새로고침은 빼고 '다른 날 다시 온 사람' 기준 */
+  const visTotal = Number(d.total_visitors) || 0;
+  const visBack = Number(d.returning_visitors) || 0;
+  const retRate = d.return_rate != null ? Number(d.return_rate) : (visTotal ? Math.round(visBack * 1000 / visTotal) / 10 : 0);
+  const rateTxt = (Number.isFinite(retRate) ? retRate : 0).toFixed(1);
+  const todayBack = Number(d.today_returning_visitors) || 0;
+  const todayNew = d.today_new_visitors != null ? Number(d.today_new_visitors) : Math.max((Number(d.today_visitors) || 0) - todayBack, 0);
+  const rateBarW = Math.max(0, Math.min(100, Number(rateTxt) || 0));
   return `
     <div class="adm-top">
       <span class="adm-live"><i></i>실시간</span>
@@ -16615,6 +16630,13 @@ function adminBody(d) {
     <div class="adm-stats">
       <div class="adm-stat"><b>${admNum(d.today_visitors)}<small>명</small></b><span>오늘 방문자</span><em>오늘 조회 ${admNum(d.today_views)}회</em></div>
       <div class="adm-stat"><b>${admNum(d.total_visitors)}<small>명</small></b><span>누적 방문자</span><em>누적 조회 ${admNum(d.total_views)}회</em></div>
+      <div class="adm-stat wide">
+        <div class="adm-rate-top">
+          <div><b>${rateTxt}<small>%</small></b><span>재방문률</span></div>
+          <div class="adm-rate-sub"><em>누적 ${admNum(visTotal)}명 중 ${admNum(visBack)}명이 다른 날 다시 왔어요</em><em>오늘 재방문 ${admNum(todayBack)}명 · 신규 ${admNum(todayNew)}명</em></div>
+        </div>
+        <div class="adm-rate"><i style="width:${rateBarW}%"></i></div>
+      </div>
       <div class="adm-stat"><b>${admNum(d.invitations_count)}<small>건</small></b><span>만들어진 초대장</span><em>덕담 ${admNum(d.guestbook_count)}개</em></div>
       <div class="adm-stat"><b>${admNum(subCount)}<small>건</small></b><span>입점 · 수정 신청</span><em>최근 30건 표시</em></div>
     </div>
@@ -16626,7 +16648,7 @@ function adminBody(d) {
     ${adminPhotoHTML()}
     ${adminCatalogHTML()}
     <a class="adm-foot-link" href="https://vercel.com/dashboard" target="_blank" rel="noopener">${ic('share', 15)}Vercel Analytics 전체 통계 보러 가기</a>
-    <p class="adm-src">방문자는 브라우저별 익명 ID로 세요 · 새로고침 중복 제외<br>관리자로 들어온 브라우저는 집계에서 빠져요</p>`;
+    <p class="adm-src">방문자는 브라우저별 익명 ID로 세요 · 새로고침 중복 제외<br>재방문은 같은 날이 아니라 다른 날 다시 온 사람 기준 · 관리자로 들어온 브라우저는 집계에서 빠져요</p>`;
 }
 async function openAdminSheet() {
   if (!adminData) return;
