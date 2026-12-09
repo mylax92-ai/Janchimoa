@@ -1112,14 +1112,20 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .jm-loading{padding:14px 2px;font-size:12px;color:#A6A9AF;text-align:center}
 
 /* 찜 개수 */
-.like-n{display:inline-flex;align-items:center;gap:3px;height:22px;padding:0 8px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--coral);font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;box-shadow:0 1px 5px rgba(29,30,34,.12);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.like-n svg{fill:currentColor;stroke:currentColor}
-.like-n.zero{display:none}
-.fimg-like{position:absolute;left:12px;bottom:10px;z-index:2}
-.tile-like{position:absolute;top:8px;right:8px;z-index:2;height:20px;padding:0 7px;font-size:10.5px}
 .foot-heart{width:auto;min-width:52px;padding:0 14px;gap:6px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center}
-.foot-heart .fn{font-size:13px;font-weight:800;color:var(--ink2);font-variant-numeric:tabular-nums}
-.foot-heart.on .fn{color:var(--coral)}
+/* 사장님 본인 업체 화면 — 받은 하트 수(작고 은은한 회색 글씨, 방문자에게는 안 보임) */
+.own-like{display:block;font-size:12px;font-weight:500;color:#8E9599;letter-spacing:.01em;margin:4px 0 0;line-height:1.5}
+.own-like b{font-weight:600;color:#8E9599;font-variant-numeric:tabular-nums}
+/* 관리자 — 업체별 찜(하트) 현황 */
+.adm-likebox{padding:4px 14px 6px;border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}
+.adm-liketop{display:flex;align-items:baseline;gap:8px;padding:10px 0 9px;border-bottom:1px solid var(--line)}
+.adm-liketop b{font-size:22px;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.adm-liketop span{font-size:12px;color:var(--ink2)}
+.adm-likerow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.adm-likerow:last-child{border-bottom:0}
+.adm-likerow .nm{font-size:13.5px;font-weight:600;overflow-wrap:anywhere}
+.adm-likerow .nm em{font-style:normal;font-weight:500;color:var(--ink2);margin-left:6px;font-size:12px}
+.adm-likerow b{font-size:14px;font-weight:800;color:var(--coral);font-variant-numeric:tabular-nums}
 
 /* 관리자 — 사장님 태그 사진 */
 .adm-photo{display:flex;gap:10px;padding:11px;border-radius:15px;background:var(--surface);box-shadow:var(--shadow);margin-bottom:8px;align-items:flex-start}
@@ -15547,7 +15553,6 @@ function tileHTML(it) {
     : `<b>${esc(it.name)}</b><span class="num">${esc(priceLabel(it))}${d ? ' · ' + esc(d) : ''}</span>`;
   return `<button class="tile${empty ? ' empty' : ''}" data-act="open" data-id="${it.id}" aria-label="${esc(it.name)} 상세 보기"${empty ? ` style="background:${pastelBg(it)}"` : ''}>
     ${photoHTML(it, 'tile')}
-    <span class="like-n tile-like${likeCount(it.id) ? '' : ' zero'}" data-like="${esc(it.id)}">${ic('heart', 11)}<b class="num">${likeCount(it.id)}</b></span>
     <span class="cap">${cap}</span>
   </button>`;
 }
@@ -15605,7 +15610,7 @@ function lcardHTML(it, opts = {}) {
       <div class="linfo">
         <div class="lname">${esc(it.name)}</div>
         <div class="lsum">${esc(it.summary)}</div>
-        <div class="lmeta"><b class="num">${esc(priceLabel(it))}</b><span>${esc(regionText(it))}</span><span class="like-n${likeCount(it.id) ? '' : ' zero'}" data-like="${esc(it.id)}">${ic('heart', 11)}<b class="num">${likeCount(it.id)}</b></span>${d ? `<span class="num" style="margin-left:auto;color:var(--aqua-deep);font-weight:700">${esc(d)}</span>` : ''}</div>
+        <div class="lmeta"><b class="num">${esc(priceLabel(it))}</b><span>${esc(regionText(it))}</span>${d ? `<span class="num" style="margin-left:auto;color:var(--aqua-deep);font-weight:700">${esc(d)}</span>` : ''}</div>
       </div>
       <button class="heart ${saved ? 'on' : ''}" data-act="heart" data-id="${it.id}" aria-label="${saved ? '찜 해제' : '찜하기'}" aria-pressed="${saved}">${ic('heart', 22)}</button>
     </div>`;
@@ -15620,7 +15625,6 @@ function lcardHTML(it, opts = {}) {
   return `<div class="lcard" role="button" tabindex="0" data-act="open" data-id="${it.id}" aria-label="${esc(it.name)} 상세 보기">
     <div class="fimg" style="background:${pastelBg(it)}">
       ${photoHTML(it, 'feed')}
-      <span class="like-n fimg-like${likeCount(it.id) ? '' : ' zero'}" data-like="${esc(it.id)}">${ic('heart', 11)}<b class="num">${likeCount(it.id)}</b></span>
       <button class="fheart ${saved ? 'on' : ''}" data-act="heart" data-id="${it.id}" aria-label="${saved ? '찜 해제' : '찜하기'}" aria-pressed="${saved}">${ic('heart', 21)}</button>
       ${photos.length > 1 ? `<span class="fcount">${ic('camera', 12)} 사진 ${photos.length}</span>` : ''}
     </div>
@@ -15925,16 +15929,18 @@ function refresh() { renderView(); if (sheet && sheet.update) sheet.update(); }
    찜 · 비교
    ========================================================= */
 function toggleSave(id) {
-  if (state.saved.includes(id)) {
+  const wasSaved = state.saved.includes(id);
+  if (wasSaved) {
     state.saved = state.saved.filter(x => x !== id);
     state.compare = state.compare.filter(x => x !== id);
     toast('찜을 해제했어요');
   } else {
     state.saved.push(id);
     toast('찜했어요 · 하트 탭에서 모아볼 수 있어요');
-    jmLikePing(id);
   }
   save(); refresh();
+  /* 로그인한 아이디만 서버 하트(1아이디 1표)에 반영 — 끄면 바로 차감 */
+  if (JM_SESSION) jmLikeToggle(id, !wasSaved);
 }
 function toggleCompare(id) {
   if (state.compare.includes(id)) {
@@ -16032,6 +16038,7 @@ function openDetail(id) {
     <div id="dExtraTop"></div>
     <h2 class="d-title">${esc(it.name)}</h2>
     <p class="d-sub">${esc(regionText(it))} · ${esc(it.category)}</p>
+    ${jmIsOwner(it.id) ? `<p class="own-like" data-ownlike="${esc(it.id)}">받은 하트 <b class="num">${likeCount(it.id)}</b>개</p>` : ''}
     <div class="d-price"><b class="num">${esc(priceLabel(it))}</b>${badge}</div>
     <h3 class="d-sec">기본 정보</h3>
     <dl class="info">${info.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
@@ -16052,7 +16059,7 @@ function openDetail(id) {
     <p class="d-note">${esc(APP.name)} · ${fmtDate(DATA.meta.verified_date)} 기준 정보예요. 가격·운영 여부는 방문 전 업체에 한 번 더 확인해 주세요.</p>`;
   const foot = () => {
     const s = state.saved.includes(it.id), c = state.compare.includes(it.id);
-    return `<button class="foot-heart ${s ? 'on' : ''}" data-act="heart" data-id="${it.id}" aria-label="${s ? '찜 해제' : '찜하기'}" aria-pressed="${s}">${ic('heart', 24)}<span class="fn" data-like="${esc(it.id)}">${likeCount(it.id) || ''}</span></button>
+    return `<button class="foot-heart ${s ? 'on' : ''}" data-act="heart" data-id="${it.id}" aria-label="${s ? '찜 해제' : '찜하기'}" aria-pressed="${s}">${ic('heart', 24)}</button>
       <button class="btn ${c ? 'btn-line' : 'btn-primary'}" data-act="cmp" data-id="${it.id}">${c ? ic('check', 18, 2.5) + '비교에 담김' : '비교에 담기'}</button>`;
   };
   const s = openSheet({ head: `<span class="sheet-brand">${esc(APP.name)}</span>`, body, foot: foot(), full: true, label: `${it.name} 상세` });
@@ -16612,6 +16619,7 @@ function adminBody(d) {
     <div class="adm-chart">${chart || '<p class="adm-empty">아직 기록이 없어요.</p>'}</div>
     <p class="adm-sec">최근 입점 · 수정 · 제휴 신청${subs.length ? ` ${subs.length}건` : ''}</p>
     ${subs.length ? subs.map(admSubHTML).join('') : '<p class="adm-empty">아직 들어온 신청이 없어요.</p>'}
+    ${adminLikesHTML()}
     ${adminPhotoHTML()}
     ${adminCatalogHTML()}
     <a class="adm-foot-link" href="https://vercel.com/dashboard" target="_blank" rel="noopener">${ic('share', 15)}Vercel Analytics 전체 통계 보러 가기</a>
@@ -16632,6 +16640,12 @@ async function openAdminSheet() {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_pin: adminPin })
     });
   } catch (e) { adminCatalogData = null; }
+  /* 업체별 찜(하트) 현황 */
+  try {
+    adminLikesData = await sbFetch('/rest/v1/rpc/admin_venue_likes', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_pin: adminPin })
+    });
+  } catch (e) { adminLikesData = null; }
   const s = openSheet({
     head: '<h3>관리자 대시보드</h3>', label: '관리자 대시보드', full: true, body: adminBody(adminData),
     foot: `<button class="btn btn-ghost" data-s="refresh" style="flex:0 0 116px">새로고침</button><button class="btn btn-primary" data-act="close">닫기</button>`
@@ -16651,6 +16665,11 @@ async function openAdminSheet() {
           method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_pin: adminPin })
         });
       } catch (e3) {}
+      try {
+        adminLikesData = await sbFetch('/rest/v1/rpc/admin_venue_likes', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_pin: adminPin })
+        });
+      } catch (e4) {}
       const b = s.sh.querySelector('.sheet-body');
       if (b) { const top = b.scrollTop; b.innerHTML = adminBody(adminData); b.scrollTop = top; }
     } catch (e) {
@@ -18779,6 +18798,7 @@ var JM_SESSION = null;      /* Supabase Auth 세션 */
 var JM_LINK = null;         /* { venue_id, venue_name } 내 업체 연결 */
 var adminPhotoData = null;  /* 관리자 — 태그 사진/신고 */
 var adminCatalogData = null; /* 관리자 — 상품·코스/상품 사진첩 */
+var adminLikesData = null;   /* 관리자 — 업체별 찜(하트) 현황 */
 
 const JM_SESSION_KEY = 'jm_owner_session_v1';
 const JM_POPUP_KEY = 'jm_open500_hidden_v1';
@@ -18903,34 +18923,39 @@ async function jmLoadOwnerVenues() {
   } catch (e) { /* 목록을 못 받아도 앱은 그대로 써요 */ }
 }
 
-/* ── 찜 누적 카운트 ────────────────────────────────────── */
+/* ── 찜(하트) 누적 — 숫자는 방문자 화면에 그리지 않고 추천순·사장님 화면에만 ── */
 async function jmLoadLikes() {
   try {
     const map = await sbFetch('/rest/v1/rpc/venue_like_counts', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}'
     });
-    if (map && typeof map === 'object' && !Array.isArray(map)) { LIKES = map; jmPaintLikes(); }
+    if (map && typeof map === 'object' && !Array.isArray(map)) {
+      LIKES = map; jmPaintLikes();
+      /* 추천순 정렬에 하트 수를 먼저 반영 — 받아온 뒤 목록을 다시 그려요 */
+      if (state.view === 'home') renderList();
+    }
   } catch (e) {}
 }
 function jmPaintLikes() {
-  document.querySelectorAll('[data-like]').forEach(el => {
-    const n = likeCount(el.dataset.like);
-    if (el.classList.contains('like-n')) {
-      el.classList.toggle('zero', !n);
-      const b = el.querySelector('b');
-      if (b) b.textContent = String(n);
-    } else {
-      el.textContent = n ? String(n) : '';
-    }
+  /* 사장님 본인 업체 화면의 '받은 하트 N개'만 갱신 (방문자·타 업체 화면에는 숫자 없음) */
+  document.querySelectorAll('[data-ownlike]').forEach(el => {
+    const b = el.querySelector('b');
+    if (b) b.textContent = String(likeCount(el.dataset.ownlike));
   });
 }
-function jmLikePing(id) {
-  sbFetch('/rest/v1/rpc/venue_like_add', {
+/* 로그인 아이디당 1표 — 켜면 INSERT, 끄면 DELETE. 반환된 총 수로 LIKES 를 맞춘다 */
+function jmLikeToggle(id, on) {
+  if (!JM_SESSION) return Promise.resolve(null);
+  return sbAuthFetch('/rest/v1/rpc/venue_like_toggle', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ p_venue_id: id, p_visitor_id: jmVisitorId() })
+    body: JSON.stringify({ p_venue_id: String(id), p_on: !!on })
   }).then(n => {
     if (typeof n === 'number') { LIKES[id] = n; jmPaintLikes(); }
-  }).catch(() => {});
+    return n;
+  }).catch(e => {
+    if (String(e && e.status) === '401' || String(e && e.status) === '403') jmClearSession();
+    return null;
+  });
 }
 
 /* ── 사진 압축 · 업로드 ────────────────────────────────── */
@@ -19071,6 +19096,7 @@ function openOwnerAuth(mode) {
       }
       closeSheet(true);
       await jmLoadOwnerLink();
+      await jmLoadLikes();   /* 로그인 뒤 갱신된 하트 수·추천순 다시 받기 */
       toast(tab === 'login' ? '로그인했어요' : '가입 완료 · 내 업체를 연결해 주세요');
       if (JM_LINK) openOwnerPanel(); else openOwnerVenuePick();
     } catch (e) {
@@ -19221,6 +19247,7 @@ function openOwnerPanel() {
         <div class="lb">내 업체</div>
         <b>${esc(vname)}</b>
         <span>${v ? esc(v.category + ' · ' + regionText(v)) : '잔치모아에 등록된 업체'}</span>
+        <span class="own-like" data-ownlike="${esc(JM_LINK.venue_id)}">받은 하트 <b class="num">${likeCount(JM_LINK.venue_id)}</b>개</span>
         <div class="mail">${esc(JM_SESSION.email || '')}</div>
       </div>` : `<div class="jm-own">
         <div class="lb">아직 연결된 업체가 없어요</div>
@@ -19758,6 +19785,26 @@ function openPhotoReport(id) {
 }
 
 /* ── 관리자 — 사장님 태그 사진 ─────────────────────────── */
+/* ── 관리자 — 업체별 찜(하트) 현황 (PIN RPC admin_venue_likes) ── */
+function adminLikesHTML() {
+  const d = adminLikesData;
+  if (!d) return '<p class="adm-sec">❤️ 업체별 찜(하트) 현황</p><p class="adm-empty">불러오는 중…</p>';
+  const rows = Array.isArray(d.venues) ? d.venues : [];
+  const total = Number(d.total) || 0;
+  return `
+    <p class="adm-sec">❤️ 업체별 찜(하트) 현황</p>
+    <div class="adm-likebox">
+      <div class="adm-liketop"><b class="num">${admNum(total)}</b><span>전체 받은 하트 · ${admNum(d.unique_users || 0)}명</span></div>
+      ${rows.length ? rows.map(v => {
+        const it = byId(v.venue_id);
+        return `<div class="adm-likerow">
+          <div class="nm">${esc(it ? it.name : v.venue_id)}${it ? `<em>${esc(it.category)}</em>` : '<em>목록에 없는 업체</em>'}</div>
+          <b class="num">${admNum(v.count)}</b>
+        </div>`;
+      }).join('') : '<p class="adm-empty">아직 받은 하트가 없어요. 방문자 화면에는 하트 수가 보이지 않고, 사장님은 내 업체 화면에서만 확인해요.</p>'}
+    </div>`;
+}
+
 function adminPhotoHTML() {
   const d = adminPhotoData;
   if (!d) return '<p class="adm-sec">사장님 태그 사진</p><p class="adm-empty">불러오는 중…</p>';
