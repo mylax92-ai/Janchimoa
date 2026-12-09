@@ -11726,6 +11726,39 @@ const DATA = {
         "blog": [],
         "tags": {},
         "unit_price": null
+      },
+      {
+        "id": "heme-posh",
+        "lat": 35.16044,
+        "lng": 129.06256,
+        "name": "포쉬",
+        "owner_registered": true,
+        "area": "서면·동래",
+        "district": "부산진구 전포동",
+        "summary": "샵방문부터 출장 헤어메이크업까지",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "010-3041-3433",
+        "photo": "images/venues/heme-posh-1.webp",
+        "photos": [
+          "images/venues/heme-posh-1.webp",
+          "images/venues/heme-posh-2.webp",
+          "images/venues/heme-posh-3.webp"
+        ],
+        "links": {},
+        "blog": [],
+        "tags": {},
+        "unit_price": null
       }
     ],
     "답례품": [
@@ -19265,7 +19298,8 @@ function jmCatalogHTML(it, data) {
   const pkgs = (data && data.pkgs) || [], photos = (data && data.photos) || [];
   /* 방문자에게는 내용이 있을 때만 — 편집 버튼은 본인 업체 사장님에게만 */
   if (!owner && !pkgs.length && !photos.length) return '';
-  let h = '';
+  let ph = '';   /* 상품 사진첩(포트폴리오) — 방문자에게 먼저 보여요 */
+  let h = '';    /* 상품 · 코스 가격표 */
   if (owner || pkgs.length) {
     h += `<div class="pk-head">
       <h3 class="d-sec pk-h">상품 · 코스${pkgs.length ? ` <span class="num">${pkgs.length}</span>` : ''}</h3>
@@ -19288,11 +19322,11 @@ function jmCatalogHTML(it, data) {
       : `<p class="pk-empty">${owner ? 'A코스 · B코스처럼 가격대별 구성을 추가해 보세요.' : '아직 등록된 코스가 없어요.'}</p>`;
   }
   if (owner || photos.length) {
-    h += `<div class="pk-head">
+    ph += `<div class="pk-head">
       <h3 class="d-sec pk-h">상품 사진첩${photos.length ? ` <span class="num">${photos.length}</span>` : ''}</h3>
       ${owner ? `<button type="button" class="pk-add" data-act="pf-add" data-id="${esc(it.id)}">${ic('plus', 13, 2.8)}사진 올리기</button>` : ''}
     </div>`;
-    h += photos.length
+    ph += photos.length
       ? `<div class="pf-grid">${photos.map(p => `
         <div class="pf-item" data-act="pf-view" data-src="${esc(p.url)}" data-cap="${esc(p.caption || '')}" role="button" tabindex="0">
           <img src="${esc(p.url)}" alt="${esc(p.caption || '상품 사진')}" loading="lazy">
@@ -19301,7 +19335,7 @@ function jmCatalogHTML(it, data) {
         </div>`).join('')}</div>`
       : `<p class="pk-empty">${owner ? '작업 사진을 여러 장 올려 두면 방문자가 한눈에 봐요.' : '아직 올린 사진이 없어요.'}</p>`;
   }
-  return `<section class="pk-wrap">${h}</section>`;
+  return `<section class="pk-wrap">${ph}${h}</section>`;
 }
 
 async function jmHydrateCatalog(it, s) {
