@@ -19320,10 +19320,17 @@ async function jmHydrateCatalog(it, s) {
 async function jmRefreshCatalog(venueId) {
   const it = byId(venueId);
   const host = document.querySelector('#dCatalog');
-  if (!it || !host) return;
+  if (!it) return;
+  /* 편집 시트를 열 때 상세 시트가 닫혔으면, 상품 섹션으로 다시 열어 준다 */
+  if (!host) { jmReopenCatalog(venueId); return; }
   const data = await jmFetchCatalog(venueId);
   JM_CATALOG[String(venueId)] = data;
   if (host.isConnected) host.innerHTML = jmCatalogHTML(it, data);
+}
+
+function jmReopenCatalog(venueId) {
+  JM_SCROLL_CATALOG = true;
+  openDetail(venueId);
 }
 
 /* 사진 크게 보기 */
