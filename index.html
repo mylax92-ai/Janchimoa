@@ -1251,14 +1251,17 @@ const TABS = [
   { key: 'rent',   label: '대관 · 단체', cats: [0, 1, 6, 7] }
 ];
 
-/* 부산 5권역 */
+/* 부산 5권역 + 경남권 · 온라인·택배 (지도 핀이 없는 지역 — 목록·필터 전용) */
 const AREAS = [
   { key: '남포·서구·영도', districts: '중구 · 서구 · 동구 · 영도구', center: [35.0990, 129.0300] },
   { key: '서면·동래',   districts: '부산진구 · 동래구 · 연제구', center: [35.1800, 129.0700] },
   { key: '해운대·수영', districts: '해운대구 · 수영구 · 남구 · 기장군', center: [35.1590, 129.1380] },
   { key: '북부',        districts: '북구 · 금정구', center: [35.2250, 129.0550] },
-  { key: '서부',        districts: '사하구 · 사상구 · 강서구', center: [35.1280, 128.9780] }
+  { key: '서부',        districts: '사하구 · 사상구 · 강서구', center: [35.1280, 128.9780] },
+  { key: '경남권', label: '경남권(김해·양산·마창진)', districts: '김해 · 양산 · 창원(마창진)', center: null },
+  { key: '온라인·택배', districts: '전국 택배 · 온라인 주문', center: null }
 ];
+const AREAS_ON_MAP = AREAS.filter(a => a.center);
 const ALL_AREAS = AREAS.map(a => a.key);
 const MAP_CENTER = [35.1796, 129.0756];
 
@@ -9380,6 +9383,48 @@ const DATA = {
     ],
     "의상·한복": [
       {
+        "id": "dress-sugarmood",
+        "lat": null,
+        "lng": null,
+        "name": "슈가무드 드레스",
+        "owner_registered": true,
+        "area": "온라인·택배",
+        "district": "온라인·택배",
+        "summary": "돌드레스 · 돌수트 · 화동드레스 · 언니드레스 | 전국 택배대여",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 90000,
+        "price_unit": "set",
+        "price_status": "verified",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": null,
+        "photo": "images/venues/dress-sugarmood-1.webp",
+        "photos": [
+          "images/venues/dress-sugarmood-1.webp",
+          "images/venues/dress-sugarmood-2.webp",
+          "images/venues/dress-sugarmood-3.webp"
+        ],
+        "links": {
+          "instagram": "https://www.instagram.com/sugarmood.dress",
+          "blog": "https://m.sugarmooddress.com/"
+        },
+        "blog": [],
+        "tags": {
+          "size": [
+            "아기",
+            "아동",
+            "성인 여성"
+          ]
+        },
+        "unit_price": null
+      },
+      {
         "id": "hanbok-yoonsun",
         "lat": 35.17448,
         "lng": 129.10343,
@@ -15595,7 +15640,7 @@ function selectPin(id) {
 }
 function renderMapChips() {
   const el = $('#mapChips'); if (!el) return;
-  el.innerHTML = [{ key: '', label: `${APP.region} 전체` }, ...AREAS.map(a => ({ key: a.key, label: a.key }))].map(a =>
+  el.innerHTML = [{ key: '', label: `${APP.region} 전체` }, ...AREAS_ON_MAP.map(a => ({ key: a.key, label: a.key }))].map(a =>
     `<button class="chip ${(state.mapArea || '') === a.key ? 'on' : ''}" data-act="maparea" data-key="${esc(a.key)}" aria-pressed="${(state.mapArea || '') === a.key}">${esc(a.label)}</button>`).join('');
 }
 /* 지도 분야 필터 — 큰 카테고리 하나만 골라 핀을 봄 (기본: 장소·룸) */
@@ -15645,7 +15690,7 @@ function moveToArea(key) {
   renderMapChips();
   if (!map) return;
   const a = AREAS.find(x => x.key === key);
-  const center = a ? a.center : MAP_CENTER, zoom = a ? 13 : 12;
+  const center = a && a.center ? a.center : MAP_CENTER, zoom = a && a.center ? 13 : 12;
   if (map.getZoom() === zoom) map.panTo(center, { animate: true });
   else map.flyTo(center, zoom, { duration: 0.6 });
 }
@@ -15877,6 +15922,15 @@ function openDetail(id) {
   ];
   const blogs = (it.blog || []).slice(0, 3);
   const query = `${APP.region} ${it.name}`;
+  /* 상단 액션 — 좌표가 없는 온라인·택배 업체는 지도 대신 문의 채널을 보여줘요 */
+  const lk = it.links || {};
+  const topActs = [];
+  let topLinkKey = '';
+  if (it.lat != null && it.lng != null) topActs.push(`<a class="act" href="${naverMap(query)}" target="_blank" rel="noopener">${ic('pin', 20)}네이버 지도</a>`);
+  if (it.phone) topActs.push(`<a class="act" href="tel:${esc(it.phone.replace(/[^0-9+]/g, ''))}">${ic('phone', 20)}전화</a>`);
+  else if (safeUrl(lk.kakao)) { topLinkKey = 'kakao'; topActs.push(`<a class="act" href="${esc(safeUrl(lk.kakao))}" target="_blank" rel="noopener">${ic('chat', 20)}카카오톡 문의</a>`); }
+  else if (safeUrl(lk.instagram)) { topLinkKey = 'instagram'; topActs.push(`<a class="act" href="${esc(safeUrl(lk.instagram))}" target="_blank" rel="noopener">${ic('insta', 20)}인스타그램 문의</a>`); }
+  else topActs.push(`<a class="act" aria-disabled="true">${ic('phone', 20)}전화</a>`);
   /* 후기 검색어 — 지금 보고 있는 목적 탭에 맞춰 바꿔요 */
   const reviewQuery = (() => {
     const k = (TABS[state.tab] || {}).key;
@@ -15900,15 +15954,8 @@ function openDetail(id) {
         : `<p class="blog-empty">아직 모아둔 후기가 없어요.</p>
            <a class="blog" href="${naverBlog(reviewQuery)}" target="_blank" rel="noopener"><span>네이버 블로그에서 후기 찾아보기</span>${ic('right', 16)}</a>`}
     </div>
-    <div class="acts" style="grid-template-columns:repeat(2,1fr)">
-      <a class="act" href="${naverMap(query)}" target="_blank" rel="noopener">${ic('pin', 20)}네이버 지도</a>
-      ${it.phone
-        ? `<a class="act" href="tel:${esc(it.phone.replace(/[^0-9+]/g, ''))}">${ic('phone', 20)}전화</a>`
-        : safeUrl((it.links || {}).kakao)
-          ? `<a class="act" href="${esc(safeUrl(it.links.kakao))}" target="_blank" rel="noopener">${ic('chat', 20)}카카오톡 문의</a>`
-          : `<a class="act" aria-disabled="true">${ic('phone', 20)}전화</a>`}
-    </div>
-    ${linkButtons(it)}
+    <div class="acts" style="grid-template-columns:repeat(${topActs.length},1fr)">${topActs.join('')}</div>
+    ${linkButtons(it, topLinkKey)}
     <div id="dExtraBottom"></div>
     <div class="d-src">
       <p>업체 공식 공개 자료를 바탕으로 정리했으며, 정보·사진 수정 또는 삭제 요청 시 즉시 반영합니다.</p>
@@ -15933,11 +15980,10 @@ const LINK_TYPES = [
   { key: 'place', label: '네이버 플레이스', icon: 'pin' },
   { key: 'kakao', label: '카카오톡 문의', icon: 'chat' }
 ];
-function linkButtons(it) {
+function linkButtons(it, skipKey) {
   const lk = it.links || {};
-  /* 전화번호가 없어 위 버튼이 '카카오톡 문의'인 경우 링크 목록에서 또 띄우지 않는다 */
-  const kakaoAlreadyShown = !it.phone && !!safeUrl(lk.kakao);
-  const btns = LINK_TYPES.filter(t => safeUrl(lk[t.key]) && !(t.key === 'kakao' && kakaoAlreadyShown));
+  /* 위 상단 액션에 이미 쓴 문의 채널은 링크 목록에서 또 띄우지 않는다 */
+  const btns = LINK_TYPES.filter(t => safeUrl(lk[t.key]) && t.key !== skipKey);
   if (!btns.length) return '';
   return `<h3 class="d-sec">업체 링크</h3><div class="links">${btns.map(t =>
     `<a class="link-btn" href="${esc(safeUrl(lk[t.key]))}" target="_blank" rel="noopener">${ic(t.icon, 18)}${t.label}</a>`).join('')}</div>`;
@@ -15993,9 +16039,12 @@ const GUGUN_AREAS = [
   ['부산진구', '서면·동래'], ['동래구', '서면·동래'], ['연제구', '서면·동래'],
   ['해운대구', '해운대·수영'], ['수영구', '해운대·수영'], ['남구', '해운대·수영'], ['기장군', '해운대·수영'],
   ['북구', '북부'], ['금정구', '북부'],
-  ['사하구', '서부'], ['사상구', '서부'], ['강서구', '서부']
+  ['사하구', '서부'], ['사상구', '서부'], ['강서구', '서부'],
+  ['경남권', '경남권', '경남권(김해·양산·마창진)'],
+  ['온라인·택배', '온라인·택배']
 ];
 const areaOfGugun = g => (GUGUN_AREAS.find(x => x[0] === g) || [])[1] || '';
+const gugunOptions = () => GUGUN_AREAS.map(x => `<option value="${esc(x[0])}">${esc(x[2] || x[0])}</option>`).join('');
 /* 업체 등록 사진은 800px·품질 0.68로 가볍게 — 인스타 인앱 브라우저 같은 느린 모바일에서도 변환·업로드가 오래 걸리지 않게 */
 const PARTNER_PHOTO_MAX = 800;
 const PARTNER_PHOTO_QUALITY = 0.68;
@@ -16032,7 +16081,7 @@ function openPartnerSheet(preset) {
         <div><label class="field-label" for="pCat">분야</label>
           <select class="input" id="pCat"><option value="">선택</option>${CATS.map(c => `<option>${esc(c.name)}</option>`).join('')}</select></div>
         <div><label class="field-label" for="pGugun">지역 · 구군</label>
-          <select class="input" id="pGugun"><option value="">선택</option>${GUGUN_AREAS.map(x => `<option>${esc(x[0])}</option>`).join('')}</select></div>
+          <select class="input" id="pGugun"><option value="">선택</option>${gugunOptions()}</select></div>
       </div>
 
       <label class="field-label" for="pContact">연락처<span class="req">*</span><span class="sub">전화번호 또는 인스타 @아이디 · 카톡 채널</span></label>
@@ -18878,7 +18927,7 @@ function openOwnerNewVenue() {
         <div><label class="field-label" for="nvCat">분야</label>
           <select class="input" id="nvCat">${CATS.map(c => `<option>${esc(c.name)}</option>`).join('')}</select></div>
         <div><label class="field-label" for="nvGugun">지역 · 구군</label>
-          <select class="input" id="nvGugun">${GUGUN_AREAS.map(x => `<option>${esc(x[0])}</option>`).join('')}</select></div>
+          <select class="input" id="nvGugun">${gugunOptions()}</select></div>
       </div>
       <label class="field-label" for="nvSummary">한 줄 소개</label>
       <input class="input" id="nvSummary" maxlength="60" placeholder="예: 단독룸 4개 · 외부 돌상 반입 가능">
