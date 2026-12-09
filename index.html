@@ -309,6 +309,7 @@ input,textarea{font:inherit;color:inherit}
 .d-sub{font-size:14px;color:var(--ink2);margin-top:2px}
 .d-price{display:flex;align-items:center;gap:8px;margin-top:12px}
 .d-price b{font-size:20px;font-weight:800}
+.d-pnote{font-size:13px;color:var(--ink2);margin-top:9px;line-height:1.55}
 .badge{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 10px;border-radius:var(--r-pill);font-size:12px;font-weight:700;white-space:nowrap}
 .badge::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
 .b-ok{background:var(--aqua-soft);color:var(--aqua-deep)}
@@ -1341,8 +1342,9 @@ const naverMap  = q => 'https://map.naver.com/p/search/' + encodeURIComponent(q)
    price_min(원, 모르면 null), price_unit('person'=1인 / 'set'=건당), unit_price(답례품 개당 단가),
    price_text(카드·목록에 보일 가격 문구, 있으면 price_min보다 우선), price_note(상세에서 가격 앞에 붙는 설명),
    price_status('verified'=확인 / 'reported'=제보 / null=가격 문의),
-   capacity_min, capacity_max, private_room, outside_dolsang, parking, phone,
-   photo(대표 사진 또는 null), photos(사진 배열), links({instagram, blog, place, kakao} 입력한 것만 버튼 노출 — kakao는 '카카오톡 문의' 버튼),
+   capacity_min, capacity_max, private_room, outside_dolsang, parking, hours(영업시간·휴무 문구, 있으면 상세에 한 줄),
+   note(상세 가격 아래 보조 설명, 예: 컨셉별 가격), phone,
+   photo(대표 사진 또는 null), photos(사진 배열), links({instagram, store(스마트스토어), blog, place, kakaomap, kakao} 입력한 것만 버튼 노출 — kakao는 '카카오톡 문의' 버튼),
    blog([{title,url}] 최대 3개),
    tags({필터키:[값...]}) — 필터키는 아래 CATEGORY_FILTERS 참고
    ========================================================= */
@@ -8993,14 +8995,16 @@ const DATA = {
           "baek",
           "family"
         ],
-        "price_min": null,
+        "price_min": 250000,
         "price_unit": "set",
-        "price_status": null,
+        "price_status": "verified",
+        "note": "아기 개인 1컨셉 250,000원 · 가족 1컨셉 360,000원",
         "capacity_min": null,
         "capacity_max": null,
         "private_room": null,
         "outside_dolsang": null,
-        "parking": null,
+        "parking": "무료 주차 가능",
+        "hours": "10:00~18:30 · 매주 수요일 휴무",
         "phone": "051-741-3666",
         "photo": "images/venues/snap-hobaknamu-1.webp",
         "photos": [
@@ -9009,7 +9013,8 @@ const DATA = {
         ],
         "links": {
           "place": "https://map.naver.com/p/entry/place/11579538",
-          "kakaomap": "http://place.map.kakao.com/123889464"
+          "kakaomap": "http://place.map.kakao.com/123889464",
+          "store": "https://smartstore.naver.com/pumpkintreestudio"
         },
         "blog": [],
         "tags": {},
@@ -16934,6 +16939,7 @@ function openDetail(id) {
     ...(venue || it.private_room != null ? [['단독룸', yn(it.private_room)]] : []),
     ...(venue || it.outside_dolsang != null ? [['외부 돌상', yn(it.outside_dolsang, '반입 가능', '불가')]] : []),
     ...(venue || it.parking ? [['주차', esc(it.parking || '문의')]] : []),
+    ...(it.hours ? [['영업시간', esc(it.hours)]] : []),
     ['전화', it.phone ? `<a class="num" href="tel:${esc(it.phone.replace(/[^0-9+]/g, ''))}">${esc(it.phone)}</a>` : '문의']
   ];
   const blogs = (it.blog || []).slice(0, 3);
@@ -16971,6 +16977,7 @@ function openDetail(id) {
     <p class="d-sub">${esc(regionText(it))} · ${esc(it.category)}</p>
     <p class="own-like" data-ownlike="${esc(it.id)}">받은 하트 <b class="num">${likeCount(it.id)}</b>개</p>
     <div class="d-price"><b class="num">${esc(priceLabel(it))}</b>${badge}</div>
+    ${it.note ? `<p class="d-pnote">${esc(it.note)}</p>` : ''}
     <h3 class="d-sec">기본 정보</h3>
     <dl class="info">${info.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
     <div id="dCatalog"></div>
@@ -17013,6 +17020,7 @@ function openDetail(id) {
 /* 사장님이 입력한 링크만 버튼으로 */
 const LINK_TYPES = [
   { key: 'instagram', label: '인스타그램', icon: 'insta' },
+  { key: 'store', label: '스마트스토어', icon: 'globe' },
   { key: 'blog', label: '블로그·홈', icon: 'globe' },
   { key: 'place', label: '네이버 플레이스', icon: 'pin' },
   { key: 'kakaomap', label: '카카오맵', icon: 'map' },
