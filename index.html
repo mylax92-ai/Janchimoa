@@ -19691,7 +19691,9 @@ function openDetail(id) {
      · 샵·사이트·블로그 링크가 있으면 '샵' 버튼을 앞쪽에
      · 그 옆에 전화 · 카카오톡 문의 · 인스타그램 문의 중 하나 */
   const SHOP_KEYS = ['store', 'smartstore', 'shop', 'coupang', 'site', 'homepage'];
-  const shopKey = SHOP_KEYS.find(k => safeUrl(lk[k])) || (safeUrl(lk.blog) ? 'blog' : '');
+  const hasMap = it.lat != null && it.lng != null;
+  /* 방문할 매장이 없는 업체만 블로그도 '샵' 자리에 올려요 — 매장이 있는 곳은 지도·전화·링크 목록으로 충분 */
+  const shopKey = SHOP_KEYS.find(k => safeUrl(lk[k])) || (!hasMap && safeUrl(lk.blog) ? 'blog' : '');
   const shopUrl = shopKey ? safeUrl(lk[shopKey]) : '';
   const shopLabel = !shopKey ? ''
     : shopKey === 'coupang' ? '쿠팡에서 보기'
@@ -19702,7 +19704,6 @@ function openDetail(id) {
   const topActs = [];
   const skipKeys = [];
   let topLinkKey = '';
-  const hasMap = it.lat != null && it.lng != null;
   if (hasMap) topActs.push(`<a class="act" href="${esc(mapHref)}" target="_blank" rel="noopener">${ic('pin', 20)}네이버 지도</a>`);
   if (shopUrl) { topActs.push(`<a class="act act-shop" href="${esc(shopUrl)}" target="_blank" rel="noopener">${ic('bag', 20)}${esc(shopLabel)}</a>`); skipKeys.push(shopKey); }
   if (it.phone) topActs.push(`<a class="act" href="tel:${esc(it.phone.replace(/[^0-9+]/g, ''))}">${ic('phone', 20)}전화</a>`);
