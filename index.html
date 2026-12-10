@@ -8752,8 +8752,8 @@ const DATA = {
       },
       {
         "id": "styling-joymood",
-        "lat": 35.16518,
-        "lng": 129.05289,
+        "lat": null,
+        "lng": null,
         "name": "조이무드",
         "area": "서면·동래",
         "district": "부산진구(사업자 소재)",
@@ -8835,8 +8835,8 @@ const DATA = {
       },
       {
         "id": "styling-moadepiu",
-        "lat": 35.108,
-        "lng": 128.9178,
+        "lat": null,
+        "lng": null,
         "name": "모아드피우",
         "area": "서부",
         "district": "강서구 명지동",
@@ -15423,8 +15423,8 @@ const DATA = {
       },
       {
         "id": "gift-towelmart",
-        "lat": 35.227438,
-        "lng": 129.0855,
+        "lat": null,
+        "lng": null,
         "name": "수건가게",
         "area": "북부",
         "district": "금정구 장전동",
@@ -18270,8 +18270,8 @@ const DATA = {
       },
       {
         "id": "event-hanmaeum-balloon",
-        "lat": 35.173418,
-        "lng": 129.100266,
+        "lat": null,
+        "lng": null,
         "name": "풍선아트",
         "area": "해운대·수영",
         "district": "수영구 망미동",
@@ -18938,7 +18938,8 @@ const P = {
   share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/>',
   copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',
   eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
-  chat: '<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.9 9.9 0 0 1-3.8-.8L3 20.5l1.4-4.2A8.4 8.4 0 0 1 3.6 11.5a8.4 8.4 0 0 1 9-8.4 8.4 8.4 0 0 1 8.4 8.4z"/>'
+  chat: '<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.9 9.9 0 0 1-3.8-.8L3 20.5l1.4-4.2A8.4 8.4 0 0 1 3.6 11.5a8.4 8.4 0 0 1 9-8.4 8.4 8.4 0 0 1 8.4 8.4z"/>',
+  bag: '<path d="M6 8h12l1.2 11.5a1.5 1.5 0 0 1-1.5 1.6H6.3a1.5 1.5 0 0 1-1.5-1.6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>'
 };
 const ic = (name, size = 24, sw = 2) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name]}</svg>`;
 
@@ -19684,17 +19685,32 @@ function openDetail(id) {
   const lk = it.links || {};
   const placeUrl = safeUrl(lk.place);
   const mapHref = placeUrl || naverMap(it.map_query || `${APP.region} ${it.name}`);
-  /* 상단 액션 — 좌표가 없는 온라인·택배 업체는 지도 대신 문의 채널을 보여줘요 */
+  /* 상단 액션 — 매장에 가지 않고 온라인으로 주문하는 업체(답례품·초대장·출장)는
+     지도 대신 샵·사이트를 첫 버튼으로 보여줘요.
+     · 좌표가 있으면(=찾아갈 매장이 있으면) 네이버 지도
+     · 샵·사이트·블로그 링크가 있으면 '샵' 버튼을 앞쪽에
+     · 그 옆에 전화 · 카카오톡 문의 · 인스타그램 문의 중 하나 */
+  const SHOP_KEYS = ['store', 'smartstore', 'shop', 'coupang', 'site', 'homepage'];
+  const shopKey = SHOP_KEYS.find(k => safeUrl(lk[k])) || (safeUrl(lk.blog) ? 'blog' : '');
+  const shopUrl = shopKey ? safeUrl(lk[shopKey]) : '';
+  const shopLabel = !shopKey ? ''
+    : shopKey === 'coupang' ? '쿠팡에서 보기'
+    : (shopKey === 'store' || shopKey === 'smartstore') ? (/smartstore\.naver\.com/.test(shopUrl) ? '스마트스토어' : '샵 바로가기')
+    : shopKey === 'shop' ? '샵 바로가기'
+    : (shopKey === 'blog' && /blog\.naver\.com/.test(shopUrl)) ? '블로그'
+    : '공식 사이트';
   const topActs = [];
+  const skipKeys = [];
   let topLinkKey = '';
-  if (it.lat != null && it.lng != null) topActs.push(`<a class="act" href="${esc(mapHref)}" target="_blank" rel="noopener">${ic('pin', 20)}네이버 지도</a>`);
+  const hasMap = it.lat != null && it.lng != null;
+  if (hasMap) topActs.push(`<a class="act" href="${esc(mapHref)}" target="_blank" rel="noopener">${ic('pin', 20)}네이버 지도</a>`);
+  if (shopUrl) { topActs.push(`<a class="act act-shop" href="${esc(shopUrl)}" target="_blank" rel="noopener">${ic('bag', 20)}${esc(shopLabel)}</a>`); skipKeys.push(shopKey); }
   if (it.phone) topActs.push(`<a class="act" href="tel:${esc(it.phone.replace(/[^0-9+]/g, ''))}">${ic('phone', 20)}전화</a>`);
   else if (safeUrl(lk.kakao)) { topLinkKey = 'kakao'; topActs.push(`<a class="act" href="${esc(safeUrl(lk.kakao))}" target="_blank" rel="noopener">${ic('chat', 20)}카카오톡 문의</a>`); }
   else if (safeUrl(lk.instagram)) { topLinkKey = 'instagram'; topActs.push(`<a class="act" href="${esc(safeUrl(lk.instagram))}" target="_blank" rel="noopener">${ic('insta', 20)}인스타그램 문의</a>`); }
-  else topActs.push(`<a class="act" aria-disabled="true">${ic('phone', 20)}전화</a>`);
-  /* 위 지도 버튼이 이미 플레이스로 가면 아래 링크 목록에서 또 띄우지 않아요 */
-  const skipKeys = [];
-  if (placeUrl && it.lat != null && it.lng != null) skipKeys.push('place');
+  else if (!topActs.length) topActs.push(`<a class="act" aria-disabled="true">${ic('phone', 20)}전화</a>`);
+  /* 위 버튼이 이미 그 링크로 가면 아래 링크 목록에서 또 띄우지 않아요 */
+  if (hasMap && placeUrl) skipKeys.push('place');
   if (topLinkKey) skipKeys.push(topLinkKey);
   /* 후기 검색어 — 지금 보고 있는 목적 탭에 맞춰 바꿔요 */
   const reviewQuery = (() => {
@@ -19756,7 +19772,10 @@ function openDetail(id) {
 /* 사장님이 입력한 링크만 버튼으로 */
 const LINK_TYPES = [
   { key: 'instagram', label: '인스타그램', icon: 'insta' },
-  { key: 'store', label: '스마트스토어', icon: 'globe' },
+  { key: 'store', label: '스마트스토어', icon: 'bag' },
+  { key: 'shop', label: '샵', icon: 'bag' },
+  { key: 'coupang', label: '쿠팡', icon: 'bag' },
+  { key: 'site', label: '공식 사이트', icon: 'globe' },
   { key: 'blog', label: '블로그·홈', icon: 'globe' },
   { key: 'place', label: '네이버 플레이스', icon: 'pin' },
   { key: 'kakaomap', label: '카카오맵', icon: 'map' },
