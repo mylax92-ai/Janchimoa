@@ -1154,7 +1154,7 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .adm-photo .tx b{display:block;font-size:13px;font-weight:700;color:var(--ink)}
 .adm-photo .tx .rp{color:#C2543C;font-weight:700}
 .adm-del{height:32px;padding:0 11px;border-radius:999px;background:#FEEFEB;color:#C2543C;font-size:11.5px;font-weight:700;flex:none;align-self:center}
-.adm-act{display:flex;justify-content:flex-end;margin-top:10px}
+.adm-act{display:flex;justify-content:flex-end;gap:6px;margin-top:10px}
 .adm-done{height:32px;padding:0 13px;border-radius:999px;background:var(--fill);color:var(--ink2);font-size:11.5px;font-weight:700}
 .adm-done:active{background:var(--aqua-soft);color:var(--aqua-deep)}
 /* 사장님 상품 · 코스 · 상품 사진첩 */
@@ -20939,7 +20939,7 @@ function admSubHTML(v) {
       ${v.message ? `<div><span>메모</span>${esc(v.message)}</div>` : ''}
     </div>
     ${photos.length ? `<div class="adm-photos" style="margin-top:10px;margin-bottom:0">${photos.slice(0, 6).map(src => `<a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="첨부 사진" loading="lazy"></a>`).join('')}</div>` : ''}
-    <div class="adm-act"><button class="adm-done" data-s="subdone" data-id="${Number(v.id) || 0}">처리 완료</button></div>
+    <div class="adm-act"><button class="adm-done" data-s="subdone" data-id="${Number(v.id) || 0}">처리 완료</button><button class="adm-del" data-s="subdel" data-id="${Number(v.id) || 0}">삭제</button></div>
   </div>`;
 }
 function adminBody(d) {
@@ -21062,7 +21062,7 @@ async function openAdminSheet() {
     if (e.target.closest('[data-s="refresh"]')) { reload(true); return; }
     const subdone = e.target.closest('[data-s="subdone"]');
     if (subdone) {
-      if (!confirm('이 신청 건을 완료 처리하고 목록에서 내릴까요?')) return;
+      if (!confirm('이 신청 건을 완료 처리하고 목록에서 삭제할까요? 삭제하면 되돌릴 수 없어요.')) return;
       const id = Number(subdone.dataset.id);
       if (!id) return;
       subdone.disabled = true; subdone.textContent = '처리 중…';
@@ -21072,10 +21072,29 @@ async function openAdminSheet() {
           body: JSON.stringify({ p_pin: adminPin, p_id: id })
         });
         await reload(false);
-        toast('완료 처리했어요');
+        toast('완료 처리하고 삭제했어요');
       } catch (err) {
         subdone.disabled = false; subdone.textContent = '처리 완료';
         toast('완료 처리가 안 됐어요. 잠시 후 다시 시도해 주세요');
+      }
+      return;
+    }
+    const subdel = e.target.closest('[data-s="subdel"]');
+    if (subdel) {
+      if (!confirm('이 신청 건을 바로 삭제할까요? 되돌릴 수 없어요.')) return;
+      const id = Number(subdel.dataset.id);
+      if (!id) return;
+      subdel.disabled = true; subdel.textContent = '삭제 중…';
+      try {
+        await sbFetch('/rest/v1/rpc/admin_submission_delete', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_pin: adminPin, p_id: id })
+        });
+        await reload(false);
+        toast('신청을 삭제했어요');
+      } catch (err) {
+        subdel.disabled = false; subdel.textContent = '삭제';
+        toast('삭제가 안 됐어요. 잠시 후 다시 시도해 주세요');
       }
       return;
     }
