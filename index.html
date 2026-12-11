@@ -12016,6 +12016,63 @@ const DATA = {
           "인물·스튜디오"
         ],
         "unit_price": null
+      },
+      {
+        "id": "snap-olot",
+        "updated_at": "2026-12-11T10:12:00",
+        "lat": 35.0912,
+        "lng": 129.0678,
+        "name": "오롯사진",
+        "owner_registered": true,
+        "area": "남포·서구·영도",
+        "district": "영도구",
+        "summary": "부산 돌잔치·야외 가족 스냅 · 영도구 기반 부산·경남 출장",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "phone": "@olot_baby",
+        "photo": "images/venues/snap-olot-1.webp",
+        "photos": [
+          "images/venues/snap-olot-1.webp",
+          "images/venues/snap-olot-2.webp",
+          "images/venues/snap-olot-3.webp"
+        ],
+        "links": {
+          "instagram": "https://www.instagram.com/olot_baby/",
+          "kakao": "https://pf.kakao.com/_LxeIxbK",
+          "blog": "https://blog.naver.com/olotpic"
+        },
+        "blog": [],
+        "tags": {
+          "alias": [
+            "오롯",
+            "오롯스냅",
+            "olot",
+            "olot_baby"
+          ],
+          "mood": [
+            "야외·출장스냅",
+            "감성·자연광"
+          ],
+          "type": [
+            "돌잔치 스냅",
+            "야외 스냅"
+          ]
+        },
+        "moods": [
+          "야외·출장스냅",
+          "감성·자연광"
+        ],
+        "unit_price": null
       }
     ],
     "의상·한복": [
@@ -20220,6 +20277,9 @@ function openDetail(id) {
     ? (it.price_note ? `${it.price_note} ${it.price_text}` : it.price_text)
     : it.price_min == null ? '문의' : won(it.price_min) + (venue ? '' : '~');
   const cap = it.capacity_max ? `${it.capacity_min ?? 1}~${it.capacity_max}명` : '문의';
+  const telNo = (it.phone || '').replace(/[^0-9+]/g, '');
+  /* 전화번호가 아닌 연락처(인스타 아이디 등)는 tel: 링크 없이 글자로만 */
+  const phoneCallable = telNo.replace(/[^0-9]/g, '').length >= 7;
   const info = [
     [venue ? '1인 식대' : it.price_note ? '가격' : '시작 가격', `<span class="num">${priceVal}</span>`],
     ...(venue || it.capacity_max ? [['인원', `<span class="num">${cap}</span>`]] : []),
@@ -20227,7 +20287,7 @@ function openDetail(id) {
     ...(venue || it.outside_dolsang != null ? [['외부 돌상', yn(it.outside_dolsang, '반입 가능', '불가')]] : []),
     ...(venue || it.parking ? [['주차', esc(it.parking || '문의')]] : []),
     ...(it.hours ? [['영업시간', esc(it.hours)]] : []),
-    ['전화', it.phone ? `<a class="num" href="tel:${esc(it.phone.replace(/[^0-9+]/g, ''))}">${esc(it.phone)}</a>` : '문의']
+    [phoneCallable ? '전화' : '연락', it.phone ? (phoneCallable ? `<a class="num" href="tel:${esc(telNo)}">${esc(it.phone)}</a>` : esc(it.phone)) : '문의']
   ];
   const blogs = (it.blog || []).slice(0, 3);
   /* 지도 링크 — 네이버 플레이스 주소(links.place)가 있으면 그 장소로 바로 보내고,
@@ -20256,7 +20316,7 @@ function openDetail(id) {
   let topLinkKey = '';
   if (hasMap) topActs.push(`<a class="act" href="${esc(mapHref)}" target="_blank" rel="noopener">${ic('pin', 20)}네이버 지도</a>`);
   if (shopUrl) { topActs.push(`<a class="act act-shop" href="${esc(shopUrl)}" target="_blank" rel="noopener">${ic('bag', 20)}${esc(shopLabel)}</a>`); skipKeys.push(shopKey); }
-  if (it.phone) topActs.push(`<a class="act" href="tel:${esc(it.phone.replace(/[^0-9+]/g, ''))}">${ic('phone', 20)}전화</a>`);
+  if (phoneCallable) topActs.push(`<a class="act" href="tel:${esc(telNo)}">${ic('phone', 20)}전화</a>`);
   else if (safeUrl(lk.kakao)) { topLinkKey = 'kakao'; topActs.push(`<a class="act" href="${esc(safeUrl(lk.kakao))}" target="_blank" rel="noopener">${ic('chat', 20)}카카오톡 문의</a>`); }
   else if (safeUrl(lk.instagram)) { topLinkKey = 'instagram'; topActs.push(`<a class="act" href="${esc(safeUrl(lk.instagram))}" target="_blank" rel="noopener">${ic('insta', 20)}인스타그램 문의</a>`); }
   else if (!topActs.length) topActs.push(`<a class="act" aria-disabled="true">${ic('phone', 20)}전화</a>`);
