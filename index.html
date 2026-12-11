@@ -309,7 +309,7 @@ input,textarea{font:inherit;color:inherit}
 .d-sub{font-size:14px;color:var(--ink2);margin-top:2px}
 .d-price{display:flex;align-items:center;gap:8px;margin-top:12px}
 .d-price b{font-size:20px;font-weight:800}
-.d-pnote{font-size:13px;color:var(--ink2);margin-top:9px;line-height:1.55}
+.d-pnote{font-size:13px;color:var(--ink2);margin-top:9px;line-height:1.55;white-space:pre-line}
 .badge{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 10px;border-radius:var(--r-pill);font-size:12px;font-weight:700;white-space:nowrap}
 .badge::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
 .b-ok{background:var(--aqua-soft);color:var(--aqua-deep)}
@@ -2481,12 +2481,14 @@ const DATA = {
       },
       {
         "id": "venue-raon",
+        "updated_at": "2026-12-11T14:45",
         "lat": 35.10375216,
         "lng": 128.92678854,
         "name": "라온돌잔치 (단하스튜디오)",
+        "owner_registered": true,
         "area": "서부",
         "district": "강서구 명지동",
-        "summary": "소규모 돌잔치 전문 단독 대관(하루 1~2팀) · 헤메·의상·스냅·케이터링 올인원",
+        "summary": "부산 소규모 돌잔치 전문 One step 패키지 · 잔치룸 단독 대관 · 화이트 돌상·포토테이블 · 수트/드레스·한복 대여 · 원장 헤메 · 25년 아기사진 촬영",
         "purposes": [
           "baek",
           "rent"
@@ -2500,12 +2502,13 @@ const DATA = {
         "outside_dolsang": false,
         "parking": "전용 주차",
         "phone": "051-923-7100",
-        "photo": "images/venues/venue-raon-2.webp",
+        "photo": "images/venues/venue-raon-owner-2.webp",
         "photos": [
-          "images/venues/venue-raon-2.webp",
-          "images/venues/venue-raon-3.webp",
-          "images/venues/venue-raon-4.webp",
-          "images/venues/venue-raon-1.webp"
+          "images/venues/venue-raon-owner-1.webp",
+          "images/venues/venue-raon-owner-2.webp",
+          "images/venues/venue-raon-owner-3.webp",
+          "images/venues/venue-raon-owner-4.webp",
+          "images/venues/venue-raon-owner-5.webp"
         ],
         "links": {
           "place": "https://map.naver.com/p/entry/place/2047432673",
@@ -2533,13 +2536,20 @@ const DATA = {
           "room": [
             "단독",
             "실내"
+          ],
+          "alias": [
+            "라온",
+            "단하스튜디오",
+            "명지 돌잔치",
+            "라온 돌잔치"
           ]
         },
         "moods": [
           "소규모·프라이빗"
         ],
         "unit_price": null,
-        "hours": "매일 10:00~18:00"
+        "hours": "매일 10:00~18:00",
+        "note": "한곳에서, 한번에, 간단하게 해결하는 One step 패키지\n부산 소규모 돌잔치 전문 · 잔치룸 단독 대관\n고급 화이트 돌상 & 포토테이블 세팅\n프리미엄 돌 사이즈 수트/드레스 및 한복 의상 대여\n오랜 경력의 예식 메이크업 및 강의 경력 원장님 직접 헤어·메이크업\n25년 아기 사진 전문가와 함께하는 촬영"
       },
       {
         "id": "venue-orinhaus",
