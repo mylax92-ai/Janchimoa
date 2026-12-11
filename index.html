@@ -1057,8 +1057,11 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .jm-pop-ov.open .jm-pop{transform:none}
 .jm-pop-x{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:var(--fill);display:grid;place-items:center;color:var(--ink2);font-size:12px;line-height:1}
 .jm-pop-badge{display:inline-flex;align-items:center;height:25px;padding:0 11px;border-radius:999px;background:var(--aqua-soft);color:var(--aqua-deep);font-size:11px;font-weight:800;letter-spacing:-.01em}
-.jm-pop h2{margin-top:11px;font-size:22px;line-height:1.34;font-weight:800;letter-spacing:-.045em}
+.jm-pop h2{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 3px;margin-top:10px;font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.045em}
 .jm-pop h2 b{color:var(--aqua-deep);font-weight:800}
+.jm-pop h2 .num{display:inline-block;padding:1px 3px 2px;border-radius:9px;background:linear-gradient(180deg,rgba(235,248,249,0) 42%,var(--aqua-soft) 42%);font-size:46px;line-height:.96;font-weight:900;letter-spacing:-.065em;color:var(--aqua-deep);animation:jm-num-pop .52s cubic-bezier(.2,.8,.2,1) .18s both}
+@keyframes jm-num-pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+@media (max-width:359px){.jm-pop h2{font-size:20px}.jm-pop h2 .num{font-size:40px}}
 .jm-pop-lead{margin-top:6px;font-size:12.5px;color:var(--ink2);line-height:1.55;letter-spacing:-.01em}
 .jm-pop-cols{display:flex;flex-direction:column;gap:7px;margin-top:15px}
 .jm-pop-box{padding:12px 13px;border-radius:14px}
@@ -23417,7 +23420,7 @@ function jmVenueTotal() {
   return n;
 }
 
-/* ── 첫 진입 안내 팝업 (오픈 1일차 500명) ─────────────── */
+/* ── 첫 진입 안내 팝업 (누적 이용자 600명 돌파) ──────── */
 function jmShowLaunchPopup() {
   let saved = '';
   try { saved = localStorage.getItem(JM_POPUP_KEY) || ''; } catch (e) {}
@@ -23428,8 +23431,8 @@ function jmShowLaunchPopup() {
   ov.innerHTML = `
   <div class="jm-pop" role="dialog" aria-modal="true" aria-label="잔치모아 오픈 안내">
     <button class="jm-pop-x" data-p="close" aria-label="닫기">✕</button>
-    <span class="jm-pop-badge">🎉 오픈 1일차</span>
-    <h2>이용자 수 <b class="num">500</b>명 돌파!</h2>
+    <span class="jm-pop-badge">🔥 누적 방문자</span>
+    <h2>이용자 수 <b class="num">600</b>명 돌파!</h2>
     <p class="jm-pop-lead">부산 가족행사 준비, 이제 한 곳에서 끝내요.</p>
     <div class="jm-pop-cols">
       <div class="jm-pop-box mom">
