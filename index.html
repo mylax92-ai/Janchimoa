@@ -19557,6 +19557,8 @@ function renderSortBtn() {
 }
 /* 추천순 = 사장님 직접 등록 업체 우선 → 가격 확인 여부 + 후기(모아둔 불로그 수) + 정보 충실도 */
 const isOwnerRegistered = it => it.owner_registered === true;
+/* 쿠팡 파트너스 상품 — '전체' 첫 화면에서는 뒤로 보내고, '답례품' 분야에서만 최신순 상단에 노출 */
+const isCoupang = it => !!(it.links && it.links.coupang);
 function recScore(it) {
   let s = 0;
   if (it.price_min != null) s += it.price_status === 'verified' ? 40 : 32;
@@ -19625,6 +19627,8 @@ const tailIdxOf = it => (it._ci == null || it._cl == null) ? null : it._cl - 1 -
 function latestCmp(a, b) {
   if (isOwnerRegistered(a) !== isOwnerRegistered(b)) return isOwnerRegistered(b) - isOwnerRegistered(a);
   if (isOwnerRegistered(a)) return (a._ix ?? 0) - (b._ix ?? 0);
+  /* 전체 보기(state.cat 없음)에서만 쿠팡 상품을 뒤로 — 분야를 고르면(예: 답례품) 최신순 그대로 */
+  if (!state.cat && isCoupang(a) !== isCoupang(b)) return isCoupang(a) - isCoupang(b);
   const at = updTsOf(a), bt = updTsOf(b);
   if (at != null || bt != null) {
     if (at == null) return 1;
