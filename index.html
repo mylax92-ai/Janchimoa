@@ -20307,7 +20307,7 @@ function openDetail(id) {
     ...(venue || it.outside_dolsang != null ? [['외부 돌상', yn(it.outside_dolsang, '반입 가능', '불가')]] : []),
     ...(venue || it.parking ? [['주차', esc(it.parking || '문의')]] : []),
     ...(it.hours ? [['영업시간', esc(it.hours)]] : []),
-    [phoneCallable ? '전화' : '연락', it.phone ? (phoneCallable ? `<a class="num" href="tel:${esc(telNo)}">${esc(it.phone)}</a>` : esc(it.phone)) : '문의']
+    [phoneCallable ? '전화' : '연락', it.phone ? (phoneCallable ? `<a class="num" href="tel:${esc(telNo)}" data-track="phone" data-vid="${esc(it.id)}">${esc(it.phone)}</a>` : esc(it.phone)) : '문의']
   ];
   const blogs = (it.blog || []).slice(0, 3);
   /* 지도 링크 — 네이버 플레이스 주소(links.place)가 있으면 그 장소로 바로 보내고,
@@ -20334,9 +20334,9 @@ function openDetail(id) {
   const topActs = [];
   const skipKeys = [];
   let topLinkKey = '';
-  if (hasMap) topActs.push(`<a class="act" href="${esc(mapHref)}" target="_blank" rel="noopener">${ic('pin', 20)}네이버 지도</a>`);
+  if (hasMap) topActs.push(`<a class="act" href="${esc(mapHref)}" target="_blank" rel="noopener" data-track="map" data-vid="${esc(it.id)}">${ic('pin', 20)}네이버 지도</a>`);
   if (shopUrl) { topActs.push(`<a class="act act-shop" href="${esc(shopUrl)}" target="_blank" rel="noopener">${ic('bag', 20)}${esc(shopLabel)}</a>`); skipKeys.push(shopKey); }
-  if (phoneCallable) topActs.push(`<a class="act" href="tel:${esc(telNo)}">${ic('phone', 20)}전화</a>`);
+  if (phoneCallable) topActs.push(`<a class="act" href="tel:${esc(telNo)}" data-track="phone" data-vid="${esc(it.id)}">${ic('phone', 20)}전화</a>`);
   else if (safeUrl(lk.kakao)) { topLinkKey = 'kakao'; topActs.push(`<a class="act" href="${esc(safeUrl(lk.kakao))}" target="_blank" rel="noopener">${ic('chat', 20)}카카오톡 문의</a>`); }
   else if (safeUrl(lk.instagram)) { topLinkKey = 'instagram'; topActs.push(`<a class="act" href="${esc(safeUrl(lk.instagram))}" target="_blank" rel="noopener">${ic('insta', 20)}인스타그램 문의</a>`); }
   else if (!topActs.length) topActs.push(`<a class="act" aria-disabled="true">${ic('phone', 20)}전화</a>`);
@@ -20419,8 +20419,10 @@ function linkButtons(it, skipKey) {
   const skip = Array.isArray(skipKey) ? skipKey : (skipKey ? [skipKey] : []);
   const btns = LINK_TYPES.filter(t => safeUrl(lk[t.key]) && skip.indexOf(t.key) < 0);
   if (!btns.length) return '';
+  /* 네이버 플레이스 · 카카오맵은 '지도보기' 클릭으로 집계 */
+  const mapTrack = (t.key === 'place' || t.key === 'kakaomap') ? ` data-track="map" data-vid="${esc(it.id)}"` : '';
   return `<h3 class="d-sec">업체 링크</h3><div class="links">${btns.map(t =>
-    `<a class="link-btn" href="${esc(safeUrl(lk[t.key]))}" target="_blank" rel="noopener">${ic(t.icon, 18)}${t.label}</a>`).join('')}</div>`;
+    `<a class="link-btn" href="${esc(safeUrl(lk[t.key]))}" target="_blank" rel="noopener"${mapTrack}>${ic(t.icon, 18)}${t.label}</a>`).join('')}</div>`;
 }
 /* http/https 주소만 허용 (주소 앞에 https:// 없으면 붙여줌) */
 function safeUrl(v) {
@@ -20761,6 +20763,28 @@ async function jmTrackView() {
   } catch (e) { /* 집계가 실패해도 화면은 그대로 쓸 수 있어요 */ }
 }
 
+/* 업체 상세의 전화 · 지도 클릭을 익명으로 기록 (관리자 브라우저는 집계에서 제외)
+   tel: · 새 창 이동으로 요청이 끊기지 않도록 keepalive 로 보낸다 */
+function jmTrackClick(venueId, action) {
+  try {
+    if (!venueId || (action !== 'phone' && action !== 'map')) return;
+    if (localStorage.getItem(JM_ADMIN_KEY) === '1') return;
+    fetch(SB_URL + '/rest/v1/venue_action_clicks', {
+      method: 'POST', keepalive: true,
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: SB_ANON, Authorization: 'Bearer ' + SB_ANON, Prefer: 'return=minimal'
+      },
+      body: JSON.stringify({ venue_id: String(venueId), action_type: action, visitor_id: jmVisitorId() })
+    }).catch(() => {});
+  } catch (e) { /* 집계가 실패해도 화면은 그대로 쓸 수 있어요 */ }
+}
+document.addEventListener('click', e => {
+  const a = e.target && e.target.closest ? e.target.closest('[data-track]') : null;
+  if (!a) return;
+  jmTrackClick(a.dataset.vid, a.dataset.track);
+}, true);
+
 let adminOK = false;
 let adminPin = '';
 let adminData = null;
@@ -20963,6 +20987,7 @@ function adminBody(d) {
     <p class="adm-sec">최근 입점 · 수정 · 제휴 신청${subs.length ? ` ${subs.length}건` : ''}</p>
     ${subs.length ? subs.map(admSubHTML).join('') : '<p class="adm-empty">아직 들어온 신청이 없어요.</p>'}
     ${adminLikesHTML()}
+    ${adminClicksHTML()}
     ${adminPhotoHTML()}
     ${adminCatalogHTML()}
     <a class="adm-foot-link" href="https://vercel.com/dashboard" target="_blank" rel="noopener">${ic('share', 15)}Vercel Analytics 전체 통계 보러 가기</a>
@@ -20989,6 +21014,12 @@ async function openAdminSheet() {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_pin: adminPin })
     });
   } catch (e) { adminLikesData = null; }
+  /* 업체별 전화 · 지도 클릭 현황 */
+  try {
+    adminClicksData = await sbFetch('/rest/v1/rpc/admin_venue_clicks', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_pin: adminPin })
+    });
+  } catch (e) { adminClicksData = null; }
   const s = openSheet({
     head: '<h3>관리자 대시보드</h3>', label: '관리자 대시보드', full: true, body: adminBody(adminData),
     foot: `<button class="btn btn-ghost" data-s="refresh" style="flex:0 0 116px">새로고침</button><button class="btn btn-primary" data-act="close">닫기</button>`
@@ -21013,6 +21044,11 @@ async function openAdminSheet() {
           method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_pin: adminPin })
         });
       } catch (e4) {}
+      try {
+        adminClicksData = await sbFetch('/rest/v1/rpc/admin_venue_clicks', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_pin: adminPin })
+        });
+      } catch (e5) {}
       const b = s.sh.querySelector('.sheet-body');
       if (b) { const top = b.scrollTop; b.innerHTML = adminBody(adminData); b.scrollTop = top; }
     } catch (e) {
@@ -23153,6 +23189,7 @@ var JM_LINK = null;         /* { venue_id, venue_name } 내 업체 연결 */
 var adminPhotoData = null;  /* 관리자 — 태그 사진/신고 */
 var adminCatalogData = null; /* 관리자 — 상품·코스/상품 사진첩 */
 var adminLikesData = null;   /* 관리자 — 업체별 찜(하트) 현황 */
+var adminClicksData = null;  /* 관리자 — 업체별 전화·지도 클릭 현황 */
 
 const JM_SESSION_KEY = 'jm_owner_session_v1';
 const JM_POPUP_KEY = 'jm_open500_hidden_v1';
@@ -24169,6 +24206,28 @@ function adminLikesHTML() {
           <b class="num">${admNum(v.count)}</b>
         </div>`;
       }).join('') : '<p class="adm-empty">아직 받은 하트가 없어요. 상세 화면에는 업체명 아래에 작은 회색 글씨로 숫자가 보여요.</p>'}
+    </div>`;
+}
+
+/* ── 관리자 — 업체별 전화 · 지도 클릭 현황 (PIN RPC admin_venue_clicks) ── */
+function adminClicksHTML() {
+  const d = adminClicksData;
+  if (!d) return '<p class="adm-sec">📞 전화 · 🗺️ 지도 클릭 현황</p><p class="adm-empty">불러오는 중…</p>';
+  const rows = Array.isArray(d.venues) ? d.venues : [];
+  const phone = Number(d.total_phone_clicks) || 0;
+  const map = Number(d.total_map_clicks) || 0;
+  return `
+    <p class="adm-sec">📞 전화 · 🗺️ 지도 클릭 현황</p>
+    <div class="adm-likebox">
+      <div class="adm-liketop"><b class="num">${admNum(phone + map)}</b><span>전체 클릭 · 전화 ${admNum(phone)}회 · 지도 ${admNum(map)}회</span></div>
+      ${rows.length ? rows.map(v => {
+        const it = byId(v.venue_id);
+        return `<div class="adm-likerow">
+          <div class="nm">${esc(it ? it.name : v.venue_id)}<em>전화 ${admNum(v.phone_clicks)} · 지도 ${admNum(v.map_clicks)}</em></div>
+          <b class="num">${admNum(v.total_clicks)}</b>
+        </div>`;
+      }).join('') + `<p class="adm-src" style="margin:8px 0 2px">업체 ${admNum(rows.length)}곳에서 발생 · 최근 클릭 ${admWhen(rows[0].last_clicked_at)}</p>`
+        : '<p class="adm-empty">아직 전화·지도 클릭 기록이 없어요. 상세 화면에서 전화·지도 버튼을 누르면 여기에 쌓입니다.</p>'}
     </div>`;
 }
 
