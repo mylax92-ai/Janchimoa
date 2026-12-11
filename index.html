@@ -23331,6 +23331,15 @@ async function jmUploadPhoto(item, idx) {
   return { path, url: SB_URL + '/storage/v1/object/public/' + JM_PHOTO_BUCKET + '/' + path };
 }
 
+/* ── 실제 업체 수 — 쿠팡 파트너스 상품(gift-coupang-*)은 업체가 아니라서 뺀다 ─────── */
+function jmVenueTotal() {
+  let n = 0;
+  Object.values(DATA.categories).forEach(list => list.forEach(it => {
+    if (!String(it.id || '').startsWith('gift-coupang')) n += 1;
+  }));
+  return n;
+}
+
 /* ── 첫 진입 안내 팝업 (오픈 1일차 500명) ─────────────── */
 function jmShowLaunchPopup() {
   let saved = '';
@@ -23348,7 +23357,7 @@ function jmShowLaunchPopup() {
     <div class="jm-pop-cols">
       <div class="jm-pop-box mom">
         <div class="tt">👩‍👧 엄마 · 가족이 얻는 것</div>
-        <p>부산 전 지역 <b>370곳+</b> 업체와 가격대를 한눈에 비교하고, <b>무료 모바일 초대장</b>까지 만들 수 있어요.</p>
+        <p>부산 전 지역 <b class="num">${jmVenueTotal()}</b>곳 업체와 가격대를 한눈에 비교하고, <b>무료 모바일 초대장</b>까지 만들 수 있어요.</p>
       </div>
       <div class="jm-pop-box biz">
         <div class="tt">🏪 사장님이 얻는 것</div>
