@@ -58,7 +58,7 @@ input,textarea{font:inherit;color:inherit}
 
 /* 헤더 */
 .top{position:sticky;top:0;z-index:20;height:56px;display:flex;align-items:center;justify-content:space-between;background:var(--bg);margin:0 -16px;padding:0 16px}
-.brand{font-size:22px;font-weight:800;letter-spacing:-.04em}
+.brand{font-size:22px;font-weight:800;letter-spacing:-.04em;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
 .pill-btn{height:34px;padding:0 14px;border-radius:var(--r-pill);background:var(--surface);box-shadow:var(--shadow);font-size:13px;font-weight:600;color:var(--aqua-deep);white-space:nowrap}
 
 /* 검색 알약 */
@@ -1202,7 +1202,7 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 </div>
 <div class="app">
   <header class="top">
-    <h1 class="brand" id="brand"></h1>
+    <h1 class="brand" id="brand" data-act="home-reset" role="button" tabindex="0" aria-label="처음 화면(전체)으로 — 검색·분야 초기화"></h1>
     <div class="top-acts">
       <button class="pill-btn" data-act="partner">업체 등록 · 제휴</button>
       <button class="qbtn" data-act="guide" aria-label="잔치모아 100% 활용법 보기">?</button>
@@ -1241,7 +1241,7 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
       </button>
 
       <div class="list-head">
-        <h2>조건에 맞는 업체 <b class="count num" id="count">0</b>곳</h2>
+        <h2><span id="listTitle">전체</span> <b class="count num" id="count">0</b>곳</h2>
         <div class="head-tools">
           <button class="colbtn" id="colToggle" data-act="cols" hidden></button>
           <div class="vt" id="viewToggle" role="group" aria-label="보기 방식"></div>
@@ -7459,6 +7459,7 @@ const DATA = {
       },
       {
         "id": "venue-moidam-hanok",
+        "updated_at": "2026-12-10T03:06",
         "lat": 35.33124,
         "lng": 129.00232,
         "name": "모이담 한옥스튜디오 돌잔치 양산부산점",
@@ -7503,6 +7504,7 @@ const DATA = {
       },
       {
         "id": "venue-bufedi",
+        "updated_at": "2026-12-10T11:25",
         "lat": 35.13874,
         "lng": 129.06349,
         "name": "뷔페디",
@@ -7556,6 +7558,7 @@ const DATA = {
       },
       {
         "id": "venue-diamo",
+        "updated_at": "2026-12-10T11:25",
         "lat": 35.18103,
         "lng": 129.20312,
         "name": "디아모",
@@ -7605,6 +7608,7 @@ const DATA = {
       },
       {
         "id": "venue-respiro-dadaepo",
+        "updated_at": "2026-12-10T11:25",
         "lat": 35.05296,
         "lng": 128.96153,
         "name": "레스피로",
@@ -7650,6 +7654,7 @@ const DATA = {
       },
       {
         "id": "venue-qooqoo-dongnae",
+        "updated_at": "2026-12-10T11:25",
         "lat": 35.22117,
         "lng": 129.08552,
         "name": "쿠우쿠우 골드 부산동래점",
@@ -7693,6 +7698,7 @@ const DATA = {
       },
       {
         "id": "venue-qooqoo-myeongji",
+        "updated_at": "2026-12-10T11:25",
         "lat": 35.0841,
         "lng": 128.90316,
         "name": "쿠우쿠우 부산명지점",
@@ -7736,6 +7742,7 @@ const DATA = {
       },
       {
         "id": "venue-qooqoo-yangsan",
+        "updated_at": "2026-12-10T11:25",
         "lat": 35.30988,
         "lng": 129.00938,
         "name": "쿠우쿠우 양산점",
@@ -7778,6 +7785,7 @@ const DATA = {
       },
       {
         "id": "venue-qooqoo-hwamyeong",
+        "updated_at": "2026-12-10T11:25",
         "lat": 35.23418,
         "lng": 129.01331,
         "name": "쿠우쿠우 화명점",
@@ -7821,6 +7829,7 @@ const DATA = {
       },
       {
         "id": "venue-theparty-yangsan",
+        "updated_at": "2026-12-10T11:25",
         "lat": 35.33808,
         "lng": 129.02661,
         "name": "더파티 양산점",
@@ -7867,6 +7876,7 @@ const DATA = {
       },
       {
         "id": "venue-theparty-gimhae",
+        "updated_at": "2026-12-10T11:25",
         "lat": 35.22572,
         "lng": 128.88324,
         "name": "더파티 김해점",
@@ -7911,6 +7921,7 @@ const DATA = {
       },
       {
         "id": "venue-sanjung-gimhae",
+        "updated_at": "2026-12-10T11:25",
         "lat": 35.24837,
         "lng": 128.87718,
         "name": "산정",
@@ -7962,6 +7973,7 @@ const DATA = {
       },
       {
         "id": "venue-jeongrim-gimhae",
+        "updated_at": "2026-12-10T11:25",
         "lat": 35.2523,
         "lng": 128.90659,
         "name": "정림한정식 김해점",
@@ -8007,6 +8019,7 @@ const DATA = {
       },
       {
         "id": "venue-jongjeongheon-yangsan",
+        "updated_at": "2026-12-10T11:25",
         "lat": 35.3124,
         "lng": 129.02905,
         "name": "종정헌",
@@ -8051,6 +8064,7 @@ const DATA = {
       },
       {
         "id": "venue-marinablue",
+        "updated_at": "2026-12-10T11:25",
         "lat": 35.15822,
         "lng": 129.14854,
         "name": "마리나블루키친뷔페",
@@ -8097,6 +8111,7 @@ const DATA = {
       },
       {
         "id": "venue-spacehana-osiria",
+        "updated_at": "2026-12-10T11:25",
         "lat": 35.19198,
         "lng": 129.21745,
         "name": "부산파티룸 스페이스하나 오시리아점",
@@ -8144,6 +8159,7 @@ const DATA = {
       },
       {
         "id": "venue-vikings-wharf",
+        "updated_at": "2026-12-10T11:25",
         "lat": 35.19389,
         "lng": 129.21397,
         "name": "바이킹스워프 동부산점",
@@ -8186,6 +8202,7 @@ const DATA = {
       },
       {
         "id": "venue-diningone-haeundae",
+        "updated_at": "2026-12-10T11:25",
         "lat": 35.16238,
         "lng": 129.16138,
         "name": "다이닝원 해운대점",
@@ -8229,6 +8246,7 @@ const DATA = {
       },
       {
         "id": "venue-haeam-buffet",
+        "updated_at": "2026-12-10T11:25",
         "lat": 35.18587,
         "lng": 129.08083,
         "name": "해암뷔페&웨딩홀",
@@ -8274,6 +8292,7 @@ const DATA = {
       },
       {
         "id": "venue-hwangtomaru",
+        "updated_at": "2026-12-10T11:25",
         "lat": 35.34285,
         "lng": 129.19306,
         "name": "황토마루",
@@ -8318,6 +8337,7 @@ const DATA = {
       },
       {
         "id": "venue-thesquare-choryang",
+        "updated_at": "2026-12-10T11:25",
         "lat": 35.11617,
         "lng": 129.04135,
         "name": "더스퀘어",
@@ -8362,6 +8382,7 @@ const DATA = {
       },
       {
         "id": "venue-fish-seaside-kitchen",
+        "updated_at": "2026-12-10T11:25",
         "lat": 35.15445,
         "lng": 129.14505,
         "name": "피쉬앤시사이드키친",
@@ -8407,6 +8428,7 @@ const DATA = {
       },
       {
         "id": "venue-shabuol-jangnim",
+        "updated_at": "2026-12-10T11:25",
         "lat": 35.08216,
         "lng": 128.97448,
         "name": "샤브올데이 부산장림점",
@@ -9169,6 +9191,7 @@ const DATA = {
       },
       {
         "id": "styling-hansang-paebaek",
+        "updated_at": "2026-12-10T03:06",
         "lat": 35.13671,
         "lng": 129.05894,
         "name": "한상폐백",
@@ -9203,6 +9226,7 @@ const DATA = {
       },
       {
         "id": "styling-yedang-paebaek",
+        "updated_at": "2026-12-10T03:06",
         "lat": 35.1367,
         "lng": 129.05892,
         "name": "예당폐백",
@@ -9236,6 +9260,7 @@ const DATA = {
       },
       {
         "id": "styling-ryugung-honrye",
+        "updated_at": "2026-12-11T01:22",
         "lat": 35.14812171,
         "lng": 129.10947043,
         "name": "류상궁혼례음식원",
@@ -9285,6 +9310,7 @@ const DATA = {
       },
       {
         "id": "styling-yenawon",
+        "updated_at": "2026-12-11T01:22",
         "lat": 35.13642354,
         "lng": 129.05883771,
         "name": "예나원",
@@ -9334,6 +9360,7 @@ const DATA = {
       },
       {
         "id": "styling-igapaebaek",
+        "updated_at": "2026-12-11T01:22",
         "lat": 35.16095974,
         "lng": 129.06649662,
         "name": "이가폐백",
@@ -9379,6 +9406,7 @@ const DATA = {
       },
       {
         "id": "styling-yeu-honrye",
+        "updated_at": "2026-12-11T01:22",
         "lat": 35.0942856,
         "lng": 128.90285541,
         "name": "예우혼례음식",
@@ -9428,6 +9456,7 @@ const DATA = {
       },
       {
         "id": "styling-haenaru",
+        "updated_at": "2026-12-11T01:22",
         "lat": 35.18981641,
         "lng": 129.09575945,
         "name": "해나루",
@@ -11412,6 +11441,7 @@ const DATA = {
       },
       {
         "id": "snap-gudamok-busan",
+        "updated_at": "2026-12-10T00:59",
         "lat": 35.2378223,
         "lng": 128.9429425,
         "name": "구담옥 부산점",
@@ -11454,6 +11484,7 @@ const DATA = {
       },
       {
         "id": "snap-evenment",
+        "updated_at": "2026-12-10T00:59",
         "lat": 35.1797784,
         "lng": 129.0523662,
         "name": "이븐먼트",
@@ -11496,6 +11527,7 @@ const DATA = {
       },
       {
         "id": "snap-soyunchae",
+        "updated_at": "2026-12-10T00:59",
         "lat": 35.2424144,
         "lng": 128.8826801,
         "name": "소윤채 한옥스튜디오",
@@ -11537,6 +11569,7 @@ const DATA = {
       },
       {
         "id": "snap-raonjae-gimhae",
+        "updated_at": "2026-12-10T00:59",
         "lat": 35.2330669,
         "lng": 128.8810261,
         "name": "라온재 한옥스튜디오 부산김해점",
@@ -11576,6 +11609,7 @@ const DATA = {
       },
       {
         "id": "snap-little-heritage",
+        "updated_at": "2026-12-10T00:59",
         "lat": 35.1626295,
         "lng": 129.1907195,
         "name": "리틀 헤리티지",
@@ -11613,6 +11647,7 @@ const DATA = {
       },
       {
         "id": "snap-lapang",
+        "updated_at": "2026-12-10T00:59",
         "lat": 35.1983788,
         "lng": 129.0900467,
         "name": "스튜디오 라팡",
@@ -11654,6 +11689,7 @@ const DATA = {
       },
       {
         "id": "snap-camer-atelier",
+        "updated_at": "2026-12-10T00:59",
         "lat": 35.2977281,
         "lng": 129.2590349,
         "name": "카메르 아틀리에",
@@ -11695,6 +11731,7 @@ const DATA = {
       },
       {
         "id": "snap-babyroi",
+        "updated_at": "2026-12-10T00:59",
         "lat": 35.1134829,
         "lng": 128.966193,
         "name": "베이비로이스튜디오",
@@ -11736,6 +11773,7 @@ const DATA = {
       },
       {
         "id": "snap-gieokanna",
+        "updated_at": "2026-12-10T00:59",
         "lat": 35.1287376,
         "lng": 129.0931704,
         "name": "기억안나 스튜디오",
@@ -11776,6 +11814,7 @@ const DATA = {
       },
       {
         "id": "snap-sajinzip",
+        "updated_at": "2026-12-10T00:59",
         "lat": 35.1928342,
         "lng": 129.1031964,
         "name": "사진집 스튜디오",
@@ -11813,6 +11852,7 @@ const DATA = {
       },
       {
         "id": "snap-sarangil",
+        "updated_at": "2026-12-10T00:59",
         "lat": 35.1957387,
         "lng": 129.060066,
         "name": "사랑길사진관",
@@ -11853,6 +11893,7 @@ const DATA = {
       },
       {
         "id": "snap-milkb",
+        "updated_at": "2026-12-10T00:59",
         "lat": 35.2605375,
         "lng": 128.8723229,
         "name": "밀크비스튜디오",
@@ -11893,6 +11934,7 @@ const DATA = {
       },
       {
         "id": "snap-zibra",
+        "updated_at": "2026-12-10T00:59",
         "lat": 35.1947157,
         "lng": 128.8000128,
         "name": "지브라스튜디오",
@@ -11934,6 +11976,7 @@ const DATA = {
       },
       {
         "id": "snap-white-studio-yangsan",
+        "updated_at": "2026-12-10T00:59",
         "lat": 35.4135908,
         "lng": 129.1673823,
         "name": "화이트스튜디오",
@@ -13204,6 +13247,7 @@ const DATA = {
       },
       {
         "id": "hanbok-raui",
+        "updated_at": "2026-12-10T03:06",
         "lat": 35.14166,
         "lng": 129.06118,
         "name": "라의재한복 부산점",
@@ -13245,6 +13289,7 @@ const DATA = {
       },
       {
         "id": "hanbok-deogoun",
+        "updated_at": "2026-12-10T03:06",
         "lat": 35.18892,
         "lng": 129.09313,
         "name": "더고운한복",
@@ -13286,6 +13331,7 @@ const DATA = {
       },
       {
         "id": "hanbok-geumsojin",
+        "updated_at": "2026-12-10T03:06",
         "lat": 35.14794,
         "lng": 129.11259,
         "name": "금소진",
@@ -13327,6 +13373,7 @@ const DATA = {
       },
       {
         "id": "hanbok-nunbusin",
+        "updated_at": "2026-12-10T03:06",
         "lat": 35.14069,
         "lng": 129.05964,
         "name": "눈부신한복",
@@ -14546,7 +14593,8 @@ const DATA = {
         "blog": [],
         "tags": {},
         "unit_price": null,
-        "id": "heme-cocorily"
+        "id": "heme-cocorily",
+        "updated_at": "2026-12-10T00:30"
       },
       {
         "lat": 35.15016598,
@@ -14577,7 +14625,8 @@ const DATA = {
         "blog": [],
         "tags": {},
         "unit_price": null,
-        "id": "heme-byrue"
+        "id": "heme-byrue",
+        "updated_at": "2026-12-10T00:30"
       },
       {
         "lat": 35.15367385,
@@ -14609,7 +14658,8 @@ const DATA = {
         "blog": [],
         "tags": {},
         "unit_price": null,
-        "id": "heme-rin"
+        "id": "heme-rin",
+        "updated_at": "2026-12-10T00:30"
       },
       {
         "lat": 35.16477401,
@@ -14640,7 +14690,8 @@ const DATA = {
         "blog": [],
         "tags": {},
         "unit_price": null,
-        "id": "heme-oso"
+        "id": "heme-oso",
+        "updated_at": "2026-12-10T00:30"
       },
       {
         "lat": 35.19313292,
@@ -14671,7 +14722,8 @@ const DATA = {
         "blog": [],
         "tags": {},
         "unit_price": null,
-        "id": "heme-by-yeon"
+        "id": "heme-by-yeon",
+        "updated_at": "2026-12-10T00:30"
       },
       {
         "lat": 35.16224975,
@@ -14702,7 +14754,8 @@ const DATA = {
         "blog": [],
         "tags": {},
         "unit_price": null,
-        "id": "heme-sugabeauty"
+        "id": "heme-sugabeauty",
+        "updated_at": "2026-12-10T00:30"
       },
       {
         "lat": 35.20425114,
@@ -14733,7 +14786,8 @@ const DATA = {
         "blog": [],
         "tags": {},
         "unit_price": null,
-        "id": "heme-somday"
+        "id": "heme-somday",
+        "updated_at": "2026-12-10T00:30"
       },
       {
         "lat": 35.15917473,
@@ -14764,7 +14818,8 @@ const DATA = {
         "blog": [],
         "tags": {},
         "unit_price": null,
-        "id": "heme-arnes"
+        "id": "heme-arnes",
+        "updated_at": "2026-12-10T00:30"
       },
       {
         "lat": 35.16724902,
@@ -14795,10 +14850,12 @@ const DATA = {
         "blog": [],
         "tags": {},
         "unit_price": null,
-        "id": "heme-maquillage"
+        "id": "heme-maquillage",
+        "updated_at": "2026-12-10T00:30"
       },
       {
         "id": "heme-meart",
+        "updated_at": "2026-12-10T03:06",
         "lat": 35.13031,
         "lng": 129.09525,
         "name": "메아트",
@@ -14831,6 +14888,7 @@ const DATA = {
       },
       {
         "id": "heme-jj-beauty",
+        "updated_at": "2026-12-10T03:06",
         "lat": 35.1567,
         "lng": 129.06429,
         "name": "제시제이 뷰티",
@@ -14864,6 +14922,7 @@ const DATA = {
       },
       {
         "id": "heme-momos",
+        "updated_at": "2026-12-10T03:06",
         "lat": 35.16313,
         "lng": 129.11458,
         "name": "모모스뷰티",
@@ -14897,6 +14956,7 @@ const DATA = {
       },
       {
         "id": "heme-direve",
+        "updated_at": "2026-12-10T03:06",
         "lat": 35.15231,
         "lng": 129.06744,
         "name": "디레브메이크업",
@@ -14931,6 +14991,7 @@ const DATA = {
     "답례품": [
       {
         "id": "gift-coupang-towel",
+        "updated_at": "2026-12-11T08:58",
         "lat": null,
         "lng": null,
         "name": "아크디 곰돌이 수건 답례품 세트 (10개)",
@@ -14973,6 +15034,7 @@ const DATA = {
       },
       {
         "id": "gift-coupang-honeystick",
+        "updated_at": "2026-12-11T08:58",
         "lat": null,
         "lng": null,
         "name": "례답 국산 사양 꿀스틱 30포 (300g)",
@@ -15012,6 +15074,7 @@ const DATA = {
       },
       {
         "id": "gift-coupang-handwash",
+        "updated_at": "2026-12-11T08:58",
         "lat": null,
         "lng": null,
         "name": "룰루데이 핸드워시 완포장 답례품 (300ml, 5개)",
@@ -15054,6 +15117,7 @@ const DATA = {
       },
       {
         "id": "gift-coupang-dripbag",
+        "updated_at": "2026-12-11T08:58",
         "lat": null,
         "lng": null,
         "name": "르시랑스 버라이어티 드립백커피 (10종, 10개입)",
@@ -15096,6 +15160,7 @@ const DATA = {
       },
       {
         "id": "gift-coupang-ricestick",
+        "updated_at": "2026-12-11T08:58",
         "lat": null,
         "lng": null,
         "name": "하나로라이스 미니 스틱 쌀 5종 (30포)",
@@ -15135,6 +15200,7 @@ const DATA = {
       },
       {
         "id": "gift-coupang-photomug",
+        "updated_at": "2026-12-11T08:58",
         "lat": null,
         "lng": null,
         "name": "딸기느낌 주문제작 포토머그컵",
@@ -15174,6 +15240,7 @@ const DATA = {
       },
       {
         "id": "gift-coupang-aromabar",
+        "updated_at": "2026-12-11T08:58",
         "lat": null,
         "lng": null,
         "name": "아로마키스 아로마비누 엔틱 선물세트 (80g, 6개입)",
@@ -15213,6 +15280,7 @@ const DATA = {
       },
       {
         "id": "gift-coupang-pinksalt",
+        "updated_at": "2026-12-11T08:58",
         "lat": null,
         "lng": null,
         "name": "쌩스네이처 히말라야 핑크솔트 선물세트 (그라인더 + 바이알 4종)",
@@ -15252,6 +15320,7 @@ const DATA = {
       },
       {
         "id": "gift-coupang-flowertea",
+        "updated_at": "2026-12-11T08:58",
         "lat": null,
         "lng": null,
         "name": "여섯별 제주 메리골드 꿀꽃차 선물세트",
@@ -15294,6 +15363,7 @@ const DATA = {
       },
       {
         "id": "gift-coupang-walnut",
+        "updated_at": "2026-12-11T08:58",
         "lat": null,
         "lng": null,
         "name": "호두정과 답례품 + 상황별 감사스티커 (화이트 패키지 5세트)",
@@ -16557,10 +16627,12 @@ const DATA = {
         "blog": [],
         "tags": {},
         "unit_price": null,
-        "id": "gift-bojagiyeon"
+        "id": "gift-bojagiyeon",
+        "updated_at": "2026-12-10T00:30"
       },
       {
         "id": "gift-dahansulgi",
+        "updated_at": "2026-12-10T03:06",
         "lat": 35.14514,
         "lng": 129.06887,
         "name": "다한설기",
@@ -16594,6 +16666,7 @@ const DATA = {
       },
       {
         "id": "gift-kimyanga",
+        "updated_at": "2026-12-10T03:06",
         "lat": 35.14664,
         "lng": 129.06891,
         "name": "김양아떡공방",
@@ -16626,6 +16699,7 @@ const DATA = {
       },
       {
         "id": "gift-meogeo",
+        "updated_at": "2026-12-10T03:06",
         "lat": 35.15582,
         "lng": 128.98494,
         "name": "머거떡케이크",
@@ -18100,6 +18174,7 @@ const DATA = {
       },
       {
         "id": "cake-flowercake-serein",
+        "updated_at": "2026-12-10T03:06",
         "lat": 35.16436,
         "lng": 129.15682,
         "name": "플라워케이크 세렝",
@@ -18138,6 +18213,7 @@ const DATA = {
       },
       {
         "id": "flower-yoonkkot",
+        "updated_at": "2026-12-10T03:06",
         "lat": 35.18155,
         "lng": 129.07778,
         "name": "윤꽃",
@@ -18176,6 +18252,7 @@ const DATA = {
       },
       {
         "id": "flower-leye",
+        "updated_at": "2026-12-10T03:06",
         "lat": 35.15635,
         "lng": 129.05848,
         "name": "래예플라워디자인",
@@ -18805,7 +18882,8 @@ const DATA = {
           ]
         },
         "unit_price": null,
-        "id": "event-partyproject"
+        "id": "event-partyproject",
+        "updated_at": "2026-12-10T00:30"
       },
       {
         "lat": 35.17468454,
@@ -18837,7 +18915,8 @@ const DATA = {
         "blog": [],
         "tags": {},
         "unit_price": null,
-        "id": "event-keumseong"
+        "id": "event-keumseong",
+        "updated_at": "2026-12-10T00:30"
       },
       {
         "lat": 35.34372987,
@@ -18867,10 +18946,12 @@ const DATA = {
         "blog": [],
         "tags": {},
         "unit_price": null,
-        "id": "event-balloonhouse"
+        "id": "event-balloonhouse",
+        "updated_at": "2026-12-10T00:30"
       },
       {
         "id": "event-gogoiparty",
+        "updated_at": "2026-12-10T00:30",
         "lat": 35.14309531,
         "lng": 128.91526312,
         "name": "고이고이파티",
@@ -18904,6 +18985,7 @@ const DATA = {
       },
       {
         "id": "event-joyparty",
+        "updated_at": "2026-12-10T03:06",
         "lat": 35.16082,
         "lng": 129.15601,
         "name": "조이파티",
@@ -18941,6 +19023,7 @@ const DATA = {
       },
       {
         "id": "event-balloon-aitch",
+        "updated_at": "2026-12-10T03:06",
         "lat": 35.10442,
         "lng": 128.9254,
         "name": "벌룬에이치",
@@ -18978,6 +19061,7 @@ const DATA = {
       },
       {
         "id": "event-sweetmemory-booth",
+        "updated_at": "2026-12-11T01:22",
         "lat": 35.24769436,
         "lng": 129.2108281,
         "name": "스윗메모리포토부스",
@@ -19025,6 +19109,7 @@ const DATA = {
       },
       {
         "id": "event-dreamingballoon",
+        "updated_at": "2026-12-11T01:22",
         "lat": 35.17566589,
         "lng": 129.08504411,
         "name": "드리밍벌룬",
@@ -19071,6 +19156,7 @@ const DATA = {
       },
       {
         "id": "event-mymood",
+        "updated_at": "2026-12-11T01:22",
         "lat": 35.159187,
         "lng": 129.06349339,
         "name": "마이무드파티",
@@ -19253,13 +19339,16 @@ const ALL = [];
 const PHOTO_OVERRIDES = {};
 function rebuildAll() {
   ALL.length = 0;
-  Object.entries(DATA.categories).forEach(([category, list]) => list.forEach(it => ALL.push({ ...it, category })));
+  /* _ci = 카테고리 배열 안 위치(0부터), _cl = 그 카테고리 전체 개수 — 최신순 정렬에 쓴다 */
+  Object.entries(DATA.categories).forEach(([category, list]) => list.forEach((it, i) => ALL.push({ ...it, category, _ci: i, _cl: list.length })));
   /* 입점 신청 폼으로 사장님이 직접 올린 업체도 직접 등록으로 취급 */
   vendors.approved.forEach(v => ALL.push({ ...v, owner_registered: true }));
   /* 서버에 등록된 사장님 무료 입점 업체 — 추천순 최상단 */
   jmOwnVenues().forEach(v => ALL.push({ ...v, purposes: ['baek', 'family', 'rent'], owner_registered: true }));
   /* 관리자가 지정한 대표사진 순서가 있으면 덮어쓴다 (1번째 = 대표) */
-  ALL.forEach(it => {
+  /* _ix = 전체 수록 순서 — 사장님 직접 등록 업체끼리는 서버가 준 created_at 내림차순 그대로 */
+  ALL.forEach((it, i) => {
+    it._ix = i;
     const ov = PHOTO_OVERRIDES[String(it.id)];
     if (Array.isArray(ov) && ov.length) { it.photos = ov.slice(); it.photo = ov[0]; }
   });
@@ -19270,7 +19359,7 @@ const byId = id => ALL.find(it => it.id === id);
 
 const state = {
   view: 'home', tab: 0, cat: null, q: '', guests: 10,
-  layout: 'grid', gridCols: 3, priceOnly: false, sort: 'rec', userLoc: null,
+  layout: 'grid', gridCols: 3, priceOnly: false, sort: 'latest', userLoc: null,
   filters: {}, saved: [], compare: [], savedSeg: 'saved', mapArea: null, mapSel: null, mapCat: VENUE
 };
 function load() {
@@ -19281,14 +19370,15 @@ function load() {
     if (s.guests) state.guests = s.guests;
     if (s.layout === 'list' || s.layout === 'grid') state.layout = s.layout;
     if (s.gridCols === 2 || s.gridCols === 3) state.gridCols = s.gridCols;
-    if (s.sort === 'price' || s.sort === 'dist') state.sort = s.sort;
+    /* sortV 2부터 정렬 선택을 저장 — 예전 저장값('rec' 기본값)은 버리고 새 기본값 '최신순'으로 시작 */
+    if (s.sortV === 2 && SORT_KEYS.includes(s.sort)) state.sort = s.sort;
   } catch (e) {}
 }
 function save() {
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify({
       saved: state.saved, compare: state.compare, guests: state.guests,
-      layout: state.layout, gridCols: state.gridCols, sort: state.sort
+      layout: state.layout, gridCols: state.gridCols, sort: state.sort, sortV: 2
     }));
   } catch (e) {}
 }
@@ -19448,20 +19538,22 @@ function filterDefs() {
 }
 
 /* =========================================================
-   정렬 — 추천순(기본) · 비가 낮은순 · 거리순
+   정렬 — 최신순(기본) · 추천순 · 가격 낮은순 · 거리순
    ========================================================= */
 const SORTS = [
-  { key: 'rec',   label: '추천순' },
-  { key: 'price', label: '가격 낮은순' },
-  { key: 'dist',  label: '거리순' }
+  { key: 'latest', label: '최신순' },
+  { key: 'rec',    label: '추천순' },
+  { key: 'price',  label: '가격 낮은순' },
+  { key: 'dist',   label: '거리순' }
 ];
+const SORT_KEYS = SORTS.map(s => s.key);
 /* 입지 위치를 못 받을 때 기준 — 부산 중심 서면 */
 const BASE_POINT = { lat: 35.1578, lng: 129.0600 };
 const sortLabel = () => (SORTS.find(s => s.key === state.sort) || SORTS[0]).label;
 function renderSortBtn() {
   const b = $('#sortBtn'); if (!b) return;
   b.innerHTML = esc(sortLabel()) + ic('down', 14);
-  b.classList.toggle('on', state.sort !== 'rec');
+  b.classList.toggle('on', state.sort !== 'latest');
 }
 /* 추천순 = 사장님 직접 등록 업체 우선 → 가격 확인 여부 + 후기(모아둔 불로그 수) + 정보 충실도 */
 const isOwnerRegistered = it => it.owner_registered === true;
@@ -19500,7 +19592,9 @@ function sortedItems(items) {
   const rec = (a, b) => (isOwnerRegistered(b) - isOwnerRegistered(a))
     || (likeCount(b.id) - likeCount(a.id))
     || recScore(b) - recScore(a) || a.name.localeCompare(b.name, 'ko');
-  if (state.sort === 'price') {
+  if (state.sort === 'latest') {
+    arr.sort(latestCmp);
+  } else if (state.sort === 'price') {
     arr.sort((a, b) => {
       const av = estPrice(a), bv = estPrice(b);
       if (av == null && bv == null) return rec(a, b);
@@ -19521,6 +19615,30 @@ function sortedItems(items) {
   }
   return arr;
 }
+/* 최신순 — ①사장님이 직접 등록한 곳이 최상단(그들끼리는 최근 등록 순)
+   ②그 뒤로 최근에 추가·업데이트된 순: updated_at(YYYY-MM-DD)이 있으면 그 날짜 내림차순,
+     없으면 데이터 배열의 뒤쪽에 있을수록 새로 넣은 것이라 tailIdx 오름차순으로 본다.
+     tailIdx가 같으면 카테고리 순서를 그대로 둬서(안정 정렬) 전체 보기에서도
+     한 분야가 통째로 밀리지 않고 각 분야의 최근 추가분부터 고르게 올라온다. */
+const updTsOf = it => { const t = Date.parse(it.updated_at || ''); return Number.isNaN(t) ? null : t; };
+const tailIdxOf = it => (it._ci == null || it._cl == null) ? null : it._cl - 1 - it._ci;
+function latestCmp(a, b) {
+  if (isOwnerRegistered(a) !== isOwnerRegistered(b)) return isOwnerRegistered(b) - isOwnerRegistered(a);
+  if (isOwnerRegistered(a)) return (a._ix ?? 0) - (b._ix ?? 0);
+  const at = updTsOf(a), bt = updTsOf(b);
+  if (at != null || bt != null) {
+    if (at == null) return 1;
+    if (bt == null) return -1;
+    if (at !== bt) return bt - at;
+  }
+  const ax = tailIdxOf(a), bx = tailIdxOf(b);
+  if (ax != null || bx != null) {
+    if (ax == null) return 1;
+    if (bx == null) return -1;
+    if (ax !== bx) return ax - bx;
+  }
+  return (likeCount(b.id) - likeCount(a.id)) || recScore(b) - recScore(a) || a.name.localeCompare(b.name, 'ko');
+}
 function requestGeo(then, silent) {
   const fail = () => { state.userLoc = null; if (!silent) toast('위치를 못 받아 서면 기준으로 거리를 계산했어요'); then && then(false); };
   if (!navigator.geolocation) { if (!silent) toast('이 브라우저는 위치를 못 써서 서면 기준으로 계산했어요'); then && then(false); return; }
@@ -19533,7 +19651,7 @@ function requestGeo(then, silent) {
 function openSortSheet() {
   const body = () => `<p class="hint">보고 싶은 순서대로 골라 주세요.</p>
     <div class="sort-list">${SORTS.map(s => `<button class="sort-row ${state.sort === s.key ? 'on' : ''}" data-s="sort" data-v="${s.key}" aria-pressed="${state.sort === s.key}"><span>${s.label}</span>${state.sort === s.key ? ic('check', 18, 2.5) : ''}</button>`).join('')}</div>
-    <p class="hint" style="margin:14px 0 0">추천순은 ①사장님이 직접 등록한 곳 ②찜을 많이 받은 순 ③가격 확인 여부·후기·정보가 얼마나 채워졌는지 순서로 보여드려요. 거리순은 서면을 기준으로 계산하고, 위치를 허용하면 지금 있는 자리에서 가까운 순서로 바뀌어요.</p>`;
+    <p class="hint" style="margin:14px 0 0">최신순은 ①사장님이 직접 등록한 곳 ②최근에 새로 추가·업데이트된 순서로 보여드려요. 추천순은 ①사장님이 직접 등록한 곳 ②찜을 많이 받은 순 ③가격 확인 여부·후기·정보가 얼마나 채워졌는지 순서로 보여드려요. 거리순은 서면을 기준으로 계산하고, 위치를 허용하면 지금 있는 자리에서 가까운 순서로 바뀌어요.</p>`;
   const s = openSheet({ head: '<h3>정렬</h3>', label: '정렬 방식', body: body() });
   s.sh.addEventListener('click', e => {
     const b = e.target.closest('[data-s="sort"]'); if (!b) return;
@@ -19713,6 +19831,9 @@ function lcardHTML(it, opts = {}) {
 function renderList() {
   const items = sortedItems(filtered());
   $('#count').textContent = items.length;
+  /* 분야를 고르지 않은 첫 화면은 '전체' — 분야를 골랐을 때만 그 분야 이름 */
+  const title = $('#listTitle');
+  if (title) title.textContent = state.cat || '전체';
   const el = $('#list');
   if (!items.length) {
     el.innerHTML = `<div class="empty"><p>조건에 맞는 업체가 아직 없어요.<br>필터나 인원을 바꿔 보세요.</p>
@@ -19987,6 +20108,15 @@ function renderView() {
   if (state.view === 'map') renderMap();
   if (state.view === 'saved') renderSaved();
   if (state.view === 'my') renderMy();
+}
+/* 로고·홈 아이콘 — 검색어·분야·필터를 모두 지우고 첫 화면(전체)으로 돌아간다 */
+function resetHome() {
+  state.q = ''; state.cat = null; state.filters = {}; state.priceOnly = false;
+  const q = $('#q'); if (q) q.value = '';
+  const p = $('#priceOnly'); if (p) p.checked = false;
+  if (state.view !== 'home') { go('home'); return; }
+  renderHome();
+  window.scrollTo(0, 0);
 }
 function go(view) {
   state.view = view;
@@ -22855,7 +22985,8 @@ document.addEventListener('click', e => {
     case 'heart': toggleSave(id); break;
     case 'cmp': toggleCompare(id); break;
     case 'close': closeSheet(); break;
-    case 'nav': closeSheet(true); go(el.dataset.view); break;
+    case 'nav': closeSheet(true); if (el.dataset.view === 'home') resetHome(); else go(el.dataset.view); break;
+    case 'home-reset': resetHome(); break;
     case 'tab': {
       state.tab = +el.dataset.i;
       if (state.cat && !tabCats().some(c => c.name === state.cat)) state.cat = null;
