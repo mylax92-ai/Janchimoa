@@ -19555,18 +19555,27 @@ function renderSortBtn() {
   b.innerHTML = esc(sortLabel()) + ic('down', 14);
   b.classList.toggle('on', state.sort !== 'rec');
 }
-/* 추천순 = 사장님 직접 등록 업체 우선 → 가격 확인 여부 + 후기(모아둔 불로그 수) + 정보 충실도 */
+/* 추천순 = 사장님 직접 등록 업체 우선 → 찜(하트) 많은 순 → 사진·후기·플레이스가 탄탄한 순
+   (사진이 많고 예쁜 곳, 블로그 후기가 쌓인 곳, 네이버 플레이스 리뷰가 있는 곳, 가격·정보가 채워진 곳을 위로)
+   쿠팡 답례품도 같은 기준으로 점수를 매겨 전체 화면에 자연스럽게 섞여 오른다. */
 const isOwnerRegistered = it => it.owner_registered === true;
-/* 쿠팡 파트너스 상품 — '전체' 첫 화면에서는 뒤로 보내고, '답례품' 분야에서만 최신순 상단에 노출 */
+/* 쿠팡 파트너스 상품 — 최신순 '전체' 화면에서만 뒤로 보내고, 답례품 분야에서는 그대로 최신순 */
 const isCoupang = it => !!(it.links && it.links.coupang);
 function recScore(it) {
   let s = 0;
-  if (it.price_min != null) s += it.price_status === 'verified' ? 40 : 32;
-  s += Math.min((it.blog || []).length, 3) * 12;
-  if ((it.photos || []).length) s += 8;
+  /* 사진 충실도 — 많고 잘 채워진 사진일수록 가점 */
+  const pc = (it.photos || []).length;
+  if (pc >= 3) s += 16;
+  else if (pc === 2) s += 12;
+  else if (pc === 1) s += 6;
+  /* 실제 리뷰·플레이스 — 네이버 플레이스 보유 + 모아둔 블로그 후기 개당 */
+  if (it.links && it.links.place) s += 15;
+  s += Math.min((it.blog || []).length, 3) * 10;
+  /* 가격·기본정보 */
+  if (it.price_min != null) s += it.price_status === 'verified' ? 25 : 18;
+  if (it.summary) s += 5;
   if (it.phone) s += 4;
   if (it.links && Object.keys(it.links).length) s += 4;
-  if (it.summary) s += 5;
   if (it.private_room === true) s += 3;
   if (it.parking) s += 3;
   return s;
@@ -19592,7 +19601,6 @@ function sortedItems(items) {
   /* 직접 등록 업체는 점수와 상관없이 먼저 — 그들끼리는 추천 점수 순 */
   /* 1순위 사장님 직접 등록 → 2순위 누적 찜 많은 순 → 3순위 기존 추천 점수 */
   const rec = (a, b) => (isOwnerRegistered(b) - isOwnerRegistered(a))
-    || (!state.cat ? isCoupang(a) - isCoupang(b) : 0)
     || (likeCount(b.id) - likeCount(a.id))
     || recScore(b) - recScore(a) || a.name.localeCompare(b.name, 'ko');
   if (state.sort === 'latest') {
@@ -19656,7 +19664,7 @@ function requestGeo(then, silent) {
 function openSortSheet() {
   const body = () => `<p class="hint">보고 싶은 순서대로 골라 주세요.</p>
     <div class="sort-list">${SORTS.map(s => `<button class="sort-row ${state.sort === s.key ? 'on' : ''}" data-s="sort" data-v="${s.key}" aria-pressed="${state.sort === s.key}"><span>${s.label}</span>${state.sort === s.key ? ic('check', 18, 2.5) : ''}</button>`).join('')}</div>
-    <p class="hint" style="margin:14px 0 0">최신순은 ①사장님이 직접 등록한 곳 ②최근에 새로 추가·업데이트된 순서로 보여드려요. 추천순은 ①사장님이 직접 등록한 곳 ②찜을 많이 받은 순 ③가격 확인 여부·후기·정보가 얼마나 채워졌는지 순서로 보여드려요. 거리순은 서면을 기준으로 계산하고, 위치를 허용하면 지금 있는 자리에서 가까운 순서로 바뀌어요.</p>`;
+    <p class="hint" style="margin:14px 0 0">최신순은 ①사장님이 직접 등록한 곳 ②최근에 새로 추가·업데이트된 순서로 보여드려요. 추천순은 ①사장님이 직접 등록한 곳 ②찜을 많이 받은 순 ③사진이 많고 예쁜지·블로그 후기와 네이버 플레이스 리뷰가 있는지·가격과 정보가 얼마나 채워졌는지 순서로 보여드려요. 거리순은 서면을 기준으로 계산하고, 위치를 허용하면 지금 있는 자리에서 가까운 순서로 바뀌어요.</p>`;
   const s = openSheet({ head: '<h3>정렬</h3>', label: '정렬 방식', body: body() });
   s.sh.addEventListener('click', e => {
     const b = e.target.closest('[data-s="sort"]'); if (!b) return;
