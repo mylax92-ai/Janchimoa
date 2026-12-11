@@ -20420,9 +20420,10 @@ function linkButtons(it, skipKey) {
   const btns = LINK_TYPES.filter(t => safeUrl(lk[t.key]) && skip.indexOf(t.key) < 0);
   if (!btns.length) return '';
   /* 네이버 플레이스 · 카카오맵은 '지도보기' 클릭으로 집계 */
-  const mapTrack = (t.key === 'place' || t.key === 'kakaomap') ? ` data-track="map" data-vid="${esc(it.id)}"` : '';
-  return `<h3 class="d-sec">업체 링크</h3><div class="links">${btns.map(t =>
-    `<a class="link-btn" href="${esc(safeUrl(lk[t.key]))}" target="_blank" rel="noopener"${mapTrack}>${ic(t.icon, 18)}${t.label}</a>`).join('')}</div>`;
+  return `<h3 class="d-sec">업체 링크</h3><div class="links">${btns.map(t => {
+    const track = (t.key === 'place' || t.key === 'kakaomap') ? ` data-track="map" data-vid="${esc(it.id)}"` : '';
+    return `<a class="link-btn" href="${esc(safeUrl(lk[t.key]))}" target="_blank" rel="noopener"${track}>${ic(t.icon, 18)}${t.label}</a>`;
+  }).join('')}</div>`;
 }
 /* http/https 주소만 허용 (주소 앞에 https:// 없으면 붙여줌) */
 function safeUrl(v) {
