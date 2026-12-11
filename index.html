@@ -19359,7 +19359,7 @@ const byId = id => ALL.find(it => it.id === id);
 
 const state = {
   view: 'home', tab: 0, cat: null, q: '', guests: 10,
-  layout: 'grid', gridCols: 3, priceOnly: false, sort: 'latest', userLoc: null,
+  layout: 'grid', gridCols: 3, priceOnly: false, sort: 'rec', userLoc: null,
   filters: {}, saved: [], compare: [], savedSeg: 'saved', mapArea: null, mapSel: null, mapCat: VENUE
 };
 function load() {
@@ -19370,15 +19370,15 @@ function load() {
     if (s.guests) state.guests = s.guests;
     if (s.layout === 'list' || s.layout === 'grid') state.layout = s.layout;
     if (s.gridCols === 2 || s.gridCols === 3) state.gridCols = s.gridCols;
-    /* sortV 2부터 정렬 선택을 저장 — 예전 저장값('rec' 기본값)은 버리고 새 기본값 '최신순'으로 시작 */
-    if (s.sortV === 2 && SORT_KEYS.includes(s.sort)) state.sort = s.sort;
+    /* sortV 3부터 정렬 선택을 저장 — 2로 '최신순'이 저장된 사용자도 새 기본값 '추천순'으로 시작 */
+    if (s.sortV === 3 && SORT_KEYS.includes(s.sort)) state.sort = s.sort;
   } catch (e) {}
 }
 function save() {
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify({
       saved: state.saved, compare: state.compare, guests: state.guests,
-      layout: state.layout, gridCols: state.gridCols, sort: state.sort, sortV: 2
+      layout: state.layout, gridCols: state.gridCols, sort: state.sort, sortV: 3
     }));
   } catch (e) {}
 }
@@ -19541,8 +19541,8 @@ function filterDefs() {
    정렬 — 최신순(기본) · 추천순 · 가격 낮은순 · 거리순
    ========================================================= */
 const SORTS = [
-  { key: 'latest', label: '최신순' },
   { key: 'rec',    label: '추천순' },
+  { key: 'latest', label: '최신순' },
   { key: 'price',  label: '가격 낮은순' },
   { key: 'dist',   label: '거리순' }
 ];
@@ -19553,7 +19553,7 @@ const sortLabel = () => (SORTS.find(s => s.key === state.sort) || SORTS[0]).labe
 function renderSortBtn() {
   const b = $('#sortBtn'); if (!b) return;
   b.innerHTML = esc(sortLabel()) + ic('down', 14);
-  b.classList.toggle('on', state.sort !== 'latest');
+  b.classList.toggle('on', state.sort !== 'rec');
 }
 /* 추천순 = 사장님 직접 등록 업체 우선 → 가격 확인 여부 + 후기(모아둔 불로그 수) + 정보 충실도 */
 const isOwnerRegistered = it => it.owner_registered === true;
@@ -19592,6 +19592,7 @@ function sortedItems(items) {
   /* 직접 등록 업체는 점수와 상관없이 먼저 — 그들끼리는 추천 점수 순 */
   /* 1순위 사장님 직접 등록 → 2순위 누적 찜 많은 순 → 3순위 기존 추천 점수 */
   const rec = (a, b) => (isOwnerRegistered(b) - isOwnerRegistered(a))
+    || (!state.cat ? isCoupang(a) - isCoupang(b) : 0)
     || (likeCount(b.id) - likeCount(a.id))
     || recScore(b) - recScore(a) || a.name.localeCompare(b.name, 'ko');
   if (state.sort === 'latest') {
