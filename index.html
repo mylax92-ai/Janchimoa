@@ -20992,26 +20992,12 @@ function adminBody(d) {
     ${subs.length ? subs.map(admSubHTML).join('') : '<p class="adm-empty">아직 들어온 신청이 없어요.</p>'}
     ${adminLikesHTML()}
     ${adminClicksHTML()}
-    ${adminPhotoHTML()}
-    ${adminCatalogHTML()}
     <a class="adm-foot-link" href="https://vercel.com/dashboard" target="_blank" rel="noopener">${ic('share', 15)}Vercel Analytics 전체 통계 보러 가기</a>
     <p class="adm-src">방문자는 브라우저별 익명 ID로 세요 · 새로고침 중복 제외<br>재방문은 같은 날이 아니라 다른 날 다시 온 사람 기준 · 관리자로 들어온 브라우저는 집계에서 빠져요</p>`;
 }
 async function openAdminSheet() {
   if (!adminData) return;
   clearInterval(adminTimer);
-  /* 사장님 태그 사진 · 신고 내역 */
-  try {
-    adminPhotoData = await sbFetch('/rest/v1/rpc/admin_photo_dashboard', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_pin: adminPin })
-    });
-  } catch (e) { adminPhotoData = null; }
-  /* 사장님 상품 · 코스 · 상품 사진첩 */
-  try {
-    adminCatalogData = await sbFetch('/rest/v1/rpc/admin_catalog_dashboard', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_pin: adminPin })
-    });
-  } catch (e) { adminCatalogData = null; }
   /* 업체별 찜(하트) 현황 */
   try {
     adminLikesData = await sbFetch('/rest/v1/rpc/admin_venue_likes', {
@@ -21033,16 +21019,6 @@ async function openAdminSheet() {
     if (manual && btn) { btn.disabled = true; btn.textContent = '불러오는 중…'; }
     try {
       adminData = await adminStats(adminPin);
-      try {
-        adminPhotoData = await sbFetch('/rest/v1/rpc/admin_photo_dashboard', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_pin: adminPin })
-        });
-      } catch (e2) {}
-      try {
-        adminCatalogData = await sbFetch('/rest/v1/rpc/admin_catalog_dashboard', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_pin: adminPin })
-        });
-      } catch (e3) {}
       try {
         adminLikesData = await sbFetch('/rest/v1/rpc/admin_venue_likes', {
           method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_pin: adminPin })
@@ -21100,60 +21076,6 @@ async function openAdminSheet() {
         toast('삭제가 안 됐어요. 잠시 후 다시 시도해 주세요');
       }
       return;
-    }
-    const del = e.target.closest('[data-s="delphoto"]');
-    if (del) {
-      if (!confirm('이 사진을 바로 삭제할까요? 되돌릴 수 없어요.')) return;
-      del.disabled = true; del.textContent = '삭제 중…';
-      try {
-        await sbFetch('/rest/v1/rpc/admin_photo_delete', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ p_pin: adminPin, p_photo_id: Number(del.dataset.id) })
-        });
-        adminPhotoData = await sbFetch('/rest/v1/rpc/admin_photo_dashboard', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_pin: adminPin })
-        });
-        const b = s.sh.querySelector('.sheet-body');
-        if (b) { const top = b.scrollTop; b.innerHTML = adminBody(adminData); b.scrollTop = top; }
-        toast('사진을 삭제했어요');
-      } catch (err) {
-        del.disabled = false; del.textContent = '삭제';
-        toast('삭제가 안 됐어요. 잠시 후 다시 시도해 주세요');
-      }
-      return;
-    }
-    const delPkg = e.target.closest('[data-s="delpkg"]');
-    if (delPkg) {
-      if (!confirm('이 상품 · 코스를 바로 삭제할까요? 되돌릴 수 없어요.')) return;
-      delPkg.disabled = true; delPkg.textContent = '삭제 중…';
-      try {
-        await sbFetch('/rest/v1/rpc/admin_catalog_delete_package', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ p_pin: adminPin, p_id: delPkg.dataset.id })
-        });
-        await reload(false);
-        toast('상품 · 코스를 삭제했어요');
-      } catch (err) {
-        delPkg.disabled = false; delPkg.textContent = '삭제';
-        toast('삭제가 안 됐어요. 잠시 후 다시 시도해 주세요');
-      }
-      return;
-    }
-    const delPf = e.target.closest('[data-s="delpf"]');
-    if (delPf) {
-      if (!confirm('이 사진을 바로 삭제할까요? 되돌릴 수 없어요.')) return;
-      delPf.disabled = true; delPf.textContent = '삭제 중…';
-      try {
-        await sbFetch('/rest/v1/rpc/admin_catalog_delete_photo', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ p_pin: adminPin, p_id: Number(delPf.dataset.id) })
-        });
-        await reload(false);
-        toast('사진을 삭제했어요');
-      } catch (err) {
-        delPf.disabled = false; delPf.textContent = '삭제';
-        toast('삭제가 안 됐어요. 잠시 후 다시 시도해 주세요');
-      }
     }
   });
   /* 열려 있는 동안 30초마다 조용히 새로고침 */
@@ -23209,8 +23131,6 @@ var JM_OWN = [];            /* 서버에 등록된 사장님 무료 입점 업�
 var LIKES = {};             /* venue_id → 누적 찜 수 */
 var JM_SESSION = null;      /* Supabase Auth 세션 */
 var JM_LINK = null;         /* { venue_id, venue_name } 내 업체 연결 */
-var adminPhotoData = null;  /* 관리자 — 태그 사진/신고 */
-var adminCatalogData = null; /* 관리자 — 상품·코스/상품 사진첩 */
 var adminLikesData = null;   /* 관리자 — 업체별 찜(하트) 현황 */
 var adminClicksData = null;  /* 관리자 — 업체별 전화·지도 클릭 현황 */
 
@@ -24252,63 +24172,6 @@ function adminClicksHTML() {
       }).join('') + `<p class="adm-src" style="margin:8px 0 2px">업체 ${admNum(rows.length)}곳에서 발생 · 최근 클릭 ${admWhen(rows[0].last_clicked_at)}</p>`
         : '<p class="adm-empty">아직 전화·지도 클릭 기록이 없어요. 상세 화면에서 전화·지도 버튼을 누르면 여기에 쌓입니다.</p>'}
     </div>`;
-}
-
-function adminPhotoHTML() {
-  const d = adminPhotoData;
-  if (!d) return '<p class="adm-sec">사장님 태그 사진</p><p class="adm-empty">불러오는 중…</p>';
-  const photos = Array.isArray(d.photos) ? d.photos : [];
-  const reports = Array.isArray(d.recent_reports) ? d.recent_reports : [];
-  return `
-    <p class="adm-sec">사장님 태그 사진 ${admNum(d.photo_count)}장 · 신고 ${admNum(d.report_count)}건 · 찜 ${admNum(d.like_count)}개</p>
-    ${photos.length ? photos.map(p => `<div class="adm-photo">
-      <img src="${esc(p.url)}" alt="" loading="lazy">
-      <div class="tx">
-        <b>${esc(p.owner_name || '업체')}</b>
-        <div>${esc(p.place_name || p.place_id)} · ${admWhen(p.created_at)}</div>
-        ${p.caption ? `<div>${esc(p.caption)}</div>` : ''}
-        ${Number(p.reports) > 0 ? `<div class="rp">신고 ${Number(p.reports)}건 · ${esc((p.report_list || []).map(r => r.reason).filter(Boolean).slice(0, 2).join(' / '))}</div>` : ''}
-      </div>
-      <button class="adm-del" data-s="delphoto" data-id="${p.id}">삭제</button>
-    </div>`).join('') : '<p class="adm-empty">아직 사장님이 올린 사진이 없어요.</p>'}
-    ${reports.length ? `<p class="adm-sec">최근 사진 신고 ${reports.length}건</p>` + reports.map(r => `<div class="adm-item" style="padding:12px 14px">
-      <div class="adm-row"><span class="adm-tag k-edit">신고</span><span class="adm-when">${admWhen(r.at)}</span></div>
-      <h4 style="font-size:14px">${esc(r.owner_name || '업체')}${r.place_name ? ' · ' + esc(r.place_name) : ''}</h4>
-      <p class="adm-meta">${esc(r.reason || '')} · 사진 #${esc(r.photo_id)}</p>
-    </div>`).join('') : ''}`;
-}
-
-/* ── 관리자 — 사장님 상품 · 코스 · 상품 사진첩 ─────────── */
-function adminCatalogVenueName(venueId, fallback) {
-  const it = byId(venueId);
-  return it ? it.name : (fallback || venueId || '업체');
-}
-function adminCatalogHTML() {
-  const d = adminCatalogData;
-  if (!d) return '<p class="adm-sec">사장님 상품 · 사진첩</p><p class="adm-empty">불러오는 중…</p>';
-  const pkgs = Array.isArray(d.packages) ? d.packages : [];
-  const photos = Array.isArray(d.photos) ? d.photos : [];
-  return `
-    <p class="adm-sec">사장님 상품 · 코스 ${admNum(d.package_count)}개 · 상품 사진첩 ${admNum(d.photo_count)}장</p>
-    ${pkgs.length ? pkgs.map(p => `<div class="adm-photo">
-      ${p.photo_url ? `<img src="${esc(p.photo_url)}" alt="" loading="lazy">` : `<div class="adm-noimg">${ic('grid', 20)}</div>`}
-      <div class="tx">
-        <b>${esc(adminCatalogVenueName(p.venue_id, p.owner_name))}</b>
-        <div><strong>${esc(p.title)}</strong> · ${esc(p.price_text)}</div>
-        ${p.description ? `<div>${esc(String(p.description).slice(0, 70))}</div>` : ''}
-        <div>${admWhen(p.created_at)}</div>
-      </div>
-      <button class="adm-del" data-s="delpkg" data-id="${esc(p.id)}">삭제</button>
-    </div>`).join('') : '<p class="adm-empty">아직 등록된 코스가 없어요.</p>'}
-    ${photos.length ? `<p class="adm-sec">상품 사진첩 ${photos.length}장</p>` + photos.map(p => `<div class="adm-photo">
-      <img src="${esc(p.url)}" alt="" loading="lazy">
-      <div class="tx">
-        <b>${esc(adminCatalogVenueName(p.venue_id, p.owner_name))}</b>
-        ${p.caption ? `<div>${esc(p.caption)}</div>` : ''}
-        <div>${admWhen(p.created_at)}</div>
-      </div>
-      <button class="adm-del" data-s="delpf" data-id="${p.id}">삭제</button>
-    </div>`).join('') : ''}`;
 }
 
 /* ── 시작 시 원격 데이터 ───────────────────────────────── */
