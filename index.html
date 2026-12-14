@@ -20697,7 +20697,7 @@ function renderMy() {
     </button>
     <div class="card menu">
       <button data-act="nav" data-view="saved">찜 목록 <span class="num" style="color:var(--ink2);font-weight:500">${state.saved.length}곳 ${ic('right', 16)}</span></button>
-      <button data-act="owner">${JM_SESSION ? (JM_LINK ? '내 업체 관리 · 사진 올리기' : '내 업체 연결하기') : '사장님 로그인 · 회원가입'} ${ic('right', 16)}</button>
+      <button data-act="owner">${JM_SESSION ? (JM_IS_MASTER ? '전체 업체 관리 · 마스터' : (JM_LINK ? '내 업체 관리 · 사진 올리기' : '내 업체 연결하기')) : '사장님 로그인 · 회원가입'} ${ic('right', 16)}</button>
       ${JM_SESSION && JM_LINK ? `<button data-act="owner-photo">장소 태그 사진 올리기 ${ic('camera', 16)}</button>` : ''}
       <button data-act="partner">업체 등록 · 제휴 ${ic('right', 16)}</button>
       <button data-act="share-app">🔗 잔치모아 앱 공유하기 ${ic('share', 16)}</button>
@@ -24114,6 +24114,7 @@ var JM_OWN = [];            /* 서버에 등록된 사장님 무료 입점 업�
 var LIKES = {};             /* venue_id → 누적 찜 수 */
 var JM_SESSION = null;      /* Supabase Auth 세션 */
 var JM_LINK = null;         /* { venue_id, venue_name } 내 업체 연결 */
+var JM_IS_MASTER = false;   /* 마스터 계정(서버 jm_master_check 로 확인) — 모든 업체 관리 */
 var adminLikesData = null;   /* 관리자 — 업체별 찜(하트) 현황 */
 var adminClicksData = null;  /* 관리자 — 업체별 전화·지도 클릭 현황 */
 var adminAnaData = null;     /* 관리자 — 유입 경로 · 인기 업체 · 초대장 퍼널 */
@@ -24154,7 +24155,7 @@ function jmSaveSession(d) {
   try { localStorage.setItem(JM_SESSION_KEY, JSON.stringify(JM_SESSION)); } catch (e) {}
 }
 function jmClearSession() {
-  JM_SESSION = null; JM_LINK = null;
+  JM_SESSION = null; JM_LINK = null; JM_IS_MASTER = false;
   try { localStorage.removeItem(JM_SESSION_KEY); } catch (e) {}
 }
 async function jmToken() {
@@ -24223,9 +24224,22 @@ function jmAuthErrorText(e, mode) {
   if (String(e && e.status) === '422') return '가입 정보를 다시 확인해 주세요.';
   return mode === 'login' ? '로그인이 안 됐어요. 이메일 · 비밀번호를 확인해 주세요.' : '가입이 안 됐어요. 잠시 후 다시 시도해 주세요.';
 }
+/* 마스터 계정인지 서버에 확인 — 이메일을 화면 코드에 두지 않는다 */
+async function jmLoadMaster() {
+  JM_IS_MASTER = false;
+  if (!JM_SESSION) return false;
+  try {
+    const r = await sbAuthFetch('/rest/v1/rpc/jm_master_check', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}'
+    });
+    JM_IS_MASTER = (r === true || String(r) === 'true');
+  } catch (e) { JM_IS_MASTER = false; }
+  return JM_IS_MASTER;
+}
 async function jmLoadOwnerLink() {
   JM_LINK = null;
-  if (!JM_SESSION) return null;
+  if (!JM_SESSION) { JM_IS_MASTER = false; return null; }
+  await jmLoadMaster();
   try {
     const rows = await sbAuthFetch('/rest/v1/owner_links?select=venue_id,venue_name&limit=1');
     if (Array.isArray(rows) && rows.length) JM_LINK = { venue_id: rows[0].venue_id, venue_name: rows[0].venue_name || '' };
@@ -24284,11 +24298,32 @@ function jmLikeToggle(id, on) {
 }
 
 /* ── 사진 압축 · 업로드 ────────────────────────────────── */
+/* 아이폰에서 f.type 이 비어 오거나 image/* 가 아닌 값으로 와도 확장자로 사진인지 판별 */
+const JM_IMG_EXT = /\.(jpe?g|png|webp|heic|heif|gif|bmp)$/i;
+function jmIsImageFile(f) {
+  if (!f) return false;
+  const t = String(f.type || '').toLowerCase();
+  if (t.startsWith('image/')) return true;
+  return JM_IMG_EXT.test(String(f.name || ''));
+}
+/* 사진을 못 읽었을 때 — 원인을 알 수 있게 나눠서 알려 준다 */
+function jmPhotoErrorText(err) {
+  const m = String((err && err.message) || '');
+  if (m === 'no_file') return '사진 파일을 찾지 못했어요 · 다시 골라 주세요';
+  if (m === 'decode') return '이 사진은 브라우저에서 열지 못했어요 · JPG · PNG 사진으로 다시 골라 주세요';
+  return '사진을 불러오지 못했어요 · 다른 사진으로 다시 시도해 주세요';
+}
 async function jmShrinkPhoto(file, max, quality) {
   max = max || 1400; quality = quality || 0.72;
+  if (!file) throw new Error('no_file');
   const url = URL.createObjectURL(file);
   try {
-    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+    const img = await new Promise((res, rej) => {
+      const i = new Image();
+      i.onload = () => res(i);
+      i.onerror = () => rej(new Error('decode'));
+      i.src = url;
+    });
     const r = Math.min(1, max / Math.max(img.width, img.height));
     const c = document.createElement('canvas');
     c.width = Math.max(1, Math.round(img.width * r));
@@ -24300,6 +24335,10 @@ async function jmShrinkPhoto(file, max, quality) {
     let mime = 'image/webp', ext = 'webp';
     if (!/^data:image\/webp/.test(data)) { data = c.toDataURL('image/jpeg', 0.78); mime = 'image/jpeg'; ext = 'jpg'; }
     return { data, mime, ext };
+  } catch (err) {
+    const m = String((err && err.message) || '');
+    if (m === 'no_file' || m === 'decode') throw err;
+    throw new Error('shrink');
   } finally { URL.revokeObjectURL(url); }
 }
 async function jmUploadPhoto(item, idx) {
@@ -24437,7 +24476,7 @@ function openOwnerAuth(mode) {
         openOwnerVenueEdit(pe);
         return;
       }
-      if (JM_LINK) openOwnerPanel(); else openOwnerVenuePick();
+      if (JM_IS_MASTER || JM_LINK) openOwnerPanel(); else openOwnerVenuePick();
     } catch (e) {
       msg(jmAuthErrorText(e, tab), 'err');
       busy = false;
@@ -24458,12 +24497,21 @@ function openOwnerAuth(mode) {
 }
 
 /* ── 내 업체 연결 ──────────────────────────────────────── */
+function jmLinkErrorText(err) {
+  const body = String((err && err.body) || '');
+  if (body.indexOf('venue_already_linked') >= 0) return '이미 사장님 계정이 연결된 업체예요. 본인 업체라면 문의로 알려 주세요.';
+  if (body.indexOf('not_owner') >= 0) return '이 업체는 다른 계정이 관리하고 있어요. 본인 업체라면 문의로 알려 주세요.';
+  return '연결이 안 됐어요. 잠시 후 다시 시도해 주세요';
+}
 async function jmLinkVenue(venueId, venueName) {
-  await sbAuthFetch('/rest/v1/owner_links?on_conflict=user_id', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' },
-    body: JSON.stringify({ user_id: JM_SESSION.uid, venue_id: venueId, venue_name: venueName || null })
-  });
+  /* 마스터는 연결 행을 만들지 않는다 — 서버가 이메일로 모든 업체 관리 권한을 준다 */
+  if (!JM_IS_MASTER) {
+    await sbAuthFetch('/rest/v1/owner_links?on_conflict=user_id', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' },
+      body: JSON.stringify({ user_id: JM_SESSION.uid, venue_id: venueId, venue_name: venueName || null })
+    });
+  }
   JM_LINK = { venue_id: venueId, venue_name: venueName || '' };
 }
 function openOwnerVenuePick() {
@@ -24502,7 +24550,7 @@ function openOwnerVenuePick() {
         openOwnerPanel();
       } catch (err) {
         b.disabled = false; draw();
-        toast('연결이 안 됐어요. 잠시 후 다시 시도해 주세요');
+        toast(jmLinkErrorText(err));
       }
     }
   });
@@ -24572,7 +24620,7 @@ function openOwnerVenueEdit(opts) {
   if (venueId && !base) venueId = '';
   const isOwn = !!(venueId && base && isOwnId(base.id));
   /* 내가 만든 내 업체(내 계정에 연결된 owner_venues 행)만 직접 저장, 그 밖은 바뀐 항목만 덮어쓰기 */
-  const ownRow = !!(isOwn && String(linkedId) === String(venueId));
+  const ownRow = !!(isOwn && String(linkedId) === String(venueId) && !JM_IS_MASTER);
   const orig = owSnapshot(base || { name: opts.name || '' });
   const photos = orig.photos.map(u => ({ url: u, file: null, preview: u }));
   let busy = false;
@@ -24581,11 +24629,11 @@ function openOwnerVenueEdit(opts) {
     head: '<h3>내 업체 정보 · 사진</h3>', label: '내 업체 정보 수정', full: true,
     body: `<p class="hint">고친 그대로 <b>바로</b> 목록·상세에 반영돼요. 사진은 ${OW_PHOTO_MAX}장까지, 맨 앞이 대표 사진이에요.</p>
       ${venueId ? `<div class="jm-own" style="margin-bottom:12px">
-        <div class="lb">${ownRow ? '내 업체' : '내 업체로 연결'}</div>
+        <div class="lb">${JM_IS_MASTER ? '마스터 편집' : (ownRow ? '내 업체' : '내 업체로 연결')}</div>
         <b>${esc(orig.name || '업체')}</b>
         <span>${esc([orig.category, orig.district].filter(Boolean).join(' · ') || '잔치모아 등록 업체')}</span>
       </div>` : ''}
-      ${venueId && !ownRow ? '<p class="ow-claim">저장하면 <b>이 업체를 내 계정에 연결</b>하고 정보를 고쳐요. 한 계정에는 업체 하나만 연결됩니다.</p>' : ''}
+      ${venueId && !ownRow && !JM_IS_MASTER ? '<p class="ow-claim">저장하면 <b>이 업체를 내 계정에 연결</b>하고 정보를 고쳐요. 한 계정에는 업체 하나만 연결됩니다.</p>' : ''}
       <div id="owFindBox" ${venueId ? 'hidden' : ''}>
         <label class="field-label" for="owQ">내 업체 찾기<span class="sub">잔치모아에 이미 올라간 업체</span></label>
         <input class="input" id="owQ" placeholder="업체명을 적으면 목록에서 찾아 채워요" autocomplete="off" value="${esc(opts.name || '')}">
@@ -24755,7 +24803,7 @@ function openOwnerVenueEdit(opts) {
       let vid = venueId;
       if (vid && !ownRow) {
         /* 코드·관리자 등록 업체 — 바뀐 항목만 덮어쓰기 (나머지 정보는 그대로) */
-        if (String(linkedId) !== String(vid)) await jmLinkVenue(vid, name);
+        if (!JM_IS_MASTER && String(linkedId) !== String(vid)) await jmLinkVenue(vid, name);
         const patch = {};
         if (name !== orig.name) patch.name = name;
         if (cat !== orig.category) patch.category = cat;
@@ -24800,6 +24848,8 @@ function openOwnerVenueEdit(opts) {
         closeSheet(true); openOwnerAuth('login');
       } else if (String(err && err.body || '').indexOf('not_owner') >= 0) {
         toast('이 업체를 내 계정에 연결하지 못했어요. 내 업체 변경에서 다시 연결해 주세요');
+      } else if (String(err && err.body || '').indexOf('venue_already_linked') >= 0) {
+        toast('이미 사장님 계정이 연결된 업체예요. 본인 업체라면 문의로 알려 주세요.');
       } else {
         toast('저장이 안 됐어요. 잠시 후 다시 시도해 주세요');
       }
@@ -24811,6 +24861,7 @@ function openOwnerVenueEdit(opts) {
 /* ── 사장님 패널 ───────────────────────────────────────── */
 function openOwnerPanel() {
   if (!JM_SESSION) { openOwnerAuth('login'); return; }
+  if (JM_IS_MASTER && !JM_LINK) { openMasterPanel(); return; }
   const v = JM_LINK ? byId(JM_LINK.venue_id) : null;
   const vname = JM_LINK ? (v ? v.name : (JM_LINK.venue_name || '내 업체')) : '';
   const s = openSheet({
@@ -24851,6 +24902,43 @@ function openOwnerPanel() {
     if (a === 'relink') { closeSheet(true); openOwnerVenuePick(); }
     if (a === 'logout') { jmClearSession(); closeSheet(true); toast('로그아웃했어요'); }
   });
+}
+
+/* ── 마스터 계정 — 모든 업체 정보·코스·사진첩 관리 ─────── */
+function openMasterPanel() {
+  const s = openSheet({
+    head: '<h3>전체 업체 관리</h3>', label: '마스터 업체 관리',
+    body: `
+      <div class="jm-own">
+        <div class="lb">마스터 계정</div>
+        <b>모든 업체를 바로 고칠 수 있어요</b>
+        <span>업체를 골라 상세에서 코스·사진첩을, ‘정보 수정’에서 소개·가격·사진을 고쳐요.</span>
+        <div class="mail">${esc(JM_SESSION.email || '')}</div>
+      </div>
+      <label class="field-label" for="mvQ">업체 찾기<span class="sub">이름 한두 글자면 찾아요</span></label>
+      <input class="input" id="mvQ" placeholder="예: 포쉬, 다솜바람" autocomplete="off">
+      <div class="jm-pick" id="mvList"></div>`,
+    foot: `<button class="btn btn-ghost" data-s="new" style="flex:0 0 118px">새 업체 등록</button><button class="btn btn-ghost" data-s="logout">로그아웃</button>`
+  });
+  const list = s.sh.querySelector('#mvList');
+  const draw = () => {
+    const q = (s.sh.querySelector('#mvQ').value || '').replace(/\s+/g, '').toLowerCase();
+    const rows = ALL.filter(it => !String(it.id || '').startsWith('gift-coupang'))
+      .filter(it => !q || String(it.name || '').replace(/\s+/g, '').toLowerCase().includes(q))
+      .sort((a, b) => String(a.name || '').toLowerCase().indexOf(q) - String(b.name || '').toLowerCase().indexOf(q))
+      .slice(0, 10);
+    list.innerHTML = rows.length
+      ? rows.map(it => `<button data-s="pick" data-id="${esc(it.id)}"><b>${esc(it.name)}</b><span>${esc(it.category)} · ${esc(regionText(it))}</span></button>`).join('')
+      : '<div class="none">검색 결과가 없어요. 이름을 다르게 적어 보세요.</div>';
+  };
+  s.sh.querySelector('#mvQ').addEventListener('input', draw);
+  s.sh.addEventListener('click', e => {
+    const b = e.target.closest('[data-s]'); if (!b) return;
+    if (b.dataset.s === 'pick') { const id = b.dataset.id; closeSheet(true); openDetail(id); return; }
+    if (b.dataset.s === 'new') { closeSheet(true); openOwnerVenueEdit({ create: true }); return; }
+    if (b.dataset.s === 'logout') { jmClearSession(); closeSheet(true); toast('로그아웃했어요'); }
+  });
+  draw();
 }
 
 /* ── 장소 태그 + 사진 업로드 ───────────────────────────── */
@@ -24989,7 +25077,7 @@ var JM_CATALOG = {};          /* venue_id → { pkgs, photos } */
 var JM_SCROLL_CATALOG = false; /* 내 업체 관리에서 들어오면 이 섹션으로 스크롤 */
 const JM_MAX_PORTFOLIO = 8;
 
-function jmIsOwner(id) { return !!(JM_SESSION && JM_LINK && String(JM_LINK.venue_id) === String(id)); }
+function jmIsOwner(id) { return !!(JM_SESSION && (JM_IS_MASTER || (JM_LINK && String(JM_LINK.venue_id) === String(id)))); }
 
 async function jmFetchCatalog(venueId) {
   const q = encodeURIComponent(venueId);
@@ -25110,7 +25198,7 @@ function openPackageSheet(venueId, pkgId) {
     ? `<div class="it"><img src="${pending.data}" alt="코스 사진"><button type="button" data-s="unphoto" aria-label="사진 빼기">${ic('close', 11, 3)}</button></div>`
     : photoUrl
       ? `<div class="it"><img src="${esc(photoUrl)}" alt="코스 사진"><button type="button" data-s="unphoto" aria-label="사진 빼기">${ic('close', 11, 3)}</button></div>`
-      : `<label class="add" aria-label="코스 사진 올리기">${ic('camera', 20)}<input type="file" id="pkFile" accept="image/*"></label>`;
+      : `<label class="add" aria-label="코스 사진 올리기">${ic('camera', 20)}<input type="file" id="pkFile" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif"></label>`;
 
   const s = openSheet({
     head: `<h3>${pkg ? '코스 수정' : '코스 · 상품 추가'}</h3>`, label: '코스 · 상품',
@@ -25133,8 +25221,10 @@ function openPackageSheet(venueId, pkgId) {
   s.sh.addEventListener('change', async e => {
     if (e.target.id !== 'pkFile') return;
     const f = (e.target.files || [])[0];
-    if (!f || !f.type.startsWith('image/')) return;
-    try { pending = await jmShrinkPhoto(f, 1400, 0.72); } catch (err) { toast('사진을 불러오지 못했어요'); }
+    if (!f) return;
+    if (!jmIsImageFile(f)) { toast('사진 파일이 아니에요 · JPG · PNG 사진을 골라 주세요'); return; }
+    try { pending = await jmShrinkPhoto(f, 1400, 0.72); }
+    catch (err) { toast(jmPhotoErrorText(err)); }
     drawShot();
   });
 
@@ -25154,15 +25244,33 @@ function openPackageSheet(venueId, pkgId) {
       }
       const body = { title, price_text: price, description: desc || null, photo_url: url };
       if (path !== undefined) body.photo_path = path;
+      /* return=representation — 권한·RLS 로 0행만 바뀌면 빈 배열이 온다. 그때는 성공 토스트를 띄우지 않는다 */
+      const notSaved = {
+        busy: false, btn: btn, label: pkg ? '수정 저장' : '코스 추가',
+        text: '저장이 반영되지 않았어요 · 이 업체가 내 계정에 연결돼 있는지 확인해 주세요'
+      };
       if (pkg) {
-        await sbAuthFetch('/rest/v1/venue_packages?id=eq.' + encodeURIComponent(pkg.id), {
-          method: 'PATCH', headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify(body)
+        const patched = await sbAuthFetch('/rest/v1/venue_packages?id=eq.' + encodeURIComponent(pkg.id) +
+          '&select=id,title,price_text,description,photo_url,sort_order', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json', 'Prefer': 'return=representation' },
+          body: JSON.stringify(body)
         });
+        if (!Array.isArray(patched) || !patched.length) {
+          busy = notSaved.busy; btn.disabled = false; btn.textContent = notSaved.label;
+          toast(notSaved.text);
+          return;
+        }
       } else {
-        await sbAuthFetch('/rest/v1/venue_packages', {
-          method: 'POST', headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+        const created = await sbAuthFetch('/rest/v1/venue_packages?select=id', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'Prefer': 'return=representation' },
           body: JSON.stringify({ ...body, venue_id: venueId, user_id: JM_SESSION.uid, sort_order: list.length })
         });
+        if (!Array.isArray(created) || !created.length) {
+          busy = notSaved.busy; btn.disabled = false; btn.textContent = notSaved.label;
+          toast(notSaved.text);
+          return;
+        }
       }
       busy = false;
       closeSheet(true);
@@ -25170,7 +25278,7 @@ function openPackageSheet(venueId, pkgId) {
       toast(pkg ? '코스를 수정했어요' : '코스를 추가했어요');
     } catch (err) {
       busy = false; btn.disabled = false; btn.textContent = pkg ? '수정 저장' : '코스 추가';
-      if (String(err && err.status) === '401') toast('로그인이 풀렸어요. 다시 로그인해 주세요');
+      if (String(err && err.status) === '401' || String(err && err.status) === '403') toast('로그인이 풀렸거나 권한이 없어요. 다시 로그인해 주세요');
       else toast('저장이 안 됐어요. 잠시 후 다시 시도해 주세요');
     }
   };
@@ -25193,7 +25301,7 @@ function openPortfolioSheet(venueId) {
 
   const gridHTML = () => shots.map((p, i) =>
       `<div class="it"><img src="${p.data}" alt="올릴 사진 ${i + 1}"><button type="button" data-s="del" data-i="${i}" aria-label="사진 빼기">${ic('close', 11, 3)}</button></div>`).join('')
-    + (shots.length < room ? `<label class="add" aria-label="사진 추가">${ic('camera', 20)}<input type="file" id="pfFile" accept="image/*" multiple></label>` : '');
+    + (shots.length < room ? `<label class="add" aria-label="사진 추가">${ic('camera', 20)}<input type="file" id="pfFile" accept="image/*,.jpg,.jpeg,.png,.webp,.heic,.heif" multiple></label>` : '');
 
   const s = openSheet({
     head: '<h3>상품 사진첩 올리기</h3>', label: '상품 사진첩',
@@ -25214,12 +25322,15 @@ function openPortfolioSheet(venueId) {
 
   s.sh.addEventListener('change', async e => {
     if (e.target.id !== 'pfFile') return;
-    const files = [...e.target.files].filter(f => f.type.startsWith('image/'));
+    const files = [...e.target.files].filter(jmIsImageFile);
+    if (!files.length) { toast('사진 파일이 아니에요 · JPG · PNG 사진을 골라 주세요'); draw(); return; }
     const left = room - shots.length;
     if (files.length > left) toast('사진은 ' + room + '장까지 올릴 수 있어요. ' + left + '장만 담았어요');
+    let failed = 0;
     for (const f of files.slice(0, Math.max(0, left))) {
-      try { shots.push(await jmShrinkPhoto(f, 1400, 0.72)); } catch (err) { toast('사진 하나를 불러오지 못했어요'); }
+      try { shots.push(await jmShrinkPhoto(f, 1400, 0.72)); } catch (err) { failed++; }
     }
+    if (failed) toast('사진 ' + failed + '장은 불러오지 못했어요 · JPG · PNG 사진으로 다시 시도해 주세요');
     draw();
   });
 
@@ -25266,10 +25377,11 @@ async function jmDeletePackage(venueId, pkgId) {
   if (!pkgId || !jmIsOwner(venueId)) return;
   if (!confirm('이 코스를 삭제할까요? 되돌릴 수 없어요.')) return;
   try {
-    await sbAuthFetch('/rest/v1/rpc/my_package_delete', {
+    const r = await sbAuthFetch('/rest/v1/rpc/my_package_delete', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_id: pkgId })
     });
     await jmRefreshCatalog(venueId);
+    if (r && r.ok === false) { toast('이미 삭제됐거나 이 업체를 관리할 권한이 없어요'); return; }
     toast('코스를 삭제했어요');
   } catch (err) { toast('삭제가 안 됐어요. 잠시 후 다시 시도해 주세요'); }
 }
@@ -25278,10 +25390,11 @@ async function jmDeletePortfolioPhoto(venueId, photoId) {
   if (!photoId || !jmIsOwner(venueId)) return;
   if (!confirm('이 사진을 삭제할까요? 되돌릴 수 없어요.')) return;
   try {
-    await sbAuthFetch('/rest/v1/rpc/my_portfolio_photo_delete', {
+    const r = await sbAuthFetch('/rest/v1/rpc/my_portfolio_photo_delete', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_id: Number(photoId) })
     });
     await jmRefreshCatalog(venueId);
+    if (r && r.ok === false) { toast('이미 삭제됐거나 이 업체를 관리할 권한이 없어요'); return; }
     toast('사진을 삭제했어요');
   } catch (err) { toast('삭제가 안 됐어요. 잠시 후 다시 시도해 주세요'); }
 }
