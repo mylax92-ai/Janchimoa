@@ -1077,6 +1077,29 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .jm-pop-foot button{font-size:12px;color:#9B9EA4;padding:4px 2px}
 .jm-pop-foot button.strong{color:var(--ink2);font-weight:600}
 
+/* 사장님 1분 가이드 팝업 — 375px에서 스크롤 없이 한눈에 */
+.og-pop{max-width:348px;padding:20px 20px 12px}
+.og-pop h2{margin-top:6px;font-size:19px;line-height:1.34;font-weight:800;letter-spacing:-.045em}
+.og-sec{margin-top:12px;font-size:12px;font-weight:800;color:var(--aqua-deep);letter-spacing:-.02em}
+.og-bs{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+.og-b{display:grid;grid-template-columns:15px 1fr;gap:0 7px;padding:7px 10px;border-radius:12px;background:var(--fill)}
+.og-b > i{grid-row:1/3;display:grid;place-items:center;width:15px;height:15px;margin-top:2px;border-radius:50%;background:var(--aqua);color:#fff;font-style:normal}
+.og-b b{font-size:12.5px;font-weight:800;letter-spacing:-.02em}
+.og-b em{font-style:normal;margin-top:1px;font-size:11px;line-height:1.42;color:#7C8087;letter-spacing:-.01em}
+.og-steps{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+.og-step{display:grid;grid-template-columns:16px 1fr;gap:7px;align-items:start;font-size:11.5px;line-height:1.4;color:#4C4E55;letter-spacing:-.01em}
+.og-step > i{display:grid;place-items:center;width:16px;height:16px;margin-top:1px;border-radius:50%;background:var(--aqua-soft);color:var(--aqua-deep);font-size:9.5px;font-weight:800;font-style:normal}
+.og-step b{font-weight:700;color:var(--ink)}
+.og-cta{margin-top:13px}
+.og-cta .btn{width:100%;flex:none;height:46px;font-size:15px;border-radius:14px}
+.og-pop .jm-pop-foot{margin-top:9px;padding-top:8px}
+.og-head-btn{flex:none;margin-left:auto;margin-right:2px;height:27px;padding:0 10px;border-radius:999px;background:var(--aqua-soft);color:var(--aqua-deep);font-size:11.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+@media (max-width:359px){
+  .og-pop{padding:16px 16px 10px}
+  .og-pop h2{font-size:17px}
+  .og-b em{font-size:10.5px}
+}
+
 /* 사장님 로그인 · 가입 */
 .jm-tab{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:var(--fill);margin:12px 0 2px}
 .jm-tab button{height:38px;border-radius:999px;font-size:13.5px;font-weight:700;color:var(--ink2)}
@@ -21209,9 +21232,12 @@ function openPartnerSheet(preset) {
     if (a === 'owopen') {
       const nm = ($s('#pName') ? $s('#pName').value.trim() : '');
       const pid = matchedId || '';
-      closeSheet(true);
-      if (JM_SESSION) openOwnerVenueEdit(pid ? { id: pid, name: nm } : { create: true, name: nm });
-      else openOwnerEditGate(pid ? { id: pid, name: nm } : {});
+      /* 입점 시트는 가이드 뒤에 그대로 두고, 가이드에서 이어 갈 때 닫는다 */
+      ogBefore(() => {
+        closeSheet(true);
+        if (JM_SESSION) openOwnerVenueEdit(pid ? { id: pid, name: nm } : { create: true, name: nm });
+        else openOwnerEditGate(pid ? { id: pid, name: nm } : {});
+      });
       return;
     }
     if (a === 'kind') setKind(b.dataset.v);
@@ -24075,9 +24101,12 @@ document.addEventListener('click', e => {
     case 'partner': openPartnerSheet(); break;
     case 'fixreq': {
       const v = byId(id);
-      /* 사장님은 바로 직접 수정(즉시 반영)으로, 아니면 로그인 안내 → 문의로 */
-      if (JM_SESSION) openOwnerVenueEdit({ id, fromDetail: true });
-      else openOwnerEditGate({ id, name: v ? v.name : '', fromDetail: true });
+      /* 사장님은 바로 직접 수정(즉시 반영)으로, 아니면 로그인 안내 → 문의로.
+         이 버튼을 처음 누른 손님이면 1분 가이드를 한 번 먼저 띄우고 그대로 이어진다 */
+      ogBefore(() => {
+        if (JM_SESSION) openOwnerVenueEdit({ id, fromDetail: true });
+        else openOwnerEditGate({ id, name: v ? v.name : '', fromDetail: true });
+      });
       break;
     }
     case 'seg': state.savedSeg = el.dataset.v; renderSaved(); break;
@@ -24427,6 +24456,72 @@ function jmShowLaunchPopup() {
   });
 }
 
+/* ── 사장님 1분 가이드 팝업 ─────────────────────────────
+   · 상세 '정보 수정 · 삭제 요청'이나 입점 시트 '내 업체 직접 등록 · 수정'을 처음 누르면
+     사진·가격을 채우면 바로 손님 화면에 반영된다는 걸 한 장으로 먼저 알려 준다
+   · '1분 만에 내 업체 수정하기'를 누르면 원래 가려던 로그인/편집 화면으로 그대로 이어진다
+   · '다시 보지 않기'는 이 기기에 저장(localStorage) · 마스터 계정에는 띄우지 않는다 */
+const OG_KEY = 'janchimoa.ownerGuide.v1';
+function ogHidden() { try { return localStorage.getItem(OG_KEY) === '1'; } catch (e) { return false; } }
+function ogHide() { try { localStorage.setItem(OG_KEY, '1'); } catch (e) {} }
+/* 사장님 패널/편집 화면 상단 '수정 가이드' 버튼 — 각 화면이 쓰는 속성 이름으로 */
+function ogHeadBtn(kind) {
+  const attr = kind === 'ow' ? 'data-ow="guide"' : 'data-s="oguide"';
+  return `<button type="button" class="og-head-btn" ${attr}>수정 가이드</button>`;
+}
+function openOwnerGuide(onGo) {
+  if (document.getElementById('ogPop')) return;
+  const ov = document.createElement('div');
+  ov.className = 'jm-pop-ov';
+  ov.id = 'ogPop';
+  ov.innerHTML = `
+  <div class="jm-pop og-pop" role="dialog" aria-modal="true" aria-label="사장님 1분 수정 가이드">
+    <button class="jm-pop-x" data-g="close" aria-label="닫기">✕</button>
+    <span class="jm-pop-badge">1분 가이드</span>
+    <h2>🏪 사장님, 직접 수정하면 이런 점이 좋아요!</h2>
+    <p class="og-sec">💡 수정하면 뭐가 도움이 되나요?</p>
+    <div class="og-bs">
+      <div class="og-b"><i>${ic('check', 9, 3.6)}</i><b>대표 사진 + 20장 등록</b><em>목록 썸네일로 제일 예쁜 컷이 떠서 손님 시선 집중 &amp; 문의율 UP</em></div>
+      <div class="og-b"><i>${ic('check', 9, 3.6)}</i><b>승인 대기 없이 1초 즉시 반영</b><em>관리자 기다리지 않고 저장 누르자마자 손님 화면에 바로 노출돼요</em></div>
+      <div class="og-b"><i>${ic('check', 9, 3.6)}</i><b>추천순 우선 노출</b><em>사진과 최신 가격이 채워진 업체가 부산 엄마들에게 먼저 추천돼요</em></div>
+    </div>
+    <p class="og-sec">👉 이렇게만 따라 해보세요 (1분 컷!)</p>
+    <div class="og-steps">
+      <div class="og-step"><i>1</i><span>이메일로 3초 가입하고 내 가게 콕 찍기</span></div>
+      <div class="og-step"><i>2</i><span>바뀐 가격·연락처·블로그 주소 적고, 제일 잘 나온 사진에 <b>'대표 지정'</b> 누르기</span></div>
+      <div class="og-step"><i>3</i><span>아래 <b>'저장'</b> 버튼 누르면 끝!</span></div>
+    </div>
+    <div class="og-cta"><button type="button" class="btn btn-primary" data-g="go">1분 만에 내 업체 수정하기</button></div>
+    <div class="jm-pop-foot">
+      <button type="button" data-g="never" class="strong">다시 보지 않기</button>
+      <button type="button" data-g="close">닫기</button>
+    </div>
+  </div>`;
+  document.body.append(ov);
+  document.body.classList.add('lock');
+  requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('open')));
+  const close = () => {
+    ov.style.pointerEvents = 'none';
+    ov.classList.remove('open');
+    /* 뒤에 시트가 열려 있으면 스크롤 잠금은 그대로 둔다 */
+    if (!sheet && !document.querySelector('.jm-pop-ov.open')) document.body.classList.remove('lock');
+    setTimeout(() => ov.remove(), 240);
+  };
+  ov.addEventListener('click', e => {
+    const b = e.target.closest('[data-g]');
+    if (!b) { if (e.target === ov) close(); return; }
+    const a = b.dataset.g;
+    if (a === 'never') { ogHide(); close(); toast('이 가이드는 다시 띄우지 않을게요'); return; }
+    if (a === 'go') { close(); if (typeof onGo === 'function') onGo(); return; }
+    close();
+  });
+}
+/* 처음 누를 때만 가이드를 먼저 띄우고, 원래 하려던 동작(go)으로 이어 준다 */
+function ogBefore(go) {
+  if (JM_IS_MASTER || ogHidden()) { go(); return; }
+  openOwnerGuide(go);
+}
+
 /* ── 사장님 로그인 · 회원가입 ──────────────────────────── */
 function openOwnerAuth(mode) {
   if (JM_SESSION) { openOwnerPanel(); return; }
@@ -24635,7 +24730,7 @@ function openOwnerVenueEdit(opts) {
   let busy = false;
 
   const s = openSheet({
-    head: '<h3>내 업체 정보 · 사진</h3>', label: '내 업체 정보 수정', full: true,
+    head: '<h3>내 업체 정보 · 사진</h3>' + ogHeadBtn('ow'), label: '내 업체 정보 수정', full: true,
     body: `<p class="hint">고친 그대로 <b>바로</b> 목록·상세에 반영돼요. 사진은 ${OW_PHOTO_MAX}장까지, 맨 앞이 대표 사진이에요.</p>
       ${venueId ? `<div class="jm-own" style="margin-bottom:12px">
         <div class="lb">${JM_IS_MASTER ? '마스터 편집' : (ownRow ? '내 업체' : '내 업체로 연결')}</div>
@@ -24735,6 +24830,7 @@ function openOwnerVenueEdit(opts) {
   s.sh.addEventListener('click', async e => {
     const b = e.target.closest('[data-ow]'); if (!b) return;
     const a = b.dataset.ow;
+    if (a === 'guide') { openOwnerGuide(); return; }
     if (a === 'cancel') { closeSheet(true); if (opts.fromDetail && venueId) openDetail(venueId); return; }
     if (a === 'del') {
       const i = Number(b.dataset.i);
@@ -24874,7 +24970,7 @@ function openOwnerPanel() {
   const v = JM_LINK ? byId(JM_LINK.venue_id) : null;
   const vname = JM_LINK ? (v ? v.name : (JM_LINK.venue_name || '내 업체')) : '';
   const s = openSheet({
-    head: '<h3>내 업체 관리</h3>', label: '내 업체 관리',
+    head: '<h3>내 업체 관리</h3>' + ogHeadBtn('s'), label: '내 업체 관리',
     body: `
       ${JM_LINK ? `<div class="jm-own">
         <div class="lb">내 업체</div>
@@ -24904,6 +25000,7 @@ function openOwnerPanel() {
     const b = e.target.closest('[data-s]'); if (!b) return;
     const a = b.dataset.s;
     if (a === 'editinfo' || a === 'editinfo2') { closeSheet(true); openOwnerVenueEdit({ fromDetail: false }); return; }
+    if (a === 'oguide') { openOwnerGuide(); return; }
     if (a === 'photo' || a === 'photo2') { closeSheet(true); openTagPhotoSheet(); }
     if (a === 'catalog' || a === 'catalog2') { const vid = JM_LINK.venue_id; closeSheet(true); JM_SCROLL_CATALOG = true; openDetail(vid); }
     if (a === 'portfolio') { closeSheet(true); openPortfolioSheet(JM_LINK.venue_id); }
