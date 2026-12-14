@@ -1219,14 +1219,17 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .fgift{display:inline-flex;align-items:center;margin-left:8px;padding:3px 8px;border-radius:999px;background:#EEF2FF;color:#3E5FA8;font-size:11px;font-weight:700;white-space:nowrap}
 .fgift-tile{position:absolute;left:8px;bottom:8px;z-index:2;display:inline-flex;align-items:center;height:21px;padding:0 8px;border-radius:999px;background:rgba(255,255,255,.9);color:#3E5FA8;font-size:9.5px;font-weight:800;letter-spacing:-.02em;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 8px rgba(29,30,34,.12)}
 
-/* ── 장소·룸 예상 총액 계산기 (답례품 계산기와 같은 카드, 색만 장소 톤) ── */
-.gc-card.pc{background:linear-gradient(160deg,#F3FBFB,#EDF7F8);border-color:#DDEFF1}
-.gc-card.pc .gc-step input{border:0}
-.gc-card.pc .gc-total{border-top-color:#D8ECEE}
-.gc-card.pc .gc-total .v{color:var(--aqua-deep)}
-.gc-card.pc .gc-range{margin-top:4px;font-size:11px;line-height:1.45;color:#9EA1A7;text-align:right}
-.fplace{display:inline-flex;align-items:center;margin-left:8px;padding:3px 8px;border-radius:999px;background:#E6F7F8;color:var(--aqua-deep);font-size:11px;font-weight:700;white-space:nowrap}
-.fplace-tile{position:absolute;left:8px;bottom:8px;z-index:2;display:inline-flex;align-items:center;height:21px;padding:0 8px;border-radius:999px;background:rgba(255,255,255,.9);color:var(--aqua-deep);font-size:9.5px;font-weight:800;letter-spacing:-.02em;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 8px rgba(29,30,34,.12)}
+/* ── 장소·룸 예상 총액 — 홈 카드는 1인 가격 그대로, 인원 조절·총액 계산은 상세(내부)에서만 ── */
+.d-pcalc{margin-top:14px;padding:13px 14px 12px;border-radius:16px;background:linear-gradient(160deg,#F5FBFC,#EFF8F9);border:1px solid #E4F1F2}
+.d-pcalc-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.d-pcalc-lab{display:flex;flex-direction:column;gap:1px;font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.d-pcalc-lab em{font-style:normal;font-size:10.5px;font-weight:600;color:#9EA1A7;letter-spacing:-.01em}
+.d-pcalc .gc-step{background:#fff;box-shadow:inset 0 0 0 1px #E1EEF0}
+.d-pcalc .gc-step button:active{background:var(--aqua-soft)}
+.d-pcalc-total{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:11px;padding-top:10px;border-top:1px dashed #DCECEE}
+.d-pcalc-total span{display:flex;flex-direction:column;gap:2px;font-size:11.5px;color:var(--ink2)}
+.d-pcalc-total small{font-size:10.5px;color:#9EA1A7;letter-spacing:0}
+.d-pcalc-total b{font-size:19px;font-weight:800;letter-spacing:-.04em;color:var(--aqua-deep);font-variant-numeric:tabular-nums;line-height:1}
 
 /* ── 성장영상 수요 테스트 (준비 중 · 알림 신청) ── */
 .gv-strip{display:flex;align-items:center;gap:11px;width:100%;margin-top:10px;padding:12px 13px 12px 15px;border-radius:15px;text-align:left;background:var(--surface);box-shadow:inset 0 0 0 1px #EDEFF2,0 2px 8px rgba(29,30,34,.03);transition:transform .15s}
@@ -1393,7 +1396,6 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
       </div>
 
       <div id="giftCalc" hidden></div>
-      <div id="placeCalc" hidden></div>
 
       <div id="list"></div>
     </section>
@@ -20137,7 +20139,7 @@ function setupGiftCalc() {
     }
   }, true);
 }
-/* ── 장소·룸 예상 총액 계산기 — 예상 인원 × 1인 식대 (답례품 계산기와 같은 카드) ── */
+/* ── 장소·룸 예상 총액 — 상세(내부)에서만 예상 인원 × 1인 식대를 계산 ── */
 const PC_KEY = STORE_KEY + '.place';
 const placeCalc = { guests: 20 };
 function pcLoad() {
@@ -20155,80 +20157,56 @@ function placeUnit(it) {
   const p = Number(it.price_min);
   return Number.isFinite(p) && p > 0 ? p : 0;
 }
-function pcHint(it, compact) {
+/* 상세 시트 안의 예상 총액 카드 — 1인 식대가 확인된 장소에서만 */
+function pcDetailHTML(it) {
   const u = placeUnit(it); if (!u) return '';
-  return compact ? `${pcGuests()}명 ${man(u * pcGuests())}` : `${pcGuests()}명 ${won(u * pcGuests())}`;
-}
-/* 지금 목록에 보이는 1인 단가 업체들의 20명(입력값) 기준 최저~최고 */
-function pcRange() {
-  const units = filtered().map(placeUnit).filter(Boolean);
-  if (!units.length) return null;
-  const lo = Math.min.apply(null, units), hi = Math.max.apply(null, units), g = pcGuests();
-  return { lo: lo * g, hi: hi * g, unitLo: lo, unitHi: hi, n: units.length };
-}
-function pcRangeText(r) {
-  if (!r) return '';
-  return r.lo === r.hi ? `${man(r.lo)}원` : `${man(r.lo)}~${man(r.hi)}원`;
-}
-function pcUnitText(r) {
-  if (!r) return '';
-  return r.unitLo === r.unitHi ? `1인 ${man(r.unitLo)}원 기준` : `1인 ${man(r.unitLo)}~${man(r.unitHi)}원 기준`;
-}
-function pcHTML() {
-  const g = pcGuests(), r = pcRange();
-  return `<div class="gc-card pc">
-    <div class="gc-head"><b>장소·룸 예상 총액 계산기</b><span>예상 인원 × 1인 식대</span></div>
-    <div class="gc-row">
-      <span class="gc-lab">어른 예상 인원</span>
+  const g = pcGuests();
+  return `<div class="d-pcalc" id="pcDetail" data-pcu="${u}">
+    <div class="d-pcalc-row">
+      <span class="d-pcalc-lab">예상 인원<em>어른 기준</em></span>
       <div class="gc-step">
-        <button type="button" data-pc="minus" aria-label="인원 줄이기">${ic('minus', 15)}</button>
-        <input class="num" id="pcGuests" inputmode="numeric" maxlength="3" value="${g}" aria-label="어른 예상 인원"><em>명</em>
-        <button type="button" data-pc="plus" aria-label="인원 늘리기">${ic('plus', 15)}</button>
+        <button type="button" data-pcd="minus" aria-label="인원 5명 줄이기">${ic('minus', 15)}</button>
+        <input class="num" id="pcGuests" inputmode="numeric" maxlength="3" value="${g}" aria-label="예상 인원"><em>명</em>
+        <button type="button" data-pcd="plus" aria-label="인원 5명 늘리기">${ic('plus', 15)}</button>
       </div>
     </div>
-    <div class="gc-total">
-      <div class="k">예상 인원 <b class="num" id="pcK">${g}명</b></div>
-      <div class="v num"><span id="pcRangeVal">${r ? pcRangeText(r) : '단가 확인 중'}</span><small id="pcRangeNote">${r ? pcUnitText(r) : '가격이 확인된 업체가 아직 없어요'}</small></div>
+    <div class="d-pcalc-total">
+      <span>예상 총액<small id="pcExpr">1인 ${man(u)}원 × ${g}명</small></span>
+      <b class="num" id="pcTotal">${won(u * g)}</b>
     </div>
-    <p class="gc-range" id="pcRangeFoot">${r ? `지금 목록 ${r.n}곳 기준 · 카드마다 ${g}명 예상 금액을 함께 보여 드려요` : ''}</p>
+    <p class="d-pcalc-foot">식대 기준으로 계산한 금액이에요 · 실제 금액은 업체에 한 번 더 확인해 주세요</p>
   </div>`;
 }
-function pcRefresh() {
-  const g = pcGuests(), r = pcRange();
-  const k = $('#pcK'), v = $('#pcRangeVal'), note = $('#pcRangeNote'), foot = $('#pcRangeFoot');
-  if (k) k.textContent = g + '명';
-  if (v) v.textContent = r ? pcRangeText(r) : '단가 확인 중';
-  if (note) note.textContent = r ? pcUnitText(r) : '가격이 확인된 업체가 아직 없어요';
-  if (foot) foot.textContent = r ? `지금 목록 ${r.n}곳 기준 · 카드마다 ${g}명 예상 금액을 함께 보여 드려요` : '';
-}
-function renderPlaceCalc(force) {
-  const el = $('#placeCalc'); if (!el) return;
-  const on = state.view === 'home' && state.cat === VENUE;
-  el.hidden = !on;
-  if (!on) { if (el.innerHTML) el.innerHTML = ''; return; }
-  if (force || !el.firstChild) el.innerHTML = pcHTML();
-  else pcRefresh();
-}
-function setupPlaceCalc() {
-  const el = $('#placeCalc'); if (!el) return;
-  el.addEventListener('click', e => {
-    const b = e.target.closest('[data-pc]'); if (!b) return;
-    const a = b.dataset.pc;
-    if (a === 'minus') placeCalc.guests = Math.max(1, pcGuests() - 5);
-    else if (a === 'plus') placeCalc.guests = Math.min(999, pcGuests() + 5);
-    else return;
-    pcSave(); renderPlaceCalc(true); renderList();
+/* 상세 안에서 인원 ±5 · 직접 입력 → 총액만 다시 계산 (홈 목록은 건드리지 않음) */
+function bindPlaceCalc(sh, it) {
+  const root = sh.querySelector('#pcDetail'); if (!root) return;
+  const u = placeUnit(it); if (!u) return;
+  const inp = root.querySelector('#pcGuests');
+  const sync = () => {
+    const g = pcGuests();
+    const ex = root.querySelector('#pcExpr'), tt = root.querySelector('#pcTotal');
+    if (ex) ex.textContent = `1인 ${man(u)}원 × ${g}명`;
+    if (tt) tt.textContent = won(u * g);
+  };
+  root.addEventListener('click', e => {
+    const b = e.target.closest('[data-pcd]'); if (!b) return;
+    if (b.dataset.pcd === 'minus') placeCalc.guests = Math.max(1, pcGuests() - 5);
+    else placeCalc.guests = Math.min(999, pcGuests() + 5);
+    pcSave();
+    if (inp) inp.value = pcGuests();
+    sync();
   });
-  el.addEventListener('input', e => {
-    if (e.target.id !== 'pcGuests') return;
+  root.addEventListener('input', e => {
+    if (e.target !== inp) return;
     const v = parseInt(String(e.target.value).replace(/[^0-9]/g, ''), 10);
     placeCalc.guests = Number.isFinite(v) && v > 0 ? Math.min(999, v) : 0;
-    pcSave(); pcRefresh(); renderList();
+    pcSave(); sync();
   });
-  el.addEventListener('blur', e => {
-    if (e.target.id === 'pcGuests' && !(Number(placeCalc.guests) > 0)) {
-      placeCalc.guests = 20; pcSave(); renderPlaceCalc(true); renderList();
-    }
+  root.addEventListener('blur', e => {
+    if (e.target !== inp) return;
+    if (!(Number(placeCalc.guests) > 0)) placeCalc.guests = 20;
+    placeCalc.guests = pcGuests(); pcSave();
+    inp.value = pcGuests(); sync();
   }, true);
 }
 
@@ -20334,10 +20312,8 @@ function tileHTML(it) {
     : `<b>${esc(it.name)}</b><span class="num">${esc(priceLabel(it))}${d ? ' · ' + esc(d) : ''}</span>`;
   /* 답례품 탭에서는 사진 위에 필요 수량·예상 금액을 작게 붙입니다 */
   const giftTag = (state.cat === '답례품' && it.unit_price) ? `<span class="fgift-tile num">${gcNeed()}개 · ${man(gcNeed() * it.unit_price)}원</span>` : '';
-  /* 장소·룸 탭에서는 계산기의 예상 인원 기준 식대를 사진 위에 */
-  const placeTag = (state.cat === VENUE && placeUnit(it)) ? `<span class="fplace-tile num">${pcHint(it, true)}</span>` : '';
   return `<button class="tile${empty ? ' empty' : ''}" data-act="open" data-id="${it.id}" aria-label="${esc(it.name)} 상세 보기"${empty ? ` style="background:${pastelBg(it)}"` : ''}>
-    ${photoHTML(it, 'tile')}${giftTag}${placeTag}
+    ${photoHTML(it, 'tile')}${giftTag}
     <span class="cap">${cap}</span>
   </button>`;
 }
@@ -20409,8 +20385,6 @@ function lcardHTML(it, opts = {}) {
     : `<b class="num">${esc(priceLabel(it))}</b>`;
   /* 답례품 탭에서는 계산기의 필요 수량 기준으로 카드마다 예상 금액을 함께 보여 줍니다 */
   const gift = (state.cat === '답례품' && it.unit_price) ? `<span class="fgift num">${gcNeed()}개 ${won(gcNeed() * it.unit_price)}</span>` : '';
-  /* 장소·룸 탭에서는 계산기 예상 인원 기준 예상 식대를 가격 옆에 */
-  const place = (state.cat === VENUE && placeUnit(it)) ? `<span class="fplace num">${pcHint(it, true)}</span>` : '';
   return `<div class="lcard" role="button" tabindex="0" data-act="open" data-id="${it.id}" aria-label="${esc(it.name)} 상세 보기">
     <div class="fimg" style="background:${pastelBg(it)}">
       ${photoHTML(it, 'feed')}
@@ -20422,13 +20396,12 @@ function lcardHTML(it, opts = {}) {
       <div class="fname">${esc(it.name)}</div>
       <div class="fsum">${esc(it.summary)}</div>
       ${tags.length ? `<div class="ftags">${tags.map(t => `<span class="ftag">${esc(t)}</span>`).join('')}</div>` : ''}
-      <div class="fprice">${price}${gift}${place}${d ? `<span class="fdist num">${esc(d)}</span>` : ''}${opts.compare ? `<button class="cmp-pill ${inCmp ? 'on' : ''}" data-act="cmp" data-id="${it.id}" aria-pressed="${inCmp}"><span class="box">${inCmp ? ic('check', 12, 3) : ''}</span>비교에 담기</button>` : ''}</div>
+      <div class="fprice">${price}${gift}${d ? `<span class="fdist num">${esc(d)}</span>` : ''}${opts.compare ? `<button class="cmp-pill ${inCmp ? 'on' : ''}" data-act="cmp" data-id="${it.id}" aria-pressed="${inCmp}"><span class="box">${inCmp ? ic('check', 12, 3) : ''}</span>비교에 담기</button>` : ''}</div>
     </div>
   </div>`;
 }
 function renderList() {
   renderGiftCalc();
-  renderPlaceCalc();
   const items = sortedItems(filtered());
   $('#count').textContent = items.length;
   /* 분야를 고르지 않은 첫 화면은 '전체' — 분야를 골랐을 때만 그 분야 이름 */
@@ -20876,7 +20849,7 @@ function openDetail(id) {
     <p class="own-like" data-ownlike="${esc(it.id)}">받은 하트 <b class="num">${likeCount(it.id)}</b>개</p>
     <div class="d-price"><b class="num">${esc(priceLabel(it))}</b>${badge}</div>
     ${it.category === '답례품' && it.unit_price ? `<p class="d-pnote" style="margin-top:2px">하객 ${giftCalc.guests}명${giftCalc.cushion ? ' + 여유 10%' : ''} 기준 <b class="num">${gcNeed()}개 · ${won(gcNeed() * it.unit_price)}</b></p>` : ''}
-    ${it.category === VENUE && placeUnit(it) ? `<p class="d-pnote" style="margin-top:2px">예상 인원 <b class="num">${pcGuests()}명</b> 기준 <b class="num">${won(placeUnit(it) * pcGuests())}</b> · 1인 ${man(placeUnit(it))}원 식대</p>` : ''}
+    ${it.category === VENUE ? pcDetailHTML(it) : ''}
     ${it.note ? `<p class="d-pnote">${esc(it.note)}</p>` : ''}
     <h3 class="d-sec">기본 정보</h3>
     <dl class="info">${info.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
@@ -20904,6 +20877,8 @@ function openDetail(id) {
   };
   const s = openSheet({ head: `<span class="sheet-brand">${esc(APP.name)}</span>`, body, foot: foot(), full: true, label: `${it.name} 상세` });
   s.update = () => { const f = s.sh.querySelector('.sheet-foot'); if (f) f.innerHTML = foot(); };
+  /* 예상 총액 — 상세 안에서 인원을 조절해 계산 (홈 목록에는 표시하지 않음) */
+  bindPlaceCalc(s.sh, it);
   /* 관리자 전용 — 대표사진 순서 편집 (일반 방문자·사장님 화면에는 없음) */
   if (adminOK) {
     jmRenderPhotoOrder(it, s);
@@ -25188,7 +25163,6 @@ renderHome();
 renderGrowthStrip();
 setupGalleryPinch();
 setupGiftCalc();
-setupPlaceCalc();
 renderDock();
 refreshInstallBar();
 
