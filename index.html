@@ -19628,8 +19628,14 @@ function rebuildAll() {
   }));
   /* 입점 신청 폼으로 사장님이 직접 올린 업체도 직접 등록으로 취급 */
   vendors.approved.forEach(v => ALL.push({ ...v, owner_registered: true }));
-  /* 서버에 등록된 사장님 무료 입점 업체 — 추천순 최상단 */
-  jmOwnVenues().forEach(v => ALL.push({ ...v, purposes: ['baek', 'family', 'rent'], owner_registered: true }));
+  /* 서버에 등록된 사장님 무료 입점 업체 — 추천순 최상단
+     (관리자가 고친 값·숨김도 코드 업체와 똑같이 적용) */
+  jmOwnVenues().forEach(v => {
+    const ov = VENUE_OVERRIDES[String(v.id)];
+    if (ov && ov.hidden) return;
+    const merged = (ov && ov.patch && Object.keys(ov.patch).length) ? { ...v, ...ov.patch } : v;
+    ALL.push({ ...merged, purposes: merged.purposes || ['baek', 'family', 'rent'], owner_registered: true });
+  });
   /* 관리자가 지정한 대표사진 순서가 있으면 덮어쓴다 (1번째 = 대표) */
   /* _ix = 전체 수록 순서 — 사장님 직접 등록 업체끼리는 서버가 준 created_at 내림차순 그대로 */
   ALL.forEach((it, i) => {
