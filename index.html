@@ -1219,6 +1219,47 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .fgift{display:inline-flex;align-items:center;margin-left:8px;padding:3px 8px;border-radius:999px;background:#EEF2FF;color:#3E5FA8;font-size:11px;font-weight:700;white-space:nowrap}
 .fgift-tile{position:absolute;left:8px;bottom:8px;z-index:2;display:inline-flex;align-items:center;height:21px;padding:0 8px;border-radius:999px;background:rgba(255,255,255,.9);color:#3E5FA8;font-size:9.5px;font-weight:800;letter-spacing:-.02em;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 8px rgba(29,30,34,.12)}
 
+/* ── 장소·룸 예상 총액 계산기 (답례품 계산기와 같은 카드, 색만 장소 톤) ── */
+.gc-card.pc{background:linear-gradient(160deg,#F3FBFB,#EDF7F8);border-color:#DDEFF1}
+.gc-card.pc .gc-step input{border:0}
+.gc-card.pc .gc-total{border-top-color:#D8ECEE}
+.gc-card.pc .gc-total .v{color:var(--aqua-deep)}
+.gc-card.pc .gc-range{margin-top:4px;font-size:11px;line-height:1.45;color:#9EA1A7;text-align:right}
+.fplace{display:inline-flex;align-items:center;margin-left:8px;padding:3px 8px;border-radius:999px;background:#E6F7F8;color:var(--aqua-deep);font-size:11px;font-weight:700;white-space:nowrap}
+.fplace-tile{position:absolute;left:8px;bottom:8px;z-index:2;display:inline-flex;align-items:center;height:21px;padding:0 8px;border-radius:999px;background:rgba(255,255,255,.9);color:var(--aqua-deep);font-size:9.5px;font-weight:800;letter-spacing:-.02em;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 8px rgba(29,30,34,.12)}
+
+/* ── 성장영상 수요 테스트 (준비 중 · 알림 신청) ── */
+.gv-strip{display:flex;align-items:center;gap:11px;width:100%;margin-top:10px;padding:12px 13px 12px 15px;border-radius:15px;text-align:left;background:var(--surface);box-shadow:inset 0 0 0 1px #EDEFF2,0 2px 8px rgba(29,30,34,.03);transition:transform .15s}
+.gv-strip:active{transform:scale(.988)}
+.gv-dot{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(150deg,#FFF2EC,#FDF8F4);color:#D3775E;font-size:15px;line-height:1}
+.gv-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.gv-tx b{font-size:13px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.gv-tx b em{font-style:normal;margin-left:5px;font-size:10.5px;font-weight:700;color:#B68774}
+.gv-tx span{font-size:11.5px;line-height:1.4;color:#8E9499}
+.gv-go{flex:none;display:inline-flex;align-items:center;gap:2px;height:27px;padding:0 10px;border-radius:999px;background:#FBF1EC;color:#C0775F;font-size:11.5px;font-weight:800;letter-spacing:-.02em}
+.gv-strip.done .gv-dot{background:#EAF6F0;color:#5D9A78}
+.gv-strip.done .gv-go{background:#EAF6F0;color:#5D9A78}
+.gv-note{margin:14px 0 0;padding:11px 13px;border-radius:12px;background:#FBF6F2;font-size:11.5px;line-height:1.55;color:#8C7C72}
+.gv-note b{color:#6E5E55}
+.gv-price{margin:0;font-size:23px;font-weight:800;letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
+.gv-price span{display:block;margin-top:4px;font-size:11.5px;font-weight:600;color:#9EA1A7;letter-spacing:0}
+.gv-desc{margin:12px 0 0;font-size:12.5px;line-height:1.65;color:var(--ink2)}
+.gv-kinds{display:flex;gap:6px;margin:4px 0 10px;flex-wrap:wrap}
+.gv-kinds button{height:34px;padding:0 13px;border-radius:999px;background:var(--fill);font-size:12.5px;font-weight:700;color:var(--ink2)}
+.gv-kinds button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.gv-inv{display:flex;align-items:center;gap:11px;width:100%;padding:13px 14px;border-radius:14px;text-align:left;background:linear-gradient(150deg,#FFF8F4,#FBFDFD);box-shadow:inset 0 0 0 1px #F0E7E1}
+.gv-inv .gv-tx b{font-size:13px}
+.adm-gvtop{display:flex;align-items:baseline;gap:8px;padding:12px 14px;border-radius:15px;background:var(--surface);box-shadow:var(--shadow)}
+.adm-gvtop b{font-size:20px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.adm-gvtop b small{font-size:11px;font-weight:700;color:var(--ink2);margin-left:1px;letter-spacing:0}
+.adm-gvtop span{font-size:11.5px;color:var(--ink2)}
+.adm-gvrow{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.adm-gvrow:last-child{border-bottom:0}
+.adm-gvrow .who{flex:1;min-width:0}
+.adm-gvrow .who b{display:block;font-size:12.5px;font-weight:700;word-break:break-all}
+.adm-gvrow .who em{display:block;margin-top:2px;font-style:normal;font-size:11px;color:#9EA1A7}
+.adm-gvrow .when{flex:none;font-size:10.5px;color:#9EA1A7;font-variant-numeric:tabular-nums}
+
 /* ── 관리자 확장 — 유입 경로 · 인기 업체 · 초대장 퍼널 · 업체 편집 ── */
 .adm-sec-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .adm-sec-row .adm-sec{margin:18px 0 10px}
@@ -1318,6 +1359,15 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
         <span class="ib-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
       </button>
 
+      <button class="gv-strip" id="gvStrip" data-act="growth" data-src="home" aria-label="돌잔치 성장영상 19,900원 출시 알림 신청">
+        <span class="gv-dot" aria-hidden="true">🎬</span>
+        <span class="gv-tx">
+          <b>돌잔치 성장영상 <em>19,900원</em></b>
+          <span id="gvStripSub">사진 30장으로 만드는 3분 영상 · 출시하면 알려드릴게요</span>
+        </span>
+        <span class="gv-go">알림 신청</span>
+      </button>
+
       <div class="list-head">
         <h2><span id="listTitle">전체</span> <b class="count num" id="count">0</b>곳</h2>
         <div class="head-tools">
@@ -1343,6 +1393,7 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
       </div>
 
       <div id="giftCalc" hidden></div>
+      <div id="placeCalc" hidden></div>
 
       <div id="list"></div>
     </section>
@@ -20086,6 +20137,195 @@ function setupGiftCalc() {
     }
   }, true);
 }
+/* ── 장소·룸 예상 총액 계산기 — 예상 인원 × 1인 식대 (답례품 계산기와 같은 카드) ── */
+const PC_KEY = STORE_KEY + '.place';
+const placeCalc = { guests: 20 };
+function pcLoad() {
+  try {
+    const v = JSON.parse(localStorage.getItem(PC_KEY) || '{}');
+    const g = Number(v.guests);
+    if (Number.isFinite(g) && g > 0) placeCalc.guests = Math.min(999, Math.round(g));
+  } catch (e) {}
+}
+function pcSave() { try { localStorage.setItem(PC_KEY, JSON.stringify(placeCalc)); } catch (e) {} }
+function pcGuests() { const g = Number(placeCalc.guests) || 0; return g > 0 ? g : 20; }
+/* 1인 식대가 확인된 장소만 계산합니다 — 대관료(건당) 업체는 인원과 무관해서 그대로 두여요 */
+function placeUnit(it) {
+  if (!it || it.category !== VENUE || it.price_unit !== 'person') return 0;
+  const p = Number(it.price_min);
+  return Number.isFinite(p) && p > 0 ? p : 0;
+}
+function pcHint(it, compact) {
+  const u = placeUnit(it); if (!u) return '';
+  return compact ? `${pcGuests()}명 ${man(u * pcGuests())}` : `${pcGuests()}명 ${won(u * pcGuests())}`;
+}
+/* 지금 목록에 보이는 1인 단가 업체들의 20명(입력값) 기준 최저~최고 */
+function pcRange() {
+  const units = filtered().map(placeUnit).filter(Boolean);
+  if (!units.length) return null;
+  const lo = Math.min.apply(null, units), hi = Math.max.apply(null, units), g = pcGuests();
+  return { lo: lo * g, hi: hi * g, unitLo: lo, unitHi: hi, n: units.length };
+}
+function pcRangeText(r) {
+  if (!r) return '';
+  return r.lo === r.hi ? `${man(r.lo)}원` : `${man(r.lo)}~${man(r.hi)}원`;
+}
+function pcUnitText(r) {
+  if (!r) return '';
+  return r.unitLo === r.unitHi ? `1인 ${man(r.unitLo)}원 기준` : `1인 ${man(r.unitLo)}~${man(r.unitHi)}원 기준`;
+}
+function pcHTML() {
+  const g = pcGuests(), r = pcRange();
+  return `<div class="gc-card pc">
+    <div class="gc-head"><b>장소·룸 예상 총액 계산기</b><span>예상 인원 × 1인 식대</span></div>
+    <div class="gc-row">
+      <span class="gc-lab">어른 예상 인원</span>
+      <div class="gc-step">
+        <button type="button" data-pc="minus" aria-label="인원 줄이기">${ic('minus', 15)}</button>
+        <input class="num" id="pcGuests" inputmode="numeric" maxlength="3" value="${g}" aria-label="어른 예상 인원"><em>명</em>
+        <button type="button" data-pc="plus" aria-label="인원 늘리기">${ic('plus', 15)}</button>
+      </div>
+    </div>
+    <div class="gc-total">
+      <div class="k">예상 인원 <b class="num" id="pcK">${g}명</b></div>
+      <div class="v num"><span id="pcRangeVal">${r ? pcRangeText(r) : '단가 확인 중'}</span><small id="pcRangeNote">${r ? pcUnitText(r) : '가격이 확인된 업체가 아직 없어요'}</small></div>
+    </div>
+    <p class="gc-range" id="pcRangeFoot">${r ? `지금 목록 ${r.n}곳 기준 · 카드마다 ${g}명 예상 금액을 함께 보여 드려요` : ''}</p>
+  </div>`;
+}
+function pcRefresh() {
+  const g = pcGuests(), r = pcRange();
+  const k = $('#pcK'), v = $('#pcRangeVal'), note = $('#pcRangeNote'), foot = $('#pcRangeFoot');
+  if (k) k.textContent = g + '명';
+  if (v) v.textContent = r ? pcRangeText(r) : '단가 확인 중';
+  if (note) note.textContent = r ? pcUnitText(r) : '가격이 확인된 업체가 아직 없어요';
+  if (foot) foot.textContent = r ? `지금 목록 ${r.n}곳 기준 · 카드마다 ${g}명 예상 금액을 함께 보여 드려요` : '';
+}
+function renderPlaceCalc(force) {
+  const el = $('#placeCalc'); if (!el) return;
+  const on = state.view === 'home' && state.cat === VENUE;
+  el.hidden = !on;
+  if (!on) { if (el.innerHTML) el.innerHTML = ''; return; }
+  if (force || !el.firstChild) el.innerHTML = pcHTML();
+  else pcRefresh();
+}
+function setupPlaceCalc() {
+  const el = $('#placeCalc'); if (!el) return;
+  el.addEventListener('click', e => {
+    const b = e.target.closest('[data-pc]'); if (!b) return;
+    const a = b.dataset.pc;
+    if (a === 'minus') placeCalc.guests = Math.max(1, pcGuests() - 5);
+    else if (a === 'plus') placeCalc.guests = Math.min(999, pcGuests() + 5);
+    else return;
+    pcSave(); renderPlaceCalc(true); renderList();
+  });
+  el.addEventListener('input', e => {
+    if (e.target.id !== 'pcGuests') return;
+    const v = parseInt(String(e.target.value).replace(/[^0-9]/g, ''), 10);
+    placeCalc.guests = Number.isFinite(v) && v > 0 ? Math.min(999, v) : 0;
+    pcSave(); pcRefresh(); renderList();
+  });
+  el.addEventListener('blur', e => {
+    if (e.target.id === 'pcGuests' && !(Number(placeCalc.guests) > 0)) {
+      placeCalc.guests = 20; pcSave(); renderPlaceCalc(true); renderList();
+    }
+  }, true);
+}
+
+/* ── 돌잔치 성장영상 19,900원 수요 테스트 — 결제 없음, 출시 알림 신청만 ── */
+const GV_KEY = STORE_KEY + '.growth';
+const growth = { asked: false };
+function gvLoad() { try { growth.asked = localStorage.getItem(GV_KEY) === '1'; } catch (e) {} }
+function renderGrowthStrip() {
+  const el = $('#gvStrip'); if (!el) return;
+  el.classList.toggle('done', growth.asked);
+  const sub = $('#gvStripSub'), go = el.querySelector('.gv-go');
+  if (go) go.textContent = growth.asked ? '신청 완료' : '알림 신청';
+  if (sub) sub.textContent = growth.asked
+    ? '알림 신청을 받아 두었어요 · 출시하면 이 연락처로 먼저 알려드려요'
+    : '사진 30장으로 만드는 3분 영상 · 출시하면 알려드릴게요';
+}
+const GV_TYPES = [
+  { key: 'kakao', label: '카톡 ID', ph: '예: dodo_mom', err: '카톡 아이디를 2자 이상 적어 주세요' },
+  { key: 'email', label: '이메일', ph: '예: name@email.com', err: '이메일 주소를 다시 확인해 주세요' },
+  { key: 'phone', label: '휴대폰', ph: '예: 010-0000-0000', err: '휴대폰 번호를 다시 확인해 주세요' }
+];
+function gvValid(type, v) {
+  v = String(v || '').trim();
+  if (type === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  if (type === 'phone') return v.replace(/[^0-9]/g, '').length >= 9;
+  return v.length >= 2;
+}
+/* 알림 신청 저장 — 실패해도 화면은 그대로 (연락처만 남기고 개인정보는 더 보내지 않음) */
+function gvSend(type, contact, due, source) {
+  return fetch(SB_URL + '/rest/v1/growth_video_leads', {
+    method: 'POST', keepalive: true,
+    headers: {
+      'Content-Type': 'application/json',
+      apikey: SB_ANON, Authorization: 'Bearer ' + SB_ANON, Prefer: 'return=minimal'
+    },
+    body: JSON.stringify({
+      contact_type: type,
+      contact: String(contact).trim().slice(0, 80),
+      due_date: /^\d{4}-\d{2}-\d{2}$/.test(String(due || '')) ? due : null,
+      source: source || 'home',
+      channel: jmChannel(),
+      visitor_id: jmVisitorId()
+    })
+  }).then(r => !!r.ok).catch(() => false);
+}
+function openGrowthAsk(source) {
+  /* 수요 클릭 집계 — 관리자 브라우저는 기존 규칙대로 제외 */
+  jmTrackEvent('growth_video_click');
+  let type = 'kakao', busy = false;
+  const kinds = () => GV_TYPES.map(t => `<button type="button" data-gk="${t.key}" aria-pressed="${type === t.key}">${t.label}</button>`).join('');
+  const s = openSheet({
+    head: '<h3>돌잔치 성장영상</h3>', label: '돌잔치 성장영상 출시 알림 신청',
+    body: `<p class="gv-price">19,900원<span>사진 30장 · 음악까지 넣은 3분 영상</span></p>
+      <p class="gv-desc">태어나서 돌까지, 흩어진 사진을 시간 순서로 이어 붙인 영상 한 편을 만들고 있어요. 잔치 끝나고 손님들이 돌아간 자리에 혼자 트는 그 영상이에요.</p>
+      <p class="gv-note"><b>지금은 결제가 아니라 출시 알림 신청이에요.</b> 만드는 중이라, 이 가격으로 열리면 연락처 하나로 먼저 알려드립니다. 결제·자동 결제 없습니다.</p>
+      <span class="field-label">연락받을 곳<span class="sub">하나만 남겨 주세요</span></span>
+      <div class="gv-kinds" id="gvKinds">${kinds()}</div>
+      <input class="input" id="gvContact" maxlength="80" placeholder="${esc(GV_TYPES[0].ph)}" aria-label="연락처">
+      <label class="field-label" for="gvDate">돌 예정일<span class="sub">선택 · 지났어도 괜찮아요</span></label>
+      <input class="input" id="gvDate" type="date" aria-label="돌 예정일">
+      <p class="hint">신청은 무료예요. 지금 이 화면에서 결제되는 금액은 없습니다.</p>`,
+    foot: `<button class="btn btn-primary" data-s="gv">출시 알림 신청하기</button>`
+  });
+  const kindsEl = s.sh.querySelector('#gvKinds');
+  if (kindsEl) kindsEl.addEventListener('click', e => {
+    const b = e.target.closest('[data-gk]'); if (!b) return;
+    type = b.dataset.gk;
+    kindsEl.innerHTML = kinds();
+    const inp = s.sh.querySelector('#gvContact');
+    const t = GV_TYPES.find(x => x.key === type) || GV_TYPES[0];
+    if (inp) { inp.value = ''; inp.placeholder = t.ph; }
+  });
+  const btn = s.sh.querySelector('[data-s="gv"]');
+  btn.addEventListener('click', async () => {
+    if (busy) return;
+    const inp = s.sh.querySelector('#gvContact');
+    const t = GV_TYPES.find(x => x.key === type) || GV_TYPES[0];
+    const v = inp ? inp.value.trim() : '';
+    if (!gvValid(type, v)) { toast(t.err); if (inp) inp.focus(); return; }
+    busy = true;
+    btn.disabled = true; btn.textContent = '보내는 중…';
+    const dateEl = s.sh.querySelector('#gvDate');
+    const ok = await gvSend(type, v, dateEl ? dateEl.value : '', source);
+    busy = false;
+    if (ok) {
+      closeSheet(true);
+      growth.asked = true;
+      try { localStorage.setItem(GV_KEY, '1'); } catch (e) {}
+      renderGrowthStrip();
+      toast('알림 신청을 받았어요 · 출시하면 먼저 알려드릴게요');
+    } else {
+      btn.disabled = false; btn.textContent = '출시 알림 신청하기';
+      toast('신청이 저장되지 않았어요 · 잠시 후 다시 시도해 주세요');
+    }
+  });
+}
+
 function tileHTML(it) {
   const d = state.sort === 'dist' ? distLabel(it) : '';
   const empty = !it.photo;
@@ -20094,8 +20334,10 @@ function tileHTML(it) {
     : `<b>${esc(it.name)}</b><span class="num">${esc(priceLabel(it))}${d ? ' · ' + esc(d) : ''}</span>`;
   /* 답례품 탭에서는 사진 위에 필요 수량·예상 금액을 작게 붙입니다 */
   const giftTag = (state.cat === '답례품' && it.unit_price) ? `<span class="fgift-tile num">${gcNeed()}개 · ${man(gcNeed() * it.unit_price)}원</span>` : '';
+  /* 장소·룸 탭에서는 계산기의 예상 인원 기준 식대를 사진 위에 */
+  const placeTag = (state.cat === VENUE && placeUnit(it)) ? `<span class="fplace-tile num">${pcHint(it, true)}</span>` : '';
   return `<button class="tile${empty ? ' empty' : ''}" data-act="open" data-id="${it.id}" aria-label="${esc(it.name)} 상세 보기"${empty ? ` style="background:${pastelBg(it)}"` : ''}>
-    ${photoHTML(it, 'tile')}${giftTag}
+    ${photoHTML(it, 'tile')}${giftTag}${placeTag}
     <span class="cap">${cap}</span>
   </button>`;
 }
@@ -20167,6 +20409,8 @@ function lcardHTML(it, opts = {}) {
     : `<b class="num">${esc(priceLabel(it))}</b>`;
   /* 답례품 탭에서는 계산기의 필요 수량 기준으로 카드마다 예상 금액을 함께 보여 줍니다 */
   const gift = (state.cat === '답례품' && it.unit_price) ? `<span class="fgift num">${gcNeed()}개 ${won(gcNeed() * it.unit_price)}</span>` : '';
+  /* 장소·룸 탭에서는 계산기 예상 인원 기준 예상 식대를 가격 옆에 */
+  const place = (state.cat === VENUE && placeUnit(it)) ? `<span class="fplace num">${pcHint(it, true)}</span>` : '';
   return `<div class="lcard" role="button" tabindex="0" data-act="open" data-id="${it.id}" aria-label="${esc(it.name)} 상세 보기">
     <div class="fimg" style="background:${pastelBg(it)}">
       ${photoHTML(it, 'feed')}
@@ -20178,12 +20422,13 @@ function lcardHTML(it, opts = {}) {
       <div class="fname">${esc(it.name)}</div>
       <div class="fsum">${esc(it.summary)}</div>
       ${tags.length ? `<div class="ftags">${tags.map(t => `<span class="ftag">${esc(t)}</span>`).join('')}</div>` : ''}
-      <div class="fprice">${price}${gift}${d ? `<span class="fdist num">${esc(d)}</span>` : ''}${opts.compare ? `<button class="cmp-pill ${inCmp ? 'on' : ''}" data-act="cmp" data-id="${it.id}" aria-pressed="${inCmp}"><span class="box">${inCmp ? ic('check', 12, 3) : ''}</span>비교에 담기</button>` : ''}</div>
+      <div class="fprice">${price}${gift}${place}${d ? `<span class="fdist num">${esc(d)}</span>` : ''}${opts.compare ? `<button class="cmp-pill ${inCmp ? 'on' : ''}" data-act="cmp" data-id="${it.id}" aria-pressed="${inCmp}"><span class="box">${inCmp ? ic('check', 12, 3) : ''}</span>비교에 담기</button>` : ''}</div>
     </div>
   </div>`;
 }
 function renderList() {
   renderGiftCalc();
+  renderPlaceCalc();
   const items = sortedItems(filtered());
   $('#count').textContent = items.length;
   /* 분야를 고르지 않은 첫 화면은 '전체' — 분야를 골랐을 때만 그 분야 이름 */
@@ -20531,6 +20776,9 @@ function openSheet({ head, body, foot = '', full = false, label = '' }) {
     <div class="sheet-body">${body}</div>
     ${foot ? `<div class="sheet-foot">${foot}</div>` : ''}`;
   document.body.append(ov, sh);
+  /* 초대장 편집 화면(#invRoot, z 70) 안에서 부르는 시트는 그 위로 올립니다 */
+  const invRoot = document.getElementById('invRoot');
+  if (invRoot && !invRoot.hidden) { ov.style.zIndex = '78'; sh.style.zIndex = '79'; }
   document.body.classList.add('lock');
   ov.addEventListener('click', () => closeSheet());
   requestAnimationFrame(() => requestAnimationFrame(() => { ov.classList.add('open'); sh.classList.add('open'); }));
@@ -20628,6 +20876,7 @@ function openDetail(id) {
     <p class="own-like" data-ownlike="${esc(it.id)}">받은 하트 <b class="num">${likeCount(it.id)}</b>개</p>
     <div class="d-price"><b class="num">${esc(priceLabel(it))}</b>${badge}</div>
     ${it.category === '답례품' && it.unit_price ? `<p class="d-pnote" style="margin-top:2px">하객 ${giftCalc.guests}명${giftCalc.cushion ? ' + 여유 10%' : ''} 기준 <b class="num">${gcNeed()}개 · ${won(gcNeed() * it.unit_price)}</b></p>` : ''}
+    ${it.category === VENUE && placeUnit(it) ? `<p class="d-pnote" style="margin-top:2px">예상 인원 <b class="num">${pcGuests()}명</b> 기준 <b class="num">${won(placeUnit(it) * pcGuests())}</b> · 1인 ${man(placeUnit(it))}원 식대</p>` : ''}
     ${it.note ? `<p class="d-pnote">${esc(it.note)}</p>` : ''}
     <h3 class="d-sec">기본 정보</h3>
     <dl class="info">${info.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
@@ -21233,6 +21482,14 @@ async function jmAdminLoadSubs() {
     });
   } catch (e) { return null; }
 }
+/* 관리자 — 성장영상 수요 테스트(클릭·알림 신청) */
+async function jmAdminLoadGv() {
+  try {
+    return await sbFetch('/rest/v1/rpc/admin_growth_video', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_pin: adminPin })
+    });
+  } catch (e) { return null; }
+}
 
 /* 관리자 진입 — 4자리 PIN */
 function openAdmin() {
@@ -21350,6 +21607,7 @@ function adminBody(d) {
     <div class="adm-sec-row"><p class="adm-sec">최근 입점 · 수정 · 제휴 신청${subs.length ? ` ${subs.length}건` : ''}</p><button class="adm-new" data-s="admnew">+ 업체 직접 등록</button></div>
     ${subs.length ? subs.map(admSubHTML).join('') : '<p class="adm-empty">아직 들어온 신청이 없어요.</p>'}
     ${adminAnalyticsHTML()}
+    ${adminGrowthHTML()}
     ${adminLikesHTML()}
     ${adminClicksHTML()}
     <a class="adm-foot-link" href="https://vercel.com/dashboard" target="_blank" rel="noopener">${ic('share', 15)}Vercel Analytics 전체 통계 보러 가기</a>
@@ -21373,6 +21631,7 @@ async function openAdminSheet() {
   /* 유입 경로 · 인기 업체 · 초대장 퍼널 + 신청 전문 */
   adminAnaData = await jmAdminLoadAna();
   adminSubsData = await jmAdminLoadSubs();
+  adminGvData = await jmAdminLoadGv();
   const s = openSheet({
     head: '<h3>관리자 대시보드</h3>', label: '관리자 대시보드', full: true, body: adminBody(adminData),
     foot: `<button class="btn btn-ghost" data-s="refresh" style="flex:0 0 116px">새로고침</button><button class="btn btn-primary" data-act="close">닫기</button>`
@@ -21394,6 +21653,7 @@ async function openAdminSheet() {
       } catch (e5) {}
       adminAnaData = await jmAdminLoadAna();
       adminSubsData = await jmAdminLoadSubs();
+      adminGvData = await jmAdminLoadGv();
       const b = s.sh.querySelector('.sheet-body');
       if (b) { const top = b.scrollTop; b.innerHTML = adminBody(adminData); b.scrollTop = top; }
     } catch (e) {
@@ -22155,10 +22415,19 @@ function invEditorHTML(d) {
       </div>
 
       <div class="iv-step">
-        <div class="iv-step-h"><i>08</i><b>배경음악</b><em>저작권 걱정 없는 자체 연주</em></div>
+        <div class="iv-step-h"><i>09</i><b>배경음악</b><em>저작권 걱정 없는 자체 연주</em></div>
         <div class="iv-bgm" role="group" aria-label="배경음악">${bgm}</div>
         <p class="iv-bgm-note">※ 아이폰은 벨소리 모드에서 소리가 들려요</p>
       </div>
+
+      <button type="button" class="gv-inv" data-iv="gv" aria-label="돌잔치 성장영상 19,900원 출시 알림 신청">
+        <span class="gv-dot" aria-hidden="true">🎬</span>
+        <span class="gv-tx">
+          <b>돌잔치 성장영상 <em>19,900원</em></b>
+          <span>${growth.asked ? '알림 신청 완료 · 출시하면 먼저 알려드려요' : '태어나서 돌까지, 사진 30장으로 3분 영상 · 준비 중'}</span>
+        </span>
+        <span class="gv-go">${growth.asked ? '신청 완료' : '알림 신청'}</span>
+      </button>
     </div>
     <div class="iv-ed-foot">
       <button type="button" class="btn btn-primary" data-iv="finish">초대장 완성하기</button>
@@ -23040,6 +23309,7 @@ function invNewDraft() {
     switch (a) {
       case 'back': invClose(); break;
       case 'close': invClose(); break;
+      case 'gv': openGrowthAsk('invite'); break;
       case 'preview': invFinish(); break;
       case 'finish': invFinish(); break;
       case 'edit': invRenderEditor(); { const r0 = $('#invRoot'); if (r0) r0.scrollTop = 0; } break;
@@ -23736,6 +24006,7 @@ document.addEventListener('click', e => {
       save(); renderSaved(); break;
     }
     case 'invite': openInvite(); break;
+    case 'growth': openGrowthAsk(el.dataset.src || 'home'); break;
     case 'partner': openPartnerSheet(); break;
     case 'fixreq': { const v = byId(id); openPartnerSheet({ kind: 'edit', id, name: v ? v.name : '' }); break; }
     case 'seg': state.savedSeg = el.dataset.v; renderSaved(); break;
@@ -23776,6 +24047,7 @@ var adminLikesData = null;   /* 관리자 — 업체별 찜(하트) 현황 */
 var adminClicksData = null;  /* 관리자 — 업체별 전화·지도 클릭 현황 */
 var adminAnaData = null;     /* 관리자 — 유입 경로 · 인기 업체 · 초대장 퍼널 */
 var adminSubsData = null;    /* 관리자 — 신청 전문(payload) 목록 */
+var adminGvData = null;      /* 관리자 — 성장영상 수요 테스트(클릭·알림 신청) */
 
 const JM_SESSION_KEY = 'jm_owner_session_v1';
 const JM_POPUP_KEY = 'jm_open500_hidden_v1';
@@ -24824,6 +25096,31 @@ function adminAnalyticsHTML() {
     </div>`;
 }
 
+/* ── 관리자 — 성장영상 수요 테스트 (클릭·알림 신청, PIN RPC admin_growth_video) ── */
+function adminGrowthHTML() {
+  const d = adminGvData;
+  if (!d) return '<p class="adm-sec">🎬 성장영상 수요 테스트</p><p class="adm-empty">불러오는 중…</p>';
+  const clicks = Number(d.clicks) || 0, leads = Number(d.leads_total) || 0;
+  const rows = Array.isArray(d.leads) ? d.leads : [];
+  const kindLabel = { kakao: '카톡', email: '이메일', phone: '휴대폰' };
+  const list = rows.length ? rows.map(v => {
+    const due = v.due_date ? String(v.due_date).slice(0, 7).replace('-', '.') : '';
+    const meta = [kindLabel[v.contact_type] || v.contact_type, due ? `돌 ${due}` : '', v.source === 'invite' ? '초대장 화면' : '홈'].filter(Boolean).join(' · ');
+    return `<div class="adm-gvrow">
+      <div class="who"><b>${esc(v.contact)}</b><em>${esc(meta)}</em></div>
+      <span class="when">${admWhen(v.created_at)}</span>
+    </div>`;
+  }).join('') : '<p class="adm-empty">아직 알림 신청이 없어요. 홈과 초대장 화면의 성장영상 카드에서 신청을 받아요.</p>';
+  return `
+    <p class="adm-sec">🎬 성장영상 · 19,900원 수요 테스트</p>
+    <p class="adm-sec-hint">클릭 = 성장영상 카드 누른 횟수 · 신청 = 연락처를 남긴 사람</p>
+    <div class="adm-gvtop">
+      <b class="num">${admNum(clicks)}<small>회</small></b><span>클릭 · 오늘 ${admNum(d.today_clicks)}회 · ${admNum(d.click_visitors)}명</span>
+      <b class="num" style="margin-left:auto">${admNum(leads)}<small>건</small></b><span>알림 신청</span>
+    </div>
+    <div class="adm-likebox" style="margin-top:8px">${list}</div>`;
+}
+
 /* ── 관리자 — 업체별 찜(하트) 현황 (PIN RPC admin_venue_likes) ── */
 function adminLikesHTML() {
   const d = adminLikesData;
@@ -24885,9 +25182,13 @@ $('#searchIcon').outerHTML = ic('search', 20);
 load();
 loadPlan();
 gcLoad();
+pcLoad();
+gvLoad();
 renderHome();
+renderGrowthStrip();
 setupGalleryPinch();
 setupGiftCalc();
+setupPlaceCalc();
 renderDock();
 refreshInstallBar();
 
