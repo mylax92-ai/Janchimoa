@@ -1091,7 +1091,7 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .og-step > i{display:grid;place-items:center;width:16px;height:16px;margin-top:1px;border-radius:50%;background:var(--aqua-soft);color:var(--aqua-deep);font-size:9.5px;font-weight:800;font-style:normal}
 .og-step b{font-weight:700;color:var(--ink)}
 .og-cta{margin-top:13px}
-.og-cta .btn{width:100%;flex:none;height:46px;font-size:15px;border-radius:14px}
+.og-cta .btn{width:100%;flex:none;height:46px;font-size:15px}
 .og-pop .jm-pop-foot{margin-top:9px;padding-top:8px}
 .og-head-btn{flex:none;margin-left:auto;margin-right:2px;height:27px;padding:0 10px;border-radius:999px;background:var(--aqua-soft);color:var(--aqua-deep);font-size:11.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
 @media (max-width:359px){
@@ -24501,12 +24501,16 @@ function openOwnerGuide(onGo) {
   document.body.classList.add('lock');
   requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('open')));
   const close = () => {
+    document.removeEventListener('keydown', onKey);
     ov.style.pointerEvents = 'none';
     ov.classList.remove('open');
     /* 뒤에 시트가 열려 있으면 스크롤 잠금은 그대로 둔다 */
     if (!sheet && !document.querySelector('.jm-pop-ov.open')) document.body.classList.remove('lock');
     setTimeout(() => ov.remove(), 240);
   };
+  const onKey = e => { if (e.key === 'Escape') close(); };
+  document.addEventListener('keydown', onKey);
+  setTimeout(() => { const g = ov.querySelector('[data-g="go"]'); if (g) g.focus({ preventScroll: true }); }, 120);
   ov.addEventListener('click', e => {
     const b = e.target.closest('[data-g]');
     if (!b) { if (e.target === ov) close(); return; }
