@@ -24254,6 +24254,8 @@ async function jmLoadOwnerLink() {
     /* 계정이 사라졌거나 토큰이 만료된 경우 — 남은 로그인 정보를 지운다 */
     if (String(e && e.status) === '401' || String(e && e.status) === '403') jmClearSession();
   }
+  /* 마스터 판별·연결이 끝나면 마이 탭 버튼 문구도 맞춰 다시 그린다 */
+  if (typeof renderMy === 'function' && state.view === 'my') renderMy();
   return JM_LINK;
 }
 async function jmLoadOwnerVenues() {
