@@ -1191,6 +1191,81 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .jm-viewer .cap{position:absolute;left:20px;right:20px;bottom:calc(22px + env(safe-area-inset-bottom));font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.82);text-align:center}
 .adm-noimg{width:72px;height:72px;border-radius:10px;background:var(--fill);color:#B9BCC1;display:grid;place-items:center;flex:none}
 
+/* ── 답례품 총액 계산기 ── */
+.gc-card{margin:12px 0 6px;padding:14px 15px 15px;border-radius:18px;background:linear-gradient(160deg,#F7FAFF,#F1F5FB);border:1px solid #E6EDF9}
+.gc-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.gc-head b{font-size:14px;font-weight:800;letter-spacing:-.03em}
+.gc-head span{font-size:10.5px;color:#9EA1A7;letter-spacing:-.01em}
+.gc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px}
+.gc-lab{font-size:12.5px;font-weight:700;color:var(--ink2);flex:1;min-width:0}
+.gc-step{display:flex;align-items:center;background:var(--surface);border-radius:999px;padding:2px;box-shadow:0 1px 2px rgba(29,30,34,.06);flex:none}
+.gc-step button{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--ink2)}
+.gc-step button:active{background:var(--fill)}
+.gc-step input{width:52px;height:30px;text-align:center;font-size:15px;font-weight:800;letter-spacing:-.02em;background:none;border:0;font-variant-numeric:tabular-nums;color:var(--ink)}
+.gc-step em{font-style:normal;font-size:11.5px;color:var(--ink2);padding-right:7px}
+.gc-toggle{display:inline-flex;align-items:center;flex:none}
+.gc-toggle input{width:20px;height:20px;accent-color:#56BCC3;margin:0}
+.gc-units{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.gc-units button{height:32px;padding:0 11px;border-radius:999px;background:var(--surface);font-size:12px;font-weight:700;color:var(--ink2);box-shadow:0 1px 2px rgba(29,30,34,.06)}
+.gc-units button[aria-pressed="true"]{background:var(--aqua);color:#fff;box-shadow:none}
+.gc-custom{display:none;margin-top:8px}
+.gc-custom.on{display:block}
+.gc-custom input{width:100%;height:40px;padding:0 14px;border-radius:12px;border:1px solid #DCE6F6;background:#fff;font-size:15px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.gc-total{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:12px;padding-top:11px;border-top:1px dashed #DCE6F6}
+.gc-total .k{font-size:11.5px;color:var(--ink2);line-height:1.4}
+.gc-total .k b{display:block;font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.03em;margin-top:1px}
+.gc-total .v{text-align:right;font-size:20px;font-weight:800;letter-spacing:-.04em;color:#3E5FA8;font-variant-numeric:tabular-nums;line-height:1.1}
+.gc-total .v small{display:block;margin-top:3px;font-size:10.5px;font-weight:600;color:#9EA1A7;letter-spacing:0}
+.fgift{display:inline-flex;align-items:center;margin-left:8px;padding:3px 8px;border-radius:999px;background:#EEF2FF;color:#3E5FA8;font-size:11px;font-weight:700;white-space:nowrap}
+.fgift-tile{position:absolute;left:8px;bottom:8px;z-index:2;display:inline-flex;align-items:center;height:21px;padding:0 8px;border-radius:999px;background:rgba(255,255,255,.9);color:#3E5FA8;font-size:9.5px;font-weight:800;letter-spacing:-.02em;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 8px rgba(29,30,34,.12)}
+
+/* ── 관리자 확장 — 유입 경로 · 인기 업체 · 초대장 퍼널 · 업체 편집 ── */
+.adm-sec-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.adm-sec-row .adm-sec{margin:18px 0 10px}
+.adm-new{height:28px;padding:0 11px;border-radius:999px;background:var(--aqua-soft);color:var(--aqua-deep);font-size:11.5px;font-weight:800;flex:none}
+.adm-new:active{background:#DCF1F3}
+.adm-sec-num{margin-left:6px;font-size:11.5px;font-weight:700;color:#9EA1A7}
+.adm-sec-hint{margin:-4px 0 8px;font-size:11px;color:#9EA1A7}
+.adm-approve{height:32px;padding:0 13px;border-radius:999px;background:var(--aqua);color:#fff;font-size:11.5px;font-weight:800;flex:none}
+.adm-approve:active{background:var(--aqua-deep)}
+.adm-editbtn{height:32px;padding:0 13px;border-radius:999px;background:#EEF2FF;color:#3E5FA8;font-size:11.5px;font-weight:800;flex:none}
+.adm-act{flex-wrap:wrap}
+.adm-ch{padding:2px 14px 4px;border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}
+.adm-chrow{padding:10px 0;border-bottom:1px solid var(--line)}
+.adm-chrow:last-child{border-bottom:0}
+.adm-chrow .t{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.adm-chrow .t b{font-size:13.5px;font-weight:700}
+.adm-chrow .t span{font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums;flex:none}
+.adm-chbar{height:6px;border-radius:999px;background:#EDF1F4;margin-top:6px;overflow:hidden}
+.adm-chbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#A6DFE3,#56BCC3);transition:width .4s}
+.adm-chrow p{margin:4px 0 0;font-size:11px;color:#9EA1A7;font-variant-numeric:tabular-nums}
+.adm-tbl{padding:2px 14px 6px;border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}
+.adm-tbl-h,.adm-tbl-r{display:grid;grid-template-columns:minmax(0,1fr) 34px 30px 30px 30px;gap:2px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.adm-tbl-h{border-bottom:1px solid var(--line)}
+.adm-tbl-h span{font-size:10.5px;font-weight:700;color:#9EA1A7;text-align:center}
+.adm-tbl-h span:first-child{text-align:left}
+.adm-tbl-r:last-child{border-bottom:0}
+.adm-tbl-r .nm{font-size:12.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-tbl-r b{font-size:12.5px;font-weight:800;text-align:center;color:var(--ink);font-variant-numeric:tabular-nums}
+.adm-tbl-r b.z{color:#C6C9CE;font-weight:600}
+.adm-fun{display:flex;flex-direction:column;gap:7px}
+.adm-funstep{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:15px;background:var(--surface);box-shadow:var(--shadow)}
+.adm-funstep b{font-size:19px;font-weight:800;letter-spacing:-.04em;min-width:40px;font-variant-numeric:tabular-nums;line-height:1.1}
+.adm-funstep b small{font-size:11px;font-weight:700;color:var(--ink2);margin-left:1px;letter-spacing:0}
+.adm-funstep .tx{flex:1;min-width:0;font-size:12px;line-height:1.45;color:var(--ink2)}
+.adm-funstep .tx em{display:block;font-style:normal;font-size:11px;color:#9EA1A7}
+.adm-funstep .arw{color:#C6C9CE;flex:none}
+.adm-funbar{height:6px;border-radius:999px;background:#EDF1F4;margin-top:2px;overflow:hidden}
+.adm-funbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#F8CE86,#E5A34C)}
+.ave-photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.ave-ph{position:relative;aspect-ratio:1;border-radius:11px;overflow:hidden;background:var(--fill)}
+.ave-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ave-ph .rep{position:absolute;left:5px;bottom:5px;padding:1px 6px;border-radius:999px;background:rgba(29,30,34,.7);color:#fff;font-size:9.5px;font-weight:700}
+.ave-ph button{position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:rgba(29,30,34,.6);color:#fff;display:grid;place-items:center}
+.ave-add{display:grid;place-items:center;aspect-ratio:1;border-radius:11px;background:var(--fill);color:#A7ABB2;position:relative}
+.ave-add input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.ave-note{font-size:11px;color:#9EA1A7;margin-top:7px;line-height:1.5}
+
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -1266,6 +1341,8 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
           가격 확인된 곳만 보기
         </label>
       </div>
+
+      <div id="giftCalc" hidden></div>
 
       <div id="list"></div>
     </section>
@@ -19483,10 +19560,18 @@ function saveVendors() {
 const ALL = [];
 /* 관리자가 바꾼 대표사진 순서 (Supabase venue_photo_overrides) — id → 사진 배열 */
 const PHOTO_OVERRIDES = {};
+/* 관리자가 고친 정적 업체 정보·숨김 (Supabase venue_overrides) — id → { patch, hidden } */
+const VENUE_OVERRIDES = {};
 function rebuildAll() {
   ALL.length = 0;
   /* _ci = 카테고리 배열 안 위치(0부터), _cl = 그 카테고리 전체 개수 — 최신순 정렬에 쓴다 */
-  Object.entries(DATA.categories).forEach(([category, list]) => list.forEach((it, i) => ALL.push({ ...it, category, _ci: i, _cl: list.length })));
+  Object.entries(DATA.categories).forEach(([category, list]) => list.forEach((it, i) => {
+    const ov = VENUE_OVERRIDES[String(it.id)];
+    /* 관리자가 숨긴 업체는 목록·지도·검색에서 빠진다 */
+    if (ov && ov.hidden) return;
+    const merged = (ov && ov.patch && Object.keys(ov.patch).length) ? { ...it, ...ov.patch } : it;
+    ALL.push({ ...merged, category: merged.category || category, _ci: i, _cl: list.length });
+  }));
   /* 입점 신청 폼으로 사장님이 직접 올린 업체도 직접 등록으로 취급 */
   vendors.approved.forEach(v => ALL.push({ ...v, owner_registered: true }));
   /* 서버에 등록된 사장님 무료 입점 업체 — 추천순 최상단 */
@@ -19898,14 +19983,119 @@ function renderMoods() {
     `<button class="chip mood ${sel.includes(m) ? 'on' : ''}" data-act="mood" data-v="${esc(m)}" aria-pressed="${sel.includes(m)}">${esc(m)}</button>`).join('');
   box.scrollLeft = keep;
 }
+/* ── 답례품 총액 계산기 — 하객 수 × 여유 10% × 개당 단가 ── */
+const GC_KEY = STORE_KEY + '.gift';
+const giftCalc = { guests: 50, cushion: true, unit: 3500, custom: '' };
+function gcLoad() {
+  try {
+    const v = JSON.parse(localStorage.getItem(GC_KEY) || '{}');
+    const g = Number(v.guests);
+    if (Number.isFinite(g) && g > 0) giftCalc.guests = Math.min(2000, Math.round(g));
+    if (typeof v.cushion === 'boolean') giftCalc.cushion = v.cushion;
+    if (v.unit === 'custom' || [3000, 3500, 5000].indexOf(Number(v.unit)) >= 0) giftCalc.unit = v.unit === 'custom' ? 'custom' : Number(v.unit);
+    if (typeof v.custom === 'string') giftCalc.custom = v.custom.replace(/[^0-9]/g, '').slice(0, 7);
+  } catch (e) {}
+}
+function gcSave() { try { localStorage.setItem(GC_KEY, JSON.stringify(giftCalc)); } catch (e) {} }
+function gcNeed() {
+  const g = Number(giftCalc.guests) || 0;
+  if (g < 1) return 1;
+  /* 50 × 1.1 = 55.00000000000001 같은 부동소수 오차로 1개가 더 잡히지 않게 살짝 보정 */
+  return Math.max(1, Math.ceil(g * (giftCalc.cushion ? 1.1 : 1) - 1e-9));
+}
+function gcUnit() {
+  if (giftCalc.unit === 'custom') return parseInt(String(giftCalc.custom).replace(/[^0-9]/g, ''), 10) || 0;
+  return Number(giftCalc.unit) || 0;
+}
+function gcTotal() { return gcNeed() * gcUnit(); }
+function gcHTML() {
+  const units = [3000, 3500, 5000], unit = gcUnit();
+  return `<div class="gc-card">
+    <div class="gc-head"><b>답례품 총액 계산기</b><span>하객 × 여유분 × 개당 단가</span></div>
+    <div class="gc-row">
+      <span class="gc-lab">예상 하객</span>
+      <div class="gc-step">
+        <button type="button" data-gc="minus" aria-label="하객 수 줄이기">${ic('minus', 15)}</button>
+        <input class="num" id="gcGuests" inputmode="numeric" maxlength="4" value="${giftCalc.guests}" aria-label="예상 하객 수"><em>명</em>
+        <button type="button" data-gc="plus" aria-label="하객 수 늘리기">${ic('plus', 15)}</button>
+      </div>
+    </div>
+    <div class="gc-row">
+      <span class="gc-lab">여유분 10% 자동 포함</span>
+      <label class="gc-toggle"><input type="checkbox" id="gcCushion" ${giftCalc.cushion ? 'checked' : ''} aria-label="여유분 10% 자동 포함"></label>
+    </div>
+    <div class="gc-units">
+      ${units.map(u => `<button type="button" data-gc="unit" data-v="${u}" aria-pressed="${giftCalc.unit === u}">개당 ${u.toLocaleString('ko-KR')}원</button>`).join('')}
+      <button type="button" data-gc="unit" data-v="custom" aria-pressed="${giftCalc.unit === 'custom'}">직접 입력</button>
+    </div>
+    <div class="gc-custom${giftCalc.unit === 'custom' ? ' on' : ''}">
+      <input class="num" id="gcCustom" inputmode="numeric" maxlength="7" value="${esc(giftCalc.custom)}" placeholder="개당 단가 (원)">
+    </div>
+    <div class="gc-total">
+      <div class="k">필요 수량 <b class="num" id="gcNeed">${gcNeed().toLocaleString('ko-KR')}개</b></div>
+      <div class="v num"><span id="gcTotalVal">${won(gcTotal())}</span><small id="gcUnitNote">개당 ${unit ? won(unit) : '단가 미입력'} 기준</small></div>
+    </div>
+  </div>`;
+}
+function gcRefresh() {
+  const n = $('#gcNeed'), v = $('#gcTotalVal'), note = $('#gcUnitNote');
+  if (n) n.textContent = gcNeed().toLocaleString('ko-KR') + '개';
+  if (v) v.textContent = won(gcTotal());
+  if (note) note.textContent = '개당 ' + (gcUnit() ? won(gcUnit()) : '단가 미입력') + ' 기준';
+}
+function renderGiftCalc(force) {
+  const el = $('#giftCalc'); if (!el) return;
+  const on = state.view === 'home' && state.cat === '답례품';
+  el.hidden = !on;
+  if (!on) { if (el.innerHTML) el.innerHTML = ''; el.dataset.sig = ''; return; }
+  const sig = giftCalc.unit + '|' + (giftCalc.cushion ? 1 : 0);
+  if (force || el.dataset.sig !== sig) { el.innerHTML = gcHTML(); el.dataset.sig = sig; }
+  else gcRefresh();
+}
+function setupGiftCalc() {
+  const el = $('#giftCalc'); if (!el) return;
+  el.addEventListener('click', e => {
+    const b = e.target.closest('[data-gc]'); if (!b) return;
+    const a = b.dataset.gc;
+    if (a === 'minus') giftCalc.guests = Math.max(1, (Number(giftCalc.guests) || 1) - 5);
+    else if (a === 'plus') giftCalc.guests = Math.min(2000, (Number(giftCalc.guests) || 0) + 5);
+    else if (a === 'unit') giftCalc.unit = b.dataset.v === 'custom' ? 'custom' : Number(b.dataset.v);
+    else return;
+    gcSave(); renderGiftCalc(true); renderList();
+  });
+  el.addEventListener('input', e => {
+    const t = e.target;
+    if (t.id === 'gcGuests') {
+      const v = parseInt(String(t.value).replace(/[^0-9]/g, ''), 10);
+      giftCalc.guests = Number.isFinite(v) && v > 0 ? Math.min(2000, v) : 0;
+      gcSave(); gcRefresh(); renderList();
+    } else if (t.id === 'gcCustom') {
+      giftCalc.custom = String(t.value).replace(/[^0-9]/g, '').slice(0, 7);
+      gcSave(); gcRefresh(); renderList();
+    }
+  });
+  el.addEventListener('change', e => {
+    if (e.target.id === 'gcCushion') {
+      giftCalc.cushion = !!e.target.checked;
+      gcSave(); renderGiftCalc(true); renderList();
+    }
+  });
+  el.addEventListener('blur', e => {
+    if (e.target.id === 'gcGuests' && !(Number(giftCalc.guests) > 0)) {
+      giftCalc.guests = 50; gcSave(); renderGiftCalc(true); renderList();
+    }
+  }, true);
+}
 function tileHTML(it) {
   const d = state.sort === 'dist' ? distLabel(it) : '';
   const empty = !it.photo;
   const cap = empty
     ? `<b class="num">${esc(priceLabel(it))}${d ? ' · ' + esc(d) : ''}</b><span>${esc(regionText(it))}</span>`
     : `<b>${esc(it.name)}</b><span class="num">${esc(priceLabel(it))}${d ? ' · ' + esc(d) : ''}</span>`;
+  /* 답례품 탭에서는 사진 위에 필요 수량·예상 금액을 작게 붙입니다 */
+  const giftTag = (state.cat === '답례품' && it.unit_price) ? `<span class="fgift-tile num">${gcNeed()}개 · ${man(gcNeed() * it.unit_price)}원</span>` : '';
   return `<button class="tile${empty ? ' empty' : ''}" data-act="open" data-id="${it.id}" aria-label="${esc(it.name)} 상세 보기"${empty ? ` style="background:${pastelBg(it)}"` : ''}>
-    ${photoHTML(it, 'tile')}
+    ${photoHTML(it, 'tile')}${giftTag}
     <span class="cap">${cap}</span>
   </button>`;
 }
@@ -19975,6 +20165,8 @@ function lcardHTML(it, opts = {}) {
   const price = it.price_min == null
     ? `<span class="fquest">가격 문의</span>`
     : `<b class="num">${esc(priceLabel(it))}</b>`;
+  /* 답례품 탭에서는 계산기의 필요 수량 기준으로 카드마다 예상 금액을 함께 보여 줍니다 */
+  const gift = (state.cat === '답례품' && it.unit_price) ? `<span class="fgift num">${gcNeed()}개 ${won(gcNeed() * it.unit_price)}</span>` : '';
   return `<div class="lcard" role="button" tabindex="0" data-act="open" data-id="${it.id}" aria-label="${esc(it.name)} 상세 보기">
     <div class="fimg" style="background:${pastelBg(it)}">
       ${photoHTML(it, 'feed')}
@@ -19986,11 +20178,12 @@ function lcardHTML(it, opts = {}) {
       <div class="fname">${esc(it.name)}</div>
       <div class="fsum">${esc(it.summary)}</div>
       ${tags.length ? `<div class="ftags">${tags.map(t => `<span class="ftag">${esc(t)}</span>`).join('')}</div>` : ''}
-      <div class="fprice">${price}${d ? `<span class="fdist num">${esc(d)}</span>` : ''}${opts.compare ? `<button class="cmp-pill ${inCmp ? 'on' : ''}" data-act="cmp" data-id="${it.id}" aria-pressed="${inCmp}"><span class="box">${inCmp ? ic('check', 12, 3) : ''}</span>비교에 담기</button>` : ''}</div>
+      <div class="fprice">${price}${gift}${d ? `<span class="fdist num">${esc(d)}</span>` : ''}${opts.compare ? `<button class="cmp-pill ${inCmp ? 'on' : ''}" data-act="cmp" data-id="${it.id}" aria-pressed="${inCmp}"><span class="box">${inCmp ? ic('check', 12, 3) : ''}</span>비교에 담기</button>` : ''}</div>
     </div>
   </div>`;
 }
 function renderList() {
+  renderGiftCalc();
   const items = sortedItems(filtered());
   $('#count').textContent = items.length;
   /* 분야를 고르지 않은 첫 화면은 '전체' — 분야를 골랐을 때만 그 분야 이름 */
@@ -20361,6 +20554,8 @@ function closeSheet(instant) {
 /* 업체 상세 */
 function openDetail(id) {
   const it = byId(id); if (!it) return;
+  /* 상세 조회 집계 — 업체ID·이름만 익명으로 (관리자 브라우저는 제외) */
+  jmTrackEvent('venue_view', it.id, it.name);
   const venue = it.category === VENUE;
   const badge = it.price_status === 'verified' ? '<span class="badge b-ok">가격 확인</span>'
     : it.price_status === 'reported' && it.price_min != null ? '<span class="badge b-rep">가격 제보</span>'
@@ -20407,7 +20602,7 @@ function openDetail(id) {
   const skipKeys = [];
   let topLinkKey = '';
   if (hasMap) topActs.push(`<a class="act" href="${esc(mapHref)}" target="_blank" rel="noopener" data-track="map" data-vid="${esc(it.id)}">${ic('pin', 20)}네이버 지도</a>`);
-  if (shopUrl) { topActs.push(`<a class="act act-shop" href="${esc(shopUrl)}" target="_blank" rel="noopener">${ic('bag', 20)}${esc(shopLabel)}</a>`); skipKeys.push(shopKey); }
+  if (shopUrl) { topActs.push(`<a class="act act-shop" href="${esc(shopUrl)}" target="_blank" rel="noopener" data-track="link" data-vid="${esc(it.id)}" data-vname="${esc(it.name)}">${ic('bag', 20)}${esc(shopLabel)}</a>`); skipKeys.push(shopKey); }
   if (phoneCallable) topActs.push(`<a class="act" href="tel:${esc(telNo)}" data-track="phone" data-vid="${esc(it.id)}">${ic('phone', 20)}전화</a>`);
   else if (safeUrl(lk.kakao)) { topLinkKey = 'kakao'; topActs.push(`<a class="act" href="${esc(safeUrl(lk.kakao))}" target="_blank" rel="noopener">${ic('chat', 20)}카카오톡 문의</a>`); }
   else if (safeUrl(lk.instagram)) { topLinkKey = 'instagram'; topActs.push(`<a class="act" href="${esc(safeUrl(lk.instagram))}" target="_blank" rel="noopener">${ic('insta', 20)}인스타그램 문의</a>`); }
@@ -20432,6 +20627,7 @@ function openDetail(id) {
     <p class="d-sub">${esc(regionText(it))} · ${esc(it.category)}</p>
     <p class="own-like" data-ownlike="${esc(it.id)}">받은 하트 <b class="num">${likeCount(it.id)}</b>개</p>
     <div class="d-price"><b class="num">${esc(priceLabel(it))}</b>${badge}</div>
+    ${it.category === '답례품' && it.unit_price ? `<p class="d-pnote" style="margin-top:2px">하객 ${giftCalc.guests}명${giftCalc.cushion ? ' + 여유 10%' : ''} 기준 <b class="num">${gcNeed()}개 · ${won(gcNeed() * it.unit_price)}</b></p>` : ''}
     ${it.note ? `<p class="d-pnote">${esc(it.note)}</p>` : ''}
     <h3 class="d-sec">기본 정보</h3>
     <dl class="info">${info.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
@@ -20448,6 +20644,7 @@ function openDetail(id) {
     ${safeUrl(lk.coupang) ? `<p class="d-partners">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>` : ''}
     <div class="d-src">
       <p>업체 공식 공개 자료를 바탕으로 정리했으며, 정보·사진 수정 또는 삭제 요청 시 즉시 반영합니다.</p>
+      ${adminOK ? `<button type="button" class="d-src-btn" data-act="adm-edit" data-id="${esc(it.id)}">관리자 편집 · 사진 · 숨기기 ${ic('right', 13, 2.2)}</button>` : ''}
       <button type="button" class="d-src-btn" data-act="fixreq" data-id="${it.id}">수정 · 삭제 요청 ${ic('right', 13, 2.2)}</button>
     </div>
     <p class="d-note">${esc(APP.name)} · ${fmtDate(DATA.meta.verified_date)} 기준 정보예요. 가격·운영 여부는 방문 전 업체에 한 번 더 확인해 주세요.</p>`;
@@ -20491,9 +20688,12 @@ function linkButtons(it, skipKey) {
   const skip = Array.isArray(skipKey) ? skipKey : (skipKey ? [skipKey] : []);
   const btns = LINK_TYPES.filter(t => safeUrl(lk[t.key]) && skip.indexOf(t.key) < 0);
   if (!btns.length) return '';
-  /* 네이버 플레이스 · 카카오맵은 '지도보기' 클릭으로 집계 */
+  /* 네이버 플레이스 · 카카오맵은 '지도보기' 클릭으로, 나머지는 링크 클릭으로 집계 */
   return `<h3 class="d-sec">업체 링크</h3><div class="links">${btns.map(t => {
-    const track = (t.key === 'place' || t.key === 'kakaomap') ? ` data-track="map" data-vid="${esc(it.id)}"` : '';
+    const isMap = (t.key === 'place' || t.key === 'kakaomap');
+    const track = isMap
+      ? ` data-track="map" data-vid="${esc(it.id)}"`
+      : ` data-track="link" data-vid="${esc(it.id)}" data-vname="${esc(it.name)}"`;
     return `<a class="link-btn" href="${esc(safeUrl(lk[t.key]))}" target="_blank" rel="noopener"${track}>${ic(t.icon, 18)}${t.label}</a>`;
   }).join('')}</div>`;
 }
@@ -20818,6 +21018,38 @@ function jmReferrerHost() {
     return h === location.hostname.replace(/^www\./, '') ? 'internal' : h.slice(0, 80);
   } catch (e) { return 'direct'; }
 }
+/* ── 유입 경로 — UTM 우선, 없으면 referrer 호스트로 분류 · 한 탭에서 한 번 정해지면 유지 ── */
+const JM_CH_KEY = 'jm_channel';
+function jmChannelOf(raw) {
+  const s = String(raw || '').toLowerCase().trim();
+  if (!s) return '직접';
+  if (s === 'direct' || s === 'internal' || s === '(none)' || s === 'null') return '직접';
+  if (s.includes('naver')) return '네이버';
+  if (s.includes('threads')) return '스레드';
+  if (s.includes('kakao')) return '카카오톡';
+  if (s.includes('instagram') || s === 'ig' || s === 'insta') return '인스타';
+  if (s.includes('google')) return '구글';
+  if (s.includes('youtube') || s.includes('youtu.be')) return '유튜브';
+  if (s.includes('facebook') || s === 'fb') return '페이스북';
+  if (s.includes('daum') || s.includes('tistory')) return '다음·티스토리';
+  if (s.includes('coupang')) return '쿠팡';
+  return '기타';
+}
+function jmChannel() {
+  let kept = '';
+  try { kept = sessionStorage.getItem(JM_CH_KEY) || ''; } catch (e) {}
+  if (kept && kept !== '직접') return kept;
+  let now = '직접';
+  try {
+    const q = new URLSearchParams(location.search);
+    const utm = q.get('utm_source') || q.get('utm_medium') || '';
+    const host = jmReferrerHost();
+    now = utm ? jmChannelOf(utm) : ((host === 'direct' || host === 'internal') ? '직접' : jmChannelOf(host));
+  } catch (e) {}
+  const out = now !== '직접' ? now : (kept || '직접');
+  try { sessionStorage.setItem(JM_CH_KEY, out); } catch (e) {}
+  return out;
+}
 /* 탭(세션)당 1회만 기록 · 관리자로 들어온 브라우저는 집계에서 제외 */
 async function jmTrackView() {
   try {
@@ -20830,9 +21062,31 @@ async function jmTrackView() {
       body: JSON.stringify({
         visitor_id: jmVisitorId(),
         page_type: invShareParam() ? 'invite' : 'home',
-        referrer: jmReferrerHost()
+        referrer: jmReferrerHost(),
+        channel: jmChannel()
       })
     });
+  } catch (e) { /* 집계가 실패해도 화면은 그대로 쓸 수 있어요 */ }
+}
+/* 상세 조회 · 링크 클릭 · 초대장 시작/완성 — 익명(이벤트명·업체ID/이름·유입경로·방문자ID)만 보냅니다 */
+function jmTrackEvent(event, venueId, venueName) {
+  try {
+    if (!event) return;
+    if (localStorage.getItem(JM_ADMIN_KEY) === '1') return;
+    fetch(SB_URL + '/rest/v1/analytics_events', {
+      method: 'POST', keepalive: true,
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: SB_ANON, Authorization: 'Bearer ' + SB_ANON, Prefer: 'return=minimal'
+      },
+      body: JSON.stringify({
+        event: String(event),
+        venue_id: venueId ? String(venueId).slice(0, 80) : null,
+        venue_name: venueName ? String(venueName).slice(0, 80) : null,
+        channel: jmChannel(),
+        visitor_id: jmVisitorId()
+      })
+    }).catch(() => {});
   } catch (e) { /* 집계가 실패해도 화면은 그대로 쓸 수 있어요 */ }
 }
 
@@ -20855,7 +21109,10 @@ function jmTrackClick(venueId, action) {
 document.addEventListener('click', e => {
   const a = e.target && e.target.closest ? e.target.closest('[data-track]') : null;
   if (!a) return;
-  jmTrackClick(a.dataset.vid, a.dataset.track);
+  const act = a.dataset.track;
+  /* 링크(인스타·쿠팡·샵·블로그 등) 클릭은 새 이벤트로, 전화·지도는 기존 집계로 */
+  if (act === 'link') { jmTrackEvent('link_click', a.dataset.vid, a.dataset.vname); return; }
+  jmTrackClick(a.dataset.vid, act);
 }, true);
 
 let adminOK = false;
@@ -20936,13 +21193,45 @@ async function jmLoadPhotoOverrides() {
     if (state.view === 'home') { renderChips(); renderList(); }
   } catch (e) { /* 순서를 못 받아도 기본 사진으로 보여줘요 */ }
 }
+/* 관리자가 고친 정적 업체 정보·숨김 (venue_overrides) — 읽기는 공개 */
+async function jmLoadVenueOverrides() {
+  try {
+    const rows = await sbFetch('/rest/v1/venue_overrides?select=venue_id,patch,hidden&limit=1000');
+    if (!Array.isArray(rows)) return;
+    Object.keys(VENUE_OVERRIDES).forEach(k => { delete VENUE_OVERRIDES[k]; });
+    rows.forEach(r => {
+      if (!r || !r.venue_id) return;
+      VENUE_OVERRIDES[String(r.venue_id)] = {
+        patch: (r.patch && typeof r.patch === 'object') ? r.patch : {},
+        hidden: !!r.hidden
+      };
+    });
+    rebuildAll();
+    if (state.view === 'home') { renderChips(); renderList(); }
+  } catch (e) { /* 수정 내용을 못 받아도 기본 정보로 보여줘요 */ }
+}
 
-function adminStats(pin) {
+async function adminStats(pin) {
   return sbFetch('/rest/v1/rpc/admin_dashboard_stats', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ p_pin: pin })
   });
+}
+/* 관리자 — 유입 경로/인기 업체/퍼널, 신청 전문(payload) 목록 */
+async function jmAdminLoadAna() {
+  try {
+    return await sbFetch('/rest/v1/rpc/admin_analytics', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_pin: adminPin })
+    });
+  } catch (e) { return null; }
+}
+async function jmAdminLoadSubs() {
+  try {
+    return await sbFetch('/rest/v1/rpc/admin_submissions', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_pin: adminPin })
+    });
+  } catch (e) { return null; }
 }
 
 /* 관리자 진입 — 4자리 PIN */
@@ -20997,6 +21286,7 @@ function admWhen(iso) {
 }
 function admSubHTML(v) {
   const kind = String(v.kind || 'new');
+  const sid = Number(v.id) || 0;
   const photos = Array.isArray(v.photos) ? v.photos.filter(Boolean) : [];
   const meta = [v.category, v.region].filter(Boolean).join(' · ');
   return `<div class="adm-item">
@@ -21011,7 +21301,7 @@ function admSubHTML(v) {
       ${v.message ? `<div><span>메모</span>${esc(v.message)}</div>` : ''}
     </div>
     ${photos.length ? `<div class="adm-photos" style="margin-top:10px;margin-bottom:0">${photos.slice(0, 6).map(src => `<a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="첨부 사진" loading="lazy"></a>`).join('')}</div>` : ''}
-    <div class="adm-act"><button class="adm-done" data-s="subdone" data-id="${Number(v.id) || 0}">처리 완료</button><button class="adm-del" data-s="subdel" data-id="${Number(v.id) || 0}">삭제</button></div>
+    <div class="adm-act">${kind === 'new' ? `<button class="adm-approve" data-s="subapprove" data-id="${sid}">바로 등록</button>` : ''}${kind !== 'partner' ? `<button class="adm-editbtn" data-s="subedit" data-id="${sid}">${kind === 'new' ? '수정 후 등록' : '수정 후 반영'}</button>` : ''}<button class="adm-done" data-s="subdone" data-id="${sid}">처리 완료</button><button class="adm-del" data-s="subdel" data-id="${sid}">삭제</button></div>
   </div>`;
 }
 function adminBody(d) {
@@ -21057,8 +21347,9 @@ function adminBody(d) {
     </div>
     <p class="adm-sec">최근 7일 방문 추이</p>
     <div class="adm-chart">${chart || '<p class="adm-empty">아직 기록이 없어요.</p>'}</div>
-    <p class="adm-sec">최근 입점 · 수정 · 제휴 신청${subs.length ? ` ${subs.length}건` : ''}</p>
+    <div class="adm-sec-row"><p class="adm-sec">최근 입점 · 수정 · 제휴 신청${subs.length ? ` ${subs.length}건` : ''}</p><button class="adm-new" data-s="admnew">+ 업체 직접 등록</button></div>
     ${subs.length ? subs.map(admSubHTML).join('') : '<p class="adm-empty">아직 들어온 신청이 없어요.</p>'}
+    ${adminAnalyticsHTML()}
     ${adminLikesHTML()}
     ${adminClicksHTML()}
     <a class="adm-foot-link" href="https://vercel.com/dashboard" target="_blank" rel="noopener">${ic('share', 15)}Vercel Analytics 전체 통계 보러 가기</a>
@@ -21079,6 +21370,9 @@ async function openAdminSheet() {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_pin: adminPin })
     });
   } catch (e) { adminClicksData = null; }
+  /* 유입 경로 · 인기 업체 · 초대장 퍼널 + 신청 전문 */
+  adminAnaData = await jmAdminLoadAna();
+  adminSubsData = await jmAdminLoadSubs();
   const s = openSheet({
     head: '<h3>관리자 대시보드</h3>', label: '관리자 대시보드', full: true, body: adminBody(adminData),
     foot: `<button class="btn btn-ghost" data-s="refresh" style="flex:0 0 116px">새로고침</button><button class="btn btn-primary" data-act="close">닫기</button>`
@@ -21098,6 +21392,8 @@ async function openAdminSheet() {
           method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_pin: adminPin })
         });
       } catch (e5) {}
+      adminAnaData = await jmAdminLoadAna();
+      adminSubsData = await jmAdminLoadSubs();
       const b = s.sh.querySelector('.sheet-body');
       if (b) { const top = b.scrollTop; b.innerHTML = adminBody(adminData); b.scrollTop = top; }
     } catch (e) {
@@ -21108,6 +21404,38 @@ async function openAdminSheet() {
   };
   s.sh.addEventListener('click', async e => {
     if (e.target.closest('[data-s="refresh"]')) { reload(true); return; }
+    const admnew = e.target.closest('[data-s="admnew"]');
+    if (admnew) { openAdminVenueEditor({ fromAdmin: true }); return; }
+    const approve = e.target.closest('[data-s="subapprove"]');
+    if (approve) {
+      const id = Number(approve.dataset.id);
+      if (!id) return;
+      if (!confirm('이 신청 내용을 그대로 업체로 등록할까요?\n등록되면 실서버 목록에 바로 보이고, 신청은 목록에서 사라져요.')) return;
+      approve.disabled = true; approve.textContent = '등록 중…';
+      try {
+        const r = await sbFetch('/rest/v1/rpc/admin_submission_approve', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_pin: adminPin, p_id: id })
+        });
+        await jmLoadOwnerVenues();
+        await jmLoadPhotoOverrides();
+        await reload(false);
+        toast((r && r.name ? r.name : '업체') + ' 등록 완료 · 목록에 바로 보여요');
+      } catch (err) {
+        approve.disabled = false; approve.textContent = '바로 등록';
+        toast('등록이 안 됐어요. 값(업체명·분야)을 확인한 뒤 수정 후 등록으로 해 보세요');
+      }
+      return;
+    }
+    const subedit = e.target.closest('[data-s="subedit"]');
+    if (subedit) {
+      const id = Number(subedit.dataset.id);
+      const list = Array.isArray(adminSubsData) ? adminSubsData : [];
+      const found = list.find(x => Number(x.id) === id);
+      if (!found) { toast('신청 내용을 아직 못 불러왔어요. 새로고침 후 다시 시도해 주세요'); return; }
+      openAdminVenueEditor({ sub: found, fromAdmin: true });
+      return;
+    }
     const subdone = e.target.closest('[data-s="subdone"]');
     if (subdone) {
       if (!confirm('이 신청 건을 완료 처리하고 목록에서 삭제할까요? 삭제하면 되돌릴 수 없어요.')) return;
@@ -21152,6 +21480,245 @@ async function openAdminSheet() {
     if (!s.sh.isConnected) { clearInterval(adminTimer); return; }
     reload(false);
   }, 30000);
+}
+
+/* =========================================================
+   관리자 — 업체 직접 등록 · 수정 · 사진 · 숨김/삭제
+   신규 등록 / 신청 승인(sub) / 기존 업체 수정(id) 한 화면에서
+   ========================================================= */
+const AVE_LINKS = [
+  { key: 'instagram', label: '인스타그램', ph: 'https://www.instagram.com/...' },
+  { key: 'kakao',     label: '카카오톡 채널', ph: 'https://pf.kakao.com/...' },
+  { key: 'place',     label: '네이버 플레이스', ph: 'https://map.naver.com/...' },
+  { key: 'store',     label: '스마트스토어', ph: 'https://smartstore.naver.com/...' },
+  { key: 'coupang',   label: '쿠팡', ph: 'https://link.coupang.com/...' },
+  { key: 'blog',      label: '블로그', ph: 'https://blog.naver.com/...' },
+  { key: 'site',      label: '공식 사이트', ph: 'https://' }
+];
+function aveLinkKeyOf(url) {
+  const u = String(url || '');
+  if (/instagram\.com/i.test(u)) return 'instagram';
+  if (/smartstore\.naver\.com/i.test(u)) return 'store';
+  if (/coupang\.com/i.test(u)) return 'coupang';
+  if (/pf\.kakao\.com|open\.kakao\.com/i.test(u)) return 'kakao';
+  if (/blog\.naver\.com/i.test(u)) return 'blog';
+  if (/place\.naver\.com|map\.naver\.com/i.test(u)) return 'place';
+  return 'site';
+}
+function aveGugunOf(region) {
+  const r = String(region || '');
+  const hit = GUGUN_AREAS.find(x => r.indexOf(x[0]) === 0) || GUGUN_AREAS.find(x => r.indexOf(x[0]) >= 0);
+  return hit ? hit[0] : '';
+}
+function openAdminVenueEditor(opts) {
+  opts = opts || {};
+  if (!adminOK) { toast('관리자로 들어와야 쓸 수 있어요'); return; }
+  const sub = opts.sub || null;
+  const sp = sub ? (sub.payload || {}) : null;
+  const editing = opts.id ? byId(opts.id) : null;
+  const isOwner = !!(editing && (JM_OWN || []).some(v => String(v.id) === String(editing.id)));
+  const fromAdmin = !!opts.fromAdmin;
+  const base = editing || {};
+  let photos = [];
+  if (editing && Array.isArray(base.photos)) photos = base.photos.filter(Boolean).slice(0, 9);
+  else if (editing && base.photo) photos = [base.photo];
+  else if (sp && Array.isArray(sp.photos)) photos = sp.photos.filter(Boolean).slice(0, 9);
+  const links = { ...(editing ? (base.links || {}) : {}) };
+  if (!editing && sp && sp.link) links[aveLinkKeyOf(sp.link)] = sp.link;
+  const startRegion = base.district || (sp && (sp.gugun || sp.area)) || '';
+  const startHidden = !!(editing && VENUE_OVERRIDES[String(editing.id)] && VENUE_OVERRIDES[String(editing.id)].hidden);
+  const title = sub ? '신청 내용 확인하고 등록' : (editing ? (isOwner ? '업체 정보 · 사진 수정' : '업체 정보 수정') : '업체 직접 등록');
+  const photosHTML = () => photos.map((src, i) => `<div class="ave-ph"><img src="${esc(src)}" alt="사진 ${i + 1}" loading="lazy">${i === 0 ? '<span class="rep">대표</span>' : ''}<button type="button" data-ave="phdel" data-i="${i}" aria-label="사진 ${i + 1} 빼기">${ic('close', 11, 3)}</button></div>`).join('')
+    + (photos.length < 9 ? `<label class="ave-add" aria-label="사진 추가">${ic('camera', 20)}<input type="file" id="aveFile" accept="image/*" multiple></label>` : '');
+  const body = `
+    <p class="hint">${sub ? '접수된 내용을 그대로 채웠어요. 확인·수정하고 등록하면 실서버 목록에 바로 올라갑니다.' : (editing ? (isOwner ? '사장님 등록 업체 — 바로 고쳐집니다.' : '기본 목록 업체 — 고친 값만 덮어쓰고, 나머지는 그대로 둡니다.') : '등록하면 코드 배포 없이 바로 목록에 나옵니다.')}</p>
+    ${sub && sp && sp.request ? `<div class="adm-item" style="margin-bottom:12px"><div class="adm-kv" style="margin-top:0"><div><span>사장님 요청</span>${esc(sp.request)}</div>${sp.contact ? `<div><span>연락처</span>${esc(sp.contact)}</div>` : ''}</div></div>` : ''}
+    <label class="field-label" for="avName">업체명<span class="req">*</span></label>
+    <input class="input" id="avName" maxlength="40" value="${esc(base.name || (sp && sp.name) || '')}" placeholder="예: OO한정식 서면점">
+    <div class="form-2">
+      <div><label class="field-label" for="avCat">분야</label>
+        <select class="input" id="avCat">${CATS.map(c => `<option value="${esc(c.name)}"${(base.category || (sp && sp.category) || VENUE) === c.name ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select></div>
+      <div><label class="field-label" for="avUnit">가격 기준</label>
+        <select class="input" id="avUnit">
+          <option value="person"${(base.price_unit || 'person') === 'person' ? ' selected' : ''}>1인 기준</option>
+          <option value="set"${base.price_unit === 'set' ? ' selected' : ''}>건당·세트</option>
+        </select></div>
+    </div>
+    <label class="field-label" for="avRegion">지역 (구·군 + 동)</label>
+    <input class="input" id="avRegion" maxlength="40" value="${esc(startRegion)}" placeholder="예: 사하구 하단동">
+    <label class="field-label" for="avPhone">연락처<span class="sub">전화 · 인스타 @아이디 · 카톡 채널</span></label>
+    <input class="input" id="avPhone" value="${esc(base.phone || (sp && sp.contact) || '')}" placeholder="예: 010-0000-0000 · @아이디">
+    <label class="field-label" for="avSummary">한 줄 소개</label>
+    <input class="input" id="avSummary" maxlength="80" value="${esc(base.summary || (sp && sp.intro) || '')}" placeholder="예: 단독룸 4개 · 외부 돌상 반입 가능">
+    <label class="field-label" for="avPrice">가격 (원)</label>
+    <input class="input num" id="avPrice" inputmode="numeric" value="${base.price_min != null ? Number(base.price_min) : ((sp && sp.price) ? Number(sp.price) : '')}" placeholder="모르면 비워 두세요 → '가격 문의'">
+    <label class="field-label" for="avPriceText">가격 문구<span class="sub">비우면 위 가격으로 자동 표시</span></label>
+    <input class="input" id="avPriceText" maxlength="30" value="${esc(base.price_text || '')}" placeholder="예: 27,900원 · 1인 4.8만">
+    <span class="field-label">사진 <span class="num" id="avPhotoCount" style="color:var(--ink2);font-weight:600">${photos.length}</span><span class="sub">첫 장이 대표사진</span></span>
+    <div class="ave-photos" id="avPhotos">${photosHTML()}</div>
+    <p class="ave-note">사진은 올리는 즉시 공개 버킷에 저장돼요. 순서·대표사진은 상세 화면의 '대표사진 순서'에서도 바꿀 수 있어요.</p>
+    <span class="field-label">링크</span>
+    ${AVE_LINKS.map(l => `<div style="margin-bottom:8px"><input class="input" id="avLink_${l.key}" value="${esc(safeUrl(links[l.key]) || '')}" placeholder="${esc(l.label)} · ${esc(l.ph)}"></div>`).join('')}
+    <label class="ptoggle" style="margin-top:6px">
+      <input type="checkbox" id="avHidden" ${startHidden ? 'checked' : ''}>
+      <span class="sw" aria-hidden="true"></span>
+      목록에서 숨기기
+    </label>
+    ${editing ? `<div class="adm-act" style="justify-content:flex-start;margin-top:14px">${isOwner ? `<button type="button" class="adm-del" data-ave="delete">업체 삭제</button>` : `<span class="ave-note" style="margin:0">기본 목록 업체는 삭제 대신 '숨기기'로 내립니다.</span>`}</div>` : ''}`;
+  const s = openSheet({
+    head: `<h3>${esc(title)}</h3>`, label: title, full: true, body,
+    foot: `<button class="btn btn-ghost" data-act="close" style="flex:0 0 92px">닫기</button><button class="btn btn-primary" data-ave="save">${sub ? '등록하기' : '저장'}</button>`
+  });
+  const $s = q => s.sh.querySelector(q);
+  const val = q => { const el = $s(q); return el ? String(el.value || '').trim() : ''; };
+  const drawPhotos = () => {
+    const box = $s('#avPhotos'); if (box) box.innerHTML = photosHTML();
+    const cnt = $s('#avPhotoCount'); if (cnt) cnt.textContent = String(photos.length);
+  };
+  let busy = false;
+  s.sh.addEventListener('click', async e => {
+    const b = e.target.closest('[data-ave]'); if (!b) return;
+    const a = b.dataset.ave;
+    if (a === 'phdel') {
+      const i = Number(b.dataset.i);
+      if (!(i >= 0 && i < photos.length)) return;
+      photos.splice(i, 1); drawPhotos(); return;
+    }
+    if (a === 'delete') {
+      if (!editing) return;
+      if (!confirm('이 업체를 목록에서 완전히 지울까요?\n사진·상품·사장님 연결도 함께 정리되고, 되돌릴 수 없어요.')) return;
+      b.disabled = true; b.textContent = '지우는 중…';
+      try {
+        const r = await sbFetch('/rest/v1/rpc/admin_venue_delete', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_pin: adminPin, p_venue_id: String(editing.id) })
+        });
+        await jmLoadOwnerVenues(); await jmLoadPhotoOverrides(); await jmLoadVenueOverrides();
+        closeSheet(true);
+        toast(r && r.mode === 'hidden' ? '기본 목록 업체라 숨김 처리했어요' : '업체를 삭제했어요');
+        if (fromAdmin) openAdminSheet();
+      } catch (err) { b.disabled = false; b.textContent = '업체 삭제'; toast('삭제가 안 됐어요. 잠시 후 다시 시도해 주세요'); }
+      return;
+    }
+    if (a !== 'save' || busy) return;
+    const name = val('#avName');
+    if (!name) { toast('업체명을 적어 주세요'); const el = $s('#avName'); if (el) el.focus(); return; }
+    const category = val('#avCat') || VENUE;
+    const region = val('#avRegion');
+    const area = areaOfGugun(aveGugunOf(region)) || null;
+    const phone = val('#avPhone');
+    const summary = val('#avSummary');
+    const priceNum = parseInt(val('#avPrice').replace(/[^0-9]/g, ''), 10);
+    const price = Number.isFinite(priceNum) && priceNum > 0 ? priceNum : null;
+    const priceText = val('#avPriceText');
+    const priceUnit = val('#avUnit') || 'person';
+    const hidden = !!($s('#avHidden') && $s('#avHidden').checked);
+    const newLinks = {};
+    AVE_LINKS.forEach(l => {
+      const raw = val('#avLink_' + l.key);
+      if (!raw) return;
+      const u = safeUrl(raw);
+      if (u) newLinks[l.key] = u;
+    });
+    busy = true; b.disabled = true; b.textContent = '저장 중…';
+    const setPhotos = vid => sbFetch('/rest/v1/rpc/admin_set_venue_photos', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_pin: adminPin, p_venue_id: String(vid), p_photos: photos })
+    });
+    const saveOwner = async (vid, data) => {
+      const r = await sbFetch('/rest/v1/rpc/admin_venue_upsert', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_pin: adminPin, p_id: vid ? String(vid) : '', p_data: data })
+      });
+      const nid = (r && r.venue_id) || vid || '';
+      if (nid && photos.length) await setPhotos(nid);
+      return nid;
+    };
+    const saveStatic = async (vid, patch) => {
+      await sbFetch('/rest/v1/rpc/admin_venue_patch', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_pin: adminPin, p_venue_id: String(vid), p_patch: patch })
+      });
+      await sbFetch('/rest/v1/rpc/admin_venue_hide', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_pin: adminPin, p_venue_id: String(vid), p_hidden: hidden })
+      });
+      if (photos.length) await setPhotos(vid);
+    };
+    const patchObj = {
+      name, category, district: region || null, area: area || null, summary: summary || null,
+      phone: phone || null, price_min: price, price_text: priceText || null,
+      price_unit: priceUnit, photo: photos[0] || null, links: newLinks
+    };
+    const ownerObj = {
+      name, category, district: region, area, summary, phone,
+      price_min: price, price_unit: priceUnit,
+      photo: photos[0] || null, links: newLinks, hidden
+    };
+    try {
+      if (sub) {
+        const subKind = String((sub.payload && sub.payload.kind) || 'new');
+        const targetId = String((sub.payload && sub.payload.venue_id) || '');
+        const targetOwner = !!(targetId && (JM_OWN || []).some(v => String(v.id) === targetId));
+        if (subKind === 'edit' && targetId) {
+          /* 정보 수정 요청 → 그 업체를 고치고 신청은 완료(삭제) 처리 */
+          if (targetOwner) await saveOwner(targetId, ownerObj);
+          else await saveStatic(targetId, patchObj);
+          await sbFetch('/rest/v1/rpc/admin_submission_delete', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ p_pin: adminPin, p_id: Number(sub.id) })
+          });
+          await jmLoadOwnerVenues(); await jmLoadVenueOverrides(); await jmLoadPhotoOverrides();
+        } else {
+          const firstLink = newLinks.instagram || newLinks.place || newLinks.store || newLinks.coupang || newLinks.kakao || newLinks.blog || newLinks.site || '';
+          await sbFetch('/rest/v1/rpc/admin_submission_approve', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              p_pin: adminPin, p_id: Number(sub.id),
+              p_overrides: { name, category, gugun: region, area: area || '', contact: phone, intro: summary, price: price, link: firstLink },
+              p_photos: photos
+            })
+          });
+          await jmLoadOwnerVenues(); await jmLoadPhotoOverrides(); await jmLoadVenueOverrides();
+        }
+      } else if (!editing || isOwner) {
+        await saveOwner(editing ? editing.id : '', ownerObj);
+        await jmLoadOwnerVenues(); await jmLoadPhotoOverrides();
+      } else {
+        await saveStatic(editing.id, patchObj);
+        await jmLoadVenueOverrides(); await jmLoadPhotoOverrides();
+      }
+      rebuildAll(); if (state.view === 'home') { renderChips(); renderList(); }
+      closeSheet(true);
+      toast(sub ? '등록 완료 · 실서버 목록에 바로 올라갔어요' : '저장했어요 · 실서버에 바로 반영됩니다');
+      if (fromAdmin) openAdminSheet();
+    } catch (err) {
+      busy = false; b.disabled = false; b.textContent = sub ? '등록하기' : '저장';
+      toast('저장이 안 됐어요. 링크 형식·가격을 확인한 뒤 다시 시도해 주세요');
+    }
+  });
+  s.sh.addEventListener('change', async e => {
+    if (e.target.id !== 'aveFile') return;
+    const files = Array.from(e.target.files || []).filter(f => f.type.indexOf('image/') === 0);
+    const room = 9 - photos.length;
+    if (!files.length || room <= 0) return;
+    if (files.length > room) toast(`사진은 최대 9장까지예요. ${room}장만 추가했어요`);
+    const rawId = (editing && editing.id) || (sub && sub.payload && sub.payload.ref) || ('new' + Date.now().toString(36));
+    const folder = String(rawId).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40) || 'new';
+    for (const f of files.slice(0, room)) {
+      try {
+        const dataUrl = await shrinkImage(f, 900, 0.72);
+        const blob = (typeof invDataUrlBlob === 'function') ? invDataUrlBlob(dataUrl) : null;
+        if (!blob) throw new Error('blob');
+        const path = 'venue-admin/' + folder + '/' + Date.now().toString(36) + '-' + (photos.length + 1) + '.jpg';
+        await sbFetch('/storage/v1/object/' + SB_BUCKET + '/' + path, {
+          method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: blob, timeout: 25000
+        });
+        photos.push(SB_URL + '/storage/v1/object/public/' + SB_BUCKET + '/' + path);
+      } catch (err) { toast('사진 한 장을 올리지 못했어요. 다시 시도해 주세요'); }
+    }
+    drawPhotos();
+  });
 }
 
 /* 비교견적 신청 시트 */
@@ -21396,7 +21963,7 @@ function invNameSize(title) {
 
 /* ── 저장 ── */
 let invDraft = null;
-let invState = { mode: null, shared: false, remoteId: '', remoteHash: '', publishing: false };
+let invState = { mode: null, shared: false, remoteId: '', remoteHash: '', publishing: false, doneHash: '' };
 let invQuery = '';
 let invSaveTimer = 0;
 let invGallery = [];
@@ -22350,6 +22917,8 @@ async function invShare() {
     }
   }
   if (!url) return;
+  /* 완성·공유 집계 — 같은 초대장으로 여러 번 눌러도 한 번만 */
+  if (invState.doneHash !== hash) { invState.doneHash = hash; jmTrackEvent('invite_complete'); }
   invLinkSheet(url, text);
   toast('초대장 링크가 준비됐어요');
 }
@@ -22389,6 +22958,8 @@ function invLinkSheetClose() {
 function openInvite() {
   closeSheet(true);
   invPauseAudio();
+  /* 초대장 만들기 진입 집계 — 완성(공유)까지 이어지는지 퍼널로 봅니다 */
+  jmTrackEvent('invite_start');
   invState.remoteId = '';
   invState.remoteHash = '';
   invDraft = invLoad();
@@ -23184,6 +23755,7 @@ document.addEventListener('click', e => {
     case 'pf-del': jmDeletePortfolioPhoto(id, el.dataset.photo); break;
     case 'pk-view': jmOpenPhoto(el.dataset.src, ''); break;
     case 'pf-view': jmOpenPhoto(el.dataset.src, el.dataset.cap || ''); break;
+    case 'adm-edit': openAdminVenueEditor({ id, fromAdmin: !!adminOK }); break;
   }
 });
 document.addEventListener('keydown', e => {
@@ -23202,6 +23774,8 @@ var JM_SESSION = null;      /* Supabase Auth 세션 */
 var JM_LINK = null;         /* { venue_id, venue_name } 내 업체 연결 */
 var adminLikesData = null;   /* 관리자 — 업체별 찜(하트) 현황 */
 var adminClicksData = null;  /* 관리자 — 업체별 전화·지도 클릭 현황 */
+var adminAnaData = null;     /* 관리자 — 유입 경로 · 인기 업체 · 초대장 퍼널 */
+var adminSubsData = null;    /* 관리자 — 신청 전문(payload) 목록 */
 
 const JM_SESSION_KEY = 'jm_owner_session_v1';
 const JM_POPUP_KEY = 'jm_open500_hidden_v1';
@@ -24201,6 +24775,55 @@ function openPhotoReport(id) {
 }
 
 /* ── 관리자 — 사장님 태그 사진 ─────────────────────────── */
+/* ── 관리자 — 유입 경로 · 인기 업체 · 초대장 퍼널 (PIN RPC admin_analytics) ── */
+function admShare(n, d) { return d > 0 ? Math.round(n * 1000 / d) / 10 : 0; }
+function adminAnalyticsHTML() {
+  const d = adminAnaData;
+  if (!d) return '<p class="adm-sec">📈 유입 경로 · 인기 업체 · 초대장</p><p class="adm-empty">불러오는 중…</p>';
+  const chs = Array.isArray(d.channels) ? d.channels : [];
+  const visSum = chs.reduce((a, x) => a + (Number(x.visitors) || 0), 0);
+  const chHTML = chs.length
+    ? `<div class="adm-ch">${chs.map(c => {
+        const pct = admShare(Number(c.visitors) || 0, visSum);
+        return `<div class="adm-chrow">
+          <div class="t"><b>${esc(c.channel)}</b><span>${admNum(c.visitors)}명 · ${pct}%</span></div>
+          <div class="adm-chbar"><i style="width:${Math.max(2, Math.min(100, pct))}%"></i></div>
+          <p>조회 ${admNum(c.views)}회 · 오늘 ${admNum(c.today_visitors)}명 · 7일 ${admNum(c.week_visitors)}명</p>
+        </div>`;
+      }).join('')}</div>`
+    : '<p class="adm-empty">아직 유입 경로 기록이 없어요.</p>';
+
+  const rows = (Array.isArray(d.interest) ? d.interest : [])
+    .filter(v => v && v.venue_id && String(v.venue_id).indexOf('__') !== 0);
+  const topHTML = rows.length
+    ? `<div class="adm-tbl">
+        <div class="adm-tbl-h"><span>업체</span><span>조회</span><span>전화</span><span>지도</span><span>링크</span></div>
+        ${rows.map(v => {
+          const it = byId(v.venue_id);
+          const nm = (it && it.name) || v.venue_name || v.venue_id;
+          const cell = n => `<b class="num${Number(n) ? '' : ' z'}">${admNum(n)}</b>`;
+          return `<div class="adm-tbl-r"><span class="nm">${esc(nm)}</span>${cell(v.views)}${cell(v.phones)}${cell(v.maps)}${cell(v.links)}</div>`;
+        }).join('')}
+      </div>`
+    : '<p class="adm-empty">아직 업체 조회·클릭 기록이 없어요. 상세를 열거나 전화·링크를 누르면 여기에 쌓여요.</p>';
+
+  const f = d.funnel || {};
+  const st = Number(f.invite_start) || 0, cp = Number(f.invite_complete) || 0;
+  const rate = admShare(cp, st);
+  return `
+    <p class="adm-sec">📈 유입 경로<span class="adm-sec-num">${admNum(visSum)}명</span></p>
+    ${chHTML}
+    <p class="adm-sec">🏆 인기 업체 TOP${rows.length ? `<span class="adm-sec-num">${rows.length}</span>` : ''}</p>
+    <p class="adm-sec-hint">조회 = 상세 열기 · 링크 = 인스타 · 쿠팡 · 샵 클릭</p>
+    ${topHTML}
+    <p class="adm-sec">💌 초대장 퍼널</p>
+    <div class="adm-fun">
+      <div class="adm-funstep"><b class="num">${admNum(st)}<small>회</small></b><div class="tx">초대장 제작 시작<em>오늘 ${admNum(f.today_start)}회 · ${admNum(f.invite_start_visitors)}명</em></div></div>
+      <div class="adm-funstep"><b class="num">${admNum(cp)}<small>회</small></b><div class="tx">완성 · 공유<em>오늘 ${admNum(f.today_complete)}회 · ${admNum(f.invite_complete_visitors)}명</em><div class="adm-funbar"><i style="width:${Math.max(0, Math.min(100, rate))}%"></i></div></div><span class="arw num">${rate}%</span></div>
+      <div class="adm-funstep"><b class="num">${admNum(f.invite_saved)}<small>건</small></b><div class="tx">서버에 저장된 초대장<em>덕담 ${admNum(f.invite_guestbook)}개</em></div></div>
+    </div>`;
+}
+
 /* ── 관리자 — 업체별 찜(하트) 현황 (PIN RPC admin_venue_likes) ── */
 function adminLikesHTML() {
   const d = adminLikesData;
@@ -24247,6 +24870,7 @@ function adminClicksHTML() {
 async function jmBootNew() {
   jmLoadSession();
   await jmLoadPhotoOverrides();   /* 관리자가 바꾼 대표사진 순서 먼저 덮어쓰기 */
+  await jmLoadVenueOverrides();   /* 관리자가 고친 업체 정보·숨김 */
   await Promise.all([jmLoadLikes(), jmLoadOwnerVenues()]);
   if (JM_SESSION) { await jmLoadOwnerLink(); }
 }
@@ -24260,8 +24884,10 @@ $('#brand').textContent = APP.name;
 $('#searchIcon').outerHTML = ic('search', 20);
 load();
 loadPlan();
+gcLoad();
 renderHome();
 setupGalleryPinch();
+setupGiftCalc();
 renderDock();
 refreshInstallBar();
 
