@@ -24158,6 +24158,13 @@ function jmClearSession() {
   JM_SESSION = null; JM_LINK = null; JM_IS_MASTER = false;
   try { localStorage.removeItem(JM_SESSION_KEY); } catch (e) {}
 }
+/* 로그아웃 — 화면 상단 '내 업체' 버튼 문구도 바로 원래대로 */
+function jmLogout() {
+  jmClearSession();
+  if (typeof closeSheet === 'function') closeSheet(true);
+  toast('로그아웃했어요');
+  if (typeof renderMy === 'function' && typeof state !== 'undefined' && state.view === 'my') renderMy();
+}
 async function jmToken() {
   if (!JM_SESSION) return null;
   const exp = Number(JM_SESSION.expires_at || 0);
@@ -24539,7 +24546,7 @@ function openOwnerVenuePick() {
   s.sh.addEventListener('click', async e => {
     const b = e.target.closest('[data-s]'); if (!b) return;
     if (b.dataset.s === 'new') { closeSheet(true); openOwnerNewVenue(); return; }
-    if (b.dataset.s === 'logout') { jmClearSession(); closeSheet(true); toast('로그아웃했어요'); return; }
+    if (b.dataset.s === 'logout') { jmLogout(); return; }
     if (b.dataset.s === 'pick') {
       const it = byId(b.dataset.id); if (!it) return;
       b.disabled = true; b.textContent = '연결 중…';
@@ -24900,7 +24907,7 @@ function openOwnerPanel() {
     if (a === 'portfolio') { closeSheet(true); openPortfolioSheet(JM_LINK.venue_id); }
     if (a === 'view') { const id = JM_LINK.venue_id; closeSheet(true); openDetail(id); }
     if (a === 'relink') { closeSheet(true); openOwnerVenuePick(); }
-    if (a === 'logout') { jmClearSession(); closeSheet(true); toast('로그아웃했어요'); }
+    if (a === 'logout') { jmLogout(); }
   });
 }
 
@@ -24936,7 +24943,7 @@ function openMasterPanel() {
     const b = e.target.closest('[data-s]'); if (!b) return;
     if (b.dataset.s === 'pick') { const id = b.dataset.id; closeSheet(true); openDetail(id); return; }
     if (b.dataset.s === 'new') { closeSheet(true); openOwnerVenueEdit({ create: true }); return; }
-    if (b.dataset.s === 'logout') { jmClearSession(); closeSheet(true); toast('로그아웃했어요'); }
+    if (b.dataset.s === 'logout') { jmLogout(); }
   });
   draw();
 }
