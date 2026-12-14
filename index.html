@@ -24581,11 +24581,11 @@ function openOwnerVenueEdit(opts) {
     head: '<h3>내 업체 정보 · 사진</h3>', label: '내 업체 정보 수정', full: true,
     body: `<p class="hint">고친 그대로 <b>바로</b> 목록·상세에 반영돼요. 사진은 ${OW_PHOTO_MAX}장까지, 맨 앞이 대표 사진이에요.</p>
       ${venueId ? `<div class="jm-own" style="margin-bottom:12px">
-        <div class="lb">${isOwn ? '내 업체' : '내 업체로 연결'}</div>
+        <div class="lb">${ownRow ? '내 업체' : '내 업체로 연결'}</div>
         <b>${esc(orig.name || '업체')}</b>
         <span>${esc([orig.category, orig.district].filter(Boolean).join(' · ') || '잔치모아 등록 업체')}</span>
       </div>` : ''}
-      ${venueId && !isOwn ? '<p class="ow-claim">저장하면 <b>이 업체를 내 계정에 연결</b>하고 정보를 고쳐요. 한 계정에는 업체 하나만 연결됩니다.</p>' : ''}
+      ${venueId && !ownRow ? '<p class="ow-claim">저장하면 <b>이 업체를 내 계정에 연결</b>하고 정보를 고쳐요. 한 계정에는 업체 하나만 연결됩니다.</p>' : ''}
       <div id="owFindBox" ${venueId ? 'hidden' : ''}>
         <label class="field-label" for="owQ">내 업체 찾기<span class="sub">잔치모아에 이미 올라간 업체</span></label>
         <input class="input" id="owQ" placeholder="업체명을 적으면 목록에서 찾아 채워요" autocomplete="off" value="${esc(opts.name || '')}">
