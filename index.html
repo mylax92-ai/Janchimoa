@@ -1311,6 +1311,44 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .ave-add input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .ave-note{font-size:11px;color:#9EA1A7;margin-top:7px;line-height:1.5}
 
+/* 사장님 — 내 업체 정보·사진 직접 수정 */
+.ow-call{border-radius:16px;background:linear-gradient(180deg,#F2FBF9,#EAF7F4);box-shadow:inset 0 0 0 1px var(--aqua-soft);padding:13px 14px;margin-bottom:14px}
+.ow-call b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+.ow-call p{font-size:12px;line-height:1.5;color:var(--ink2);margin:4px 0 10px}
+.ow-call p b{display:inline;font-size:12px;font-weight:800;color:var(--ink)}
+.ow-call .ow-go{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;height:40px;border-radius:12px;background:var(--aqua);color:#fff;font-size:13px;font-weight:800}
+.ow-gate{display:flex;flex-direction:column;gap:9px;margin:4px 0 2px}
+.ow-gate-row{display:grid;grid-template-columns:20px 1fr;gap:2px 8px;padding:11px 13px;border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+.ow-gate-row > span{grid-row:1/3;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--aqua-soft);color:var(--aqua);margin-top:2px}
+.ow-gate-row b{font-size:12.5px;font-weight:800;letter-spacing:-.02em}
+.ow-gate-row em{font-style:normal;font-size:11.5px;line-height:1.45;color:#8B8F96}
+.ow-link{display:flex;align-items:center;gap:8px;padding:2px 0}
+.ow-link i{flex:0 0 22px;display:grid;place-items:center;color:var(--ink2)}
+.ow-photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.ow-ph{position:relative;aspect-ratio:1;border-radius:11px;overflow:hidden;background:var(--fill)}
+.ow-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ow-ph.is-rep{box-shadow:0 0 0 2px var(--aqua)}
+.ow-ph .ow-badge{position:absolute;left:4px;top:4px;padding:2px 6px;border-radius:999px;background:var(--aqua);color:#fff;font-size:9px;font-weight:800;letter-spacing:-.01em}
+.ow-ph .ow-x{position:absolute;right:3px;top:3px;width:21px;height:21px;border-radius:50%;background:rgba(29,30,34,.58);color:#fff;display:grid;place-items:center}
+.ow-ph .ow-set{position:absolute;left:0;right:0;bottom:0;height:19px;background:rgba(29,30,34,.6);color:#fff;font-size:9.5px;font-weight:700;letter-spacing:-.01em}
+.ow-ph.is-rep .ow-set{display:none}
+.ow-add{display:grid;place-items:center;gap:2px;aspect-ratio:1;border-radius:11px;background:var(--fill);color:var(--aqua);position:relative;font-size:9.5px;font-weight:700;line-height:1.15;text-align:center}
+.ow-add input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.ow-prog{margin-top:8px;font-size:11.5px;font-weight:700;color:var(--aqua);display:flex;align-items:center;gap:6px}
+.ow-prog[hidden]{display:none}
+.ow-prog .bar{flex:1;height:5px;border-radius:999px;background:#E6F2EF;overflow:hidden}
+.ow-prog .bar i{display:block;height:100%;border-radius:999px;background:var(--aqua);transition:width .2s}
+.ow-tip{font-size:11px;color:#9EA1A7;line-height:1.5;margin-top:7px}
+.ow-claim{margin:0 0 12px;padding:11px 13px;border-radius:13px;background:#FFF7EA;box-shadow:inset 0 0 0 1px #F4E3C6;font-size:11.5px;line-height:1.5;color:#8A6B33}
+.ow-claim b{font-weight:800;color:#6F5322}
+.adm-ow{display:flex;flex-direction:column;gap:7px}
+.adm-owrow{display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:13px;background:var(--surface);box-shadow:var(--shadow)}
+.adm-owrow .tx{flex:1;min-width:0}
+.adm-owrow .tx b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adm-owrow .tx span{display:block;font-size:10.5px;color:#8B8F96;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adm-owrow .ow-rev{flex:none;height:28px;padding:0 11px;border-radius:999px;background:#F4F5F6;color:#666B72;font-size:11px;font-weight:800}
+.adm-owrow .ow-rev.done{background:transparent;color:#B4B8BE;font-weight:700}
+
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -20874,7 +20912,7 @@ function openDetail(id) {
     <div class="d-src">
       <p>업체 공식 공개 자료를 바탕으로 정리했으며, 정보·사진 수정 또는 삭제 요청 시 즉시 반영합니다.</p>
       ${adminOK ? `<button type="button" class="d-src-btn" data-act="adm-edit" data-id="${esc(it.id)}">관리자 편집 · 사진 · 숨기기 ${ic('right', 13, 2.2)}</button>` : ''}
-      <button type="button" class="d-src-btn" data-act="fixreq" data-id="${it.id}">수정 · 삭제 요청 ${ic('right', 13, 2.2)}</button>
+      <button type="button" class="d-src-btn" data-act="fixreq" data-id="${it.id}">${JM_SESSION ? (jmIsOwner(it.id) ? '내 업체 정보 수정' : '정보 수정 · 사장님 연결') : '정보 수정 · 삭제 요청'} ${ic('right', 13, 2.2)}</button>
     </div>
     <p class="d-note">${esc(APP.name)} · ${fmtDate(DATA.meta.verified_date)} 기준 정보예요. 가격·운영 여부는 방문 전 업체에 한 번 더 확인해 주세요.</p>`;
   const foot = () => {
@@ -20990,8 +21028,7 @@ const PARTNER_PHOTO_MAX = 800;
 const PARTNER_PHOTO_QUALITY = 0.68;
 const PARTNER_UPLOAD_TIMEOUT = 8000;   /* 사진 한 장이 8초를 넘기면 건너뛰고 텍스트를 먼저 저장해요 */
 const PARTNER_KINDS = [
-  { key: 'new',     label: '신규 무료 입점',  hint: '목록에 우리 업체를 새로 올려요' },
-  { key: 'edit',    label: '정보 · 사진 수정 / 삭제', hint: '이미 올라간 정보를 바꾸거나, 사진·목록 삭제를 요청해요' },
+  { key: 'issue',   label: '정보 수정 · 오류 신고', hint: '가격·연락처·사진이 실제와 달라요' },
   { key: 'partner', label: '제휴 · 기타 문의', hint: '협업 · 광고 · 그 밖의 이야기' }
 ];
 function partnerRef() {
@@ -21000,17 +21037,23 @@ function partnerRef() {
   return 'JM' + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + '-' + r;
 }
 function openPartnerSheet(preset) {
-  const MAX_PHOTOS = 3;
-  let photos = [], kind = 'new', busy = false, photoFail = false, matchedId = '';
+  const MAX_PHOTOS = 20;
+  let photos = [], busy = false, photoFail = false, matchedId = '';
+  let kind = 'issue';
   const photosHTML = () => photos.map((src, i) =>
       `<div class="ph-item"><img src="${src}" alt="첨부 사진 ${i + 1}"><button type="button" data-s="delphoto" data-i="${i}" aria-label="사진 ${i + 1} 빼기">${ic('close', 12, 3)}</button></div>`).join('')
     + (photos.length < MAX_PHOTOS ? `<label class="ph-add" aria-label="사진 추가">${ic('camera', 22)}<input type="file" id="pFile" accept="image/*" multiple></label>` : '');
   const s = openSheet({
-    head: '<h3>업체 등록 · 제휴</h3>', label: '업체 등록 · 제휴',
+    head: '<h3>사장님 직접 수정 · 문의</h3>', label: '사장님 직접 수정 · 문의',
     body: `
-      <p class="hint">등록은 <b>무료</b>예요. 남겨 주신 내용은 확인한 뒤 순서대로 반영해 드려요.</p>
+      <div class="ow-call">
+        <b>사장님이세요?</b>
+        <p>로그인하면 <b>사진 20장</b>까지 올리고 <b>대표 사진</b>도 직접 고를 수 있어요. 저장하면 확인 없이 <b>바로</b> 목록·상세에 반영돼요.</p>
+        <button type="button" class="ow-go" data-s="owopen">내 업체 직접 등록 · 수정 ${ic('right', 14, 2.4)}</button>
+      </div>
+      <p class="hint">여기서 보내는 글은 <b>문의 · 오류 신고</b>로 접수돼요(확인 후 반영). 직접 고치고 싶으면 위 버튼을 눌러 주세요.</p>
       <span class="field-label">어떤 이야기인가요?</span>
-      <div class="pkind" id="pKind">${PARTNER_KINDS.map(k => `<button type="button" class="opt" data-s="kind" data-v="${k.key}" aria-pressed="${k.key === 'new'}">${esc(k.label)}</button>`).join('')}</div>
+      <div class="pkind" id="pKind">${PARTNER_KINDS.map(k => `<button type="button" class="opt" data-s="kind" data-v="${k.key}" aria-pressed="${k.key === 'issue'}">${esc(k.label)}</button>`).join('')}</div>
       <p class="pkind-hint" id="pKindHint">${esc(PARTNER_KINDS[0].hint)}</p>
 
       <label class="field-label" for="pName">업체명<span class="req">*</span></label>
@@ -21026,19 +21069,9 @@ function openPartnerSheet(preset) {
 
       <label class="field-label" for="pContact">연락처<span class="req">*</span><span class="sub">전화번호 또는 인스타 @아이디 · 카톡 채널</span></label>
       <input class="input" id="pContact" placeholder="예: 010-0000-0000 · @아이디 · pf.kakao.com/..." autocomplete="tel">
-      <p class="hint" style="margin:8px 0 0">전화번호 공개가 부담되면 인스타 아이디나 카톡 채널만 적어 주세요. 상담은 그 채널로 안내해 드려요.</p>
 
-      <section data-sec="new">
-        <label class="field-label" for="pIntro">한 줄 소개</label>
-        <input class="input" id="pIntro" maxlength="60" placeholder="예: 단독룸 4개 · 외부 돌상 반입 가능">
-        <label class="field-label" for="pPrice">가격 (원)</label>
-        <input class="input num" id="pPrice" inputmode="numeric" placeholder="모르면 비워 두세요 → '가격 문의'">
-        <label class="field-label" for="pLink">인스타 · 블로그 · 홈페이지 주소</label>
-        <input class="input" id="pLink" inputmode="url" placeholder="https:// (선택)">
-      </section>
-
-      <section data-sec="edit">
-        <label class="field-label" for="pRequest">수정할 내용<span class="req">*</span></label>
+      <section data-sec="issue">
+        <label class="field-label" for="pRequest">바꿀 내용 · 오류<span class="req">*</span></label>
         <textarea class="input" id="pRequest" maxlength="500" rows="4" style="height:auto;min-height:96px;padding:13px 16px;resize:none;line-height:1.6" placeholder="예: 스냅 2시간 15만 원 → 18만 원으로 바꿔 주세요. 사진·목록 삭제 요청도 여기에 적어 주세요."></textarea>
       </section>
 
@@ -21047,12 +21080,12 @@ function openPartnerSheet(preset) {
         <textarea class="input" id="pRequest2" maxlength="500" rows="4" style="height:auto;min-height:96px;padding:13px 16px;resize:none;line-height:1.6" placeholder="예: 돌잔치 시즌 단체 예약 제휴를 제안하고 싶어요."></textarea>
       </section>
 
-      <section data-sec="new edit">
+      <section data-sec="issue partner">
         <span class="field-label">사진 <span class="num" id="pCount">0/${MAX_PHOTOS}</span></span>
         <div class="photos" id="pPhotos">${photosHTML()}</div>
         <p class="field-help">최대 ${MAX_PHOTOS}장 · 없으면 건너뛰어도 돼요</p>
       </section>`,
-    foot: `<button class="btn btn-primary" data-s="submit">신청 보내기</button>`
+    foot: `<button class="btn btn-primary" data-s="submit">문의 보내기</button>`
   });
   const $s = q => s.sh.querySelector(q);
   const setKind = k => {
@@ -21061,11 +21094,11 @@ function openPartnerSheet(preset) {
     $s('#pKindHint').textContent = (PARTNER_KINDS.find(x => x.key === k) || {}).hint || '';
     s.sh.querySelectorAll('[data-sec]').forEach(el => { el.hidden = el.dataset.sec.split(' ').indexOf(k) < 0; });
     $s('#pCatRow').hidden = k === 'partner';
-    $s('#pMatch').hidden = k !== 'edit';
+    $s('#pMatch').hidden = k !== 'issue';
   };
   const syncPhotos = () => { $s('#pPhotos').innerHTML = photosHTML(); $s('#pCount').textContent = `${photos.length}/${MAX_PHOTOS}`; };
 
-  /* 기존 업체 정보 수정 — 이름 치면 목록에서 찾아 채워 줌 */
+  /* 업체명을 치면 목록에서 찾아 채워 줌 — 고칠 업체를 정확히 집어 줍니다 */
   const matches = q => {
     const t = q.replace(/\s+/g, '').toLowerCase();
     if (t.length < 1) return [];
@@ -21073,7 +21106,7 @@ function openPartnerSheet(preset) {
   };
   const renderMatch = () => {
     const box = $s('#pMatch');
-    if (kind !== 'edit') { box.hidden = true; return; }
+    if (kind !== 'issue') { box.hidden = true; return; }
     const list = matches($s('#pName').value.trim());
     box.hidden = !list.length;
     box.innerHTML = list.map(it => `<button type="button" data-s="pick" data-id="${esc(it.id)}">${esc(it.name)}<span>${esc(it.category)} · ${esc(regionText(it))}</span></button>`).join('');
@@ -21097,7 +21130,7 @@ function openPartnerSheet(preset) {
     body.innerHTML = `<div class="pdone">
       <span class="pdone-ic">${ic('check', 26, 2.4)}</span>
       <b>접수되었습니다!</b>
-      <p>확인 후 순차 반영해 드립니다.<br>필요하면 남겨 주신 연락처로 다시 연락드릴게요.</p>
+      <p>확인 후 순차 반영해 드립니다.<br>사장님이시면 로그인해서 바로 고치실 수 있어요.</p>
       <div class="pdone-ref">접수번호 <b>${esc(ref)}</b></div>
       ${photoFail ? '<p class="field-help">사진은 전송되지 않았어요. 문자나 DM으로 보내주시면 더 정확하게 반영할 수 있어요.</p>' : ''}
     </div>`;
@@ -21111,17 +21144,10 @@ function openPartnerSheet(preset) {
     const val = id => ($s(id) ? $s(id).value.trim() : '');
     const name = val('#pName'), contact = val('#pContact');
     const category = val('#pCat'), gugun = val('#pGugun');
-    const request = kind === 'edit' ? val('#pRequest') : kind === 'partner' ? val('#pRequest2') : '';
+    const request = kind === 'issue' ? val('#pRequest') : val('#pRequest2');
     if (!name) return fail(kind === 'partner' ? '업체명(브랜드명)을 적어 주세요' : '업체명을 적어 주세요', '#pName');
-    if (kind !== 'partner' && !category) return fail('분야를 골라 주세요', '#pCat');
-    if (kind !== 'partner' && !gugun) return fail('지역(구·군)을 골라 주세요', '#pGugun');
     if (!contact) return fail('연락처를 하나 적어 주세요', '#pContact');
-    if (kind !== 'new' && !request) return fail(kind === 'edit' ? '수정할 내용을 적어 주세요' : '문의 내용을 적어 주세요', kind === 'edit' ? '#pRequest' : '#pRequest2');
-    const rawLink = val('#pLink');
-    const link = rawLink ? safeUrl(rawLink) : '';
-    if (rawLink && !link) return fail('링크 주소를 다시 확인해 주세요', '#pLink');
-    const priceNum = parseInt(val('#pPrice').replace(/[^0-9]/g, ''), 10);
-    const price = Number.isFinite(priceNum) && priceNum > 0 ? priceNum : null;
+    if (!request) return fail(kind === 'issue' ? '바꿀 내용을 적어 주세요' : '문의 내용을 적어 주세요', kind === 'issue' ? '#pRequest' : '#pRequest2');
     const ref = partnerRef();
 
     busy = true; photoFail = false;
@@ -21148,15 +21174,16 @@ function openPartnerSheet(preset) {
       } catch (e) { photoFail = true; }
     }
 
-    /* 2) 업체명·지역·연락처·소개는 사진과 따로 저장 — 사진이 전부 실패해도 접수는 남아요 */
+    /* 2) 문의 내용은 사진과 따로 저장 — 사진이 전부 실패해도 접수는 남아요 */
     btn.textContent = '저장 중…';
+    const sendKind = kind === 'issue' ? 'edit' : 'partner';
     const payload = {
-      ref, kind,
+      ref, kind: sendKind,
       kind_label: (PARTNER_KINDS.find(x => x.key === kind) || {}).label || kind,
       name, category: category || null, gugun: gugun || null, area: areaOfGugun(gugun) || null,
-      contact, intro: val('#pIntro') || null, price,
+      contact, intro: null, price: null,
       request: request || null,
-      link: link || null,
+      link: null,
       photos: urls,
       venue_id: matchedId || null,
       source: 'janchimoa-web', submitted_at: new Date().toISOString()
@@ -21171,7 +21198,7 @@ function openPartnerSheet(preset) {
       showDone(ref);
     } catch (e) {
       busy = false;
-      btn.disabled = false; btn.textContent = '신청 보내기';
+      btn.disabled = false; btn.textContent = '문의 보내기';
       toast('지금은 접수가 안 됐어요. 잠시 후 다시 시도해 주세요');
     }
   };
@@ -21179,6 +21206,14 @@ function openPartnerSheet(preset) {
   s.sh.addEventListener('click', e => {
     const b = e.target.closest('[data-s]'); if (!b) return;
     const a = b.dataset.s;
+    if (a === 'owopen') {
+      const nm = ($s('#pName') ? $s('#pName').value.trim() : '');
+      const pid = matchedId || '';
+      closeSheet(true);
+      if (JM_SESSION) openOwnerVenueEdit(pid ? { id: pid, name: nm } : { create: true, name: nm });
+      else openOwnerEditGate(pid ? { id: pid, name: nm } : {});
+      return;
+    }
     if (a === 'kind') setKind(b.dataset.v);
     if (a === 'pick') {
       const it = byId(b.dataset.id); if (!it) return;
@@ -21195,8 +21230,8 @@ function openPartnerSheet(preset) {
     if (a === 'done') closeSheet();
     if (a === 'again') { closeSheet(); openPartnerSheet(); }
   });
-  setKind('new');
-  /* 상세 화면의 '수정 · 삭제 요청'에서 부르면 업체명이 채워진 수정 모드로 열려요 */
+  setKind('issue');
+  /* 상세 화면 '정보 수정 · 삭제 요청'에서 부르면 업체명·연락처가 채워진 채로 열려요 */
   if (preset && preset.name) {
     const it = preset.id ? byId(preset.id) : null;
     $s('#pName').value = preset.name;
@@ -21207,10 +21242,11 @@ function openPartnerSheet(preset) {
       if (g) $s('#pGugun').value = g;
       if (it.phone) $s('#pContact').value = it.phone;
     }
-    setKind(preset.kind || 'edit');
+    setKind('issue');
     renderMatch();
   }
 }
+
 async function shrinkImage(file, max = 960, quality = 0.78) {
   const url = URL.createObjectURL(file);
   try {
@@ -21473,6 +21509,15 @@ async function jmAdminLoadGv() {
   } catch (e) { return null; }
 }
 
+/* 관리자 — 사장님 직접 수정 내역 */
+async function jmAdminLoadOwnerChg() {
+  try {
+    return await sbFetch('/rest/v1/rpc/admin_owner_changes', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_pin: adminPin })
+    });
+  } catch (e) { return null; }
+}
+
 /* 관리자 진입 — 4자리 PIN */
 function openAdmin() {
   if (adminOK && adminData) { openAdminSheet(); return; }
@@ -21543,6 +21588,23 @@ function admSubHTML(v) {
     <div class="adm-act">${kind === 'new' ? `<button class="adm-approve" data-s="subapprove" data-id="${sid}">바로 등록</button>` : ''}${kind !== 'partner' ? `<button class="adm-editbtn" data-s="subedit" data-id="${sid}">${kind === 'new' ? '수정 후 등록' : '수정 후 반영'}</button>` : ''}<button class="adm-done" data-s="subdone" data-id="${sid}">처리 완료</button><button class="adm-del" data-s="subdel" data-id="${sid}">삭제</button></div>
   </div>`;
 }
+function admOwnerChgHTML() {
+  const d = adminOwChgData;
+  if (!d) return '<div class="adm-sec-row"><p class="adm-sec">🏪 사장님 직접 수정</p></div><p class="adm-empty">불러오는 중…</p>';
+  const rows = Array.isArray(d.changes) ? d.changes : [];
+  const head = `<div class="adm-sec-row"><p class="adm-sec">🏪 사장님 직접 수정<span class="adm-sec-num">오늘 ${admNum(d.count_today)}건 · 전체 ${admNum(d.count_total)}건</span></p></div>`;
+  if (!rows.length) return head + '<p class="adm-empty">아직 사장님이 직접 고친 내역이 없어요. 사장님이 정보·사진을 저장하면 여기에 쌓입니다.</p>';
+  return head + `<div class="adm-ow">${rows.map(v => `
+    <div class="adm-owrow">
+      <div class="tx">
+        <b>${esc(v.venue_name || v.venue_id)}</b>
+        <span>${admWhen(v.at)} · ${v.action === 'create' ? '신규 등록' : (v.target === 'static' ? '정보 수정' : '정보·사진 수정')}${v.email ? ' · ' + esc(v.email) : ''}</span>
+        <span>${esc(v.summary || '')}</span>
+      </div>
+      ${v.reverted ? '<span class="ow-rev done">되돌림</span>' : `<button class="ow-rev" data-s="owrevert" data-id="${v.id}">되돌리기</button>`}
+    </div>`).join('')}</div>
+    <p class="adm-src">사장님이 저장한 그대로 공개돼요. 잘못된 변경은 '되돌리기'로 직전 값으로 돌리고, 필요하면 업체 상세의 관리자 편집에서 숨기기·삭제도 할 수 있어요.</p>`;
+}
 function adminBody(d) {
   const daily = Array.isArray(d.daily_7d) ? d.daily_7d : [];
   const maxV = Math.max(1, ...daily.map(x => Number(x.views) || 0));
@@ -21588,6 +21650,7 @@ function adminBody(d) {
     <div class="adm-chart">${chart || '<p class="adm-empty">아직 기록이 없어요.</p>'}</div>
     <div class="adm-sec-row"><p class="adm-sec">최근 입점 · 수정 · 제휴 신청${subs.length ? ` ${subs.length}건` : ''}</p><button class="adm-new" data-s="admnew">+ 업체 직접 등록</button></div>
     ${subs.length ? subs.map(admSubHTML).join('') : '<p class="adm-empty">아직 들어온 신청이 없어요.</p>'}
+    ${admOwnerChgHTML()}
     ${adminAnalyticsHTML()}
     ${adminGrowthHTML()}
     ${adminLikesHTML()}
@@ -21614,6 +21677,7 @@ async function openAdminSheet() {
   adminAnaData = await jmAdminLoadAna();
   adminSubsData = await jmAdminLoadSubs();
   adminGvData = await jmAdminLoadGv();
+  adminOwChgData = await jmAdminLoadOwnerChg();
   const s = openSheet({
     head: '<h3>관리자 대시보드</h3>', label: '관리자 대시보드', full: true, body: adminBody(adminData),
     foot: `<button class="btn btn-ghost" data-s="refresh" style="flex:0 0 116px">새로고침</button><button class="btn btn-primary" data-act="close">닫기</button>`
@@ -21636,6 +21700,7 @@ async function openAdminSheet() {
       adminAnaData = await jmAdminLoadAna();
       adminSubsData = await jmAdminLoadSubs();
       adminGvData = await jmAdminLoadGv();
+      adminOwChgData = await jmAdminLoadOwnerChg();
       const b = s.sh.querySelector('.sheet-body');
       if (b) { const top = b.scrollTop; b.innerHTML = adminBody(adminData); b.scrollTop = top; }
     } catch (e) {
@@ -21713,6 +21778,24 @@ async function openAdminSheet() {
       } catch (err) {
         subdel.disabled = false; subdel.textContent = '삭제';
         toast('삭제가 안 됐어요. 잠시 후 다시 시도해 주세요');
+      }
+      return;
+    }
+    const owrev = e.target.closest('[data-s="owrevert"]');
+    if (owrev) {
+      if (!confirm('사장님이 바꾼 내용을 직전 상태로 되돌릴까요?\n사진·소개·가격이 그때 값으로 돌아가고, 신규 등록은 숨김처리돼요.')) return;
+      owrev.disabled = true; owrev.textContent = '되돌리는 중…';
+      try {
+        await sbFetch('/rest/v1/rpc/admin_owner_change_revert', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_pin: adminPin, p_id: Number(owrev.dataset.id) })
+        });
+        await jmLoadOwnerVenues(); await jmLoadPhotoOverrides(); await jmLoadVenueOverrides();
+        await reload(false);
+        toast('직전 상태로 되돌렸어요');
+      } catch (err) {
+        owrev.disabled = false; owrev.textContent = '되돌리기';
+        toast('되돌리지 못했어요. 잠시 후 다시 시도해 주세요');
       }
       return;
     }
@@ -23990,7 +24073,13 @@ document.addEventListener('click', e => {
     case 'invite': openInvite(); break;
     case 'growth': openGrowthAsk(el.dataset.src || 'home'); break;
     case 'partner': openPartnerSheet(); break;
-    case 'fixreq': { const v = byId(id); openPartnerSheet({ kind: 'edit', id, name: v ? v.name : '' }); break; }
+    case 'fixreq': {
+      const v = byId(id);
+      /* 사장님은 바로 직접 수정(즉시 반영)으로, 아니면 로그인 안내 → 문의로 */
+      if (JM_SESSION) openOwnerVenueEdit({ id, fromDetail: true });
+      else openOwnerEditGate({ id, name: v ? v.name : '', fromDetail: true });
+      break;
+    }
     case 'seg': state.savedSeg = el.dataset.v; renderSaved(); break;
     case 'quote': openQuoteSheet(); break;
     case 'maparea': moveToArea(el.dataset.key); break;
@@ -24030,6 +24119,7 @@ var adminClicksData = null;  /* 관리자 — 업체별 전화·지도 클릭 �
 var adminAnaData = null;     /* 관리자 — 유입 경로 · 인기 업체 · 초대장 퍼널 */
 var adminSubsData = null;    /* 관리자 — 신청 전문(payload) 목록 */
 var adminGvData = null;      /* 관리자 — 성장영상 수요 테스트(클릭·알림 신청) */
+var adminOwChgData = null;   /* 관리자 — 사장님 직접 수정 내역 */
 
 const JM_SESSION_KEY = 'jm_owner_session_v1';
 const JM_POPUP_KEY = 'jm_open500_hidden_v1';
@@ -24147,7 +24237,7 @@ async function jmLoadOwnerLink() {
 }
 async function jmLoadOwnerVenues() {
   try {
-    const rows = await sbFetch('/rest/v1/owner_venues_public?select=id,name,category,district,area,summary,phone,price_min,price_unit,photo,links&order=created_at.desc&limit=200');
+    const rows = await sbFetch('/rest/v1/owner_venues_public?select=id,name,category,district,area,summary,phone,price_min,price_unit,price_text,note,photo,links,created_at,updated_at&order=created_at.desc&limit=200');
     JM_OWN = Array.isArray(rows) ? rows : [];
     rebuildAll();
     if (state.view === 'home') { renderChips(); renderList(); }
@@ -24342,6 +24432,11 @@ function openOwnerAuth(mode) {
       await jmLoadOwnerLink();
       await jmLoadLikes();   /* 로그인 뒤 갱신된 하트 수·추천순 다시 받기 */
       toast(tab === 'login' ? '로그인했어요' : '가입 완료 · 내 업체를 연결해 주세요');
+      if (JM_PENDING_EDIT) {   /* '정보 수정'을 누른 뒤 로그인했으면 그 화면으로 이어서 */
+        const pe = JM_PENDING_EDIT; JM_PENDING_EDIT = null;
+        openOwnerVenueEdit(pe);
+        return;
+      }
       if (JM_LINK) openOwnerPanel(); else openOwnerVenuePick();
     } catch (e) {
       msg(jmAuthErrorText(e, tab), 'err');
@@ -24413,70 +24508,304 @@ function openOwnerVenuePick() {
   });
   draw();
 }
-function openOwnerNewVenue() {
-  if (!JM_SESSION) { openOwnerAuth('login'); return; }
+function openOwnerNewVenue() { openOwnerVenueEdit({ create: true }); }
+
+/* ── 사장님 — 내 업체 정보 · 사진 직접 수정 (사진 20장 · 대표 지정 · 즉시 반영) ──
+   · 지금 등록된 값(업체명·분야·구군·연락처·소개·상세 소개·가격·링크·사진)을 그대로 채워서 연다
+   · 검색해서 내 업체를 못 찾으면 바로 신규 무료 입점으로 넘어간다
+   · 저장하면 Supabase(owner_venues / venue_overrides / venue_photo_overrides)에 바로 쓰고 목록·상세를 다시 그린다 */
+const OW_PHOTO_MAX = 20;
+var JM_PENDING_EDIT = null;   /* 로그인 전에 '정보 수정'을 눌렀을 때 — 로그인 뒤 이어서 열기 */
+
+function owSnapshot(it) {
+  it = it || {};
+  const ph = (Array.isArray(it.photos) && it.photos.length) ? it.photos : (it.photo ? [it.photo] : []);
+  return {
+    name: it.name || '',
+    category: it.category || '',
+    district: it.district || '',
+    summary: it.summary || '',
+    note: it.note || '',
+    phone: it.phone || '',
+    price: it.price_min != null ? String(it.price_min) : '',
+    priceText: it.price_text || '',
+    unit: it.price_unit === 'set' ? 'set' : 'person',
+    links: Object.assign({}, it.links || {}),
+    photos: ph.filter(Boolean)
+  };
+}
+
+/* 로그인 전 — 사장님 로그인 / 무료 입점 / 문의로 안내 */
+function openOwnerEditGate(opts) {
+  opts = opts || {};
+  if (JM_SESSION) { openOwnerVenueEdit(opts); return; }
   const s = openSheet({
-    head: '<h3>무료 입점 등록</h3>', label: '무료 입점 등록',
-    body: `<p class="hint">등록은 무료예요. 사장님이 직접 등록한 업체는 <b>추천순 최상단</b>에 먼저 보여요.</p>
-      <label class="field-label" for="nvName">업체명<span class="req">*</span></label>
-      <input class="input" id="nvName" maxlength="40" placeholder="예: OO한정식 서면점" autocomplete="organization">
-      <div class="form-2">
-        <div><label class="field-label" for="nvCat">분야</label>
-          <select class="input" id="nvCat">${CATS.map(c => `<option>${esc(c.name)}</option>`).join('')}</select></div>
-        <div><label class="field-label" for="nvGugun">지역 · 구군</label>
-          <select class="input" id="nvGugun">${gugunOptions()}</select></div>
+    head: '<h3>업체 정보 수정</h3>', label: '업체 정보 수정',
+    body: `<p class="hint">사장님이 직접 고치면 <b>확인 대기 없이 바로</b> 목록·상세에 반영돼요.</p>
+      <div class="ow-gate">
+        <div class="ow-gate-row"><span>${ic('camera', 13)}</span><b>사진 20장까지 · 대표 사진 직접 지정</b><em>올리는 동안 진행률이 보이고, 맨 앞 사진이 대표로 올라가요.</em></div>
+        <div class="ow-gate-row"><span>${ic('check', 13, 2.6)}</span><b>지금 등록된 정보가 미리 채워져요</b><em>업체명·분야·연락처·소개·가격·링크·사진을 그대로 불러와 고치기만 하면 돼요.</em></div>
+        <div class="ow-gate-row"><span>${ic('check', 13, 2.6)}</span><b>저장하면 바로 반영</b><em>관리자 확인을 기다리지 않아요.</em></div>
       </div>
-      <label class="field-label" for="nvSummary">한 줄 소개</label>
-      <input class="input" id="nvSummary" maxlength="60" placeholder="예: 단독룸 4개 · 외부 돌상 반입 가능">
-      <label class="field-label" for="nvPhone">연락처<span class="sub">전화번호 또는 인스타 @아이디 · 카톡 채널</span></label>
-      <input class="input" id="nvPhone" placeholder="예: 010-0000-0000 · @아이디 · pf.kakao.com/...">
-      <p class="hint" style="margin:8px 0 0">전화번호 공개가 부담되면 인스타 아이디나 카톡 채널만 적어 주세요.</p>
-      <label class="field-label" for="nvPrice">가격 (원)</label>
-      <input class="input num" id="nvPrice" inputmode="numeric" placeholder="모르면 비워 두세요 → '가격 문의'">
-      <label class="field-label" for="nvLink">인스타 · 블로그 · 홈페이지</label>
-      <input class="input" id="nvLink" inputmode="url" placeholder="https:// (선택)">
-      <p class="jm-note">입점 후 <b>진행한 장소를 태그한 사진</b>을 올리면 그 장소 페이지에 '추천 업체'로 함께 소개돼요.</p>`,
-    foot: `<button class="btn btn-primary" data-s="save">무료로 입점하기</button>`
+      <button class="btn btn-ghost btn-wide" data-s="signup" style="margin-top:12px">처음이에요 · 무료로 입점하기</button>`,
+    foot: `<button class="btn btn-ghost" data-s="ask" style="flex:0 0 92px">문의로</button><button class="btn btn-primary" data-s="login">사장님 로그인</button>`
   });
-  let busy = false;
-  const val = q => { const el = s.sh.querySelector(q); return el ? el.value.trim() : ''; };
-  s.sh.addEventListener('click', async e => {
+  s.sh.addEventListener('click', e => {
     const b = e.target.closest('[data-s]'); if (!b) return;
-    if (b.dataset.s !== 'save' || busy) return;
-    const name = val('#nvName');
-    if (!name) { toast('업체명을 적어 주세요'); s.sh.querySelector('#nvName').focus(); return; }
-    const gugun = val('#nvGugun');
-    const rawLink = val('#nvLink');
-    const link = rawLink ? safeUrl(rawLink) : '';
-    if (rawLink && !link) { toast('링크 주소를 다시 확인해 주세요'); return; }
-    const pn = parseInt(val('#nvPrice').replace(/[^0-9]/g, ''), 10);
-    const price = Number.isFinite(pn) && pn > 0 ? pn : null;
-    const id = 'own-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-    busy = true; b.disabled = true; b.textContent = '등록 중…';
-    try {
-      await sbAuthFetch('/rest/v1/owner_venues', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-        body: JSON.stringify({
-          id, user_id: JM_SESSION.uid, name,
-          category: val('#nvCat') || VENUE,
-          district: gugun, area: areaOfGugun(gugun) || null,
-          summary: val('#nvSummary') || null,
-          phone: val('#nvPhone') || null,
-          price_min: price, price_unit: 'person',
-          links: link ? { instagram: link } : {}
-        })
-      });
-      await jmLinkVenue(id, name);
-      await jmLoadOwnerVenues();
+    const a = b.dataset.s;
+    if (a === 'ask') { closeSheet(true); openPartnerSheet({ id: opts.id, name: opts.name }); return; }
+    JM_PENDING_EDIT = { id: opts.id || '', fromDetail: !!opts.fromDetail, create: !!opts.create };
+    closeSheet(true);
+    openOwnerAuth(a === 'signup' ? 'signup' : 'login');
+  });
+}
+
+/* 사장님 편집 화면 — opts: { id, create, name, fromDetail } */
+function openOwnerVenueEdit(opts) {
+  opts = opts || {};
+  if (!JM_SESSION) { openOwnerEditGate(opts); return; }
+  const linkedId = JM_LINK ? String(JM_LINK.venue_id) : '';
+  const isOwnId = id => (JM_OWN || []).some(v => String(v.id) === String(id));
+  const findVenue = id => byId(id) || (JM_OWN || []).find(v => String(v.id) === String(id)) || null;
+  let venueId = opts.create ? '' : (String(opts.id || '') || linkedId);
+  let base = venueId ? findVenue(venueId) : null;
+  if (venueId && !base) venueId = '';
+  const isOwn = !!(venueId && base && isOwnId(base.id));
+  /* 내가 만든 내 업체(내 계정에 연결된 owner_venues 행)만 직접 저장, 그 밖은 바뀐 항목만 덮어쓰기 */
+  const ownRow = !!(isOwn && String(linkedId) === String(venueId));
+  const orig = owSnapshot(base || { name: opts.name || '' });
+  const photos = orig.photos.map(u => ({ url: u, file: null, preview: u }));
+  let busy = false;
+
+  const s = openSheet({
+    head: '<h3>내 업체 정보 · 사진</h3>', label: '내 업체 정보 수정', full: true,
+    body: `<p class="hint">고친 그대로 <b>바로</b> 목록·상세에 반영돼요. 사진은 ${OW_PHOTO_MAX}장까지, 맨 앞이 대표 사진이에요.</p>
+      ${venueId ? `<div class="jm-own" style="margin-bottom:12px">
+        <div class="lb">${isOwn ? '내 업체' : '내 업체로 연결'}</div>
+        <b>${esc(orig.name || '업체')}</b>
+        <span>${esc([orig.category, orig.district].filter(Boolean).join(' · ') || '잔치모아 등록 업체')}</span>
+      </div>` : ''}
+      ${venueId && !isOwn ? '<p class="ow-claim">저장하면 <b>이 업체를 내 계정에 연결</b>하고 정보를 고쳐요. 한 계정에는 업체 하나만 연결됩니다.</p>' : ''}
+      <div id="owFindBox" ${venueId ? 'hidden' : ''}>
+        <label class="field-label" for="owQ">내 업체 찾기<span class="sub">잔치모아에 이미 올라간 업체</span></label>
+        <input class="input" id="owQ" placeholder="업체명을 적으면 목록에서 찾아 채워요" autocomplete="off" value="${esc(opts.name || '')}">
+        <div class="jm-pick" id="owList"></div>
+      </div>
+      <label class="field-label" for="owName">업체명<span class="req">*</span></label>
+      <input class="input" id="owName" maxlength="40" value="${esc(orig.name)}" placeholder="예: OO한정식 서면점" autocomplete="organization">
+      <div class="form-2">
+        <div><label class="field-label" for="owCat">분야</label>
+          <select class="input" id="owCat">${CATS.map(c => `<option value="${esc(c.name)}"${orig.category === c.name ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select></div>
+        <div><label class="field-label" for="owUnit">가격 기준</label>
+          <select class="input" id="owUnit">
+            <option value="person"${orig.unit === 'set' ? '' : ' selected'}>1인 기준</option>
+            <option value="set"${orig.unit === 'set' ? ' selected' : ''}>건당·세트</option>
+          </select></div>
+      </div>
+      <label class="field-label" for="owRegion">지역 (구·군 + 동)</label>
+      <input class="input" id="owRegion" maxlength="40" value="${esc(orig.district)}" placeholder="예: 사하구 하단동">
+      <label class="field-label" for="owPhone">연락처<span class="sub">전화 · 인스타 @아이디 · 카톡 채널</span></label>
+      <input class="input" id="owPhone" maxlength="60" value="${esc(orig.phone)}" placeholder="예: 010-0000-0000 · @아이디">
+      <label class="field-label" for="owSummary">한 줄 소개</label>
+      <input class="input" id="owSummary" maxlength="80" value="${esc(orig.summary)}" placeholder="예: 단독룸 4개 · 외부 돌상 반입 가능">
+      <label class="field-label" for="owNote">상세 소개</label>
+      <textarea class="input" id="owNote" maxlength="1200" rows="4" style="height:auto;min-height:92px;padding:13px 15px;resize:none;line-height:1.6" placeholder="영업시간·주차·진행 방식처럼 방문자가 궁금해할 내용을 편하게 적어 주세요">${esc(orig.note)}</textarea>
+      <div class="form-2">
+        <div><label class="field-label" for="owPrice">가격 (원)</label>
+          <input class="input num" id="owPrice" inputmode="numeric" value="${esc(orig.price)}" placeholder="비우면 '가격 문의'"></div>
+        <div><label class="field-label" for="owPriceText">가격 문구</label>
+          <input class="input num" id="owPriceText" maxlength="30" value="${esc(orig.priceText)}" placeholder="예: 55만~"></div>
+      </div>
+      <span class="field-label">사진 <span class="num" id="owCount" style="color:var(--ink2);font-weight:600">${photos.length}/${OW_PHOTO_MAX}</span><span class="sub">맨 앞이 대표</span></span>
+      <div class="ow-photos" id="owPhotos"></div>
+      <p class="ow-tip">사진을 고른 뒤 <b>대표 지정</b>을 누르면 그 사진이 맨 앞(대표)으로 와요. 올릴 때 긴 변 900px로 줄여서 보내요.</p>
+      <div class="ow-prog" id="owProg" hidden></div>
+      <span class="field-label">링크</span>
+      ${AVE_LINKS.map(l => `<div class="ow-link"><i>${ic(l.key === 'instagram' ? 'insta' : (l.key === 'kakao' ? 'chat' : 'link'), 15)}</i>
+        <input class="input" id="owLink_${l.key}" value="${esc(safeUrl(orig.links[l.key]) || '')}" placeholder="${esc(l.label)} · ${esc(l.ph)}"></div>`).join('')}`,
+    foot: `<button class="btn btn-ghost" data-ow="cancel" style="flex:0 0 86px">닫기</button><button class="btn btn-primary" data-ow="save">${venueId ? '저장 · 바로 반영' : '무료 입점 · 바로 반영'}</button>`
+  });
+  const $s = q => s.sh.querySelector(q);
+  const val = q => { const el = $s(q); return el ? String(el.value || '').trim() : ''; };
+
+  const photosHTML = () => photos.map((p, i) => `<div class="ow-ph${i === 0 ? ' is-rep' : ''}">
+      <img src="${esc(p.preview)}" alt="사진 ${i + 1}">
+      ${i === 0 ? '<span class="ow-badge">대표</span>' : ''}
+      <button type="button" class="ow-x" data-ow="del" data-i="${i}" aria-label="사진 ${i + 1} 빼기">${ic('close', 10, 3)}</button>
+      ${i > 0 ? `<button type="button" class="ow-set" data-ow="rep" data-i="${i}">대표 지정</button>` : ''}
+    </div>`).join('')
+    + (photos.length < OW_PHOTO_MAX ? `<label class="ow-add" aria-label="사진 추가">${ic('camera', 19)}<span>사진 추가</span><input type="file" id="owFile" accept="image/*" multiple></label>` : '');
+  const drawPhotos = () => {
+    const box = $s('#owPhotos'); if (box) box.innerHTML = photosHTML();
+    const cnt = $s('#owCount'); if (cnt) cnt.textContent = photos.length + '/' + OW_PHOTO_MAX;
+  };
+  const prog = (txt, pct) => {
+    const el = $s('#owProg'); if (!el) return;
+    el.hidden = !txt;
+    el.innerHTML = txt ? `<span>${esc(txt)}</span><span class="bar"><i style="width:${Math.max(4, Math.min(100, pct || 0))}%"></i></span>` : '';
+  };
+
+  /* 내 업체 검색 — 고르면 그 업체 값으로 다시 열어요 */
+  const drawFind = () => {
+    const box = $s('#owList'); if (!box) return;
+    const raw = ($s('#owQ').value || '').trim();
+    const q = raw.replace(/\s+/g, '').toLowerCase();
+    if (!q) { box.innerHTML = '<div class="none">업체명을 한두 글자만 적어도 찾아드려요.</div>'; return; }
+    const rows = ALL.filter(it => String(it.name || '').replace(/\s+/g, '').toLowerCase().includes(q)).slice(0, 6);
+    box.innerHTML = rows.length
+      ? rows.map(it => `<button type="button" data-ow="pick" data-id="${esc(it.id)}"><b>${esc(it.name)}</b><span>${esc(it.category)} · ${esc(regionText(it))}</span></button>`).join('')
+      : `<div class="none">‘${esc(raw)}’ 로 검색된 업체가 없어요.</div>
+         <button type="button" class="btn btn-ghost btn-wide" data-ow="create" style="margin-top:8px">이 이름으로 신규 무료 입점</button>`;
+  };
+  if (!venueId) drawFind();
+
+  s.sh.addEventListener('input', e => { if (e.target.id === 'owQ') drawFind(); });
+  s.sh.addEventListener('change', e => {
+    if (e.target.id !== 'owFile') return;
+    const files = Array.from(e.target.files || []).filter(f => /^image\//.test(f.type));
+    const room = OW_PHOTO_MAX - photos.length;
+    if (!files.length) return;
+    if (room <= 0) { toast('사진은 ' + OW_PHOTO_MAX + '장까지예요'); return; }
+    if (files.length > room) toast('사진은 ' + OW_PHOTO_MAX + '장까지라 ' + room + '장만 담았어요');
+    files.slice(0, room).forEach(f => {
+      let prev = '';
+      try { prev = URL.createObjectURL(f); } catch (err) { prev = ''; }
+      photos.push({ url: '', file: f, preview: prev });
+    });
+    drawPhotos();
+  });
+
+  s.sh.addEventListener('click', async e => {
+    const b = e.target.closest('[data-ow]'); if (!b) return;
+    const a = b.dataset.ow;
+    if (a === 'cancel') { closeSheet(true); if (opts.fromDetail && venueId) openDetail(venueId); return; }
+    if (a === 'del') {
+      const i = Number(b.dataset.i);
+      if (!(i >= 0 && i < photos.length)) return;
+      const gone = photos.splice(i, 1)[0];
+      if (gone && gone.preview && gone.preview.indexOf('blob:') === 0) { try { URL.revokeObjectURL(gone.preview); } catch (err) {} }
+      drawPhotos(); return;
+    }
+    if (a === 'rep') {
+      const i = Number(b.dataset.i);
+      if (!(i > 0 && i < photos.length)) return;
+      photos.unshift(photos.splice(i, 1)[0]);
+      drawPhotos(); return;
+    }
+    if (a === 'pick') {
+      const id = b.dataset.id;
       closeSheet(true);
-      toast('무료 입점 완료 · 추천순 맨 위에 올라갔어요');
-      openOwnerPanel();
+      openOwnerVenueEdit({ id, fromDetail: !!opts.fromDetail });
+      return;
+    }
+    if (a === 'create') {
+      const nm = ($s('#owQ') ? $s('#owQ').value : '').trim();
+      closeSheet(true);
+      openOwnerVenueEdit({ create: true, name: nm, fromDetail: !!opts.fromDetail });
+      return;
+    }
+    if (a !== 'save' || busy) return;
+
+    const name = val('#owName');
+    if (!name) { toast('업체명을 적어 주세요'); if ($s('#owName')) $s('#owName').focus(); return; }
+    const category = val('#owCat');
+    const region = val('#owRegion');
+    const phone = val('#owPhone');
+    const summary = val('#owSummary');
+    const note = val('#owNote');
+    const priceText = val('#owPriceText');
+    const unit = val('#owUnit') || 'person';
+    const priceNum = parseInt(val('#owPrice').replace(/[^0-9]/g, ''), 10);
+    const priceStr = Number.isFinite(priceNum) && priceNum > 0 ? String(priceNum) : '';
+    const links = {};
+    let bad = '';
+    AVE_LINKS.forEach(l => {
+      const raw = val('#owLink_' + l.key);
+      if (!raw) return;
+      const u = safeUrl(raw);
+      if (u) links[l.key] = u; else bad = l.label;
+    });
+    if (bad) { toast(bad + ' 주소를 다시 확인해 주세요'); return; }
+
+    busy = true; b.disabled = true;
+    const todo = photos.filter(p => p.file && !p.url);
+    let done = 0, failed = 0;
+    for (const p of photos) {
+      if (!p.file || p.url) continue;
+      done++;
+      b.textContent = '사진 올리는 중 ' + done + '/' + todo.length + '…';
+      prog('사진 올리는 중 ' + done + '/' + todo.length, Math.round(done * 100 / todo.length));
+      try {
+        const sh = await jmShrinkPhoto(p.file, 900, 0.72);
+        const up = await jmUploadPhoto(sh, done);
+        p.url = up.url;
+        p.file = null;
+      } catch (err) { failed++; p.file = null; }
+    }
+    const urls = photos.filter(p => p.url).map(p => p.url);
+    b.textContent = '저장 중…';
+    prog('저장하는 중', 100);
+
+    const cat = category || VENUE;
+    const data = {
+      name, category: cat, district: region, area: areaOfGugun(aveGugunOf(region)) || '',
+      summary, note, phone, price_min: priceStr, price_unit: unit, price_text: priceText, links
+    };
+    try {
+      let vid = venueId;
+      if (vid && !ownRow) {
+        /* 코드·관리자 등록 업체 — 바뀐 항목만 덮어쓰기 (나머지 정보는 그대로) */
+        if (String(linkedId) !== String(vid)) await jmLinkVenue(vid, name);
+        const patch = {};
+        if (name !== orig.name) patch.name = name;
+        if (cat !== orig.category) patch.category = cat;
+        if (region !== orig.district) { patch.district = region || null; patch.area = areaOfGugun(aveGugunOf(region)) || null; }
+        if (summary !== orig.summary) patch.summary = summary || null;
+        if (note !== orig.note) patch.note = note || null;
+        if (phone !== orig.phone) patch.phone = phone || null;
+        if (priceStr !== orig.price) patch.price_min = priceStr || null;
+        if (unit !== orig.unit) patch.price_unit = unit;
+        if (priceText !== orig.priceText) patch.price_text = priceText || null;
+        if (JSON.stringify(links) !== JSON.stringify(orig.links)) patch.links = links;
+        if (JSON.stringify(urls) !== JSON.stringify(orig.photos)) patch.photo = urls[0] || null;
+        const r = await sbAuthFetch('/rest/v1/rpc/owner_venue_patch', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_venue_id: String(vid), p_patch: patch, p_photos: urls })
+        });
+        vid = (r && r.venue_id) || vid;
+      } else {
+        const r = await sbAuthFetch('/rest/v1/rpc/owner_venue_save', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_venue_id: vid ? String(vid) : '', p_data: data, p_photos: urls })
+        });
+        vid = (r && r.venue_id) || vid;
+      }
+      await jmLoadOwnerVenues();
+      await jmLoadPhotoOverrides();
+      await jmLoadVenueOverrides();
+      await jmLoadOwnerLink();
+      rebuildAll(); refresh();
+      busy = false;
+      closeSheet(true);
+      toast(failed ? ('저장했어요 · 사진 ' + failed + '장은 올리지 못했어요') : '저장했어요 · 목록·상세에 바로 반영됐어요');
+      if (opts.fromDetail && vid) openDetail(vid);
+      else openOwnerPanel();
     } catch (err) {
-      busy = false; b.disabled = false; b.textContent = '무료로 입점하기';
-      toast('등록이 안 됐어요. 잠시 후 다시 시도해 주세요');
+      busy = false; b.disabled = false;
+      b.textContent = venueId ? '저장 · 바로 반영' : '무료 입점 · 바로 반영';
+      prog('', 0);
+      if (String(err && err.status) === '401' || String(err && err.status) === '403') {
+        jmClearSession();
+        toast('로그인이 풀렸어요. 다시 로그인해 주세요');
+        closeSheet(true); openOwnerAuth('login');
+      } else if (String(err && err.body || '').indexOf('not_owner') >= 0) {
+        toast('이 업체를 내 계정에 연결하지 못했어요. 내 업체 변경에서 다시 연결해 주세요');
+      } else {
+        toast('저장이 안 됐어요. 잠시 후 다시 시도해 주세요');
+      }
     }
   });
+  drawPhotos();
 }
 
 /* ── 사장님 패널 ───────────────────────────────────────── */
@@ -24500,19 +24829,21 @@ function openOwnerPanel() {
         <div class="mail">${esc(JM_SESSION.email || '')}</div>
       </div>`}
       <div class="jm-menu">
-        ${JM_LINK ? `<button class="primary" data-s="catalog">상품 · 코스 만들기 <span>가격표 ${ic('plus', 13, 2.6)}</span></button>` : ''}
+        ${JM_LINK ? `<button class="primary" data-s="editinfo">업체 정보 · 사진 수정 <span>사진 20장 · 대표 지정</span></button>` : ''}
+        ${JM_LINK ? `<button data-s="catalog">상품 · 코스 만들기 <span>가격표 ${ic('plus', 13, 2.6)}</span></button>` : ''}
         ${JM_LINK ? `<button data-s="portfolio">상품 사진첩 올리기 <span>${ic('camera', 15)}</span></button>` : ''}
         ${JM_LINK ? `<button data-s="photo">장소 태그하고 사진 올리기 <span>${ic('camera', 16)}</span></button>` : ''}
         ${JM_LINK && v ? `<button data-s="view">내 업체 상세 보기 ${ic('right', 16)}</button>` : ''}
         <button data-s="relink">${JM_LINK ? '내 업체 변경' : '내 업체 연결하기'} ${ic('right', 16)}</button>
         <button data-s="logout">로그아웃</button>
       </div>
-      <p class="jm-note">소개 아래 <b>상품 · 코스</b>와 <b>상품 사진첩</b>을 채우면 방문자가 가격대를 한눈에 비교해요. 장소 태그 사진은 태그한 장소 페이지에 '추천 업체'로도 함께 소개되고요. 바로 공개되며, 신고가 들어오면 관리자가 확인 후 내려요.</p>`,
-    foot: `<button class="btn btn-primary" data-s="catalog2">상품 · 코스 만들기</button>`
+      <p class="jm-note"><b>업체 정보 · 사진 수정</b>에서 소개·가격·링크와 사진 20장(대표 지정)을 바로 고칠 수 있어요. 고친 내용은 관리자 확인 없이 그대로 공개됩니다. 장소 태그 사진은 태그한 장소 페이지에 '추천 업체'로도 함께 소개되고요.</p>`,
+    foot: `<button class="btn btn-primary" data-s="editinfo2">업체 정보 · 사진 수정</button>`
   });
   s.sh.addEventListener('click', e => {
     const b = e.target.closest('[data-s]'); if (!b) return;
     const a = b.dataset.s;
+    if (a === 'editinfo' || a === 'editinfo2') { closeSheet(true); openOwnerVenueEdit({ fromDetail: false }); return; }
     if (a === 'photo' || a === 'photo2') { closeSheet(true); openTagPhotoSheet(); }
     if (a === 'catalog' || a === 'catalog2') { const vid = JM_LINK.venue_id; closeSheet(true); JM_SCROLL_CATALOG = true; openDetail(vid); }
     if (a === 'portfolio') { closeSheet(true); openPortfolioSheet(JM_LINK.venue_id); }
@@ -24674,8 +25005,13 @@ async function jmFetchCatalog(venueId) {
 function jmCatalogHTML(it, data) {
   const owner = jmIsOwner(it.id);
   const pkgs = (data && data.pkgs) || [], photos = (data && data.photos) || [];
+  /* 업체 사진이 여러 장이면('상품 사전첩' 이 비어 있어도) 상세 본문 3열 바둑판에 그대로 펼친다 */
+  const venueShots = (Array.isArray(it.photos) && it.photos.length > 1) ? it.photos.filter(Boolean) : [];
+  const pfSeen = new Set(photos.map(p => p.url));
+  const gallery = photos.map(p => ({ url: p.url, caption: p.caption || '', id: p.id }))
+    .concat(venueShots.filter(u => !pfSeen.has(u)).map(u => ({ url: u, caption: '', id: null })));
   /* 방문자에게는 내용이 있을 때만 — 편집 버튼은 본인 업체 사장님에게만 */
-  if (!owner && !pkgs.length && !photos.length) return '';
+  if (!owner && !pkgs.length && !gallery.length) return '';
   let ph = '';   /* 상품 사진첩(포트폴리오) — 방문자에게 먼저 보여요 */
   let h = '';    /* 상품 · 코스 가격표 */
   if (owner || pkgs.length) {
@@ -24699,17 +25035,17 @@ function jmCatalogHTML(it, data) {
         </article>`).join('')}</div>`
       : `<p class="pk-empty">${owner ? 'A코스 · B코스처럼 가격대별 구성을 추가해 보세요.' : '아직 등록된 코스가 없어요.'}</p>`;
   }
-  if (owner || photos.length) {
+  if (owner || gallery.length) {
     ph += `<div class="pk-head">
-      <h3 class="d-sec pk-h">상품 사진첩${photos.length ? ` <span class="num">${photos.length}</span>` : ''}</h3>
+      <h3 class="d-sec pk-h">상품 사진첩${gallery.length ? ` <span class="num">${gallery.length}</span>` : ''}</h3>
       ${owner ? `<button type="button" class="pk-add" data-act="pf-add" data-id="${esc(it.id)}">${ic('plus', 13, 2.8)}사진 올리기</button>` : ''}
     </div>`;
-    ph += photos.length
-      ? `<div class="pf-grid">${photos.map(p => `
+    ph += gallery.length
+      ? `<div class="pf-grid">${gallery.map(p => `
         <div class="pf-item" data-act="pf-view" data-src="${esc(p.url)}" data-cap="${esc(p.caption || '')}" role="button" tabindex="0">
-          <img src="${esc(p.url)}" alt="${esc(p.caption || '상품 사진')}" loading="lazy">
+          <img src="${esc(p.url)}" alt="${esc(p.caption || '업체 사진')}" loading="lazy">
           ${p.caption ? `<span class="cap">${esc(p.caption)}</span>` : ''}
-          ${owner ? `<button type="button" class="pf-del" data-act="pf-del" data-id="${esc(it.id)}" data-photo="${p.id}" aria-label="사진 삭제">${ic('close', 11, 3)}</button>` : ''}
+          ${(owner && p.id) ? `<button type="button" class="pf-del" data-act="pf-del" data-id="${esc(it.id)}" data-photo="${p.id}" aria-label="사진 삭제">${ic('close', 11, 3)}</button>` : ''}
         </div>`).join('')}</div>`
       : `<p class="pk-empty">${owner ? '작업 사진을 여러 장 올려 두면 방문자가 한눈에 봐요.' : '아직 올린 사진이 없어요.'}</p>`;
   }
