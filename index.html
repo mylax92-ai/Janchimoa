@@ -24501,15 +24501,15 @@ function openOwnerGuide(onGo) {
   document.body.classList.add('lock');
   requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('open')));
   const close = () => {
-    document.removeEventListener('keydown', onKey);
+    document.removeEventListener('keydown', onKey, true);
     ov.style.pointerEvents = 'none';
     ov.classList.remove('open');
     /* 뒤에 시트가 열려 있으면 스크롤 잠금은 그대로 둔다 */
     if (!sheet && !document.querySelector('.jm-pop-ov.open')) document.body.classList.remove('lock');
     setTimeout(() => ov.remove(), 240);
   };
-  const onKey = e => { if (e.key === 'Escape') close(); };
-  document.addEventListener('keydown', onKey);
+  const onKey = e => { if (e.key !== 'Escape') return; e.stopPropagation(); close(); };
+  document.addEventListener('keydown', onKey, true);
   setTimeout(() => { const g = ov.querySelector('[data-g="go"]'); if (g) g.focus({ preventScroll: true }); }, 120);
   ov.addEventListener('click', e => {
     const b = e.target.closest('[data-g]');
