@@ -1558,7 +1558,7 @@ const naverMap  = q => 'https://map.naver.com/p/search/' + encodeURIComponent(q)
    ========================================================= */
 const DATA = {
   "meta": {
-    "verified_date": "2026-12-15"
+    "verified_date": "2026-12-16"
   },
   "categories": {
     "장소·룸": [
@@ -1616,15 +1616,16 @@ const DATA = {
         "district": "사하구 하단동",
         "summary": "한정식·식당 룸 · 상견례·고희연·칠순 · 중형(21~40명)·대형(40명+)",
         "purposes": [
+          "baek",
           "family"
         ],
         "price_min": 19000,
         "price_unit": "person",
         "price_status": "reported",
         "capacity_min": 5,
-        "capacity_max": 40,
+        "capacity_max": 120,
         "private_room": true,
-        "outside_dolsang": null,
+        "outside_dolsang": true,
         "parking": "건물 1층 전용 주차 약 30대 무료",
         "phone": "051-201-3392",
         "photo": "images/venues/seobusan-yukgan-1.webp",
@@ -1648,7 +1649,10 @@ const DATA = {
         "moods": [
           "소규모·프라이빗"
         ],
-        "unit_price": null
+        "unit_price": null,
+        "hours": "매일 11:00~22:00(라스트오더 21:00) · 연중무휴(구정·신정 포함)",
+        "note": "24인석 별실 9개·최대 120인 대관 · 상견례 전용 룸 별도 · 잔치 시 무료 현수막 · 외부 돌상 반입해 소규모 돌잔치 진행(2026-08 포포하마 돌상 후기)",
+        "updated_at": "2026-12-16T01:00:00"
       },
       {
         "id": "seobusan-gilsei-dadaepo",
@@ -1659,19 +1663,22 @@ const DATA = {
         "district": "사하구 다대동",
         "summary": "한정식·식당 룸 · 상견례·가족모임 · 소규모(10~20명)·중형(21~40명)·대형(40명+)",
         "purposes": [
+          "baek",
           "family"
         ],
-        "price_min": null,
+        "price_min": 25000,
         "price_unit": "person",
-        "price_status": null,
+        "price_status": "reported",
         "capacity_min": 10,
         "capacity_max": 40,
         "private_room": true,
         "outside_dolsang": null,
-        "parking": "주차 가능",
+        "parking": "건물 1층 필로티 전용 주차 4~5대",
         "phone": null,
-        "photo": "images/venues/gilsei-1.webp",
+        "photo": "images/venues/gilsei-dol-1.webp",
         "photos": [
+          "images/venues/gilsei-dol-1.webp",
+          "images/venues/gilsei-dol-2.webp",
           "images/venues/gilsei-1.webp"
         ],
         "links": {
@@ -1690,7 +1697,10 @@ const DATA = {
         "moods": [
           "소규모·프라이빗"
         ],
-        "unit_price": null
+        "unit_price": null,
+        "hours": "매일 11:00~22:00",
+        "note": "편백찜 점심특선 1인 25,000원(11~14시) · 활랍스터·스노우크랩 세트 159,000원 · 스페셜 3~4인 코스 360,000원(카카오맵 등록 메뉴) · 사하구 돌잔치 추천 식당 후기(2026-12)",
+        "updated_at": "2026-12-16T01:00:00"
       },
       {
         "id": "seobusan-goldenridge",
@@ -1835,6 +1845,7 @@ const DATA = {
         "district": "중구 남포동",
         "summary": "한정식·식당 룸 · 상견례 · 소규모(10~20명)·중형(21~40명) · 중식 코스·2·3층 개별룸",
         "purposes": [
+          "baek",
           "family"
         ],
         "price_min": 27000,
@@ -1843,8 +1854,8 @@ const DATA = {
         "capacity_min": 10,
         "capacity_max": 40,
         "private_room": true,
-        "outside_dolsang": null,
-        "parking": "전용 주차 없음(인근 주차장)",
+        "outside_dolsang": true,
+        "parking": "ABC마트 GS광복점 주차장 · 3만원 이상 식사 시 주차권 1매",
         "phone": "0507-1393-4016",
         "photo": "images/venues/wondosim-hongyudan-1.webp",
         "photos": [
@@ -1868,9 +1879,9 @@ const DATA = {
           "소규모·프라이빗"
         ],
         "unit_price": null,
-        "note": "런치코스 27,000~37,000원 · 디너 코스 55,000~75,000원(네이버 플레이스 메뉴 기준)",
-        "hours": "월~금 11:00~21:30(15:30~16:30 브레이크타임) · 토·일 11:00~21:30",
-        "updated_at": "2026-12-15T01:00:00"
+        "note": "런치코스 27,000~37,000원·디너 코스 55,000~75,000원 · 파티앤코 돌상 콜라보로 홍유단 소규모 돌잔치 진행 · 2·3층 개별 룸",
+        "hours": "매일 11:00~21:30",
+        "updated_at": "2026-12-16T01:00:00"
       },
       {
         "id": "wondosim-ochaedam",
@@ -3997,6 +4008,7 @@ const DATA = {
         "district": "금정구 구서동",
         "summary": "한정식·식당 룸 · 상견례·칠순·생신 · 범어사 인근·생신상 세팅",
         "purposes": [
+          "baek",
           "family"
         ],
         "price_min": 21000,
@@ -4006,7 +4018,7 @@ const DATA = {
         "capacity_max": null,
         "private_room": true,
         "outside_dolsang": null,
-        "parking": "건물 앞·주변 공영주차장 1시간 무료",
+        "parking": "근처 공영주차장 1시간 무료",
         "phone": "051-516-1877",
         "photo": "images/venues/geumjeong-hanjeongsik-1.webp",
         "photos": [
@@ -4028,7 +4040,10 @@ const DATA = {
         "moods": [
           "소규모·프라이빗"
         ],
-        "unit_price": null
+        "unit_price": null,
+        "hours": "매일 11:00~21:00",
+        "note": "떡갈비 19,000원·한방수육 중 37,000원·추어탕 2인 26,000원(카카오맵 등록 메뉴) · 생선구이·연잎밥 상차림으로 상견례·돌잔치·칠순 모임 후기",
+        "updated_at": "2026-12-16T01:00:00"
       },
       {
         "id": "musimjeong",
@@ -4930,9 +4945,9 @@ const DATA = {
         "purposes": [
           "family"
         ],
-        "price_min": null,
+        "price_min": 39700,
         "price_unit": "person",
-        "price_status": null,
+        "price_status": "reported",
         "capacity_min": null,
         "capacity_max": null,
         "private_room": null,
@@ -4957,7 +4972,10 @@ const DATA = {
           ]
         },
         "moods": [],
-        "unit_price": null
+        "unit_price": null,
+        "hours": "평일 10:30~22:00 · 주말 10:00~22:00",
+        "note": "프레시 테이블 평일런치 39,700원·디너/주말 49,700원 · 시그니처 그릴 69,700원~·리저브 99,700원~(카카오맵 등록 메뉴)",
+        "updated_at": "2026-12-16T01:00:00"
       },
       {
         "id": "ashley-dongbusan",
@@ -4970,9 +4988,9 @@ const DATA = {
         "purposes": [
           "family"
         ],
-        "price_min": null,
+        "price_min": 19900,
         "price_unit": "person",
-        "price_status": null,
+        "price_status": "reported",
         "capacity_min": null,
         "capacity_max": null,
         "private_room": null,
@@ -4997,7 +5015,10 @@ const DATA = {
           ]
         },
         "moods": [],
-        "unit_price": null
+        "unit_price": null,
+        "hours": "매일 11:00~21:00",
+        "note": "평일 런치 성인 19,900원·평일 디너 25,900원·주말/공휴일 27,900원 · 초등 12,900~15,900원·미취학 7,900원(카카오맵 등록 메뉴)",
+        "updated_at": "2026-12-16T01:00:00"
       },
       {
         "id": "ashley-gwangbok",
@@ -5010,9 +5031,9 @@ const DATA = {
         "purposes": [
           "family"
         ],
-        "price_min": null,
+        "price_min": 19900,
         "price_unit": "person",
-        "price_status": null,
+        "price_status": "reported",
         "capacity_min": null,
         "capacity_max": null,
         "private_room": null,
@@ -5037,7 +5058,10 @@ const DATA = {
           ]
         },
         "moods": [],
-        "unit_price": null
+        "unit_price": null,
+        "hours": "일~목 11:00~21:00 · 금~토 11:00~21:30",
+        "note": "평일 런치 성인 19,900원·평일 디너 25,900원 · 초등 12,900~15,900원·미취학 7,900원(카카오맵 등록 메뉴)",
+        "updated_at": "2026-12-16T01:00:00"
       },
       {
         "id": "ashley-busanuniv",
@@ -5117,7 +5141,10 @@ const DATA = {
           ]
         },
         "moods": [],
-        "unit_price": null
+        "unit_price": null,
+        "hours": "매일 10:30~21:00",
+        "note": "평일 런치 성인 19,900원·평일 디너 25,900원·주말/공휴일 27,900원 · 초등 12,900~15,900원(카카오맵 등록 메뉴)",
+        "updated_at": "2026-12-16T01:00:00"
       },
       {
         "id": "l7-floating",
@@ -5262,6 +5289,7 @@ const DATA = {
         "district": "해운대구 중동",
         "summary": "프리미엄 씨푸드 뷔페 · 엘시티 포디움 3층(2026.7 오픈) · 오션뷰 프라이빗 룸 · 평일런치 8.5만·주말 12.9만",
         "purposes": [
+          "baek",
           "family"
         ],
         "price_min": 85000,
@@ -5270,8 +5298,8 @@ const DATA = {
         "capacity_min": null,
         "capacity_max": null,
         "private_room": true,
-        "outside_dolsang": null,
-        "parking": "엘시티 주차장(이용 조건 문의)",
+        "outside_dolsang": true,
+        "parking": "엘시티몰 건물 내 주차 3시간 무료",
         "phone": "051-744-1116",
         "photo": "images/venues/makinochaya-lct-1.webp",
         "photos": [
@@ -5295,7 +5323,10 @@ const DATA = {
           "오션뷰",
           "소규모·프라이빗"
         ],
-        "unit_price": null
+        "unit_price": null,
+        "hours": "매일 06:30~21:30",
+        "note": "평일 런치 85,000원(카카오맵 등록 메뉴·2026-07 오픈) · 오션뷰 프라이빗 룸 · 행복나무돌상과 함께한 부산맘 소규모 돌잔치 후기",
+        "updated_at": "2026-12-16T01:00:00"
       },
       {
         "id": "gomesquare-hadan",
@@ -5346,16 +5377,17 @@ const DATA = {
         "district": "부산진구 양정동",
         "summary": "스시 뷔페(500평) · 양정역 5번 출구 · 가족모임·단체석",
         "purposes": [
+          "baek",
           "family"
         ],
-        "price_min": null,
+        "price_min": 29900,
         "price_unit": "person",
-        "price_status": null,
+        "price_status": "reported",
         "capacity_min": null,
         "capacity_max": null,
         "private_room": null,
-        "outside_dolsang": null,
-        "parking": "아틀리에933 건물 주차",
+        "outside_dolsang": true,
+        "parking": "건물 지하 주차장 · 식사 후 2시간 무료",
         "phone": "051-868-0622",
         "photo": "images/venues/gomesquare-yangjeong-1.webp",
         "photos": [
@@ -5375,7 +5407,10 @@ const DATA = {
           ]
         },
         "moods": [],
-        "unit_price": null
+        "unit_price": null,
+        "hours": "매일 11:00~21:30",
+        "note": "평일 런치 29,900원·평일 디너 33,900원·주말/공휴일 37,900원 · 초등 17,900~18,900원·미취학 9,900원(카카오맵 등록 메뉴) · 엘프로젝트 돌상 소규모 돌잔치 후기",
+        "updated_at": "2026-12-16T01:00:00"
       },
       {
         "id": "como-onsaemiro",
@@ -6711,17 +6746,17 @@ const DATA = {
         "district": "강서구 명지동",
         "summary": "명지국제 정육식당 · 가족모임·상견례 단체석",
         "purposes": [
-          "family",
-          "rent"
+          "baek",
+          "family"
         ],
-        "price_min": null,
+        "price_min": 34000,
         "price_unit": "person",
-        "price_status": null,
+        "price_status": "reported",
         "capacity_min": null,
         "capacity_max": null,
         "private_room": null,
         "outside_dolsang": null,
-        "parking": null,
+        "parking": "매장 앞 주차 · 발렛파킹 가능",
         "phone": "051-292-0673",
         "photo": "images/venues/gangseo-woojeok-1.webp",
         "photos": [
@@ -6740,7 +6775,10 @@ const DATA = {
           ]
         },
         "moods": [],
-        "unit_price": null
+        "unit_price": null,
+        "hours": "매일 12:00~22:30",
+        "note": "갈비살 34,000원·꽃등심 41,000원·한우모듬 중 144,000원(카카오맵 등록 메뉴) · 아기의자·주차 갖춘 명지 한우고기집, 소규모 돌잔치 후기",
+        "updated_at": "2026-12-16T01:00:00"
       },
       {
         "id": "haeundae-yangsangguk",
@@ -6914,16 +6952,17 @@ const DATA = {
         "district": "기장군 기장읍",
         "summary": "기장 해안 한식 다이닝 · 가족모임·친목모임",
         "purposes": [
+          "baek",
           "family"
         ],
-        "price_min": null,
+        "price_min": 26000,
         "price_unit": "person",
-        "price_status": null,
+        "price_status": "reported",
         "capacity_min": null,
         "capacity_max": null,
         "private_room": null,
         "outside_dolsang": null,
-        "parking": null,
+        "parking": "내부 주차장 넓음 · 무료",
         "phone": "051-723-1752",
         "photo": "images/venues/gijang-beone-1.webp",
         "photos": [
@@ -6944,7 +6983,10 @@ const DATA = {
           "오션뷰",
           "소규모·프라이빗"
         ],
-        "unit_price": null
+        "unit_price": null,
+        "hours": "매일 10:00~21:00",
+        "note": "영광 보리굴비정식 26,000원·명인 간장게장정식 33,000원·소 갈비찜정식 35,000원(카카오맵 등록 메뉴) · 상견례·돌잔치 모임 장소 후기",
+        "updated_at": "2026-12-16T01:00:00"
       },
       {
         "id": "junggu-yeongbingwan",
@@ -8515,7 +8557,7 @@ const DATA = {
       },
       {
         "id": "venue-thesquare-choryang",
-        "updated_at": "2026-12-10T11:25",
+        "updated_at": "2026-12-16T01:00:00",
         "lat": 35.11617,
         "lng": 129.04135,
         "name": "더스퀘어",
@@ -8523,7 +8565,9 @@ const DATA = {
         "district": "동구 초량동",
         "summary": "부산역·초량 광장호텔 10층 한식 뷔페 · 1인 1.5만 · 가족 모임·연말 연회",
         "purposes": [
-          "family"
+          "baek",
+          "family",
+          "rent"
         ],
         "price_min": 15000,
         "price_unit": "person",
@@ -8532,7 +8576,7 @@ const DATA = {
         "capacity_max": null,
         "private_room": null,
         "outside_dolsang": null,
-        "parking": "광장호텔 주차",
+        "parking": "근처 유료 주차장 이용",
         "phone": "051-464-3575",
         "photo": "images/venues/venue-thesquare-choryang-1.webp",
         "photos": [
@@ -8556,11 +8600,13 @@ const DATA = {
         "moods": [
           "호텔·모던"
         ],
-        "unit_price": null
+        "unit_price": null,
+        "hours": "매일 11:00~21:00",
+        "note": "1인 15,000원·90석 규모 단체석(광장호텔 10층) · 부산역 도보 1분 · 부산 호텔 돌잔치·단체 대관 후기 다수"
       },
       {
         "id": "venue-fish-seaside-kitchen",
-        "updated_at": "2026-12-10T11:25",
+        "updated_at": "2026-12-16T01:00:00",
         "lat": 35.15445,
         "lng": 129.14505,
         "name": "피쉬앤시사이드키친",
@@ -8570,9 +8616,9 @@ const DATA = {
         "purposes": [
           "family"
         ],
-        "price_min": null,
+        "price_min": 36300,
         "price_unit": "person",
-        "price_status": null,
+        "price_status": "reported",
         "capacity_min": null,
         "capacity_max": null,
         "private_room": null,
@@ -8602,11 +8648,13 @@ const DATA = {
           "오션뷰",
           "호텔·모던"
         ],
-        "unit_price": null
+        "unit_price": null,
+        "hours": "매일 17:00~21:30(석식)",
+        "note": "평일 석식 성인 36,300원·초등 18,700원·미취학 9,900원 · 조식·브런치 18,000원(카카오맵 등록 메뉴)"
       },
       {
         "id": "venue-shabuol-jangnim",
-        "updated_at": "2026-12-10T11:25",
+        "updated_at": "2026-12-16T01:00:00",
         "lat": 35.08216,
         "lng": 128.97448,
         "name": "샤브올데이 부산장림점",
@@ -8616,9 +8664,9 @@ const DATA = {
         "purposes": [
           "family"
         ],
-        "price_min": null,
+        "price_min": 25900,
         "price_unit": "person",
-        "price_status": null,
+        "price_status": "reported",
         "capacity_min": null,
         "capacity_max": null,
         "private_room": null,
@@ -8644,7 +8692,9 @@ const DATA = {
           ]
         },
         "moods": [],
-        "unit_price": null
+        "unit_price": null,
+        "hours": "매일 11:00~21:30",
+        "note": "평일점심 고기무제한 25,900원·평일저녁 29,900원·주말/공휴일 30,800원 · 초등 13,900원·미취학 6,900원(카카오맵 등록 메뉴)"
       },
       {
         "id": "venue-someday3",
@@ -8702,6 +8752,239 @@ const DATA = {
           "소규모·프라이빗"
         ],
         "updated_at": "2026-12-15T01:00:00"
+      },
+      {
+        "id": "geumjeong-sikdang3sun",
+        "lat": 35.23707,
+        "lng": 129.09123,
+        "name": "식당3선 금정점",
+        "area": "북부",
+        "district": "금정구 부곡동",
+        "summary": "숯불 돼지갈비 룸식당 · 돌잔치·백일·가족모임 · 번호별 개별 룸·금정구청 인근",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 23000,
+        "price_unit": "person",
+        "price_status": "reported",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": true,
+        "outside_dolsang": true,
+        "parking": "건물 내 1~3층 대형 무료 주차장",
+        "hours": "매일 11:00~21:30",
+        "phone": "051-512-9990",
+        "photo": "images/venues/geumjeong-sikdang3sun-1.webp",
+        "photos": [
+          "images/venues/geumjeong-sikdang3sun-1.webp",
+          "images/venues/geumjeong-sikdang3sun-2.webp",
+          "images/venues/geumjeong-sikdang3sun-3.webp",
+          "images/venues/geumjeong-sikdang3sun-4.webp"
+        ],
+        "links": {
+          "instagram": "https://www.instagram.com/sikdang3sun_busan/",
+          "kakaomap": "http://place.map.kakao.com/1046531541"
+        },
+        "blog": [
+          {
+            "title": "식당3선 금정점 돌잔치, 가족과 함께한 소중한 첫돌",
+            "url": "https://blog.naver.com/xexere/224441719138"
+          },
+          {
+            "title": "금정 식당3선 백일행사 · 그리다한살이야기 백일상",
+            "url": "https://blog.naver.com/xexere/224347812888"
+          }
+        ],
+        "tags": {
+          "type": [
+            "한식"
+          ],
+          "room": [
+            "단독",
+            "실내"
+          ]
+        },
+        "moods": [
+          "소규모·프라이빗"
+        ],
+        "unit_price": null,
+        "note": "양념돼지갈비 300g 23,000원·생돼지갈비 280g 29,000원·양념소갈비살 360g 37,000원(카카오맵 등록 메뉴) · 주말 점심특선 · 번호별 개별 룸, 룸 예약 권장",
+        "updated_at": "2026-12-16T01:00:00"
+      },
+      {
+        "id": "bugu-hwain",
+        "lat": 35.23139762,
+        "lng": 129.00957572,
+        "name": "화인가 더덕숯불갈비",
+        "area": "북부",
+        "district": "북구 화명동",
+        "summary": "더덕 숯불갈비·한돈 구이 홀 · 돌잔치·가족모임·단체대관 · 58석 홀·화명동",
+        "purposes": [
+          "baek",
+          "family",
+          "rent"
+        ],
+        "price_min": 58000,
+        "price_unit": "set",
+        "price_status": "reported",
+        "capacity_min": null,
+        "capacity_max": 58,
+        "private_room": false,
+        "outside_dolsang": null,
+        "parking": "매장 앞 자체 주차 2~3대 · 근처 상가주차장 1시간 무료",
+        "hours": "수 휴무 · 목~화 11:30~22:00(브레이크 15:00~17:00)",
+        "phone": "051-363-2858",
+        "photo": "images/venues/bugu-hwain-1.webp",
+        "photos": [
+          "images/venues/bugu-hwain-1.webp",
+          "images/venues/bugu-hwain-2.webp",
+          "images/venues/bugu-hwain-3.webp"
+        ],
+        "links": {
+          "instagram": "https://www.instagram.com/hwainga_official",
+          "kakaomap": "http://place.map.kakao.com/1757131185"
+        },
+        "blog": [
+          {
+            "title": "화명동 단체회식·연말모임·돌잔치 장소, 특별한 날을 함께하는 화인가",
+            "url": "https://blog.naver.com/swine002/224468164991"
+          },
+          {
+            "title": "화명동 고기집 화인가 더덕숯불갈비 · 한돈 양념갈비 가족외식 후기",
+            "url": "https://blog.naver.com/jjwjjang/224403221350"
+          }
+        ],
+        "tags": {
+          "type": [
+            "한식"
+          ],
+          "room": [
+            "실내"
+          ]
+        },
+        "moods": [],
+        "unit_price": null,
+        "note": "더덕 삼겹 한상 58,000원·더덕 양념갈비 한상 62,000원·한돈 생갈비 13,000원(카카오맵 등록 메뉴) · 독립 룸 없이 개방감 있는 홀 58석, 단체·대관 사전 상담",
+        "updated_at": "2026-12-16T01:00:00"
+      },
+      {
+        "id": "bugu-oesik1st-deokcheon",
+        "lat": 35.21272597,
+        "lng": 129.00976535,
+        "name": "외식1번가 덕천점",
+        "area": "북부",
+        "district": "북구 덕천동",
+        "summary": "한우 갈비살·양념갈비 룸식당 · 돌잔치·가족모임·단체모임 · 건물 통째 층별 단체석",
+        "purposes": [
+          "baek",
+          "family",
+          "rent"
+        ],
+        "price_min": 28000,
+        "price_unit": "person",
+        "price_status": "reported",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": true,
+        "outside_dolsang": true,
+        "parking": "건물 아래 넓은 무료 주차장(주말 혼잡)",
+        "hours": "매일 11:30~21:30",
+        "phone": "051-333-1333",
+        "photo": "images/venues/bugu-oesik1st-deokcheon-1.webp",
+        "photos": [
+          "images/venues/bugu-oesik1st-deokcheon-1.webp",
+          "images/venues/bugu-oesik1st-deokcheon-2.webp",
+          "images/venues/bugu-oesik1st-deokcheon-3.webp"
+        ],
+        "links": {
+          "blog": "http://www.first1st.com/",
+          "kakaomap": "http://place.map.kakao.com/23194639"
+        },
+        "blog": [
+          {
+            "title": "부산 돌상대여 · 외식1번가 덕천점 소규모 돌잔치 가족 행사(2026-12)",
+            "url": "https://blog.naver.com/partynco-0110/224513258629"
+          },
+          {
+            "title": "부산 가족모임 룸식당 추천 · 외식1번가 덕천점 예약 후기",
+            "url": "https://blog.naver.com/oneulhyedam/224500805217"
+          }
+        ],
+        "tags": {
+          "type": [
+            "한식"
+          ],
+          "room": [
+            "단독",
+            "실내"
+          ]
+        },
+        "moods": [
+          "소규모·프라이빗"
+        ],
+        "unit_price": null,
+        "note": "특 양념갈비 240g 28,000원·한우 갈비살 120g 33,000원·갈비살 소금구이 160g 34,000원(카카오맵 등록 메뉴) · 층별 단체석, 예약 시 층 확인",
+        "updated_at": "2026-12-16T01:00:00"
+      },
+      {
+        "id": "gangseo-donggyeong",
+        "lat": 35.08299115,
+        "lng": 128.87116759,
+        "name": "동경회관",
+        "area": "서부",
+        "district": "강서구 신호동",
+        "summary": "일식 코스 룸식당 · 돌잔치·칠순·상견례 · 2·3층 프라이빗 룸·신호동",
+        "purposes": [
+          "baek",
+          "family",
+          "rent"
+        ],
+        "price_min": 25000,
+        "price_unit": "person",
+        "price_status": "reported",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": true,
+        "outside_dolsang": true,
+        "parking": "건물 옆 1층 전용 주차장(무료)",
+        "hours": "매일 10:00~22:00",
+        "phone": "051-831-7972",
+        "photo": "images/venues/gangseo-donggyeong-1.webp",
+        "photos": [
+          "images/venues/gangseo-donggyeong-1.webp",
+          "images/venues/gangseo-donggyeong-2.webp",
+          "images/venues/gangseo-donggyeong-3.webp",
+          "images/venues/gangseo-donggyeong-4.webp"
+        ],
+        "links": {
+          "kakaomap": "http://place.map.kakao.com/1359313968"
+        },
+        "blog": [
+          {
+            "title": "부산 소규모 돌잔치 장소 추천 · 명지 동경회관",
+            "url": "https://blog.naver.com/jn121212/224114096626"
+          },
+          {
+            "title": "부산 명지 동경회관 소규모 돌잔치 후기",
+            "url": "https://blog.naver.com/cuuk88/223926014057"
+          }
+        ],
+        "tags": {
+          "type": [
+            "일식"
+          ],
+          "room": [
+            "단독",
+            "실내"
+          ]
+        },
+        "moods": [
+          "소규모·프라이빗"
+        ],
+        "unit_price": null,
+        "note": "새우튀김정식 25,000원·장어구이정식 30,000원·복어탕 20,000원(카카오맵 등록 메뉴) · 2·3층 일식 룸, 돌상 반입 돌잔치·칠순 후기 다수",
+        "updated_at": "2026-12-16T01:00:00"
       }
     ],
     "상차림": [
