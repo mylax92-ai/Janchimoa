@@ -1077,6 +1077,18 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .jm-pop-foot button{font-size:12px;color:#9B9EA4;padding:4px 2px}
 .jm-pop-foot button.strong{color:var(--ink2);font-weight:600}
 
+/* 누적 방문 1,000명 돌파 기념 팝업 — 맑은 화이트 + 민트 포인트 */
+.jm-k1000{max-width:348px;padding:28px 22px 14px;text-align:center;background:linear-gradient(180deg,#F1FBFC 0%,var(--surface) 42%)}
+.jm-k1000::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--aqua),#8FD9DD)}
+.jm-k1000 .jm-pop-badge{background:#fff;color:var(--aqua-deep);box-shadow:0 2px 8px rgba(47,163,171,.14)}
+.jm-k1000 h2{display:block;margin-top:10px;font-size:21px;line-height:1.28;letter-spacing:-.045em}
+.jm-k1000 h2 .num{display:inline-block;padding:1px 4px 3px;margin:0 1px;border-radius:10px;background:linear-gradient(180deg,rgba(235,248,249,0) 44%,#CFEFF2 44%);font-size:44px;line-height:.96;font-weight:900;letter-spacing:-.06em;color:var(--aqua-deep);animation:jm-num-pop .52s cubic-bezier(.2,.8,.2,1) .18s both}
+.jm-k1000 .jm-pop-lead{margin-top:10px;padding:0 2px;font-size:12.5px;line-height:1.65;color:#4C4E55}
+.jm-k1000 .jm-pop-acts{margin-top:16px}
+.jm-k1000 .jm-pop-acts .btn{width:100%;flex:none;height:46px;font-size:15px}
+.jm-k1000 .jm-pop-foot{margin-top:10px}
+@media (max-width:359px){.jm-k1000{padding:24px 18px 12px}.jm-k1000 h2{font-size:19px}.jm-k1000 h2 .num{font-size:38px}}
+
 /* 사장님 1분 가이드 팝업 — 375px에서 스크롤 없이 한눈에 */
 .og-pop{max-width:348px;padding:20px 20px 12px}
 .og-pop h2{margin-top:6px;font-size:19px;line-height:1.34;font-weight:800;letter-spacing:-.045em}
@@ -29737,7 +29749,7 @@ var adminGvData = null;      /* 관리자 — 성장영상 수요 테스트(클�
 var adminOwChgData = null;   /* 관리자 — 사장님 직접 수정 내역 */
 
 const JM_SESSION_KEY = 'jm_owner_session_v1';
-const JM_POPUP_KEY = 'jm_open500_hidden_v1';
+const JM_POPUP_KEY = 'jm_open1000_hidden_v1';
 const JM_PHOTO_BUCKET = 'venue-photos';
 const JM_MAX_PHOTOS = 5;
 
@@ -29989,7 +30001,7 @@ function jmVenueTotal() {
   return n;
 }
 
-/* ── 첫 진입 안내 팝업 (누적 이용자 600명 돌파) ──────── */
+/* ── 첫 진입 안내 팝업 (누적 방문 1,000명 돌파) ──────── */
 function jmShowLaunchPopup() {
   let saved = '';
   try { saved = localStorage.getItem(JM_POPUP_KEY) || ''; } catch (e) {}
@@ -29998,24 +30010,13 @@ function jmShowLaunchPopup() {
   const ov = document.createElement('div');
   ov.className = 'jm-pop-ov';
   ov.innerHTML = `
-  <div class="jm-pop" role="dialog" aria-modal="true" aria-label="잔치모아 오픈 안내">
+  <div class="jm-pop jm-k1000" role="dialog" aria-modal="true" aria-label="잔치모아 누적 방문 1,000명 돌파">
     <button class="jm-pop-x" data-p="close" aria-label="닫기">✕</button>
-    <span class="jm-pop-badge">🔥 누적 방문자</span>
-    <h2>이용자 수 <b class="num">600</b>명 돌파!</h2>
-    <p class="jm-pop-lead">부산 가족행사 준비, 이제 한 곳에서 끝내요.</p>
-    <div class="jm-pop-cols">
-      <div class="jm-pop-box mom">
-        <div class="tt">👩‍👧 엄마 · 가족이 얻는 것</div>
-        <p>부산 전 지역 <b class="num">${jmVenueTotal()}</b>곳 업체와 가격대를 한눈에 비교하고, <b>무료 모바일 초대장</b>까지 만들 수 있어요.</p>
-      </div>
-      <div class="jm-pop-box biz">
-        <div class="tt">🏪 사장님이 얻는 것</div>
-        <p><b>무료 입점</b>하면 추천순 <b>최상단</b>에 노출되고, 진행한 장소를 태그해 사진을 올리면 <b>그 장소 페이지 '추천 업체'</b>로 함께 보여요.</p>
-      </div>
-    </div>
+    <span class="jm-pop-badge">🎉 누적 방문 1,000명</span>
+    <h2>🎉 잔치모아 누적 방문 <b class="num">1,000</b>명 돌파!</h2>
+    <p class="jm-pop-lead">부산 돌잔치·백일·가족모임 준비하시는 분들이 찾아 주셔서 누적 1,000명을 넘겼어요.<br>부산 460여 곳의 업체 정보와 네이버 블로그 후기를 한눈에 비교해 보세요!</p>
     <div class="jm-pop-acts">
-      <button class="btn btn-primary" data-p="owner">사장님 무료 등록 · 로그인</button>
-      <button class="btn btn-ghost" data-p="close">구경하기</button>
+      <button class="btn btn-primary" data-p="close">구경하기</button>
     </div>
     <div class="jm-pop-foot">
       <button data-p="mute" class="strong">오늘 하루 보지 않기</button>
@@ -30025,18 +30026,21 @@ function jmShowLaunchPopup() {
   document.body.append(ov);
   document.body.classList.add('lock');
   requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('open')));
+  const onKey = e => { if (e.key !== 'Escape') return; e.stopPropagation(); close(false); };
   const close = (mute) => {
     if (mute) { try { localStorage.setItem(JM_POPUP_KEY, jmTodayKey()); } catch (e) {} }
+    document.removeEventListener('keydown', onKey, true);
+    ov.style.pointerEvents = 'none';
     ov.classList.remove('open');
-    document.body.classList.remove('lock');
+    /* 뒤에 시트가 열려 있으면 스크롤 잠금은 그대로 둔다 */
+    if (!sheet && !document.querySelector('.jm-pop-ov.open')) document.body.classList.remove('lock');
     setTimeout(() => ov.remove(), 240);
   };
+  document.addEventListener('keydown', onKey, true);
   ov.addEventListener('click', e => {
     const b = e.target.closest('[data-p]');
     if (!b) { if (e.target === ov) close(false); return; }
-    const a = b.dataset.p;
-    if (a === 'mute') { close(true); toast('오늘은 이 안내를 다시 보여드리지 않을게요'); }
-    else if (a === 'owner') { close(false); openOwnerAuth('signup'); }
+    if (b.dataset.p === 'mute') { close(true); toast('오늘은 이 안내를 다시 보여드리지 않을게요'); }
     else close(false);
   });
 }
