@@ -26356,13 +26356,18 @@ function resetHome() {
   renderHome();
   window.scrollTo(0, 0);
 }
-function go(view) {
+function go(view, fromBack) {
+  const prev = state.view;
   state.view = view;
   VIEWS.forEach(v => { $('#view-' + v.key).hidden = v.key !== view; });
   document.querySelector('.app').classList.toggle('map-mode', view === 'map');
   document.body.classList.toggle('map-mode', view === 'map');
   renderDock(); refreshInstallBar(); renderView();
   window.scrollTo(0, 0);
+  /* 탭(화면) 이동도 기기 뒤로가기로 직전 화면에 돌아올 수 있게 겹을 쌓아요 */
+  if (!fromBack && prev !== view && VIEWS.some(v => v.key === view)) {
+    jmNavOpen('view', () => go(prev, true));
+  }
 }
 function refresh() { renderView(); if (sheet && sheet.update) sheet.update(); }
 
@@ -26397,6 +26402,81 @@ function toggleCompare(id) {
 }
 
 /* =========================================================
+   뒤로가기(기기 · 브라우저) 연동 — 화면 겹 관리
+   ---------------------------------------------------------
+   시트 · 팝업 · 초대장 · 사진 크게보기 · 탭 화면이 열릴 때마다 앱 안에 '겹'을 하나 쌓고,
+   기기 뒤로가기가 눌리면 사이트를 떠나는 대신 가장 위에 열린 겹만 닫아요.
+   · 히스토리에는 표시(state.jmNav)가 붙은 칸을 하나만 둡니다 — 겹이 몇 개든 칸은 하나.
+   · 뒤로가기(popstate) → 표시 칸이 소비됐으니 위 겹을 닫고, 겹이 남아 있으면 표시를 다시 놓아요.
+   · 화면 안 X · 뒤로 버튼으로 닫힐 때 → 겹을 빼고, 겹이 다 없어지면 표시 칸을 history.back()으로
+     걷어냅니다. 그때 따라오는 popstate는 skip 카운터로 무시해 같은 화면이 두 번 닫히지 않게 해요.
+   ========================================================= */
+const jmNav = { layers: [], guard: false, skip: 0, timer: 0, seq: 0 };
+function jmNavGuardOn() {
+  if (jmNav.guard) return;
+  try {
+    jmNav.guard = true;
+    history.pushState({ jmNav: 1 }, '', location.href);
+  } catch (e) { jmNav.guard = false; }
+}
+function jmNavSync() {
+  if (jmNav.layers.length) {
+    if (jmNav.timer) { clearTimeout(jmNav.timer); jmNav.timer = 0; }
+    jmNavGuardOn();
+    return;
+  }
+  if (!jmNav.guard || jmNav.timer) return;
+  /* 마지막 겹이 닫히면 표시 칸을 걷어내요 — 같은 틱에 다음 화면이 열리면 아래에서 취소됩니다 */
+  jmNav.timer = setTimeout(() => {
+    jmNav.timer = 0;
+    if (jmNav.layers.length || !jmNav.guard) return;
+    jmNav.guard = false;
+    jmNav.skip += 1;
+    try { history.back(); } catch (e) { jmNav.skip = Math.max(0, jmNav.skip - 1); }
+  }, 0);
+}
+function jmNavOpen(kind, close) {
+  const layer = { id: ++jmNav.seq, kind: kind || '', close: close || null, done: false };
+  jmNav.layers.push(layer);
+  jmNavSync();
+  return layer;
+}
+function jmNavClose(layer) {
+  if (!layer || layer.done) return;
+  layer.done = true;
+  const i = jmNav.layers.indexOf(layer);
+  if (i >= 0) jmNav.layers.splice(i, 1);
+  jmNavSync();
+}
+/* 초대장 링크로 들어온 주소(?invite= · #invite=)가 남아 있으면 화면을 닫을 때 주소를 정리해요 */
+function jmNavTidyUrl() {
+  try {
+    const root = document.getElementById('invRoot');
+    if (root && !root.hidden) return;
+    const sp = new URLSearchParams(location.search);
+    const hadHash = (location.hash || '').indexOf('#invite=') === 0;
+    if (!sp.has('invite') && !hadHash) return;
+    if (sp.has('invite')) sp.delete('invite');
+    const q = sp.toString();
+    history.replaceState(history.state, '', location.pathname + (q ? '?' + q : ''));
+  } catch (e) {}
+}
+window.addEventListener('popstate', e => {
+  /* 우리가 걷어낸 칸이 돌아온 경우 — 이미 닫힌 화면이라 아무것도 하지 않아요 */
+  if (jmNav.skip > 0) { jmNav.skip -= 1; jmNavTidyUrl(); return; }
+  const st = e.state;
+  if (jmNav.guard && !(st && st.jmNav)) jmNav.guard = false;
+  if (jmNav.layers.length) {
+    const layer = jmNav.layers.pop();
+    layer.done = true;
+    if (!jmNav.layers.length) jmNav.guard = false;
+    try { if (layer.close) layer.close(true); } catch (err) {}
+    if (jmNav.layers.length) jmNavSync();
+  }
+  jmNavTidyUrl();
+});
+
+/* =========================================================
    시트 (바텀시트 / 상세 전체시트)
    ========================================================= */
 let sheet = null;
@@ -26420,14 +26500,17 @@ function openSheet({ head, body, foot = '', full = false, label = '' }) {
   document.body.classList.add('lock');
   ov.addEventListener('click', () => closeSheet());
   requestAnimationFrame(() => requestAnimationFrame(() => { ov.classList.add('open'); sh.classList.add('open'); }));
-  sheet = { ov, sh, prevFocus: document.activeElement };
+  sheet = { ov, sh, prevFocus: document.activeElement, nav: null };
+  /* 기기 뒤로가기로 이 시트만 닫히도록 겹을 하나 쌓아요 */
+  sheet.nav = jmNavOpen('sheet', () => closeSheet(true));
   setTimeout(() => { const b = sh.querySelector('[data-act="close"]'); b && b.focus({ preventScroll: true }); }, 60);
   return sheet;
 }
 function closeSheet(instant) {
   if (!sheet) return;
-  const { ov, sh, prevFocus } = sheet;
+  const { ov, sh, prevFocus, nav } = sheet;
   sheet = null;
+  if (nav) jmNavClose(nav);
   if (instant) { ov.remove(); sh.remove(); }
   else {
     ov.classList.remove('open'); sh.classList.remove('open');
@@ -28137,6 +28220,8 @@ function invRenderEditor(keepScroll) {
   root.innerHTML = invEditorHTML(invDraft);
   invState.mode = 'edit';
   invState.shared = false;
+  /* 편집 화면으로 돌아오면 미리보기 겹은 걷어요 */
+  if (invNavView) { const l = invNavView; invNavView = null; jmNavClose(l); }
   if (keepScroll) root.scrollTop = y;
   invSyncAudioUI();
 }
@@ -28522,6 +28607,7 @@ function invLbOpen(i) {
   const next = lb.querySelector('[data-iv="lbnext"]');
   if (prev) prev.disabled = invLbIndex === 0;
   if (next) next.disabled = invLbIndex === invGallery.length - 1;
+  if (!invNavLb) invNavLb = jmNavOpen('invite-lb', () => invLbClose());
 }
 function invLbStep(dir) {
   const n = invLbIndex + dir;
@@ -28536,6 +28622,7 @@ function invLbClose(silent) {
   lb.setAttribute('aria-hidden', 'true');
   const root = $('#invRoot');
   if (root) delete root.dataset.lock;
+  if (invNavLb) { const l = invNavLb; invNavLb = null; jmNavClose(l); }
 }
 
 /* ── 등장 애니메이션 · 뷰어 세팅 ── */
@@ -28587,6 +28674,9 @@ function invOpenViewer(shared) {
   invGallery = invViewPhotos(invDraft, !!shared).slice(1);
   root.scrollTop = 0;
   invSetupView(invDraft, !!shared);
+  /* 뒤로가기: 내 미리보기면 편집 화면으로, 공유 링크로 바로 열었으면 사이트로 돌아가요 */
+  invNavOpenRoot();
+  if (!shared) invNavOpenView();
 }
 
 /* ── 꽃잎 (CSS) ── */
@@ -28879,6 +28969,24 @@ async function invShare() {
   invLinkSheet(url, text);
   toast('초대장 링크가 준비됐어요');
 }
+/* ── 초대장 화면의 뒤로가기 겹 ──
+   편집 → 미리보기 → 사진 크게보기 → 링크 시트가 차례로 겹겹이 쌓이고,
+   기기 뒤로가기는 그 위에서부터 하나씩만 닫아요. */
+let invNavRoot = null, invNavView = null, invNavLb = null, invNavLink = null;
+function invNavOpenRoot() {
+  if (!invNavRoot) invNavRoot = jmNavOpen('invite', () => invClose());
+}
+function invNavOpenView() {
+  if (!invNavView) invNavView = jmNavOpen('invite-view', () => {
+    invRenderEditor();
+    const r = $('#invRoot'); if (r) r.scrollTop = 0;
+  });
+}
+function invNavCloseAll() {
+  [invNavLb, invNavLink, invNavView, invNavRoot].forEach(l => { if (l) jmNavClose(l); });
+  invNavLb = invNavLink = invNavView = invNavRoot = null;
+}
+
 function invLinkSheet(url, text) {
   const root = $('#invRoot');
   if (!root) return;
@@ -28903,12 +29011,15 @@ function invLinkSheet(url, text) {
   const inp = el.querySelector('#ivSheetUrl');
   if (inp) inp.addEventListener('focus', () => { try { inp.select(); } catch (e) {} });
   requestAnimationFrame(() => el.classList.add('on'));
+  if (invNavLink) jmNavClose(invNavLink);
+  invNavLink = jmNavOpen('invite-link', () => invLinkSheetClose());
 }
 function invLinkSheetClose() {
   const el = document.getElementById('ivLinkSheet');
   if (!el) return;
   el.classList.remove('on');
   setTimeout(() => { if (el.parentNode) el.remove(); }, 240);
+  if (invNavLink) { const l = invNavLink; invNavLink = null; jmNavClose(l); }
 }
 
 /* ── 열기 · 닫기 ── */
@@ -28927,6 +29038,7 @@ function openInvite() {
   invBehind(true);
   invRenderEditor();
   root.scrollTop = 0;
+  invNavOpenRoot();
 }
 function invBehind(on) {
   ['.app', '#dock', '#installBar'].forEach(sel => {
@@ -28937,6 +29049,7 @@ function invBehind(on) {
   });
 }
 function invClose() {
+  invNavCloseAll();
   invPauseAudio();
   invMapDestroy();
   invLbClose(true);
@@ -28948,9 +29061,10 @@ function invClose() {
   invBehind(false);
   invState.mode = null;
   invState.shared = false;
-  if (location.hash.indexOf('#invite=') === 0) {
-    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-  }
+  /* 주소에 남은 #invite= · ?invite= 정리는 여기서 건드리지 않아요.
+     지금(표시 칸)의 주소만 바꾸면 뒤로가기 때 기본 칸과 해시가 달라져 hashchange로 초대장이
+     다시 열리기 때문입니다. 정리는 뒤로가기가 끝난 뒤 jmNavTidyUrl()이 한 번에 해요. */
+  if (!jmNav.guard) jmNavTidyUrl();
 }
 function invFinish() {
   const d = invDraft;
@@ -29255,6 +29369,7 @@ window.addEventListener('hashchange', () => {
   document.body.classList.add('lock');
   invBehind(true);
   root.innerHTML = `<div class="iv-loading"><span class="sp"></span><p>초대장을 불러오는 중이에요</p></div>`;
+  invNavOpenRoot();
   const sp = $('#splash'); if (sp) sp.remove();
   if (typeof hideSplash === 'function') hideSplash();
   invLoadRemote(id).then(d => {
@@ -30026,8 +30141,10 @@ function jmShowLaunchPopup() {
   document.body.append(ov);
   document.body.classList.add('lock');
   requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('open')));
+  let nav = null;
   const onKey = e => { if (e.key !== 'Escape') return; e.stopPropagation(); close(false); };
   const close = (mute) => {
+    if (nav) jmNavClose(nav);
     if (mute) { try { localStorage.setItem(JM_POPUP_KEY, jmTodayKey()); } catch (e) {} }
     document.removeEventListener('keydown', onKey, true);
     ov.style.pointerEvents = 'none';
@@ -30036,6 +30153,7 @@ function jmShowLaunchPopup() {
     if (!sheet && !document.querySelector('.jm-pop-ov.open')) document.body.classList.remove('lock');
     setTimeout(() => ov.remove(), 240);
   };
+  nav = jmNavOpen('popup', () => close(false));
   document.addEventListener('keydown', onKey, true);
   ov.addEventListener('click', e => {
     const b = e.target.closest('[data-p]');
@@ -30089,7 +30207,9 @@ function openOwnerGuide(onGo) {
   document.body.append(ov);
   document.body.classList.add('lock');
   requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('open')));
+  let nav = null;
   const close = () => {
+    if (nav) jmNavClose(nav);
     document.removeEventListener('keydown', onKey, true);
     ov.style.pointerEvents = 'none';
     ov.classList.remove('open');
@@ -30098,6 +30218,7 @@ function openOwnerGuide(onGo) {
     setTimeout(() => ov.remove(), 240);
   };
   const onKey = e => { if (e.key !== 'Escape') return; e.stopPropagation(); close(); };
+  nav = jmNavOpen('popup', () => close());
   document.addEventListener('keydown', onKey, true);
   setTimeout(() => { const g = ov.querySelector('[data-g="go"]'); if (g) g.focus({ preventScroll: true }); }, 120);
   ov.addEventListener('click', e => {
@@ -30878,9 +30999,11 @@ function jmOpenPhoto(url, caption) {
   ov.innerHTML = `<img src="${esc(url)}" alt="${esc(caption || '사진')}"><button type="button" aria-label="닫기">${ic('close', 22)}</button>${caption ? `<p class="cap">${esc(caption)}</p>` : ''}`;
   document.body.append(ov);
   const onKey = e => { if (e.key === 'Escape') close(); };
-  const close = () => { ov.remove(); document.removeEventListener('keydown', onKey); };
+  let nav = null;
+  const close = () => { if (nav) jmNavClose(nav); ov.remove(); document.removeEventListener('keydown', onKey); };
   ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('button')) close(); });
   document.addEventListener('keydown', onKey);
+  nav = jmNavOpen('photo', () => close());
 }
 
 /* 코스 · 상품 추가/수정 */
