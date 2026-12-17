@@ -1386,6 +1386,37 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://janchimoa.vercel.app/#website",
+      "name": "잔치모아",
+      "alternateName": "Janchimoa",
+      "url": "https://janchimoa.vercel.app/",
+      "inLanguage": "ko",
+      "description": "부산 5개 권역과 김해·양산·창원의 돌잔치·백일·고희연·상견례·가족모임 업체를 장소·스냅·한복·답례품까지 한 화면에서 비교하는 무료 웹앱.",
+      "publisher": { "@type": "Organization", "name": "잔치모아", "url": "https://janchimoa.vercel.app/" }
+    },
+    {
+      "@type": "ItemList",
+      "name": "잔치모아 권역별 가족행사 준비 가이드",
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "numberOfItems": 6,
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "item": { "@type": "Place", "name": "남포·서구·영도 권역 가족행사 업체", "url": "https://janchimoa.vercel.app/guide.html#region-nampo" } },
+        { "@type": "ListItem", "position": 2, "item": { "@type": "Place", "name": "서면·동래 권역 가족행사 업체", "url": "https://janchimoa.vercel.app/guide.html#region-seomyeon" } },
+        { "@type": "ListItem", "position": 3, "item": { "@type": "Place", "name": "해운대·수영 권역 가족행사 업체", "url": "https://janchimoa.vercel.app/guide.html#region-haeundae" } },
+        { "@type": "ListItem", "position": 4, "item": { "@type": "Place", "name": "북부 권역(북구·금정구) 가족행사 업체", "url": "https://janchimoa.vercel.app/guide.html#region-bukbu" } },
+        { "@type": "ListItem", "position": 5, "item": { "@type": "Place", "name": "서부 권역(사하·사상·강서) 가족행사 업체", "url": "https://janchimoa.vercel.app/guide.html#region-seobu" } },
+        { "@type": "ListItem", "position": 6, "item": { "@type": "Place", "name": "경남권(김해·양산·창원) 가족행사 업체", "url": "https://janchimoa.vercel.app/guide.html#region-gyeongnam" } }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true">
@@ -26321,6 +26352,7 @@ function renderMy() {
       ${JM_SESSION && JM_LINK ? `<button data-act="owner-photo">장소 태그 사진 올리기 ${ic('camera', 16)}</button>` : ''}
       <button data-act="partner">업체 등록 · 제휴 ${ic('right', 16)}</button>
       <button data-act="share-app">🔗 잔치모아 앱 공유하기 ${ic('share', 16)}</button>
+      <a class="row" href="guide.html">부산 가족행사 준비 가이드 <span>업체 463곳 · 가격 정리</span>${ic('right', 16)}</a>
       <div class="row">정보 기준일 <span class="num">${fmtDate(DATA.meta.verified_date)}</span></div>
       <button class="danger" data-act="clear-data">찜 · 비교 목록 지우기</button>
     </div>
