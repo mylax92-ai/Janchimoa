@@ -26635,7 +26635,7 @@ function openDetail(id) {
   /* 전화번호가 아닌 연락처(인스타 아이디 등)는 tel: 링크 없이 글자로만 */
   const phoneCallable = telNo.replace(/[^0-9]/g, '').length >= 7;
   const info = [
-    [venue ? '1인 식대' : it.price_note ? '가격' : '시작 가격', `<span class="num">${priceVal}</span>`],
+    [venue ? (it.price_unit === 'set' ? '대관·패키지' : '1인 식대') : it.price_note ? '가격' : '시작 가격', `<span class="num">${priceVal}</span>`],
     ...(venue || it.capacity_max ? [['인원', `<span class="num">${cap}</span>`]] : []),
     ...(venue || it.private_room != null ? [['단독룸', yn(it.private_room)]] : []),
     ...(venue || it.outside_dolsang != null ? [['외부 돌상', yn(it.outside_dolsang, '반입 가능', '불가')]] : []),
