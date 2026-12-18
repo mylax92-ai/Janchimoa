@@ -2253,6 +2253,9 @@ const DATA = {
       },
       {
         "id": "seomyeon-scoll",
+        "hidden": true,
+        "hidden_reason": "모아(@moa10) 님 요청으로 비노출 처리 (2026-12-18) — 데이터는 보존",
+        "admin_note": "모아 통화 확인 — 3월 14명 대관 조건: 음식 100만 원 이상, 6만 원 코스, 다른 층 14명 가능",
         "lat": 35.15604,
         "lng": 129.05697,
         "name": "스콜 (SCROLL)",
@@ -25957,6 +25960,8 @@ function rebuildAll() {
   /* _ci = 카테고리 배열 안 위치(0부터), _cl = 그 카테고리 전체 개수 — 최신순 정렬에 쓴다 */
   Object.entries(DATA.categories).forEach(([category, list]) => list.forEach((it, i) => {
     const ov = VENUE_OVERRIDES[String(it.id)];
+    /* 데이터에 hidden:true로 표시된 업체(예: 스콜)는 목록·지도·검색에서 빠진다 — 데이터는 보존 */
+    if (it.hidden) return;
     /* 관리자가 숨긴 업체는 목록·지도·검색에서 빠진다 */
     if (ov && ov.hidden) return;
     const merged = (ov && ov.patch && Object.keys(ov.patch).length) ? { ...it, ...ov.patch } : it;
@@ -27014,7 +27019,7 @@ function renderMy() {
       ${JM_SESSION && JM_LINK ? `<button data-act="owner-photo">장소 태그 사진 올리기 ${ic('camera', 16)}</button>` : ''}
       <button data-act="partner">업체 등록 · 제휴 ${ic('right', 16)}</button>
       <button data-act="share-app">🔗 잔치모아 앱 공유하기 ${ic('share', 16)}</button>
-      <a class="row" href="guide.html">부산 가족행사 준비 가이드 <span>업체 473곳 · 가격 정리</span>${ic('right', 16)}</a>
+      <a class="row" href="guide.html">부산 가족행사 준비 가이드 <span>업체 471곳 · 가격 정리</span>${ic('right', 16)}</a>
       <div class="row">정보 기준일 <span class="num">${fmtDate(DATA.meta.verified_date)}</span></div>
       <button class="danger" data-act="clear-data">찜 · 비교 목록 지우기</button>
     </div>
@@ -30805,7 +30810,7 @@ async function jmUploadPhoto(item, idx) {
 function jmVenueTotal() {
   let n = 0;
   Object.values(DATA.categories).forEach(list => list.forEach(it => {
-    if (!String(it.id || '').startsWith('gift-coupang')) n += 1;
+    if (!String(it.id || '').startsWith('gift-coupang') && !it.hidden) n += 1;
   }));
   return n;
 }
