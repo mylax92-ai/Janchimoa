@@ -26964,6 +26964,7 @@ function renderSaved() {
         <div class="total num">${won(b.total)}</div>
         <div class="total-note">
           <span class="tag num">${state.guests}명 기준</span>
+          ${items.some(it => it.category === '답례품' && it.unit_price && it.unit_basis !== 'item') ? `<span class="tag num">답례품 하객 ${giftCalc.guests}명</span>` : ''}
           ${b.excluded ? `<span class="tag warn num">가격 문의 ${b.excluded}곳 제외</span>` : ''}
         </div>
         <div class="guest-row">
