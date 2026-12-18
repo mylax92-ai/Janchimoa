@@ -26920,7 +26920,7 @@ function budget() {
       total += v;
       let sub = best.name;
       if (best.price_unit === 'person') sub += ` · 1인 ${man(best.price_min)} × ${state.guests}명`;
-      else if (best.category === '답례품' && best.unit_price && best.unit_basis !== 'item') sub += ` · 1인 ${won(best.unit_price)} × ${gcNeed()}개`;
+      else if (best.category === '답례품' && best.unit_price && best.unit_basis !== 'item') sub += ` · 1인 ${won(best.unit_price)} × ${gcNeed()}개 (하객 ${giftCalc.guests}명 기준)`;
       if (list.length > 1) sub += ` · ${list.length}곳 중 최저`;
       rows.push({ cat: c.name, sub, value: v });
     } else {
@@ -26978,7 +26978,7 @@ function renderSaved() {
           <div class="c"><b>${esc(r.cat)}</b><span>${esc(r.sub)}</span></div>
           <div class="v num ${r.value == null ? 'ask' : ''}">${r.value == null ? '가격 문의' : won(r.value)}</div>
         </div>`).join('')}</div>
-        <p class="foot-note">장소는 1인 가격 × 인원, 나머지는 시작 가격으로 계산해요. 같은 분야에 여러 곳을 찜하면 가장 저렴한 곳 기준이에요.</p>
+        <p class="foot-note">장소는 1인 가격 × 기준 인원, 답례품은 1인 단가 × 필요 수량(답례품 총액 계산기의 하객 수), 나머지는 시작 가격으로 계산해요. 같은 분야에 여러 곳을 찜하면 가장 저렴한 곳 기준이에요.</p>
       </div>
       <div class="card">
         <h3>비교하기<small class="num">${cmp.length}/3</small></h3>
