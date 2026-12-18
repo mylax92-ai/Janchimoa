@@ -1590,7 +1590,9 @@ const naverMap  = q => 'https://map.naver.com/p/search/' + encodeURIComponent(q)
    id, name, lat, lng(지도 좌표), area(권역: 문자열 또는 배열), district, summary,
    purposes(['baek','family','rent'] 중 해당 목적),
    owner_registered(true = 사장님이 직접 신청·등록한 업체 — 추천순에서 최상단),
-   price_min(원, 모르면 null), price_unit('person'=1인 / 'set'=건당), unit_price(답례품 개당 단가),
+   price_min(원, 모르면 null), price_unit('person'=1인 / 'set'=건당),
+   unit_price(답례품 1인분 단가 — 하객 한 명에게 건네는 구성의 값), unit_note(그 1인분 구성 설명),
+   unit_basis('item'=한 개로 여러 명이 나눠 쓰는 품목이라 하객 수를 곱하지 않음 — 떡케이크 등),
    price_text(카드·목록에 보일 가격 문구, 있으면 price_min보다 우선), price_note(상세에서 가격 앞에 붙는 설명),
    price_status('verified'=확인 / 'reported'=제보 / null=가격 문의),
    capacity_min, capacity_max, private_room, outside_dolsang, parking, hours(영업시간·휴무 문구, 있으면 상세에 한 줄),
@@ -19794,13 +19796,13 @@ const DATA = {
     "답례품": [
       {
         "id": "gift-coupang-towel",
-        "updated_at": "2026-12-11T08:58",
+        "updated_at": "2026-12-18T12:50",
         "lat": null,
         "lng": null,
         "name": "아크디 곰돌이 수건 답례품 세트 (10개)",
         "area": "온라인·택배",
         "district": "온라인·쿠팡",
-        "summary": "쿠팡 ★4.8(617) · 곰돌이 수건 10개 + 선물봉투 · 개당 2,790원",
+        "summary": "쿠팡 ★4.8(617) · 곰돌이 수건 10개 + 선물봉투 · 1인 2,790원",
         "purposes": [
           "baek",
           "family"
@@ -19815,7 +19817,7 @@ const DATA = {
         "private_room": null,
         "outside_dolsang": null,
         "parking": null,
-        "note": "무료배송·무료반품에 내일 도착해요. KC인증(만 3세 이상) 어린이제품이고, 쿠팡 가격은 쿠폰·와우할인에 따라 달라질 수 있어요.",
+        "note": "무료배송·무료반품에 내일 도착해요. KC인증(만 3세 이상) 어린이제품이고, 쿠팡 가격은 쿠폰·와우할인에 따라 달라질 수 있어요. 10장 한 세트(27,900원)를 사서 한 분당 한 장씩 드리면 1인 2,790원이에요.",
         "phone": null,
         "photo": "images/venues/gift-coupang-1.webp",
         "photos": [
@@ -19838,17 +19840,18 @@ const DATA = {
             "3일 이내"
           ]
         },
-        "unit_price": 2790
+        "unit_price": 2790,
+        "unit_note": "곰돌이 수건 1장"
       },
       {
         "id": "gift-coupang-honeystick",
-        "updated_at": "2026-12-11T08:58",
+        "updated_at": "2026-12-18T12:50",
         "lat": null,
         "lng": null,
         "name": "례답 국산 사양 꿀스틱 30포 (300g)",
         "area": "온라인·택배",
         "district": "온라인·쿠팡",
-        "summary": "쿠팡 ★4.8(2,039) · 국산 사양꿀 스틱 30포 · 1포 267원",
+        "summary": "쿠팡 ★4.8(2,039) · 국산 사양꿀 스틱 30포 · 1인 10포 2,670원",
         "purposes": [
           "baek",
           "family"
@@ -19863,7 +19866,7 @@ const DATA = {
         "private_room": null,
         "outside_dolsang": null,
         "parking": null,
-        "note": "국내산 100% 사양벌꿀을 10g 스틱에 담았어요. 박스 없이 스틱만 오니 봉투·스티커는 따로 준비해 주세요.",
+        "note": "국내산 100% 사양벌꿀을 10g 스틱에 담았어요. 30포 한 통(1포 267원)을 사서 10포씩 나눠 담으면 한 분당 2,670원이에요. 스틱만 오니 봉투·스티커는 따로 준비해 주세요.",
         "phone": null,
         "photo": "images/venues/gift-coupang-2.webp",
         "photos": [
@@ -19872,32 +19875,24 @@ const DATA = {
         "links": {
           "coupang": "https://link.coupang.com/a/jnJkF37MBM"
         },
-        "blog": [
-          {
-            "title": "(๑´ڡ`๑) 허니 스틱 연다네 꿀스틱 달콤한 꿀 100포 100% 국내산 사양",
-            "url": "https://blog.naver.com/plahwjtnr950/223581116795"
-          },
-          {
-            "title": "(o^▽^o) 허니 스틱 연다네 꿀스틱 달콤한 꿀 100포 100% 국내산 사양벌",
-            "url": "https://blog.naver.com/jiquyrmxq507/223584130397"
-          }
-        ],
+        "blog": [],
         "tags": {
           "type": [
             "꿀·스틱꿀"
           ]
         },
-        "unit_price": 267
+        "unit_price": 2670,
+        "unit_note": "꿀스틱 10포"
       },
       {
         "id": "gift-coupang-handwash",
-        "updated_at": "2026-12-11T08:58",
+        "updated_at": "2026-12-18T12:50",
         "lat": null,
         "lng": null,
         "name": "룰루데이 핸드워시 완포장 답례품 (300ml, 5개)",
         "area": "온라인·택배",
         "district": "온라인·쿠팡",
-        "summary": "쿠팡 ★4.8(131) · 손잡이 상자 완포장 핸드워시 · 개당 3,958원",
+        "summary": "쿠팡 ★4.8(131) · 손잡이 상자 완포장 핸드워시 · 1인 3,958원",
         "purposes": [
           "baek",
           "family"
@@ -19912,7 +19907,7 @@ const DATA = {
         "private_room": null,
         "outside_dolsang": null,
         "parking": null,
-        "note": "레몬향 거품형 300ml, 손잡이 상자에 완포장돼 도착하면 그대로 건넬 수 있어요. 감사 문구 수정도 가능해요.",
+        "note": "레몬향 거품형 300ml, 손잡이 상자에 완포장돼 도착하면 그대로 건넬 수 있어요. 감사 문구 수정도 가능해요. 5개 한 세트(19,790원)를 한 분당 한 개씩 드리는 구성이에요.",
         "phone": null,
         "photo": "images/venues/gift-coupang-3.webp",
         "photos": [
@@ -19935,17 +19930,18 @@ const DATA = {
             "3일 이내"
           ]
         },
-        "unit_price": 3958
+        "unit_price": 3958,
+        "unit_note": "핸드워시 1개(손잡이 상자 완포장)"
       },
       {
         "id": "gift-coupang-dripbag",
-        "updated_at": "2026-12-11T08:58",
+        "updated_at": "2026-12-18T12:50",
         "lat": null,
         "lng": null,
         "name": "르시랑스 버라이어티 드립백커피 (10종, 10개입)",
         "area": "온라인·택배",
         "district": "온라인·쿠팡",
-        "summary": "쿠팡 ★4.8(3,286) · 10종 드립백 커피 10개입 · 개당 1,150원",
+        "summary": "쿠팡 ★4.8(3,286) · 10종 드립백 커피 10개입 · 1인 3봉 3,450원",
         "purposes": [
           "baek",
           "family"
@@ -19960,7 +19956,7 @@ const DATA = {
         "private_room": null,
         "outside_dolsang": null,
         "parking": null,
-        "note": "10가지 아라비카 원두를 골라 마시는 구성이라 어른 하객에게 무난해요. 24개입(16,600원) 옵션도 있어요.",
+        "note": "10가지 아라비카 원두를 골라 마시는 구성이라 어른 하객에게 무난해요. 10개입 한 세트(1봉 1,150원)를 3봉씩 나눠 담으면 한 분당 3,450원이고, 24개입(16,600원) 옵션도 있어요.",
         "phone": null,
         "photo": "images/venues/gift-coupang-4.webp",
         "photos": [
@@ -19987,17 +19983,18 @@ const DATA = {
             "3일 이내"
           ]
         },
-        "unit_price": 1150
+        "unit_price": 3450,
+        "unit_note": "드립백 3봉"
       },
       {
         "id": "gift-coupang-ricestick",
-        "updated_at": "2026-12-11T08:58",
+        "updated_at": "2026-12-18T12:50",
         "lat": null,
         "lng": null,
         "name": "하나로라이스 미니 스틱 쌀 5종 (30포)",
         "area": "온라인·택배",
         "district": "온라인·쿠팡",
-        "summary": "쿠팡 ★4.8(387) · 농협 5색 기능성 쌀 스틱 30포 · 1포 930원",
+        "summary": "쿠팡 ★4.8(387) · 농협 5색 기능성 쌀 스틱 30포 · 1인 5포 4,650원",
         "purposes": [
           "baek",
           "family"
@@ -20012,7 +20009,7 @@ const DATA = {
         "private_room": null,
         "outside_dolsang": null,
         "parking": null,
-        "note": "클로렐라·강황·홍국 등 5색 기능성 쌀을 커피믹스처럼 스틱에 담았어요. 밥 지을 때 한 포씩 넣는 방식이라 어른들이 특히 좋아해요.",
+        "note": "클로렐라·강황·홍국 등 5색 기능성 쌀을 커피믹스처럼 스틱에 담았어요. 30포 한 세트(1포 930원)를 5색씩 한 벌로 묶으면 한 분당 4,650원이에요. 밥 지을 때 한 포씩 넣는 방식이라 어른들이 특히 좋아해요.",
         "phone": null,
         "photo": "images/venues/gift-coupang-5.webp",
         "photos": [
@@ -20027,17 +20024,18 @@ const DATA = {
             "쌀·잡곡"
           ]
         },
-        "unit_price": 930
+        "unit_price": 4650,
+        "unit_note": "쌀 스틱 5포(5색 한 벌)"
       },
       {
         "id": "gift-coupang-photomug",
-        "updated_at": "2026-12-11T08:58",
+        "updated_at": "2026-12-18T12:50",
         "lat": null,
         "lng": null,
         "name": "딸기느낌 주문제작 포토머그컵",
         "area": "온라인·택배",
         "district": "온라인·쿠팡",
-        "summary": "쿠팡 ★4.9(766) · 아기 사진 넣는 포토머그 · 무료 시안",
+        "summary": "쿠팡 ★4.9(766) · 아기 사진 넣는 포토머그 · 무료 시안 · 1인 7,000원",
         "purposes": [
           "baek",
           "family"
@@ -20067,17 +20065,18 @@ const DATA = {
             "머그컵·포토굿즈"
           ]
         },
-        "unit_price": 7000
+        "unit_price": 7000,
+        "unit_note": "머그컵 1개(사진 인쇄)"
       },
       {
         "id": "gift-coupang-aromabar",
-        "updated_at": "2026-12-11T08:58",
+        "updated_at": "2026-12-18T12:50",
         "lat": null,
         "lng": null,
         "name": "아로마키스 아로마비누 엔틱 선물세트 (80g, 6개입)",
         "area": "온라인·택배",
         "district": "온라인·쿠팡",
-        "summary": "쿠팡 ★4.8(355) · 수제 아로마비누 6구 + 쇼핑백 · 개당 2,325원",
+        "summary": "쿠팡 ★4.8(355) · 수제 아로마비누 6구 + 쇼핑백 · 1인 2,325원",
         "purposes": [
           "baek",
           "family"
@@ -20092,7 +20091,7 @@ const DATA = {
         "private_room": null,
         "outside_dolsang": null,
         "parking": null,
-        "note": "'감사의 마음을 담아 전합니다' 띠지와 크라프트 쇼핑백까지 같이 와요. 문구·이미지 주문제작도 상담할 수 있어요.",
+        "note": "'감사의 마음을 담아 전합니다' 띠지와 크라프트 쇼핑백까지 같이 와요. 문구·이미지 주문제작도 상담할 수 있어요. 6구 한 세트(13,950원)를 한 구씩 나눠 드리면 한 분당 2,325원이에요.",
         "phone": null,
         "photo": "images/venues/gift-coupang-7.webp",
         "photos": [
@@ -20107,62 +20106,62 @@ const DATA = {
             "천연비누"
           ]
         },
-        "unit_price": 2325
+        "unit_price": 2325,
+        "unit_note": "아로마비누 1구"
       },
       {
         "id": "gift-coupang-pinksalt",
-        "updated_at": "2026-12-11T08:58",
+        "updated_at": "2026-12-18T12:50",
         "lat": null,
         "lng": null,
-        "name": "쌩스네이처 히말라야 핑크솔트 선물세트 (그라인더 + 바이알 4종)",
+        "name": "히말라야 핑크솔트 답례품 선물세트 (그라인더 230g, 4개입)",
         "area": "온라인·택배",
         "district": "온라인·쿠팡",
-        "summary": "쿠팡 ★4.8(678) · 핑크솔트 그라인더 + 바이알 4종",
+        "summary": "쿠팡 로켓배송 · 230g 그라인더 4개 선물포장 · 1인 4,500원",
         "purposes": [
           "baek",
           "family"
         ],
-        "price_min": 18270,
+        "price_min": 18000,
         "price_unit": "set",
         "price_status": "verified",
-        "price_text": "18,270원",
-        "price_note": "1세트 420g 기준",
+        "price_text": "18,000원",
+        "price_note": "230g 그라인더 4개입 1세트 기준",
         "capacity_min": null,
         "capacity_max": null,
         "private_room": null,
         "outside_dolsang": null,
         "parking": null,
-        "note": "그라인더와 용도별 소금 바이알 4종을 손잡이 선물상자에 담았어요. 집들이·명절·조문 답례에 두루 쓰기 좋아요.",
+        "note": "4개가 각각 리본을 맨 상자에 담겨 와서 한 분씩 그대로 건넬 수 있어요. 230g이라 하객이 들고 가기 부담 없는 무게이고 로켓배송이에요.",
         "phone": null,
         "photo": "images/venues/gift-coupang-8.webp",
         "photos": [
           "images/venues/gift-coupang-8.webp"
         ],
         "links": {
-          "coupang": "https://link.coupang.com/a/jnJkGIr5VI"
+          "coupang": "https://link.coupang.com/a/jzBAqgCzDw"
         },
-        "blog": [
-          {
-            "title": "쌩스네이처 히말라야 핑크솔트 선물세트 직접 써본 솔직 사용기",
-            "url": "https://blog.naver.com/thygihtm/224324069492"
-          }
-        ],
+        "blog": [],
         "tags": {
           "type": [
             "소금·조미료"
+          ],
+          "lead": [
+            "3일 이내"
           ]
         },
-        "unit_price": 18270
+        "unit_price": 4500,
+        "unit_note": "그라인더 1개(선물포장)"
       },
       {
         "id": "gift-coupang-flowertea",
-        "updated_at": "2026-12-11T08:58",
+        "updated_at": "2026-12-18T12:50",
         "lat": null,
         "lng": null,
         "name": "여섯별 제주 메리골드 꿀꽃차 선물세트",
         "area": "온라인·택배",
         "district": "온라인·쿠팡",
-        "summary": "쿠팡 ★4.8(1,534) · 제주 메리골드 꽃차 + 꿀 세트",
+        "summary": "쿠팡 ★4.8(1,534) · 제주 메리골드 꽃차 + 꿀 세트 · 1인 13,000원",
         "purposes": [
           "baek",
           "family"
@@ -20195,17 +20194,18 @@ const DATA = {
             "3일 이내"
           ]
         },
-        "unit_price": 13000
+        "unit_price": 13000,
+        "unit_note": "메리골드 꽃차 + 꿀 1세트"
       },
       {
         "id": "gift-coupang-walnut",
-        "updated_at": "2026-12-11T08:58",
+        "updated_at": "2026-12-18T12:50",
         "lat": null,
         "lng": null,
         "name": "호두정과 답례품 + 상황별 감사스티커 (화이트 패키지 5세트)",
         "area": "온라인·택배",
         "district": "온라인·쿠팡",
-        "summary": "쿠팡 ★4.9(149) · 호두정과 5세트 + 감사스티커",
+        "summary": "쿠팡 ★4.9(149) · 호두정과 5세트 + 감사스티커 · 1인 4,980원",
         "purposes": [
           "baek",
           "family"
@@ -20247,11 +20247,12 @@ const DATA = {
             "3일 이내"
           ]
         },
-        "unit_price": 4980
+        "unit_price": 4980,
+        "unit_note": "호두정과 1세트(감사스티커 포함)"
       },
       {
         "id": "gift-coupang-mona-towel",
-        "updated_at": "2026-12-18T09:00",
+        "updated_at": "2026-12-18T12:50",
         "lat": null,
         "lng": null,
         "name": "송월타월 모나코 세면타올 1매 + 핸드워시 250ml 선물세트",
@@ -20291,11 +20292,12 @@ const DATA = {
             "3일 이내"
           ]
         },
-        "unit_price": 11900
+        "unit_price": 11900,
+        "unit_note": "타월 1장 + 핸드워시 250ml"
       },
       {
         "id": "gift-coupang-blanc-towel",
-        "updated_at": "2026-12-18T09:00",
+        "updated_at": "2026-12-18T12:50",
         "lat": null,
         "lng": null,
         "name": "블랑드엔젤 40수 코마사 수건 + 핸드워시 답례품 선물세트 (상자 포장)",
@@ -20335,11 +20337,12 @@ const DATA = {
             "3일 이내"
           ]
         },
-        "unit_price": 12500
+        "unit_price": 12500,
+        "unit_note": "수건 1장 + 핸드워시(상자 포장)"
       },
       {
         "id": "gift-coupang-donggubat",
-        "updated_at": "2026-12-18T09:00",
+        "updated_at": "2026-12-18T12:50",
         "lat": null,
         "lng": null,
         "name": "동구밭 가꿈비누 3종 선물세트",
@@ -20378,11 +20381,12 @@ const DATA = {
             "3일 이내"
           ]
         },
-        "unit_price": 15300
+        "unit_price": 15300,
+        "unit_note": "가꿈비누 3종 1세트"
       },
       {
         "id": "gift-coupang-cocodor",
-        "updated_at": "2026-12-18T09:00",
+        "updated_at": "2026-12-18T12:50",
         "lat": null,
         "lng": null,
         "name": "코코도르 대용량 디퓨저 500ml 4개입 선물세트 (향 4종)",
@@ -20421,17 +20425,18 @@ const DATA = {
             "3일 이내"
           ]
         },
-        "unit_price": 11560
+        "unit_price": 11560,
+        "unit_note": "디퓨저 500ml 1개"
       },
       {
         "id": "gift-coupang-terarosa",
-        "updated_at": "2026-12-18T09:00",
+        "updated_at": "2026-12-18T12:50",
         "lat": null,
         "lng": null,
         "name": "테라로사 콜롬비아 디카페인 드립백 33개입 (330g)",
         "area": "온라인·택배",
         "district": "온라인·쿠팡",
-        "summary": "쿠팡 · 테라로사 드립백 33개입 선물 박스 · 1박스 47,900원 · 1봉 1,452원",
+        "summary": "쿠팡 · 테라로사 디카페인 드립백 33개입 · 1인 3봉 4,356원",
         "purposes": [
           "baek",
           "family"
@@ -20446,7 +20451,7 @@ const DATA = {
         "private_room": null,
         "outside_dolsang": null,
         "parking": null,
-        "note": "무료배송에 개별 포장이라 하객 한 분당 몇 봉씩 구디백에 담아도 됩니다. 카페인을 피하는 분이 많은 상차림이면 디카페인 쪽이 안전해요. 테라로사 '이달의 드립백 세트'(53,920원)는 개수 표기가 없어 이 상품으로 골랐어요.",
+        "note": "무료배송에 개별 포장이라 하객 한 분당 몇 봉씩 구디백에 담아도 됩니다. 33봉 한 박스(1봉 1,452원)를 3봉씩 나눠 담으면 한 분당 4,356원이에요. 카페인을 피하는 분이 많은 상차림이면 디카페인 쪽이 안전해요.",
         "phone": null,
         "photo": "images/venues/gift-coupang-15.webp",
         "photos": [
@@ -20464,39 +20469,40 @@ const DATA = {
             "3일 이내"
           ]
         },
-        "unit_price": 1452
+        "unit_price": 4356,
+        "unit_note": "드립백 3봉"
       },
       {
         "id": "gift-coupang-honeyhoney",
-        "updated_at": "2026-12-18T09:00",
+        "updated_at": "2026-12-18T12:50",
         "lat": null,
         "lng": null,
-        "name": "허니바이허니 아카시아 허니스틱 30포 (3개 묶음)",
+        "name": "국산 꿀스틱 답례품 상자 세트 (10개입, 10세트 묶음)",
         "area": "온라인·택배",
         "district": "온라인·쿠팡",
-        "summary": "쿠팡 로켓배송 · 10g 허니스틱 30포 x 3개 · 79,500원 · 30포 1팩 26,500원",
+        "summary": "쿠팡 · 국산 사양벌꿀 꿀스틱 10개입 상자 세트 · 1인 2,980원",
         "purposes": [
           "baek",
           "family"
         ],
-        "price_min": 79500,
+        "price_min": 29800,
         "price_unit": "set",
         "price_status": "verified",
-        "price_text": "79,500원",
-        "price_note": "30포 3개 묶음 기준 · 1팩(30포) 26,500원",
+        "price_text": "29,800원",
+        "price_note": "10개입 10세트 묶음 기준",
         "capacity_min": null,
         "capacity_max": null,
         "private_room": null,
         "outside_dolsang": null,
         "parking": null,
-        "note": "국산 아카시아꿀을 10g 스틱에 담았어요. 30포 한 팩을 한 분께 드리는 구성이라 단가가 높은 편이고, 스틱만 오니 봉투·스티커는 따로 준비해 주세요.",
+        "note": "감사 문구가 인쇄된 상자에 10g 꿀스틱 10포가 들어 있어 한 분께 그대로 건넬 수 있어요. 10세트씩 묶음으로 팔아서 하객 55명이면 6묶음(60세트)을 주문하면 되고, 무료배송이에요.",
         "phone": null,
         "photo": "images/venues/gift-coupang-16.webp",
         "photos": [
           "images/venues/gift-coupang-16.webp"
         ],
         "links": {
-          "coupang": "https://link.coupang.com/a/jzjVULcYb6"
+          "coupang": "https://link.coupang.com/a/jzBAoRUFuS"
         },
         "blog": [],
         "tags": {
@@ -20507,17 +20513,18 @@ const DATA = {
             "3일 이내"
           ]
         },
-        "unit_price": 26500
+        "unit_price": 2980,
+        "unit_note": "꿀스틱 10포 상자 1개"
       },
       {
         "id": "gift-coupang-osulloc",
-        "updated_at": "2026-12-18T09:00",
+        "updated_at": "2026-12-18T12:50",
         "lat": null,
         "lng": null,
         "name": "오설록 프리미엄 티 컬렉션 10종 4입 (40입)",
         "area": "온라인·택배",
         "district": "온라인·쿠팡",
-        "summary": "쿠팡 · 오설록 베스트 티백 10종 x 4입 = 40입 선물세트 · 37,800원 · 1입 945원",
+        "summary": "쿠팡 · 오설록 베스트 티백 10종 4입(40입) · 1인 10입 9,450원",
         "purposes": [
           "baek",
           "family"
@@ -20532,7 +20539,7 @@ const DATA = {
         "private_room": null,
         "outside_dolsang": null,
         "parking": null,
-        "note": "무료배송이고 선물 포장된 세트로 와요. 쿠팡 판매가가 공식몰 할인가(25,600원)보다 비싸니 급하지 않으면 공식몰과 값을 비교해 보세요. 24입짜리로 줄이면 단가를 더 낮출 수 있어요.",
+        "note": "무료배송이고 선물 포장된 세트로 와요. 40입 한 세트(1입 945원)를 10종 한 입씩 10입으로 묶으면 한 분당 9,450원이에요. 쿠팡 판매가가 공식몰 할인가(25,600원)보다 비싸니 급하지 않으면 공식몰과 값을 비교해 보세요.",
         "phone": null,
         "photo": "images/venues/gift-coupang-17.webp",
         "photos": [
@@ -20550,39 +20557,40 @@ const DATA = {
             "3일 이내"
           ]
         },
-        "unit_price": 945
+        "unit_price": 9450,
+        "unit_note": "티백 10입(10종 각 1입)"
       },
       {
         "id": "gift-coupang-grain",
-        "updated_at": "2026-12-18T09:00",
+        "updated_at": "2026-12-18T12:50",
         "lat": null,
         "lng": null,
-        "name": "국내산 100% 잡곡 선물세트 5종",
+        "name": "베르겐 곡물이야기 잡곡 선물세트 (400g x 4종, 1.6kg)",
         "area": "온라인·택배",
         "district": "온라인·쿠팡",
-        "summary": "쿠팡 · 국내산 잡곡 5종 선물세트 · 36,400원 · 무료배송",
+        "summary": "쿠팡 · 기장쌀·수수쌀·완두콩·맞춤21곡 400g 4종 · 1인 14,500원",
         "purposes": [
           "baek",
           "family"
         ],
-        "price_min": 36400,
+        "price_min": 14500,
         "price_unit": "set",
         "price_status": "verified",
-        "price_text": "36,400원",
-        "price_note": "5종 1세트 기준",
+        "price_text": "14,500원",
+        "price_note": "400g 4종 1세트(1.6kg) 기준",
         "capacity_min": null,
         "capacity_max": null,
         "private_room": null,
         "outside_dolsang": null,
         "parking": null,
-        "note": "무료배송이고 5종을 한 상자에 담아 보내요. 쌀·잡곡은 무거워서 하객이 들고 가기 부담스러울 수 있으니 차량으로 오는 분이 많은 상차림에 어울려요. 10종 구성은 76,900원이에요.",
+        "note": "기장쌀·수수쌀·완두콩·맞춤21곡을 400g씩 네 병에 담아 선물 상자에 넣어 보내요. 1.6kg이라 무거워서 걸어오는 하객보다 차량으로 오는 분이 많은 상차림에 어울리고, 무료배송이에요.",
         "phone": null,
         "photo": "images/venues/gift-coupang-18.webp",
         "photos": [
           "images/venues/gift-coupang-18.webp"
         ],
         "links": {
-          "coupang": "https://link.coupang.com/a/jzjVYlOhEW"
+          "coupang": "https://link.coupang.com/a/jzBArLMNMW"
         },
         "blog": [],
         "tags": {
@@ -20593,11 +20601,12 @@ const DATA = {
             "3일 이내"
           ]
         },
-        "unit_price": 36400
+        "unit_price": 14500,
+        "unit_note": "곡물 4종 1세트(1.6kg)"
       },
       {
         "id": "gift-coupang-jcookie",
-        "updated_at": "2026-12-18T09:00",
+        "updated_at": "2026-12-18T12:50",
         "lat": null,
         "lng": null,
         "name": "제이쿠키 수제 쿠키 답례품 선물세트 (선물박스 + 쇼핑백)",
@@ -20636,11 +20645,12 @@ const DATA = {
             "3일 이내"
           ]
         },
-        "unit_price": 11900
+        "unit_price": 11900,
+        "unit_note": "쿠키세트 + 쇼핑백 1세트"
       },
       {
         "id": "gift-coupang-songhee-hankwa",
-        "updated_at": "2026-12-18T09:00",
+        "updated_at": "2026-12-18T12:50",
         "lat": null,
         "lng": null,
         "name": "송희자 한과 프리미엄 전통 찹쌀유과 100g",
@@ -20679,7 +20689,8 @@ const DATA = {
             "3일 이내"
           ]
         },
-        "unit_price": 12900
+        "unit_price": 12900,
+        "unit_note": "찹쌀유과 100g 1봉"
       },
       {
         "id": "gift-ssalbeulli",
@@ -20769,7 +20780,10 @@ const DATA = {
           }
         ],
         "tags": {},
-        "unit_price": 18000
+        "unit_price": 18000,
+        "unit_basis": "item",
+        "unit_note": "떡케이크 1개",
+        "updated_at": "2026-12-18T12:50"
       },
       {
         "id": "gift-purita",
@@ -21025,7 +21039,10 @@ const DATA = {
           }
         ],
         "tags": {},
-        "unit_price": 45000
+        "unit_price": 45000,
+        "unit_basis": "item",
+        "unit_note": "떡케이크 1개",
+        "updated_at": "2026-12-18T12:50"
       },
       {
         "id": "gift-sikhoobbang",
@@ -25797,7 +25814,15 @@ const DATA = {
 /* =========================================================
    카테고리별 필터 세트
    ========================================================= */
-const estPrice = it => it.price_min == null ? null : (it.price_unit === 'person' ? it.price_min * state.guests : it.price_min);
+/* 예상 금액 — 장소는 1인 식대 × 인원, 답례품은 1인 단가 × 필요 수량(하객 + 여유분), 나머지는 시작 가격 */
+const estPrice = it => {
+  if (it.category === '답례품' && it.unit_price) {
+    if (it.unit_basis === 'item') return it.price_min;
+    return gcNeed() * it.unit_price;
+  }
+  if (it.price_min == null) return null;
+  return it.price_unit === 'person' ? it.price_min * state.guests : it.price_min;
+};
 const F = {
   area: (label = '지역') => ({ key: 'area', label, options: ALL_AREAS, get: it => [].concat(it.area || []) }),
   tag: (key, label, options) => ({ key, label, options, get: it => [].concat((it.tags || {})[key] || []) }),
@@ -25810,7 +25835,7 @@ const F = {
 };
 const PRICE_VENUE = F.price('1인 식대', [['5만 이하', 50000], ['5~8만', 80000], ['8만 이상', Infinity]]);
 const PRICE_COST  = F.price('비용', [['20만 이하', 200000], ['20~40만', 400000], ['40만 이상', Infinity]]);
-const PRICE_GIFT  = F.price('개당 단가', [['5천 원 이하', 5000], ['5천~1만', 10000], ['1만 이상', Infinity]], it => it.unit_price ?? null);
+const PRICE_GIFT  = F.price('1인 단가', [['5천 원 이하', 5000], ['5천~1만', 10000], ['1만 이상', Infinity]], it => it.unit_basis === 'item' ? null : (it.unit_price ?? null));
 const PRICE_SNAP  = F.price('비용', [['30만 이하', 300000], ['30~60만', 600000], ['60만 이상', Infinity]]);
 
 /* 분위기 — 분야마다 다른 라벨. 장소·룸과 스냅·영상에서만 노출 */
@@ -26001,6 +26026,9 @@ const shortDate = key => {
 };
 const longDate = key => { const [y, m, d] = key.split('-').map(Number); return `${y}년 ${m}월 ${d}일`; };
 function priceLabel(it) {
+  /* 답례품은 '하객 한 명에게 드리는 값'이 고르는 기준이라 1인 단가를 앞에 보여 줘요 */
+  if (it.category === '답례품' && it.unit_basis === 'item' && it.price_min != null) return `1개 ${won(it.price_min)}`;
+  if (it.category === '답례품' && it.unit_price && it.unit_basis !== 'item') return `1인 ${won(it.unit_price)}`;
   if (it.price_text) return it.price_text;
   const p = it.price_min;
   if (p == null) return '가격 문의';
@@ -26354,7 +26382,7 @@ function renderMoods() {
     `<button class="chip mood ${sel.includes(m) ? 'on' : ''}" data-act="mood" data-v="${esc(m)}" aria-pressed="${sel.includes(m)}">${esc(m)}</button>`).join('');
   box.scrollLeft = keep;
 }
-/* ── 답례품 총액 계산기 — 하객 수 × 여유 10% × 개당 단가 ── */
+/* ── 답례품 총액 계산기 — 하객 수 × 여유 10% × 1인 단가 ── */
 const GC_KEY = STORE_KEY + '.gift';
 const giftCalc = { guests: 50, cushion: true, unit: 3500, custom: '' };
 function gcLoad() {
@@ -26379,10 +26407,20 @@ function gcUnit() {
   return Number(giftCalc.unit) || 0;
 }
 function gcTotal() { return gcNeed() * gcUnit(); }
+/* 답례품 상세 — 1인 구성·1인 단가와 하객 기준 총액을 한 번에 보여 줘요 */
+function giftCalcNote(it) {
+  if (it.unit_basis === 'item') {
+    const one = it.price_min != null ? won(it.price_min) : (esc(it.price_text) || '가격 문의');
+    return `<p class="d-pnote" style="margin-top:2px">1개 <b class="num">${one}</b> 기준 · 한 개를 여러 분이 나눠 쓰는 품목이라 하객 수를 곱하지 않았어요</p>`;
+  }
+  if (!it.unit_price) return '';
+  const n = gcNeed(), u = it.unit_price;
+  return `<p class="d-pnote" style="margin-top:2px">1인 구성 ${esc(it.unit_note || '1세트')}<br>하객 ${giftCalc.guests}명${giftCalc.cushion ? ' + 여유 10%' : ''} 기준 <b class="num">${n}개 × ${won(u)} = ${won(n * u)}</b></p>`;
+}
 function gcHTML() {
   const units = [3000, 3500, 5000], unit = gcUnit();
   return `<div class="gc-card">
-    <div class="gc-head"><b>답례품 총액 계산기</b><span>하객 × 여유분 × 개당 단가</span></div>
+    <div class="gc-head"><b>답례품 총액 계산기</b><span>하객 × 여유분 × 1인 단가</span></div>
     <div class="gc-row">
       <span class="gc-lab">예상 하객</span>
       <div class="gc-step">
@@ -26396,15 +26434,15 @@ function gcHTML() {
       <label class="gc-toggle"><input type="checkbox" id="gcCushion" ${giftCalc.cushion ? 'checked' : ''} aria-label="여유분 10% 자동 포함"></label>
     </div>
     <div class="gc-units">
-      ${units.map(u => `<button type="button" data-gc="unit" data-v="${u}" aria-pressed="${giftCalc.unit === u}">개당 ${u.toLocaleString('ko-KR')}원</button>`).join('')}
+      ${units.map(u => `<button type="button" data-gc="unit" data-v="${u}" aria-pressed="${giftCalc.unit === u}">1인 ${u.toLocaleString('ko-KR')}원</button>`).join('')}
       <button type="button" data-gc="unit" data-v="custom" aria-pressed="${giftCalc.unit === 'custom'}">직접 입력</button>
     </div>
     <div class="gc-custom${giftCalc.unit === 'custom' ? ' on' : ''}">
-      <input class="num" id="gcCustom" inputmode="numeric" maxlength="7" value="${esc(giftCalc.custom)}" placeholder="개당 단가 (원)">
+      <input class="num" id="gcCustom" inputmode="numeric" maxlength="7" value="${esc(giftCalc.custom)}" placeholder="1인 단가 (원)">
     </div>
     <div class="gc-total">
       <div class="k">필요 수량 <b class="num" id="gcNeed">${gcNeed().toLocaleString('ko-KR')}개</b></div>
-      <div class="v num"><span id="gcTotalVal">${won(gcTotal())}</span><small id="gcUnitNote">개당 ${unit ? won(unit) : '단가 미입력'} 기준</small></div>
+      <div class="v num"><span id="gcTotalVal">${won(gcTotal())}</span><small id="gcUnitNote">1인 ${unit ? won(unit) : '단가 미입력'} 기준</small></div>
     </div>
   </div>`;
 }
@@ -26412,7 +26450,7 @@ function gcRefresh() {
   const n = $('#gcNeed'), v = $('#gcTotalVal'), note = $('#gcUnitNote');
   if (n) n.textContent = gcNeed().toLocaleString('ko-KR') + '개';
   if (v) v.textContent = won(gcTotal());
-  if (note) note.textContent = '개당 ' + (gcUnit() ? won(gcUnit()) : '단가 미입력') + ' 기준';
+  if (note) note.textContent = '1인 ' + (gcUnit() ? won(gcUnit()) : '단가 미입력') + ' 기준';
 }
 function renderGiftCalc(force) {
   const el = $('#giftCalc'); if (!el) return;
@@ -26629,7 +26667,7 @@ function tileHTML(it) {
     ? `<b class="num">${esc(priceLabel(it))}${d ? ' · ' + esc(d) : ''}</b><span>${esc(regionText(it))}</span>`
     : `<b>${esc(it.name)}</b><span class="num">${esc(priceLabel(it))}${d ? ' · ' + esc(d) : ''}</span>`;
   /* 답례품 탭에서는 사진 위에 필요 수량·예상 금액을 작게 붙입니다 */
-  const giftTag = (state.cat === '답례품' && it.unit_price) ? `<span class="fgift-tile num">${gcNeed()}개 · ${man(gcNeed() * it.unit_price)}원</span>` : '';
+  const giftTag = (state.cat === '답례품' && it.unit_price && it.unit_basis !== 'item') ? `<span class="fgift-tile num">${gcNeed()}개 · ${man(gcNeed() * it.unit_price)}원</span>` : '';
   return `<button class="tile${empty ? ' empty' : ''}" data-act="open" data-id="${it.id}" aria-label="${esc(it.name)} 상세 보기"${empty ? ` style="background:${pastelBg(it)}"` : ''}>
     ${photoHTML(it, 'tile')}${giftTag}
     <span class="cap">${cap}</span>
@@ -26702,7 +26740,7 @@ function lcardHTML(it, opts = {}) {
     ? `<span class="fquest">가격 문의</span>`
     : `<b class="num">${esc(priceLabel(it))}</b>`;
   /* 답례품 탭에서는 계산기의 필요 수량 기준으로 카드마다 예상 금액을 함께 보여 줍니다 */
-  const gift = (state.cat === '답례품' && it.unit_price) ? `<span class="fgift num">${gcNeed()}개 ${won(gcNeed() * it.unit_price)}</span>` : '';
+  const gift = (state.cat === '답례품' && it.unit_price && it.unit_basis !== 'item') ? `<span class="fgift num">${gcNeed()}개 ${won(gcNeed() * it.unit_price)}</span>` : '';
   return `<div class="lcard" role="button" tabindex="0" data-act="open" data-id="${it.id}" aria-label="${esc(it.name)} 상세 보기">
     <div class="fimg" style="background:${pastelBg(it)}">
       ${photoHTML(it, 'feed')}
@@ -26882,6 +26920,7 @@ function budget() {
       total += v;
       let sub = best.name;
       if (best.price_unit === 'person') sub += ` · 1인 ${man(best.price_min)} × ${state.guests}명`;
+      else if (best.category === '답례품' && best.unit_price && best.unit_basis !== 'item') sub += ` · 1인 ${won(best.unit_price)} × ${gcNeed()}개`;
       if (list.length > 1) sub += ` · ${list.length}곳 중 최저`;
       rows.push({ cat: c.name, sub, value: v });
     } else {
@@ -27250,7 +27289,7 @@ function openDetail(id) {
     <p class="d-sub">${esc(regionText(it))} · ${esc(it.category)}</p>
     <p class="own-like" data-ownlike="${esc(it.id)}">받은 하트 <b class="num">${likeCount(it.id)}</b>개</p>
     <div class="d-price"><b class="num">${esc(priceLabel(it))}</b>${badge}</div>
-    ${it.category === '답례품' && it.unit_price ? `<p class="d-pnote" style="margin-top:2px">하객 ${giftCalc.guests}명${giftCalc.cushion ? ' + 여유 10%' : ''} 기준 <b class="num">${gcNeed()}개 · ${won(gcNeed() * it.unit_price)}</b></p>` : ''}
+    ${it.category === '답례품' ? giftCalcNote(it) : ''}
     ${it.category === VENUE ? pcDetailHTML(it) : ''}
     ${it.note ? `<p class="d-pnote">${esc(it.note)}</p>` : ''}
     <h3 class="d-sec">기본 정보</h3>
