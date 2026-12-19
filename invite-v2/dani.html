@@ -585,6 +585,9 @@ button{cursor:pointer;}
   .v2-links a:active,.v2-links button:active{opacity:.7}
   .v2-note{margin-top:12px;font-size:11.5px;line-height:1.75;color:var(--muted,#8a8478)}
   .v2-demo-note{margin-top:10px;font-size:11px;line-height:1.7;color:var(--muted,#8a8478);opacity:.9}
+  /* 한글 이름이 들어와도 상단 브랜드 줄이 무너지지 않게 */
+  .brand-name{font-family:var(--ko-serif,'Gowun Batang',serif)!important;font-size:14px!important;font-weight:500!important;
+    letter-spacing:.08em!important;line-height:1.1!important;transform:none!important}
   .v2-shot{position:relative;margin:26px 22px 6px;padding:12px 12px 0;background:#fff;border:1px solid rgba(43,42,39,.1);
     box-shadow:0 10px 24px rgba(40,36,30,.12);transform:rotate(-1.4deg)}
   .v2-shot::before{content:'';position:absolute;top:-10px;left:50%;width:84px;height:20px;margin-left:-42px;
