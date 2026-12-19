@@ -547,6 +547,11 @@ img{display:block;max-width:100%}
 
   /* ── BGM: Web Audio API 오르골/피아노 앰비언트 루프 ── */
   var bgmEl = $('#bgm'), bgmBtn = $('#bgmToggle'), bgmBar = $('#bgmBar'), bgmTime = $('#bgmTime');
+  /* 잔치모아 뷰어(iframe) 안에서는 부모의 .iv-music 하나로 일원화 — 자체 BGM 바는 숨기고 재생하지 않아요.
+     salon.html 단독 URL 로 열었을 때만 기존 플로팅 바가 동작합니다. */
+  var EMBEDDED = false;
+  try { EMBEDDED = !!(window.parent && window.parent !== window); } catch (e) { EMBEDDED = true; }
+  if (EMBEDDED) bgmEl.style.display = 'none';
   var AudioCtx = window.AudioContext || window.webkitAudioContext;
   var ctx = null, master = null, wetGain = null, analyser = null;
   var timer = null, rafId = null;
@@ -699,6 +704,7 @@ img{display:block;max-width:100%}
   }
 
   function startBgm(){
+    if (EMBEDDED) return;
     if (!ctx) initAudio();
     var resume = ctx.state === 'suspended' ? ctx.resume() : Promise.resolve();
     resume.then(function(){
@@ -741,6 +747,7 @@ img{display:block;max-width:100%}
     bgmBtn.setAttribute('aria-label', '배경 음악 재생');
   }
   bgmBtn.addEventListener('click', function(){
+    if (EMBEDDED) return;
     if (playing) stopBgm(); else startBgm();
   });
 

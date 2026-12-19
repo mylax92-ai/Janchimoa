@@ -847,6 +847,7 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .iv-v2-btn:active{opacity:.75}
 .iv-v2-btn.primary{background:#F7F2E8;color:#1D1A15}
 .iv-v2-name{flex:1;min-width:0;text-align:center;font-family:var(--iv-serif);font-size:11px;letter-spacing:.16em;color:rgba(247,242,232,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iv-v2-btn.iv-music{padding:0 14px}
 .iv-tpl .th.v2{background:#EFEAE0;padding:0}
 .iv-tpl .th.v2 img,.iv-tpl .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
 .iv-mini-v2{position:relative;display:block;width:100%;aspect-ratio:4 / 5;border-radius:16px;overflow:hidden;background:#F2EEE3;box-shadow:0 12px 30px -16px rgba(50,40,26,.45),inset 0 0 0 1px rgba(40,34,24,.06);cursor:pointer}
@@ -29176,7 +29177,7 @@ function invEditorHTML(d) {
       <div class="iv-step">
         <div class="iv-step-h"><i>01</i><b>표지 스타일</b><em>${INV_STYLES.length}가지</em></div>
         <div class="iv-tpl" role="group" aria-label="표지 스타일">${styles}</div>
-        ${v2 ? `<p class="iv-ed-note">레퍼런스 템플릿은 색감·배경음악이 디자인에 고정돼 있어요. 초대장 안에서 직접 음악을 켤 수 있는 템플릿도 있습니다.</p>` : ''}
+        ${v2 ? `<p class="iv-ed-note">레퍼런스 템플릿은 색감·화면효과가 디자인에 고정돼 있어요. 배경음악은 아래에서 자유롭게 고를 수 있습니다.</p>` : ''}
       </div>
 
       ${v2 ? '' : `<div class="iv-step">
@@ -29221,13 +29222,13 @@ function invEditorHTML(d) {
       ${v2 ? '' : `<div class="iv-step">
         <div class="iv-step-h"><i>07</i><b>화면 효과</b></div>
         <div class="iv-fx" role="group" aria-label="화면 효과">${fx}</div>
-      </div>
+      </div>`}
 
       <div class="iv-step">
-        <div class="iv-step-h"><i>08</i><b>배경음악</b><em>저작권 걱정 없는 자체 연주</em></div>
+        <div class="iv-step-h"><i>${v2 ? '07' : '08'}</i><b>배경음악</b><em>저작권 걱정 없는 자체 연주</em></div>
         <div class="iv-bgm" role="group" aria-label="배경음악">${bgm}</div>
         <p class="iv-bgm-note">※ 아이폰은 벨소리 모드에서 소리가 들려요</p>
-      </div>`}
+      </div>
 
       <button type="button" class="gv-inv" data-iv="gv" aria-label="돌잔치 성장영상 19,900원 출시 알림 신청">
         <span class="gv-dot" aria-hidden="true">🎬</span>
@@ -29619,12 +29620,14 @@ function invOpenV2(shared) {
   invMapDestroy();
   invLbClose(true);
   const seed = invB64(JSON.stringify(invV2Seed(invDraft)));
+  const hasMusic = invDraft.music !== 'none';
   root.setAttribute('data-v2', '1');
   root.innerHTML = `<div class="iv-v2">
       <iframe class="iv-v2-frame" id="ivV2Frame" title="${esc(s.name)} 초대장" src="invite-v2/${s.v2}.html#d=${seed}"></iframe>
       <div class="iv-v2-bar">
         <button type="button" class="iv-v2-btn" data-iv="${shared ? 'close' : 'edit'}">${shared ? '닫기' : '← 수정'}</button>
         <span class="iv-v2-name">${esc(s.name)}</span>
+        ${hasMusic ? `<button type="button" class="iv-v2-btn iv-music" data-iv="musicbtn" aria-label="배경음악 켜기" aria-pressed="false"><span class="bars"><i></i><i></i><i></i><i></i></span></button>` : ''}
         ${shared ? '<span class="iv-v2-btn" aria-hidden="true" style="visibility:hidden">닫기</span>'
           : '<button type="button" class="iv-v2-btn primary" data-iv="share">링크 복사</button>'}
       </div>
@@ -29638,6 +29641,11 @@ function invOpenV2(shared) {
   }
   invNavOpenRoot();
   if (!shared) invNavOpenView();
+  if (hasMusic) {
+    invPlay(invDraft.music);
+    root.addEventListener('pointerdown', invUnblockAudio, { once: true });
+  }
+  invSyncAudioUI();
 }
 
 function invViewerHTML(d, shared) {
