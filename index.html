@@ -91,8 +91,6 @@ input,textarea{font:inherit;color:inherit}
 .ib-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .ib-txt b{font-size:14px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
 .ib-txt span{font-size:12px;font-weight:500;color:#5F8E91}
-.ib-txt span .ib-free{font-weight:800;color:#1E7E85}
-.ib-txt span .ib-after{font-style:normal;font-weight:500;color:#7D9491;white-space:nowrap}
 .ib-go{flex-shrink:0;display:grid;place-items:center;color:var(--aqua-deep)}
 
 /* 목록 헤더 */
@@ -869,6 +867,24 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .iv-sheet-btns .share{background:#28251F;color:#FBF8F1}
 .iv-sheet-x{position:absolute;top:14px;right:14px;width:28px;height:28px;display:grid;place-items:center;color:var(--iv-sub)}
 
+/* ── 공유 해금 모달 ── */
+.iv-unlock{position:fixed;inset:0;z-index:67;display:grid;place-items:center;padding:24px;background:rgba(20,17,13,0);transition:background .25s ease}
+.iv-unlock.on{background:rgba(20,17,13,.46)}
+.iv-unlock-in{position:relative;width:min(100%,340px);padding:26px 22px 20px;border-radius:20px;background:#FBFAF7;box-shadow:0 24px 60px rgba(20,16,10,.28);transform:translateY(10px) scale(.98);opacity:0;transition:transform .26s ease,opacity .26s ease;text-align:center}
+.iv-unlock.on .iv-unlock-in{transform:none;opacity:1}
+.iv-unlock-em{display:block;font-size:30px;line-height:1}
+.iv-unlock-eye{margin-top:10px;font-family:var(--iv-display);font-size:9px;letter-spacing:.26em;text-indent:.26em;color:#A8A294}
+.iv-unlock-ttl{margin-top:7px;font-family:var(--iv-serif);font-size:17px;line-height:1.45;letter-spacing:-.01em;color:#2B2925;word-break:keep-all}
+.iv-unlock-ttl b{font-weight:700;color:#1E7E85}
+.iv-unlock-txt{margin-top:10px;font-size:12px;line-height:1.7;letter-spacing:-.01em;color:#6E6A60;word-break:keep-all}
+.iv-unlock-btns{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.iv-unlock-btns button{height:46px;border-radius:12px;font-size:12.5px;font-weight:700;letter-spacing:-.02em;transition:transform .12s}
+.iv-unlock-btns button:active{transform:scale(.98)}
+.iv-unlock-btns .th{background:#28251F;color:#FBF8F1}
+.iv-unlock-btns .kk{background:#fff;color:#2B2925;box-shadow:inset 0 0 0 1px #DCD6C9}
+.iv-unlock-note{margin-top:11px;font-size:10px;letter-spacing:-.01em;color:#A8A294}
+.iv-unlock-x{position:absolute;top:12px;right:12px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;color:#8C8678}
+
 /* ── 푸터 ── */
 .iv-foot{padding:52px 26px calc(46px + env(safe-area-inset-bottom));text-align:center;border-top:1px solid var(--iv-line)}
 .iv-foot-mark{font-family:var(--iv-serif);font-size:12px;letter-spacing:.5em;text-indent:.5em;color:var(--iv-ink)}
@@ -988,6 +1004,9 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .iv-tpl b{display:block;font-size:11px;font-weight:700;letter-spacing:-.03em;color:#2B2925;line-height:1.3}
 .iv-tpl span{display:block;margin-top:3px;font-size:9px;color:#A8A294;line-height:1.35}
 .iv-tpl button[aria-pressed="true"] b{color:#2B2925}
+.iv-tpl .th .tpl-badge{position:absolute;top:5px;left:5px;z-index:2;display:inline-flex;align-items:center;margin:0;padding:2px 6px;border-radius:999px;font-size:8.5px;font-weight:800;line-height:1.3;letter-spacing:-.02em;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.iv-tpl .th .tpl-badge.free{background:rgba(230,247,248,.94);color:#1E7E85;box-shadow:inset 0 0 0 1px rgba(86,188,195,.34)}
+.iv-tpl .th .tpl-badge.lim{background:rgba(253,243,220,.94);color:#8A6420;box-shadow:inset 0 0 0 1px rgba(190,139,69,.38)}
 
 /* 색감 */
 .iv-pal{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
@@ -1473,11 +1492,11 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
       <h2 class="sec-title">분야별 준비하기</h2>
       <div class="cats" id="cats"></div>
 
-      <button class="invite-banner" data-act="invite" aria-label="모바일 초대장 만들기 — 기간 한정 무료, 기간 종료 후 3,900원">
+      <button class="invite-banner" data-act="invite" aria-label="무료 모바일 초대장 만들기">
         <span class="ib-emoji" aria-hidden="true">💌</span>
         <span class="ib-txt">
-          <b>1분 만에 끝내는 모바일 초대장 만들기</b>
-          <span>사진 한 장 · 색감 · 음악까지 · <strong class="ib-free">기간 한정 무료</strong> <em class="ib-after">기간 종료 후 3,900원</em></span>
+          <b>1분 만에 끝내는 무료 모바일 초대장 만들기</b>
+          <span>사진 한 장 · 색감 · 음악까지</span>
         </span>
         <span class="ib-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
       </button>
@@ -29126,7 +29145,10 @@ function invPhotoHTML(d) {
 function invEditorHTML(d) {
   const v2 = invIsV2(d.style);
   const styles = INV_STYLES.map(x => `<button type="button" data-iv="style" data-v="${x.key}" aria-pressed="${d.style === x.key}">
-      <span class="th ${x.v2 ? 'v2' : x.key}">${x.thumb ? `<img src="${x.thumb}" alt="" loading="lazy">` : ''}</span><b>${x.name}</b><span>${x.desc}</span></button>`).join('');
+      <span class="th ${x.v2 ? 'v2' : x.key}">${x.thumb ? `<img src="${x.thumb}" alt="" loading="lazy">` : ''}<span class="tpl-badge ${x.v2 ? 'lim' : 'free'}">${x.v2 ? '기간 한정 무료' : '무료'}</span></span><b>${x.name}</b><span>${x.desc}</span></button>`).join('');
+  const priceLine = v2
+    ? `<b>기간 한정 무료</b><span>기간 종료 후 3,900원</span>`
+    : `<b>기본 템플릿 무료</b><span>1분이면 끝나요</span>`;
   const pal = INV_THEMES.map(x => `<button type="button" data-iv="theme" data-v="${x.key}" aria-pressed="${d.theme === x.key}" aria-label="색감 ${x.name}">
       <i style="background:linear-gradient(150deg,${x.soft},${x.bg} 76%)"><u style="background:${x.accent}"></u></i><span>${x.name}</span></button>`).join('');
   const kinds = INV_KINDS.map(x => `<button type="button" data-iv="kind" data-v="${x.key}" aria-pressed="${d.kind === x.key}">${x.label}</button>`).join('');
@@ -29147,7 +29169,7 @@ function invEditorHTML(d) {
       <button type="button" class="prev" data-iv="preview">미리보기</button>
     </div>
     <div class="iv-ed-body">
-      <p class="iv-ed-free"><b>기간 한정 무료</b><span>기간 종료 후 3,900원</span></p>
+      <p class="iv-ed-free">${priceLine}</p>
       <div id="ivMini">${invMiniHTML(d)}</div>
       <p class="iv-mini-hint">눌러서 크게 보기</p>
 
@@ -29218,8 +29240,8 @@ function invEditorHTML(d) {
     </div>
     <div class="iv-ed-foot">
       <button type="button" class="btn btn-primary" data-iv="finish">초대장 완성하기</button>
-      <p class="iv-ed-price"><b>기간 한정 무료</b><span>기간 종료 후 3,900원</span></p>
-      <p class="iv-ed-time">1분이면 끝나요</p>
+      <p class="iv-ed-price">${priceLine}</p>
+      ${v2 ? '<p class="iv-ed-time">1분이면 끝나요</p>' : ''}
     </div>
   </div>`;
 }
@@ -30190,6 +30212,63 @@ function invLinkSheetClose() {
   if (invNavLink) { const l = invNavLink; invNavLink = null; jmNavClose(l); }
 }
 
+/* ── 신규 5종 템플릿 — 어디든 한 번 공유하면 무료로 완성(해금) ── */
+const INV_SHARE_FREE_KEY = 'janchimoa.invite.sharefree.v1';
+function invShareFree() {
+  try { return localStorage.getItem(INV_SHARE_FREE_KEY) === '1'; } catch (e) { return false; }
+}
+function invShareFreeSet() {
+  try { localStorage.setItem(INV_SHARE_FREE_KEY, '1'); } catch (e) {}
+}
+function invPromoShareText() {
+  return `잔치모아에서 무료 모바일 초대장 만들어봤어요 💌\n1분 만에 사진 한 장으로 색감·음악까지 담긴 초대장이 완성돼요.\n${location.origin}${location.pathname}`;
+}
+function invUnlockSheetOpen() {
+  const root = $('#invRoot');
+  if (!root) return;
+  const old = document.getElementById('ivUnlockSheet');
+  if (old) old.remove();
+  const el = document.createElement('div');
+  el.id = 'ivUnlockSheet';
+  el.className = 'iv-unlock';
+  el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-modal', 'true');
+  el.setAttribute('aria-labelledby', 'ivUnlockTtl');
+  el.innerHTML = `<div class="iv-unlock-in">
+      <span class="iv-unlock-em" aria-hidden="true">🎁</span>
+      <p class="iv-unlock-eye">FREE TEMPLATE</p>
+      <p class="iv-unlock-ttl" id="ivUnlockTtl">잔치모아를 한 번 공유하면<br>바로 <b>무료</b>로 완성돼요</p>
+      <p class="iv-unlock-txt">원하는 곳(카카오톡·단톡방·스레드·링크 복사)에 잔치모아를 한 번 공유하면 바로 무료로 완성됩니다!</p>
+      <div class="iv-unlock-btns">
+        <button type="button" class="th" data-iv="unlockthreads">스레드에 공유하기</button>
+        <button type="button" class="kk" data-iv="unlockshare">카톡·다른 앱으로 공유</button>
+      </div>
+      <p class="iv-unlock-note">공유 시 무료 · 정가 3,900원</p>
+      <button type="button" class="iv-unlock-x" data-iv="closeunlock" aria-label="닫기">${ic('close', 14)}</button>
+    </div>`;
+  root.appendChild(el);
+  requestAnimationFrame(() => el.classList.add('on'));
+  if (invNavLink) jmNavClose(invNavLink);
+  invNavLink = jmNavOpen('invite-unlock', () => invUnlockSheetClose());
+}
+function invUnlockSheetClose() {
+  const el = document.getElementById('ivUnlockSheet');
+  if (!el) return;
+  el.classList.remove('on');
+  setTimeout(() => { if (el.parentNode) el.remove(); }, 240);
+  if (invNavLink) { const l = invNavLink; invNavLink = null; jmNavClose(l); }
+}
+function invUnlockComplete() {
+  invShareFreeSet();
+  invUnlockSheetClose();
+  const d = invDraft;
+  if (!d) return;
+  if (!(d.msg || '').trim()) d.msg = invLetter(d.kind, d.name);
+  invSave();
+  invOpenViewer(false);
+  toast('공유 완료 · 초대장이 무료로 완성됐어요');
+}
+
 /* ── 열기 · 닫기 ── */
 function openInvite() {
   closeSheet(true);
@@ -30223,6 +30302,8 @@ function invClose() {
   invLbClose(true);
   const sheet = document.getElementById('ivLinkSheet');
   if (sheet) sheet.remove();
+  const unlockSheet = document.getElementById('ivUnlockSheet');
+  if (unlockSheet) unlockSheet.remove();
   const root = $('#invRoot');
   if (root) { root.innerHTML = ''; root.hidden = true; root.removeAttribute('data-v2'); }
   invV2FrameEl = null;
@@ -30236,7 +30317,7 @@ function invClose() {
      다시 열리기 때문입니다. 정리는 뒤로가기가 끝난 뒤 jmNavTidyUrl()이 한 번에 해요. */
   if (!jmNav.guard) jmNavTidyUrl();
 }
-function invFinish() {
+function invFinish(skipGate) {
   const d = invDraft;
   if (!d) return;
   if (!(d.name || '').trim() && !(d.title || '').trim()) {
@@ -30246,6 +30327,8 @@ function invFinish() {
     return;
   }
   if (!d.date) { toast('날짜를 골라 주세요'); const i = $('#ivDate'); if (i) { i.focus(); i.scrollIntoView({ block: 'center' }); } return; }
+  /* 신규 5종 템플릿은 한 번 공유하면 무료 완성 (기본 3종은 조건 없이 바로 완성) */
+  if (!skipGate && invIsV2(d.style) && !invShareFree()) { invUnlockSheetOpen(); return; }
   if (!(d.msg || '').trim()) d.msg = invLetter(d.kind, d.name);
   invSave();
   invOpenViewer(false);
@@ -30272,6 +30355,7 @@ function invNewDraft() {
   root.addEventListener('click', async e => {
     if (e.target.id === 'ivLb') { invLbClose(); return; }
     if (e.target.id === 'ivLinkSheet') { invLinkSheetClose(); return; }
+    if (e.target.id === 'ivUnlockSheet') { invUnlockSheetClose(); return; }
     const lbFig = e.target.closest('[data-lb]');
     if (lbFig) { invLbOpen(Number(lbFig.dataset.lb)); return; }
     const el = e.target.closest('[data-iv]');
@@ -30282,7 +30366,7 @@ function invNewDraft() {
       case 'back': invClose(); break;
       case 'close': invClose(); break;
       case 'gv': openGrowthAsk('invite'); break;
-      case 'preview': invFinish(); break;
+      case 'preview': invFinish(true); break;
       case 'finish': invFinish(); break;
       case 'edit': invRenderEditor(); { const r0 = $('#invRoot'); if (r0) r0.scrollTop = 0; } break;
       case 'new': invNewDraft(); break;
@@ -30403,6 +30487,26 @@ function invNewDraft() {
         break;
       }
       case 'closesheet': invLinkSheetClose(); break;
+      case 'closeunlock': invUnlockSheetClose(); break;
+      case 'unlockthreads': {
+        const txt = invPromoShareText();
+        try { window.open('https://www.threads.net/intent/post?text=' + encodeURIComponent(txt), '_blank', 'noopener'); } catch (e) {}
+        invUnlockComplete();
+        break;
+      }
+      case 'unlockshare': {
+        const txt = invPromoShareText();
+        invUnlockComplete();
+        (async () => {
+          if (navigator.share) {
+            try { await navigator.share({ title: '잔치모아 무료 모바일 초대장', text: txt }); return; }
+            catch (e) { if (e && e.name === 'AbortError') return; }
+          }
+          const ok = await invCopyText(txt);
+          toast(ok ? '공유 문구를 복사했어요 · 카톡·단톡방에 붙여넣어 주세요' : '공유 문구를 복사하지 못했어요');
+        })();
+        break;
+      }
       case 'lbprev': invLbStep(-1); break;
       case 'lbnext': invLbStep(1); break;
     }
@@ -30483,6 +30587,8 @@ function invNewDraft() {
     const lb = document.getElementById('ivLb');
     const lbOn = lb && lb.classList.contains('on');
     if (e.key === 'Escape') {
+      const us = document.getElementById('ivUnlockSheet');
+      if (us) { invUnlockSheetClose(); return; }
       if (lbOn) { invLbClose(); return; }
       if (invState.mode === 'view' && !invState.shared) invRenderEditor();
       else invClose();
