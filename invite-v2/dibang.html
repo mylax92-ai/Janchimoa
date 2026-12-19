@@ -5,8 +5,8 @@
 <script>window.__INV_SEED=(function(){try{var m=(location.hash||'').match(/^#d=(.+)$/);if(!m)return null;var s=decodeURIComponent(m[1]).replace(/-/g,'+').replace(/_/g,'/');var bin=atob(s+'='.repeat((4-s.length%4)%4));var u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return JSON.parse(new TextDecoder().decode(u));}catch(e){return null;}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F7FBF8">
-<meta name="description" content="김하윤 첫 생일 초대장 — 민트 오간자 리본 봉투를 탭하면 활짝 열리는 디방 스타일 (샘플)">
-<title>하윤이의 첫 번째 생일 · 초대장 — Organza Ribbon Envelope</title>
+<meta name="description" content="김하율 첫 생일 초대장 — 민트 오간자 리본 봉투를 탭하면 활짝 열리는 디방 스타일 (샘플)">
+<title>하율이의 첫 번째 생일 · 초대장 — Organza Ribbon Envelope</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ECF3EF'/%3E%3Cpath d='M14 26h36v24H14z' fill='%23fff' stroke='%236E9C8B' stroke-width='2.5'/%3E%3Cpath d='M14 26l18 14 18-14' fill='none' stroke='%236E9C8B' stroke-width='2.5'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300 400;font-display:swap;src:url(fonts/52ea38a7d8d6.woff2) format('woff2');}
@@ -318,7 +318,7 @@ img{display:block;max-width:100%}
   <div class="phone" id="phone">
     <div class="invite" id="invite" hidden>
       <header class="topbar">
-        <div class="brand"><span class="brand-name" data-bind="name">HAYUN</span><span class="brand-sub" data-bind="eye">1ST BIRTHDAY</span></div>
+        <div class="brand"><span class="brand-name" data-bind="name">HAYUL</span><span class="brand-sub" data-bind="eye">1ST BIRTHDAY</span></div>
         <button type="button" class="reopen-btn" id="reopenBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.2"/><path d="M3.4 6.4 12 13l8.6-6.6"/></svg>
           봉투 다시 보기
@@ -326,12 +326,12 @@ img{display:block;max-width:100%}
       </header>
 
       <section class="hero" aria-label="초대장 대표 사진">
-        <img data-photo="0" src="img/72aab1b4a59f.jpg" alt="햇살 드는 창가, 흰 리넨 위에 놓인 민트 오간자 리본과 흰 튤립, 편지지">
+        <img data-photo="0" src="img/hayul-hanbok-hero-dibang.webp" alt="핑크 한복 아기와 케이크·과일 돌상, 꽃다발이 함께 놓인 첫돌 스튜디오 사진">
       </section>
       <div class="hero-card">
         <p class="eyebrow" data-bind="eye">THE FIRST BIRTHDAY</p>
-        <h1 data-bind="title">하윤이의 첫 번째 생일</h1>
-        <p class="hero-en" data-bind="nameYear">HAYUN · 2027</p>
+        <h1 data-bind="title">하율이의 첫 번째 생일</h1>
+        <p class="hero-en" data-bind="nameYear">HAYUL · 2027</p>
         <div class="hero-meta"><span data-bind="dateEn">2027. 01. 23 SAT</span><i aria-hidden="true"></i><span data-bind="timeEn">11:30 AM</span></div>
         <span class="dday js-dday">D-35</span>
       </div>
@@ -340,7 +340,7 @@ img{display:block;max-width:100%}
         <section class="sec intro">
           <p class="eyebrow">INVITATION</p>
           <h2 class="sec-title">초대합니다</h2>
-          <p class="greeting" data-html="greetingHtml">하늘처럼 맑은 아기, 하윤이가 세상에 온 지 꼭 1년이 되었습니다.<br>작은 손을 꼭 잡아 준 가족과 친구들 덕분에<br>하윤이의 첫 한 해가 참 따뜻했습니다.<br>첫 번째 생일 잔치에 소중한 분들을 모시고 싶습니다.</p>
+          <p class="greeting" data-html="greetingHtml">하늘처럼 맑은 아기, 하율이가 세상에 온 지 꼭 1년이 되었습니다.<br>작은 손을 꼭 잡아 준 가족과 친구들 덕분에<br>하율이의 첫 한 해가 참 따뜻했습니다.<br>첫 번째 생일 잔치에 소중한 분들을 모시고 싶습니다.</p>
           <p class="parents" data-bind="parentsEol">김서준 · 이지민 올림</p>
         </section>
 
@@ -429,7 +429,7 @@ img{display:block;max-width:100%}
             </div>
             <div class="field">
               <label for="rsvp-msg">한 줄 메시지 <small>(선택)</small></label>
-              <textarea id="rsvp-msg" name="message" rows="2" maxlength="120" placeholder="하윤이에게 전하고 싶은 한마디" data-bind-ph="msgPh"></textarea>
+              <textarea id="rsvp-msg" name="message" rows="2" maxlength="120" placeholder="하율이에게 전하고 싶은 한마디" data-bind-ph="msgPh"></textarea>
             </div>
             <p class="form-error" id="rsvp-error" role="alert" hidden>성함을 입력해 주세요.</p>
             <button type="submit" class="submit-btn">전달하기</button>
@@ -454,7 +454,7 @@ img{display:block;max-width:100%}
 
   <!-- 봉투 커버 오버레이 -->
   <div class="cover" id="cover">
-    <button type="button" class="cover-btn" id="openBtn" aria-label="하윤이의 첫 번째 생일 초대장 열기">
+    <button type="button" class="cover-btn" id="openBtn" aria-label="하율이의 첫 번째 생일 초대장 열기">
       <div class="cover-inner">
         <div class="env" aria-hidden="true">
           <div class="env-flap">
@@ -470,7 +470,7 @@ img{display:block;max-width:100%}
         </div>
 
         <div class="cover-copy">
-          <p class="cover-top"><span data-bind="tagLine">HAYUN · FIRST BIRTHDAY</span><small>INVITATION</small></p>
+          <p class="cover-top"><span data-bind="tagLine">HAYUL · FIRST BIRTHDAY</span><small>INVITATION</small></p>
 
           <div class="bow" id="bow" aria-hidden="true">
             <svg viewBox="0 0 360 330" fill="none">
@@ -554,7 +554,7 @@ img{display:block;max-width:100%}
             </svg>
           </div>
 
-          <p class="cover-title" data-html="coverTitleHtml">하윤이의 첫 번째 생일을<br>열어보세요</p>
+          <p class="cover-title" data-html="coverTitleHtml">하율이의 첫 번째 생일을<br>열어보세요</p>
           <span class="cover-hint">탭하여 초대장 열기</span>
           <p class="cover-foot" data-bind="whenPlace">2027. 01. 23 SAT · 오브제 가든 하우스</p>
         </div>

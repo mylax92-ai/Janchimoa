@@ -5,8 +5,8 @@
 <script>window.__INV_SEED=(function(){try{var m=(location.hash||'').match(/^#d=(.+)$/);if(!m)return null;var s=decodeURIComponent(m[1]).replace(/-/g,'+').replace(/_/g,'/');var bin=atob(s+'='.repeat((4-s.length%4)%4));var u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return JSON.parse(new TextDecoder().decode(u));}catch(e){return null;}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#E2CBCE">
-<meta name="description" content="김하윤 첫 생일 초대장 — 한 장의 화보로 네 가지 무드를 전환하는 투아워게스트 스타일 (샘플)">
-<title>HAYUN · 첫 생일 초대장 — 4 Moods</title>
+<meta name="description" content="김하율 첫 생일 초대장 — 한 장의 화보로 네 가지 무드를 전환하는 투아워게스트 스타일 (샘플)">
+<title>HAYUL · 첫 생일 초대장 — 4 Moods</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E2CBCE'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%233A322E'%3EH%3C/text%3E%3C/svg%3E">
 <style>
 @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300 400;font-display:swap;src:url(fonts/52ea38a7d8d6.woff2) format('woff2');}
@@ -159,7 +159,7 @@ img{display:block;max-width:100%}
 .script-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,20,16,.42) 0%,rgba(30,20,16,.06) 30%,rgba(30,20,16,.05) 55%,rgba(30,20,16,.58) 100%)}
 .script-inner{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:20px 22px 86px;color:#fff}
 .script-top{display:flex;justify-content:space-between;gap:10px;font-family:var(--serif);font-size:15px;letter-spacing:.16em;text-shadow:0 1px 10px rgba(20,12,10,.4)}
-.script-mid{text-align:center;transform:translateY(-6px)}
+.script-mid{position:absolute;left:0;right:0;top:56%;text-align:center}
 .script-kicker{font-family:var(--sans);font-size:8.5px;font-weight:500;letter-spacing:.34em;text-shadow:0 1px 10px rgba(20,12,10,.45)}
 .script-title{margin-top:8px;font-family:var(--script);font-weight:400;font-size:clamp(56px,16vw,70px);line-height:1.08;text-shadow:0 2px 24px rgba(20,12,10,.42)}
 .script-ko{margin-top:6px;font-family:var(--ko-serif);font-size:14.5px;letter-spacing:.14em;text-shadow:0 1px 12px rgba(20,12,10,.5)}
@@ -175,7 +175,7 @@ img{display:block;max-width:100%}
 .mono-inner{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:20px 22px 86px;color:#fff}
 .mono-top{display:flex;justify-content:space-between;gap:10px;font-family:var(--sans);font-size:8.5px;font-weight:500;letter-spacing:.3em;text-shadow:0 1px 10px rgba(0,0,0,.45)}
 .mono-script{
-  position:absolute;left:0;right:0;top:37%;padding:0 16px;text-align:center;
+  position:absolute;left:0;right:0;top:54%;padding:0 16px;text-align:center;
   font-family:var(--script);font-size:clamp(42px,12.4vw,54px);line-height:1.24;
   text-shadow:0 2px 22px rgba(0,0,0,.5);
 }
@@ -403,7 +403,7 @@ img{display:block;max-width:100%}
 <div class="stage" id="stage" data-mood="editorial">
   <div class="phone">
     <header class="topbar">
-      <div class="brand"><span class="brand-name" data-bind="name">HAYUN</span><span class="brand-sub" data-bind="eye">FIRST BIRTHDAY</span></div>
+      <div class="brand"><span class="brand-name" data-bind="name">HAYUL</span><span class="brand-sub" data-bind="eye">FIRST BIRTHDAY</span></div>
       <span class="dday js-dday">D-35</span>
     </header>
 
@@ -411,28 +411,28 @@ img{display:block;max-width:100%}
       <!-- 무드 1 · 에디토리얼 세리프 -->
       <section class="pane pane-editorial is-active" data-pane="editorial" aria-label="에디토리얼 세리프 무드">
         <figure class="ed-photo">
-          <img data-photo="0" src="img/87b4c70e088e.jpg" alt="햇살이 드는 창가, 흰 린넨 위에 놓인 숫자 1 초와 흰 라넌큘러스 화병">
+          <img data-photo="0" src="img/hayul-bw-ed.webp" alt="블랙 앤 화이트 리본 드레스와 새틴 보우 헤어밴드를 한 아기, 'first birthday' 백드롭 앞 첫돌 스튜디오 사진">
         </figure>
-        <p class="ed-topname" data-bind="name">HAYUN</p>
+        <p class="ed-topname" data-bind="name">HAYUL</p>
         <div class="ed-panel">
           <p class="ed-kicker" data-bind="eye">THE FIRST BIRTHDAY</p>
-          <h1 class="ed-title" data-bind="title">하윤이의 첫 번째 생일</h1>
+          <h1 class="ed-title" data-bind="title">하율이의 첫 번째 생일</h1>
           <p class="ed-date" data-bind="when">2027. 01. 23 SAT · 11:30 AM</p>
           <p class="ed-venue" data-bind="place">오브제 가든 하우스 부산</p>
-          <p class="ed-line" data-bind="line">하늘처럼 맑은 하윤이의 첫 생일을 함께 축복해 주세요.</p>
+          <p class="ed-line" data-bind="line">하늘처럼 맑은 하율이의 첫 생일을 함께 축복해 주세요.</p>
         </div>
       </section>
 
       <!-- 무드 2 · 모던 스크립트 -->
       <section class="pane pane-script" data-pane="script" aria-label="모던 스크립트 무드">
-        <img class="script-bg" data-photo="1" src="img/87b4c70e088e.jpg" alt="햇살이 드는 창가, 흰 린넨 위에 놓인 숫자 1 초와 흰 라넌큘러스 화병">
+        <img class="script-bg" data-photo="1" src="img/hayul-bw-full.webp" alt="블랙 앤 화이트 리본 드레스를 입고 앉아 있는 아기 첫돌 스튜디오 사진">
         <div class="script-shade"></div>
         <div class="script-inner">
           <div class="script-top"><span data-bind="dateEn">2027. 01. 23 SAT</span><span data-bind="timeEn">11:30 AM</span></div>
           <div class="script-mid">
-            <p class="script-kicker" data-bind="kickerKo">HAYUN'S FIRST BIRTHDAY</p>
+            <p class="script-kicker" data-bind="kickerKo">HAYUL'S FIRST BIRTHDAY</p>
             <h1 class="script-title">Our little one</h1>
-            <p class="script-ko" data-bind="title">하윤이의 첫 번째 생일</p>
+            <p class="script-ko" data-bind="title">하율이의 첫 번째 생일</p>
           </div>
           <div class="script-bottom">
             <p class="script-names" data-html="parentsHtml">김서준 <span>·</span> 이지민</p>
@@ -443,13 +443,13 @@ img{display:block;max-width:100%}
 
       <!-- 무드 3 · 블랙앤화이트 -->
       <section class="pane pane-mono" data-pane="mono" aria-label="블랙앤화이트 무드">
-        <img class="mono-bg" data-photo="2" src="img/9af6636cfaba.jpg" alt="흰 린넨 위에 놓인 아기 니트 부츠와 작은 마른 꽃">
+        <img class="mono-bg" data-photo="2" src="img/hayul-bw-full.webp" alt="블랙 앤 화이트 리본 드레스를 입고 앉아 있는 아기 첫돌 스튜디오 사진">
         <div class="mono-shade"></div>
         <div class="mono-inner">
-          <div class="mono-top"><span data-bind="kickerKo">HAYUN'S FIRST BIRTHDAY</span><span data-bind="year">2027</span></div>
+          <div class="mono-top"><span data-bind="kickerKo">HAYUL'S FIRST BIRTHDAY</span><span data-bind="year">2027</span></div>
           <p class="mono-script">Our forever<br>begins today</p>
           <div class="mono-bottom">
-            <p class="mono-ko" data-bind="monoKo">김하윤 · 2027. 01. 23</p>
+            <p class="mono-ko" data-bind="monoKo">김하율 · 2027. 01. 23</p>
             <p class="mono-sub" data-bind="monoSub">소중한 분들을 첫 생일에 초대합니다</p>
           </div>
         </div>
@@ -458,10 +458,10 @@ img{display:block;max-width:100%}
       <!-- 무드 4 · 로즈 더스티 -->
       <section class="pane pane-rose" data-pane="rose" aria-label="로즈 더스티 무드">
         <div class="rose-inner">
-          <p class="rose-eyebrow" data-bind="kickerKo">HAYUN'S FIRST BIRTHDAY</p>
-          <h1 class="rose-title" data-bind="titleKind">하윤이의 첫돌</h1>
+          <p class="rose-eyebrow" data-bind="kickerKo">HAYUL'S FIRST BIRTHDAY</p>
+          <h1 class="rose-title" data-bind="titleKind">하율이의 첫돌</h1>
           <figure class="rose-photo">
-            <img data-photo="3" src="img/87b4c70e088e.jpg" alt="햇살이 드는 창가, 흰 린넨 위에 놓인 숫자 1 초와 흰 라넌큘러스 화병">
+            <img data-photo="3" src="img/hayul-bw-rose.webp" alt="블랙 앤 화이트 리본 드레스와 새틴 보우 헤어밴드를 한 아기, 'first birthday' 백드롭 앞 첫돌 스튜디오 사진">
           </figure>
           <div class="rose-circle">
             <p class="rose-names" data-html="parentsHtml">아빠 김서준 <span>♥</span> 엄마 이지민</p>
@@ -476,7 +476,7 @@ img{display:block;max-width:100%}
       <section class="sec intro">
         <p class="eyebrow">INVITATION</p>
         <h2 class="sec-title">초대합니다</h2>
-        <p class="greeting" data-html="greetingHtml">하늘처럼 맑은 아기, 하윤이가 세상에 온 지 꼭 1년이 되었습니다.<br>작은 손을 꼭 잡아 준 가족과 친구들 덕분에<br>하윤이의 첫 한 해가 참 따뜻했습니다.<br>첫 번째 생일 잔치에 소중한 분들을 모시고 싶습니다.</p>
+        <p class="greeting" data-html="greetingHtml">하늘처럼 맑은 아기, 하율이가 세상에 온 지 꼭 1년이 되었습니다.<br>작은 손을 꼭 잡아 준 가족과 친구들 덕분에<br>하율이의 첫 한 해가 참 따뜻했습니다.<br>첫 번째 생일 잔치에 소중한 분들을 모시고 싶습니다.</p>
         <p class="parents" data-bind="parentsEol">김서준 · 이지민 올림</p>
       </section>
 
@@ -567,7 +567,7 @@ img{display:block;max-width:100%}
           </div>
           <div class="field">
             <label for="rsvp-msg">한 줄 메시지 <small>(선택)</small></label>
-            <textarea id="rsvp-msg" name="message" rows="2" maxlength="120" placeholder="하윤이에게 전하고 싶은 한마디" data-bind-ph="msgPh"></textarea>
+            <textarea id="rsvp-msg" name="message" rows="2" maxlength="120" placeholder="하율이에게 전하고 싶은 한마디" data-bind-ph="msgPh"></textarea>
           </div>
           <p class="form-error" id="rsvp-error" role="alert" hidden>성함을 입력해 주세요.</p>
           <button type="submit" class="submit-btn">전달하기</button>
