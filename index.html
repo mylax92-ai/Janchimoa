@@ -848,8 +848,8 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .iv-v2-btn.primary{background:#F7F2E8;color:#1D1A15}
 .iv-v2-name{flex:1;min-width:0;text-align:center;font-family:var(--iv-serif);font-size:11px;letter-spacing:.16em;color:rgba(247,242,232,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .iv-v2-btn.iv-music{padding:0 14px}
-.iv-tpl .th.v2{background:#EFEAE0;padding:0}
-.iv-tpl .th.v2 img,.iv-tpl .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.iv-tpl .th.v2,.iv-cbar-th .th.v2{background:#EFEAE0;padding:0}
+.iv-tpl .th.v2 img,.iv-tpl .th img,.iv-cbar-th .th.v2 img,.iv-cbar-th .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
 .iv-mini-v2{position:relative;display:block;width:100%;aspect-ratio:4 / 5;border-radius:16px;overflow:hidden;background:#F2EEE3;box-shadow:0 12px 30px -16px rgba(50,40,26,.45),inset 0 0 0 1px rgba(40,34,24,.06);cursor:pointer}
 .iv-mini-v2 img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
 .iv-mini-v2-t{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:rgba(20,16,10,.62);color:#FBF8F1;font-size:10.5px;font-weight:600;letter-spacing:.02em;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -947,17 +947,15 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .iv-ed-top{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:4px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px 4px;background:rgba(251,250,247,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid #ECE8DE}
 .iv-ed-top h2{flex:1;font-family:var(--iv-serif);font-size:15px;font-weight:400;letter-spacing:.02em;color:var(--ink);margin-left:2px}
 .iv-ed-top .prev{height:33px;padding:0 14px;border-radius:999px;border:1px solid #DCD6C9;background:#fff;font-size:12px;font-weight:600;color:#3B3833;display:inline-flex;align-items:center;gap:4px}
-.iv-ed-body{padding:20px 20px 0}
-.iv-ed-free{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:0 0 14px;padding:9px 12px;border-radius:12px;background:linear-gradient(118deg,#E6F7F8 0%,#F1FBF9 54%,#FDF6E8 100%);box-shadow:inset 0 0 0 1px rgba(86,188,195,.18);font-size:12px;line-height:1.35;letter-spacing:-.01em;color:#6C7773;text-align:center}
-.iv-ed-free b{font-weight:800;color:#1E7E85}
-.iv-ed-free span::before{content:'·';margin-right:6px;color:#A9B3AE}
-.iv-step{margin-top:34px}
+.iv-ed-body{padding:10px 20px 0}
+.iv-step{margin-top:22px}
 .iv-step:first-child{margin-top:2px}
-.iv-step-h{display:flex;align-items:baseline;gap:8px;margin-bottom:13px}
+.iv-step.iv-step-top{margin-top:12px}
+.iv-step-h{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
 .iv-step-h i{font-family:var(--iv-display);font-style:normal;font-size:11px;letter-spacing:.14em;color:#B3AC9C}
 .iv-step-h b{font-size:13px;font-weight:700;letter-spacing:-.015em;color:#2B2925}
 .iv-step-h em{margin-left:auto;font-style:normal;font-size:10.5px;color:#A8A294}
-.iv-ed-note{margin:11px 0 0;font-size:11px;line-height:1.7;color:#A8A294}
+.iv-ed-note{margin:8px 0 0;font-size:11px;line-height:1.55;color:#A8A294}
 .iv-sample-note{margin:0 0 11px;padding:9px 12px;border-radius:10px;background:linear-gradient(118deg,#EEF8F7 0%,#F8FBF3 56%,#FCF6E9 100%);box-shadow:inset 0 0 0 1px rgba(86,188,195,.16);font-size:11.5px;line-height:1.65;color:#5C6B63;letter-spacing:-.01em}
 .iv-ed-body .field-label{margin:0 0 7px;font-size:11.5px;color:#6E6A60}
 .iv-ed-body .input{background:#fff;border:1px solid #E6E1D5;border-radius:10px}
@@ -989,23 +987,35 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .iv-mini .mn .fr span{font-family:var(--iv-serif);font-size:22px;color:var(--iv-accent)}
 .iv-mini .mn b{display:block;font-family:var(--iv-serif);font-weight:400;font-size:15px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
 .iv-mini .mn em{display:block;font-family:var(--iv-display);font-style:normal;font-size:8px;letter-spacing:.18em;color:var(--iv-sub)}
-.iv-mini-hint{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:9px;font-size:10.5px;color:#A8A294}
+/* 컴팩트 미리보기 바 (기본 접힘) */
+.iv-cbar{display:flex;align-items:center;gap:10px;padding:6px 8px 6px 7px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px #E9E4D9,0 8px 18px -16px rgba(40,34,24,.35)}
+.iv-cbar-th{flex:none;display:block;width:38px;height:48px}
+.iv-cbar-tx{flex:1;min-width:0}
+.iv-cbar-tx b{display:block;font-size:12.5px;font-weight:700;letter-spacing:-.02em;color:#2B2925;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iv-cbar-tx span{display:block;margin-top:2px;font-size:9.5px;color:#A8A294;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iv-cbar-btns{flex:none;display:flex;align-items:center;gap:5px}
+.iv-cbar-btn{height:30px;padding:0 11px;border-radius:999px;border:1px solid #DCD6C9;background:#fff;font-size:11px;font-weight:700;letter-spacing:-.02em;color:#3B3833;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.iv-cbar-btn[aria-expanded="true"]{background:#F3F0E7;border-color:#2B2925}
+.iv-cbar-btn.go{background:#2B2925;border-color:#2B2925;color:#FBF8F1}
+#ivMini{margin-top:12px}
 
-/* 표지 스타일 카드 */
-.iv-tpl{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.iv-tpl button{padding:7px 7px 12px;border-radius:13px;background:#fff;box-shadow:inset 0 0 0 1px #E9E4D9;text-align:left;transition:box-shadow .15s}
+/* 표지 스타일 카드 — 8가지 한눈에 (4×2) */
+.iv-tpl{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.iv-tpl button{padding:5px 5px 8px;border-radius:11px;background:#fff;box-shadow:inset 0 0 0 1px #E9E4D9;text-align:left;transition:box-shadow .15s}
 .iv-tpl button[aria-pressed="true"]{box-shadow:inset 0 0 0 1.6px #2B2925}
-.iv-tpl .th{position:relative;width:100%;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:#F2EEE3;margin-bottom:7px}
-.iv-tpl .th.maga{background:linear-gradient(158deg,#DCCFBC,#BCAB93)}
-.iv-tpl .th.maga::before{content:'';position:absolute;left:14%;right:14%;bottom:16%;height:1.5px;background:#fff;opacity:.9;box-shadow:0 -7px 0 -0.2px rgba(255,255,255,.9),0 -13px 0 -0.2px rgba(255,255,255,.55)}
-.iv-tpl .th.arch{display:grid;place-items:center;background:#F6F1E4}
-.iv-tpl .th.arch::before{content:'';width:46%;height:62%;border-radius:40px 40px 2px 2px;background:#D8C7B4}
-.iv-tpl .th.min{display:grid;place-items:center;background:#F7F4EC}
-.iv-tpl .th.min::before{content:'';width:52%;height:60%;background:#D8C7B4;box-shadow:0 0 0 4px #F7F4EC,0 0 0 5px #E2D9C8}
-.iv-tpl b{display:block;font-size:11px;font-weight:700;letter-spacing:-.03em;color:#2B2925;line-height:1.3}
+.iv-tpl .th,.iv-cbar-th .th{position:relative;width:100%;aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:#F2EEE3;margin-bottom:5px}
+.iv-tpl .th.maga,.iv-cbar-th .th.maga{background:linear-gradient(158deg,#DCCFBC,#BCAB93)}
+.iv-tpl .th.maga::before,.iv-cbar-th .th.maga::before{content:'';position:absolute;left:14%;right:14%;bottom:16%;height:1.5px;background:#fff;opacity:.9;box-shadow:0 -7px 0 -0.2px rgba(255,255,255,.9),0 -13px 0 -0.2px rgba(255,255,255,.55)}
+.iv-tpl .th.arch,.iv-cbar-th .th.arch{display:grid;place-items:center;background:#F6F1E4}
+.iv-tpl .th.arch::before,.iv-cbar-th .th.arch::before{content:'';width:46%;height:62%;border-radius:40px 40px 2px 2px;background:#D8C7B4}
+.iv-tpl .th.min,.iv-cbar-th .th.min{display:grid;place-items:center;background:#F7F4EC}
+.iv-tpl .th.min::before,.iv-cbar-th .th.min::before{content:'';width:52%;height:60%;background:#D8C7B4;box-shadow:0 0 0 4px #F7F4EC,0 0 0 5px #E2D9C8}
+.iv-cbar-th .th{display:block;width:38px;height:48px;aspect-ratio:auto;margin:0;border-radius:8px}
+.iv-tpl b{display:block;font-size:10.5px;font-weight:700;letter-spacing:-.03em;color:#2B2925;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .iv-tpl span{display:block;margin-top:3px;font-size:9px;color:#A8A294;line-height:1.35}
+.iv-tpl .tpl-d{display:none}
 .iv-tpl button[aria-pressed="true"] b{color:#2B2925}
-.iv-tpl .th .tpl-badge{position:absolute;top:5px;left:5px;z-index:2;display:inline-flex;align-items:center;margin:0;padding:2px 6px;border-radius:999px;font-size:8.5px;font-weight:800;line-height:1.3;letter-spacing:-.02em;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.iv-tpl .th .tpl-badge{position:absolute;top:4px;left:4px;z-index:2;display:inline-flex;align-items:center;margin:0;padding:1px 5px;border-radius:999px;font-size:7.5px;font-weight:800;line-height:1.35;letter-spacing:-.02em;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .iv-tpl .th .tpl-badge.free{background:rgba(230,247,248,.94);color:#1E7E85;box-shadow:inset 0 0 0 1px rgba(86,188,195,.34)}
 .iv-tpl .th .tpl-badge.lim{background:rgba(253,243,220,.94);color:#8A6420;box-shadow:inset 0 0 0 1px rgba(190,139,69,.38)}
 
@@ -1085,7 +1095,10 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 
 @media (max-width:359px){
   .iv-sec{padding-left:22px;padding-right:22px}
-  .iv-tpl b{font-size:10px}
+  .iv-tpl{gap:5px}
+  .iv-tpl b{font-size:9.5px}
+  .iv-tpl .th .tpl-badge{font-size:6.5px;padding:1px 4px}
+  .iv-cbar-btn{padding:0 8px}
 }
 @media (prefers-reduced-motion:reduce){
   .iv-rv{opacity:1;transform:none;transition:none}
@@ -29034,6 +29047,7 @@ function invNameSize(title) {
 let invDraft = null;
 let invState = { mode: null, shared: false, remoteId: '', remoteHash: '', publishing: false, doneHash: '', completeHash: '' };
 let invQuery = '';
+let invPreviewOpen = false;
 let invSaveTimer = 0;
 let invGallery = [];
 let invLbIndex = 0;
@@ -29157,8 +29171,18 @@ function invPhotoHTML(d) {
 
 function invEditorHTML(d) {
   const v2 = invIsV2(d.style);
-  const styles = INV_STYLES.map(x => `<button type="button" data-iv="style" data-v="${x.key}" aria-pressed="${d.style === x.key}">
-      <span class="th ${x.v2 ? 'v2' : x.key}">${x.thumb ? `<img src="${x.thumb}" alt="" loading="lazy">` : ''}<span class="tpl-badge ${x.v2 ? 'lim' : 'free'}">${x.v2 ? '기간 한정 무료' : '무료'}</span></span><b>${x.name}</b><span>${x.desc}</span></button>`).join('');
+  const styles = INV_STYLES.map(x => `<button type="button" data-iv="style" data-v="${x.key}" aria-pressed="${d.style === x.key}" aria-label="${esc(x.name)} · ${esc(x.desc)}" title="${esc(x.desc)}">
+      <span class="th ${x.v2 ? 'v2' : x.key}">${x.thumb ? `<img src="${x.thumb}" alt="" loading="lazy">` : ''}<span class="tpl-badge ${x.v2 ? 'lim' : 'free'}">${x.v2 ? '기간 한정 무료' : '무료'}</span></span><b>${x.name}</b><span class="tpl-d">${x.desc}</span></button>`).join('');
+  const curStyle = invStyle(d.style);
+  /* 컴팩트 미리보기 바 — 기본 접힘, 썸네일 + 템플릿명 + 펼치기 / 크게보기 */
+  const cbar = `<div class="iv-cbar" id="ivCbar">
+      <span class="iv-cbar-th" aria-hidden="true"><span class="th ${curStyle.v2 ? 'v2' : curStyle.key}">${curStyle.thumb ? `<img src="${curStyle.thumb}" alt="" loading="lazy">` : ''}</span></span>
+      <span class="iv-cbar-tx"><b>${curStyle.name}</b><span>${curStyle.desc}</span></span>
+      <span class="iv-cbar-btns">
+        <button type="button" class="iv-cbar-btn" data-iv="togglepreview" aria-expanded="${invPreviewOpen ? 'true' : 'false'}" aria-controls="ivMini">${invPreviewOpen ? '접기' : '펼치기'}</button>
+        <button type="button" class="iv-cbar-btn go" data-iv="preview">크게보기</button>
+      </span>
+    </div>`;
   const priceLine = v2
     ? `<b>기간 한정 무료</b><span>기간 종료 후 3,900원</span>`
     : `<b>기본 템플릿 무료</b><span>1분이면 끝나요</span>`;
@@ -29182,49 +29206,48 @@ function invEditorHTML(d) {
       <button type="button" class="prev" data-iv="preview">미리보기</button>
     </div>
     <div class="iv-ed-body">
-      <p class="iv-ed-free">${priceLine}</p>
-      <div id="ivMini">${invMiniHTML(d)}</div>
-      <p class="iv-mini-hint">눌러서 크게 보기</p>
+      ${cbar}
+      <div id="ivMini"${invPreviewOpen ? '' : ' hidden'}>${invMiniHTML(d)}</div>
 
-      <div class="iv-step">
+      <div class="iv-step iv-step-top">
         <div class="iv-step-h"><i>01</i><b>표지 스타일</b><em>${INV_STYLES.length}가지</em></div>
         <div class="iv-tpl" role="group" aria-label="표지 스타일">${styles}</div>
-        ${v2 ? `<p class="iv-ed-note">레퍼런스 템플릿은 색감·화면효과가 디자인에 고정돼 있어요. 배경음악은 아래에서 자유롭게 고를 수 있습니다.</p>` : ''}
+        ${v2 ? `<p class="iv-ed-note">색감·화면효과는 템플릿에 고정 · 배경음악은 아래에서 자유롭게</p>` : ''}
+      </div>
+
+      <div class="iv-step">
+        <div class="iv-step-h"><i>02</i><b>아이 정보</b><em>이름 · 날짜</em></div>
+        <div class="iv-seg" role="group" aria-label="행사 종류">${kinds}</div>
+        <label class="field-label" for="ivName" style="margin-top:12px">주인공 이름</label>
+        <input class="input" id="ivName" data-field="name" maxlength="16" value="${esc(d.name)}" placeholder="예: 김하율">
+        <div class="iv-row2" style="margin-top:8px">
+          <div><label class="field-label" for="ivDate">날짜</label><input class="input" id="ivDate" type="date" data-field="date" value="${d.date || ''}"></div>
+          <div><label class="field-label" for="ivTime">시간</label><input class="input" id="ivTime" type="time" data-field="time" value="${d.time || '12:00'}"></div>
+        </div>
+        <label class="field-label" for="ivTitle" style="margin-top:8px">초대장 제목 <span style="color:#B3AC9C;font-weight:500">· 비우면 자동</span></label>
+        <input class="input" id="ivTitle" data-field="title" maxlength="40" value="${esc(d.title || '')}" placeholder="${esc(invTitle(Object.assign({}, d, { title: '' })))}" autocomplete="off">
+        <p class="iv-ed-note">제목을 직접 쓰면 그대로 쓰여요. 지우면 이름과 행사 종류로 다시 만들어요.</p>
       </div>
 
       ${v2 ? '' : `<div class="iv-step">
-        <div class="iv-step-h"><i>02</i><b>색감</b><em>4가지</em></div>
+        <div class="iv-step-h"><i>03</i><b>색감</b><em>4가지</em></div>
         <div class="iv-pal" role="group" aria-label="색감">${pal}</div>
       </div>`}
 
       <div class="iv-step">
-        <div class="iv-step-h"><i>03</i><b>사진</b><span class="iv-count">${count} / ${INV_MAX_PHOTOS}</span></div>
+        <div class="iv-step-h"><i>${v2 ? '03' : '04'}</i><b>사진</b><span class="iv-count">${count} / ${INV_MAX_PHOTOS}</span></div>
         ${count === 0 ? `<p class="iv-sample-note">지금은 <b>예시 사진</b>이 보여요 · 내 사진을 올리면 바로 바뀝니다</p>` : ''}
         ${invPhotoHTML(d)}
         <p class="iv-ed-note">${v2 ? '첫 번째 사진은 대표 사진, 나머지는 사진첩(갤러리)으로 최대 8장까지 들어가요. 사진을 누르면 대표 사진이 돼요.' : '갤러리에서 여러 장을 한 번에 골라도 모두 들어가요. 사진을 누르면 대표 사진이 돼요.'}</p>
       </div>
 
       <div class="iv-step">
-        <div class="iv-step-h"><i>04</i><b>행사 정보</b></div>
-        <div class="iv-seg" role="group" aria-label="행사 종류">${kinds}</div>
-        <label class="field-label" for="ivName" style="margin-top:14px">주인공 이름</label>
-        <input class="input" id="ivName" data-field="name" maxlength="16" value="${esc(d.name)}" placeholder="예: 김하율">
-        <label class="field-label" for="ivTitle" style="margin-top:10px">초대장 제목 <span style="color:#B3AC9C;font-weight:500">· 비우면 자동</span></label>
-        <input class="input" id="ivTitle" data-field="title" maxlength="40" value="${esc(d.title || '')}" placeholder="${esc(invTitle(Object.assign({}, d, { title: '' })))}" autocomplete="off">
-        <p class="iv-ed-note">제목을 직접 쓰면 그대로 쓰여요. 지우면 이름과 행사 종류로 다시 만들어요.</p>
-        <div class="iv-row2" style="margin-top:10px">
-          <div><label class="field-label" for="ivDate">날짜</label><input class="input" id="ivDate" type="date" data-field="date" value="${d.date || ''}"></div>
-          <div><label class="field-label" for="ivTime">시간</label><input class="input" id="ivTime" type="time" data-field="time" value="${d.time || '12:00'}"></div>
-        </div>
-      </div>
-
-      <div class="iv-step">
-        <div class="iv-step-h"><i>05</i><b>장소</b><em>목록에서 고르면 지도까지</em></div>
+        <div class="iv-step-h"><i>${v2 ? '04' : '05'}</i><b>장소</b><em>목록에서 고르면 지도까지</em></div>
         <div id="ivPlaceBox">${invPlaceBoxHTML(d)}</div>
       </div>
 
       <div class="iv-step">
-        <div class="iv-step-h"><i>06</i><b>초대의 글</b><em>${d.msgTouched ? '직접 고쳤어요' : '자동으로 넣었어요'}</em></div>
+        <div class="iv-step-h"><i>${v2 ? '05' : '06'}</i><b>초대의 글</b><em>${d.msgTouched ? '직접 고쳤어요' : '자동으로 넣었어요'}</em></div>
         <textarea class="input" data-field="msg" maxlength="420" aria-label="초대의 글">${esc(d.msg || invLetter(d.kind, d.name))}</textarea>
         <button type="button" class="iv-toggler" data-iv="resetmsg">기본 문구로 되돌리기</button>
         <label class="field-label" for="ivHost" style="margin-top:16px">보내는 사람 <span style="color:#B3AC9C;font-weight:500">· 선택</span></label>
@@ -29237,7 +29260,7 @@ function invEditorHTML(d) {
       </div>`}
 
       <div class="iv-step">
-        <div class="iv-step-h"><i>${v2 ? '07' : '08'}</i><b>배경음악</b><em>저작권 걱정 없는 자체 연주</em></div>
+        <div class="iv-step-h"><i>${v2 ? '06' : '08'}</i><b>배경음악</b><em>저작권 걱정 없는 자체 연주</em></div>
         <div class="iv-bgm" role="group" aria-label="배경음악">${bgm}</div>
         <p class="iv-bgm-note">※ 아이폰은 벨소리 모드에서 소리가 들려요</p>
       </div>
@@ -29282,6 +29305,24 @@ function invRenderEditor(keepScroll) {
 function invMiniUpdate() {
   const box = document.getElementById('ivMini');
   if (box && invDraft) box.innerHTML = invMiniHTML(invDraft);
+}
+function invPreviewToggle() {
+  invPreviewOpen = !invPreviewOpen;
+  const box = document.getElementById('ivMini');
+  if (box) box.hidden = !invPreviewOpen;
+  const btn = document.querySelector('#invRoot [data-iv="togglepreview"]');
+  if (btn) {
+    btn.setAttribute('aria-expanded', invPreviewOpen ? 'true' : 'false');
+    btn.textContent = invPreviewOpen ? '접기' : '펼치기';
+  }
+}
+/* 크게보기 — 이름·날짜가 비어 있어도 바로 전체 미리보기 */
+function invPreview() {
+  const d = invDraft;
+  if (!d) return;
+  if (!(d.msg || '').trim()) d.msg = invLetter(d.kind, d.name);
+  invSave();
+  invOpenViewer(false);
 }
 
 /* ── 장소 검색 ── */
@@ -30325,6 +30366,7 @@ function openInvite() {
   invState.remoteHash = '';
   invState.completeHash = '';
   invDraft = invLoad();
+  invPreviewOpen = false;
   const root = $('#invRoot');
   if (!root) return;
   root.hidden = false;
@@ -30384,6 +30426,7 @@ function invFinish(skipGate) {
 function invNewDraft() {
   invPauseAudio();
   invMapDestroy();
+  invPreviewOpen = false;
   invState.remoteId = '';
   invState.remoteHash = '';
   invState.completeHash = '';
@@ -30415,7 +30458,8 @@ function invNewDraft() {
       case 'back': invClose(); break;
       case 'close': invClose(); break;
       case 'gv': openGrowthAsk('invite'); break;
-      case 'preview': invFinish(true); break;
+      case 'preview': invPreview(); break;
+      case 'togglepreview': invPreviewToggle(); break;
       case 'finish': invFinish(); break;
       case 'edit': invRenderEditor(); { const r0 = $('#invRoot'); if (r0) r0.scrollTop = 0; } break;
       case 'new': invNewDraft(); break;
