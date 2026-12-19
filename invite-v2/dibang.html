@@ -311,6 +311,16 @@ img{display:block;max-width:100%}
     background:rgba(245,200,76,.55);transform:rotate(2deg)}
   .v2-shot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#f2f0ea}
   .v2-shot figcaption{padding:10px 2px 12px;font-size:12px;color:var(--ink-2,#55524d);text-align:center}
+  /* ── 사진첩(갤러리) — 민트 봉투에서 꺼낸 포토카드 ── */
+  .db-gal{display:grid;grid-template-columns:1fr 1fr;gap:13px 11px;margin-top:18px}
+  .db-gal .v2g-item{position:relative;margin:0;padding:6px 6px 0;background:#fff;border:1px solid var(--line);border-radius:2px;box-shadow:0 8px 20px rgba(62,100,87,.13)}
+  .db-gal .v2g-item:nth-child(odd){transform:rotate(-1.2deg)}
+  .db-gal .v2g-item:nth-child(even){transform:rotate(1.2deg)}
+  .db-gal .v2g-item img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:var(--chip)}
+  .db-gal .v2g-cap{padding:7px 2px 8px;font-family:var(--sans);font-size:7.5px;font-weight:600;letter-spacing:.2em;color:var(--accent);text-align:center}
+  .db-gal .v2g-cap::before{content:"PHOTO "}
+  .db-gal .v2g-item.v2g-last-solo{grid-column:1/-1}
+  .db-gal .v2g-item.v2g-last-solo img{aspect-ratio:4/3}
 </style>
 </head>
 <body>
@@ -354,6 +364,12 @@ img{display:block;max-width:100%}
             <div class="when-dday"><b class="js-dday">D-35</b><small>D-DAY</small></div>
           </div>
           <p class="when-ko" data-bind="whenKo">2027년 1월 23일 토요일 오전 11시 30분</p>
+        </section>
+
+        <section class="sec gallery" data-v2-gallery hidden aria-label="사진첩">
+          <p class="eyebrow">GALLERY</p>
+          <h2 class="sec-title">봉투에서 꺼낸 순간들</h2>
+          <div class="db-gal" data-v2-gallery-list="grid"></div>
         </section>
 
         <section class="sec where">
@@ -732,6 +748,7 @@ img{display:block;max-width:100%}
   };
 })();
 </script>
+<script>window.__V2_GALLERY_SAMPLES = ['img/hayul-hanbok-hero-dibang.webp', 'img/hayul-hanbok-band.webp', 'img/hayul-hanbok-hero-salon.webp'];</script>
 <script src="bind.js"></script>
 </body>
 </html>

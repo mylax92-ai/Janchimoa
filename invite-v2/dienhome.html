@@ -532,6 +532,18 @@ button{cursor:pointer;}
     background:rgba(245,200,76,.55);transform:rotate(2deg)}
   .v2-shot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#f2f0ea}
   .v2-shot figcaption{padding:10px 2px 12px;font-size:12px;color:var(--ink-2,#55524d);text-align:center}
+  /* ── 사진첩(갤러리) — 크레용 폴라로이드 ── */
+  .dh-gal{display:grid;grid-template-columns:1fr 1fr;gap:20px 14px;padding:8px 2px 2px}
+  .dh-gal .v2g-item{position:relative;margin:0;padding:8px 8px 0;background:#fff;border:1.6px solid var(--ink);border-radius:5px 7px 6px 8px / 7px 5px 8px 6px;box-shadow:2.5px 3px 0 rgba(43,42,39,.12)}
+  .dh-gal .v2g-item:nth-child(odd){transform:rotate(-1.9deg)}
+  .dh-gal .v2g-item:nth-child(even){transform:rotate(1.7deg)}
+  .dh-gal .v2g-item::before{content:'';position:absolute;top:-9px;left:50%;width:46px;height:15px;margin-left:-23px;background:rgba(245,200,76,.62);border-left:1px dashed rgba(43,42,39,.14);border-right:1px dashed rgba(43,42,39,.14);transform:rotate(-2deg);pointer-events:none}
+  .dh-gal .v2g-item:nth-child(even)::before{background:rgba(134,211,179,.58);transform:rotate(2.4deg)}
+  .dh-gal .v2g-item img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#f4f2ec;border-radius:2px}
+  .dh-gal .v2g-cap{padding:7px 0 9px;font-family:var(--font-hand);font-weight:700;font-size:16px;line-height:1;color:var(--ink-2);text-align:center}
+  .dh-gal .v2g-cap::before{content:"#"}
+  .dh-gal .v2g-item.v2g-last-solo{grid-column:1/-1}
+  .dh-gal .v2g-item.v2g-last-solo img{aspect-ratio:4/3}
 </style>
 </head>
 <body>
@@ -648,6 +660,16 @@ button{cursor:pointer;}
         <path d="M88 8 l4.2 2.6 -0.4 -5 4.2 -2.6 -5.2 -0.2 -2.8 -4.4 -2.8 4.4 -5.2 0.2 4.2 2.6 -0.4 5 z" fill="#f5c84c" stroke="#2b2a27" stroke-width="1" stroke-linejoin="round"/>
       </svg>
     </div>
+
+    <!-- ===== GALLERY ===== -->
+    <section class="info-block gallery" data-v2-gallery hidden aria-labelledby="galleryTitle">
+      <div class="sec-head">
+        <span class="sec-kicker">Gallery</span>
+        <span class="sec-dot" aria-hidden="true"></span>
+        <h2 class="sec-title" id="galleryTitle">사진첩</h2>
+      </div>
+      <div class="dh-gal" data-v2-gallery-list="grid"></div>
+    </section>
 
     <!-- ===== WHERE ===== -->
     <section class="info-block where" aria-labelledby="whereTitle">
@@ -1079,6 +1101,7 @@ button{cursor:pointer;}
   if(saved && saved.name){ renderDone(saved); }
 })();
 </script>
+<script>window.__V2_GALLERY_SAMPLES = ['img/hayul-bw-shot.webp', 'img/hayul-bw-ed.webp', 'img/hayul-bw-full.webp', 'img/hayul-bw-rose.webp'];</script>
 <script src="bind.js"></script>
 </body>
 </html>

@@ -594,6 +594,20 @@ button{cursor:pointer;}
     background:rgba(245,200,76,.55);transform:rotate(2deg)}
   .v2-shot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#f2f0ea}
   .v2-shot figcaption{padding:10px 2px 12px;font-size:12px;color:var(--ink-2,#55524d);text-align:center}
+  /* ── 사진첩(갤러리) — 스티커 포토카드 ── */
+  .dn-gal-title{margin:10px 0 0;font-family:var(--font-hand);font-weight:700;font-size:31px;line-height:1.2;color:var(--ink)}
+  .dn-gal{display:grid;grid-template-columns:1fr 1fr;gap:17px 13px;margin-top:16px;padding:2px 2px 0}
+  .dn-gal .v2g-item{position:relative;margin:0;padding:7px 7px 0;background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:3px 4px 0 var(--pink)}
+  .dn-gal .v2g-item:nth-child(3n+1){transform:rotate(-1.7deg)}
+  .dn-gal .v2g-item:nth-child(3n+2){transform:rotate(1.3deg);box-shadow:3px 4px 0 var(--yellow)}
+  .dn-gal .v2g-item:nth-child(3n){transform:rotate(1deg);box-shadow:3px 4px 0 var(--sky)}
+  .dn-gal .v2g-item::after{content:'★';position:absolute;top:-10px;right:-7px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);border:1.6px solid var(--ink);font-size:12px;line-height:1;color:var(--ink);transform:rotate(8deg);pointer-events:none}
+  .dn-gal .v2g-item:nth-child(even)::after{content:'♥';background:var(--pink);color:#fff;transform:rotate(-8deg)}
+  .dn-gal .v2g-item img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:11px;background:var(--soft)}
+  .dn-gal .v2g-cap{display:flex;align-items:center;justify-content:center;padding:6px 0 8px;font-family:var(--font-hand);font-weight:700;font-size:17px;line-height:1;color:var(--ink)}
+  .dn-gal .v2g-cap::before{content:"♡ "}
+  .dn-gal .v2g-item.v2g-last-solo{grid-column:1/-1}
+  .dn-gal .v2g-item.v2g-last-solo img{aspect-ratio:4/3}
 </style>
 </head>
 <body>
@@ -694,6 +708,13 @@ button{cursor:pointer;}
           <p class="when-kr" data-bind="whenKo">2027년 3월 20일 토요일 · 오전 11시 30분</p>
           <p class="when-note" data-bind="whenNote">점심 식사는 12시부터 시작해요</p>
         </div>
+      </section>
+
+      <!-- ============ GALLERY ============ -->
+      <section class="block gallery" aria-label="사진첩" data-v2-gallery hidden>
+        <p class="mini-tag">Gallery · 사진첩</p>
+        <h2 class="dn-gal-title">스티커 붙인 순간들</h2>
+        <div class="dn-gal" data-v2-gallery-list="grid"></div>
       </section>
 
       <!-- ============ WHERE ============ -->
@@ -1381,6 +1402,7 @@ button{cursor:pointer;}
   if(stickers.length > 0) hideHint();
 })();
 </script>
+<script>window.__V2_GALLERY_SAMPLES = ['img/hayul-bw-hero-dani.webp', 'img/hayul-bw-ed.webp', 'img/hayul-bw-rose.webp', 'img/hayul-bw-full.webp', 'img/hayul-bw-shot.webp'];</script>
 <script src="bind.js"></script>
 </body>
 </html>

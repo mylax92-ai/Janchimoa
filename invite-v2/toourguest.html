@@ -397,6 +397,14 @@ img{display:block;max-width:100%}
     background:rgba(245,200,76,.55);transform:rotate(2deg)}
   .v2-shot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#f2f0ea}
   .v2-shot figcaption{padding:10px 2px 12px;font-size:12px;color:var(--ink-2,#55524d);text-align:center}
+  /* ── 사진첩(갤러리) — 에디토리얼 그리드 ── */
+  .tg-gal{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:16px}
+  .tg-gal .v2g-item{position:relative;margin:0;aspect-ratio:1;overflow:hidden;border-radius:var(--radius,3px);background:var(--chip)}
+  .tg-gal .v2g-item:first-child{grid-column:1/-1;aspect-ratio:4/3}
+  .tg-gal .v2g-item.v2g-last-solo{grid-column:1/-1;aspect-ratio:4/3}
+  .tg-gal .v2g-item img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.22,.72,.22,1)}
+  .tg-gal .v2g-item:active img{transform:scale(1.035)}
+  .tg-gal .v2g-cap{display:none}
 </style>
 </head>
 <body>
@@ -490,6 +498,12 @@ img{display:block;max-width:100%}
           <div class="when-dday"><span class="js-dday">D-35</span><small>D-DAY</small></div>
         </div>
         <p class="when-ko" data-bind="whenKo">2027년 1월 23일 토요일 오전 11시 30분</p>
+      </section>
+
+      <section class="sec gallery" data-v2-gallery hidden aria-label="사진첩">
+        <p class="eyebrow">GALLERY</p>
+        <h2 class="sec-title">우리의 순간들</h2>
+        <div class="tg-gal" data-v2-gallery-list="wide-grid"></div>
       </section>
 
       <section class="sec where">
@@ -790,6 +804,7 @@ img{display:block;max-width:100%}
   if (saved) renderResult(saved);
 })();
 </script>
+<script>window.__V2_GALLERY_SAMPLES = ['img/hayul-bw-shot.webp', 'img/hayul-bw-ed.webp', 'img/hayul-bw-full.webp', 'img/hayul-bw-rose.webp'];</script>
 <script src="bind.js"></script>
 </body>
 </html>

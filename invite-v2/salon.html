@@ -261,6 +261,16 @@ img{display:block;max-width:100%}
     background:rgba(245,200,76,.55);transform:rotate(2deg)}
   .v2-shot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#f2f0ea}
   .v2-shot figcaption{padding:10px 2px 12px;font-size:12px;color:var(--ink-2,#55524d);text-align:center}
+  /* ── 사진첩(갤러리) — 화보 슬라이드 ── */
+  .sec.gallery{padding-left:0;padding-right:0}
+  .sec.gallery .eyebrow,.sec.gallery .sec-title{padding:0 26px}
+  .sl-gal{display:flex;gap:10px;margin-top:18px;padding:2px 26px 12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .sl-gal::-webkit-scrollbar{display:none}
+  .sl-gal .v2g-item{position:relative;flex:0 0 74%;margin:0;aspect-ratio:3/4;overflow:hidden;border-radius:2px;background:var(--chip,#f1ece4);scroll-snap-align:center;box-shadow:0 12px 26px rgba(60,44,32,.14)}
+  .sl-gal .v2g-item img{display:block;width:100%;height:100%;object-fit:cover}
+  .sl-gal .v2g-cap{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 10px;background:linear-gradient(180deg,rgba(30,20,14,0),rgba(30,20,14,.62));color:#FFFBF5;font-family:var(--serif);font-style:italic;font-size:15px;letter-spacing:.06em;text-align:left}
+  .sl-gal .v2g-cap::before{content:"No. "}
+  .sl-gal-hint{margin:2px 0 0;font-family:var(--sans);font-size:8px;font-weight:500;letter-spacing:.24em;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -307,6 +317,13 @@ img{display:block;max-width:100%}
           <p class="when-en" data-bind="dateWdEn">SATURDAY · 11:30 AM</p>
           <p class="when-ko" data-bind="whenKo">2027년 1월 23일 토요일 오전 11시 30분</p>
           <div class="when-dday"><b class="js-dday">D-35</b><small>D-DAY</small></div>
+        </section>
+
+        <section class="sec gallery" data-v2-gallery hidden aria-label="사진첩">
+          <p class="eyebrow">GALLERY</p>
+          <h2 class="sec-title">우리의 화보</h2>
+          <div class="sl-gal" data-v2-gallery-list="slide"></div>
+          <p class="sl-gal-hint">옆으로 넘겨 보세요</p>
         </section>
 
         <section class="sec where">
@@ -767,6 +784,7 @@ img{display:block;max-width:100%}
   };
 })();
 </script>
+<script>window.__V2_GALLERY_SAMPLES = ['img/hayul-hanbok-hero-salon.webp', 'img/hayul-hanbok-band.webp', 'img/hayul-hanbok-hero-dibang.webp'];</script>
 <script src="bind.js"></script>
 </body>
 </html>
