@@ -838,6 +838,21 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 @keyframes ivSpin{to{transform:rotate(360deg)}}
 .iv-loading-btn{display:inline-flex;align-items:center;height:40px;padding:0 20px;border:1px solid var(--iv-line);background:transparent;color:var(--iv-ink);font-family:var(--iv-serif);font-size:11.5px;letter-spacing:.04em}
 .iv-wish-form button[disabled]{opacity:.55}
+/* ── 레퍼런스 템플릿 5종(v2) — 앱 안에 화면 가득 불러오기 ── */
+#invRoot[data-v2]{overflow:hidden;background:#141210}
+.iv-v2{display:flex;flex-direction:column;height:100%;height:100svh;background:#141210}
+.iv-v2-frame{display:block;flex:1;width:100%;border:0;background:#fff}
+.iv-v2-bar{flex:none;display:flex;align-items:center;gap:10px;padding:8px 14px calc(8px + env(safe-area-inset-bottom));background:#141210;border-top:1px solid rgba(255,255,255,.1)}
+.iv-v2-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.12);color:#F7F2E8;font-size:12.5px;font-weight:600;letter-spacing:.01em}
+.iv-v2-btn:active{opacity:.75}
+.iv-v2-btn.primary{background:#F7F2E8;color:#1D1A15}
+.iv-v2-name{flex:1;min-width:0;text-align:center;font-family:var(--iv-serif);font-size:11px;letter-spacing:.16em;color:rgba(247,242,232,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iv-tpl .th.v2{background:#EFEAE0;padding:0}
+.iv-tpl .th.v2 img,.iv-tpl .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.iv-mini-v2{position:relative;display:block;width:100%;aspect-ratio:4 / 5;border-radius:16px;overflow:hidden;background:#F2EEE3;box-shadow:0 12px 30px -16px rgba(50,40,26,.45),inset 0 0 0 1px rgba(40,34,24,.06);cursor:pointer}
+.iv-mini-v2 img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.iv-mini-v2-t{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:rgba(20,16,10,.62);color:#FBF8F1;font-size:10.5px;font-weight:600;letter-spacing:.02em;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+
 /* ── 초대장 링크 시트 ── */
 .iv-sheet{position:fixed;inset:0;z-index:66;display:flex;align-items:flex-end;justify-content:center;background:rgba(20,17,13,0);transition:background .25s ease}
 .iv-sheet.on{background:rgba(20,17,13,.42)}
@@ -28846,8 +28861,15 @@ function invShortUrl(id) {
 const INV_STYLES = [
   { key: 'maga', name: '에디토리얼', desc: '사진 위 타이포' },
   { key: 'arch', name: '아치 포토북', desc: '아이보리 여백' },
-  { key: 'min',  name: '미니멀 카드', desc: '정갈한 한 장' }
+  { key: 'min',  name: '미니멀 카드', desc: '정갈한 한 장' },
+  /* ── 레퍼런스 템플릿 5종 (invite-v2/ · 자체 완결 페이지를 화면 안에서 불러옴) ── */
+  { key: 'toourguest', name: '투아워게스트', desc: '4무드 화보', v2: 'toourguest', thumb: 'invite-v2/thumbs/toourguest.webp' },
+  { key: 'salon',      name: '살롱드레터',   desc: '오르골 · 저채도 화보', v2: 'salon', thumb: 'invite-v2/thumbs/salon.webp' },
+  { key: 'dibang',     name: '디방',         desc: '리본 봉투 열기', v2: 'dibang', thumb: 'invite-v2/thumbs/dibang.webp' },
+  { key: 'dienhome',   name: '디엔네',       desc: '크레용 촛불 엽서', v2: 'dienhome', thumb: 'invite-v2/thumbs/dienhome.webp' },
+  { key: 'dani',       name: '김다은',       desc: '만나요 스티커', v2: 'dani', thumb: 'invite-v2/thumbs/dani.webp' }
 ];
+function invStyleV2(key) { const s = INV_STYLES.find(x => x.key === key); return s && s.v2 ? s : null; }
 const INV_THEMES = [
   { key: 'hanji',  name: '한지 아이보리', bg: '#FAF7F0', ink: '#2B2925', sub: '#7B7468', accent: '#9C7F52', line: '#E8E1D3', soft: '#F2ECE0' },
   { key: 'butter', name: '웜 버터크림',  bg: '#FCF7EC', ink: '#352E25', sub: '#8A7C68', accent: '#BE8B45', line: '#EEE3CE', soft: '#F7EEDA' },
@@ -28875,6 +28897,7 @@ const INV_MUSIC = [
 const INV_MUSIC_ALIAS = { box: 'piano', waltz: 'guitar', slowbox: 'musicbox', orggel: 'musicbox' };
 
 const invStyle  = k => INV_STYLES.find(s => s.key === k) || INV_STYLES[1];
+const invIsV2   = k => !!invStyleV2(k);
 const invTheme  = k => INV_THEMES.find(t => t.key === k) || INV_THEMES[0];
 const invKind   = k => INV_KINDS.find(t => t.key === k) || INV_KINDS[0];
 /* 표지 모노그램 — 성씨 한 글자 대신 행사 성격을 담은 심볼 */
@@ -29014,6 +29037,13 @@ function invSaveSoon() {
 
 /* ── 에디터 미니 카드 ── */
 function invMiniHTML(d) {
+  const v2s = invStyleV2(d.style);
+  if (v2s) {
+    return `<div class="iv-mini-v2" data-iv="preview" role="button" tabindex="0" aria-label="초대장 미리보기">
+      <img src="${v2s.thumb}" alt="${esc(v2s.name)} 미리보기">
+      <span class="iv-mini-v2-t">${esc(v2s.name)}</span>
+    </div>`;
+  }
   const t = invTheme(d.theme), k = invKind(d.kind), dp = invDateParts(d);
   const cover = invViewPhotos(d)[0];
   const dday = invDday(d);
@@ -29085,8 +29115,9 @@ function invPhotoHTML(d) {
 }
 
 function invEditorHTML(d) {
+  const v2 = invIsV2(d.style);
   const styles = INV_STYLES.map(x => `<button type="button" data-iv="style" data-v="${x.key}" aria-pressed="${d.style === x.key}">
-      <span class="th ${x.key}"></span><b>${x.name}</b><span>${x.desc}</span></button>`).join('');
+      <span class="th ${x.v2 ? 'v2' : x.key}">${x.thumb ? `<img src="${x.thumb}" alt="" loading="lazy">` : ''}</span><b>${x.name}</b><span>${x.desc}</span></button>`).join('');
   const pal = INV_THEMES.map(x => `<button type="button" data-iv="theme" data-v="${x.key}" aria-pressed="${d.theme === x.key}" aria-label="색감 ${x.name}">
       <i style="background:linear-gradient(150deg,${x.soft},${x.bg} 76%)"><u style="background:${x.accent}"></u></i><span>${x.name}</span></button>`).join('');
   const kinds = INV_KINDS.map(x => `<button type="button" data-iv="kind" data-v="${x.key}" aria-pressed="${d.kind === x.key}">${x.label}</button>`).join('');
@@ -29111,14 +29142,15 @@ function invEditorHTML(d) {
       <p class="iv-mini-hint">눌러서 크게 보기</p>
 
       <div class="iv-step">
-        <div class="iv-step-h"><i>01</i><b>표지 스타일</b><em>3가지</em></div>
+        <div class="iv-step-h"><i>01</i><b>표지 스타일</b><em>${INV_STYLES.length}가지</em></div>
         <div class="iv-tpl" role="group" aria-label="표지 스타일">${styles}</div>
+        ${v2 ? `<p class="iv-ed-note">레퍼런스 템플릿은 색감·배경음악이 디자인에 고정돼 있어요. 초대장 안에서 직접 음악을 켤 수 있는 템플릿도 있습니다.</p>` : ''}
       </div>
 
-      <div class="iv-step">
+      ${v2 ? '' : `<div class="iv-step">
         <div class="iv-step-h"><i>02</i><b>색감</b><em>4가지</em></div>
         <div class="iv-pal" role="group" aria-label="색감">${pal}</div>
-      </div>
+      </div>`}
 
       <div class="iv-step">
         <div class="iv-step-h"><i>03</i><b>사진</b><span class="iv-count">${count} / ${INV_MAX_PHOTOS}</span></div>
@@ -29154,7 +29186,7 @@ function invEditorHTML(d) {
         <input class="input" id="ivHost" data-field="host" maxlength="30" value="${esc(d.host)}" placeholder="예: 김지호 · 박민지">
       </div>
 
-      <div class="iv-step">
+      ${v2 ? '' : `<div class="iv-step">
         <div class="iv-step-h"><i>07</i><b>화면 효과</b></div>
         <div class="iv-fx" role="group" aria-label="화면 효과">${fx}</div>
       </div>
@@ -29163,7 +29195,7 @@ function invEditorHTML(d) {
         <div class="iv-step-h"><i>08</i><b>배경음악</b><em>저작권 걱정 없는 자체 연주</em></div>
         <div class="iv-bgm" role="group" aria-label="배경음악">${bgm}</div>
         <p class="iv-bgm-note">※ 아이폰은 벨소리 모드에서 소리가 들려요</p>
-      </div>
+      </div>`}
 
       <button type="button" class="gv-inv" data-iv="gv" aria-label="돌잔치 성장영상 19,900원 출시 알림 신청">
         <span class="gv-dot" aria-hidden="true">🎬</span>
@@ -29189,6 +29221,8 @@ function invRenderEditor(keepScroll) {
   invFxStop();
   invMapDestroy();
   invLbClose(true);
+  invV2FrameEl = null;
+  root.removeAttribute('data-v2');
   const t = invTheme(invDraft.theme);
   invApplyTheme(root, t);
   root.innerHTML = invEditorHTML(invDraft);
@@ -29426,6 +29460,153 @@ function invWishHTML() {
       <p class="iv-tiny" id="ivWishNote">${invWishNote()}</p>
     </section>`;
 }
+/* ── 레퍼런스 템플릿 5종(v2) — invite-v2/<key>.html 을 화면 가득 불러오고
+   글자·사진을 해시(#d=)와 postMessage로 넘깁니다. 템플릿 자체 동작(무드 전환·오르골·리본 봉투·촛불·스티커)은 그대로 살아 있습니다. ── */
+function invV2Meta(d) {
+  const k = invKind(d.kind);
+  const kindWord = k.key === 'baek' ? '백일' : (k.key === 'family' ? '가족 잔치' : '첫돌');
+  const kindBig = k.key === 'baek' ? '백일 잔치' : (k.key === 'family' ? '가족 잔치' : '첫 번째 생일');
+  const kindLetter = k.key === 'baek' ? '백일' : (k.key === 'family' ? '가족 잔치' : '첫 생일');
+  return { k, kindWord, kindBig, kindLetter };
+}
+function invV2TimeEn(t) {
+  if (!t) return '';
+  const [h, mi] = t.split(':').map(Number);
+  if (isNaN(h)) return '';
+  return `${h % 12 || 12}:${String(mi || 0).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
+}
+function invV2Text(d) {
+  const { k, kindWord, kindBig, kindLetter } = invV2Meta(d);
+  const dp = invDateParts(d);
+  const name = (d.name || '').trim();
+  const host = (d.host || '').trim();
+  const msg = (d.msg || '').trim() || invLetter(k.key, name);
+  const tEn = invV2TimeEn(d.time);
+  const tKo = invTimeText(d.time);
+  const wn = ['일', '월', '화', '수', '목', '금', '토'][new Date(dp.y || 2027, (dp.m || 1) - 1, dp.day || 1).getDay()];
+  const enWd = { '일': 'SUN', '월': 'MON', '화': 'TUE', '수': 'WED', '목': 'THU', '금': 'FRI', '토': 'SAT' }[wn] || '';
+  const enWdLong = { SUN: 'Sun', MON: 'Mon', TUE: 'Tue', WED: 'Wed', THU: 'Thu', FRI: 'Fri', SAT: 'Sat' }[enWd] || '';
+  const monthEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][(dp.m || 1) - 1];
+  const ord = (n) => {
+    if (n >= 11 && n <= 13) return n + 'th';
+    return n + ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th');
+  };
+  const esc2 = s => esc(s);
+  const nl2br = s => esc2(s).replace(/\n/g, '<br>');
+  const dateNum = dp.cover ? `${dp.y}. ${String(dp.m).padStart(2, '0')}. ${String(dp.day).padStart(2, '0')}` : '';
+  const firstLine = msg.split('\n').map(x => x.trim()).filter(Boolean)[0] || '';
+  const stampEye = k.key === 'baek' ? '100<br>DAYS' : (k.key === 'family' ? 'FAMILY<br>GATHERING' : 'FIRST<br>BIRTHDAY');
+  const handCount = k.key === 'baek' ? '100일' : (k.key === 'family' ? '하루하루' : '365일');
+  const handLead = k.key === 'family'
+    ? '“오랜만에 가족이 한자리에”'
+    : `“${name}가 세상에 온 지 꼬박 ${handCount}”`;
+  return {
+    name, title: invTitle(d), titleKind: name ? `${name}의 ${kindWord}` : '', titleSmall: name ? `${name}의` : '',
+    titleBig: kindBig, kickerKo: name ? `${name}의 ${kindLetter}` : '', eye: k.eye,
+    tagLine: name ? `${name} · ${k.eye}` : '',
+    line: firstLine.length > 52 ? firstLine.slice(0, 52) + '…' : firstLine,
+    dateNum, dateEn: dp.cover || '', dateWdEn: dp.cover ? `${enWd}DAY · ${tEn}` : '',
+    dateEnLong: dp.cover ? `${enWdLong}, ${monthEn} ${ord(dp.day)}, ${dp.y}` : '',
+    dateKo: dp.full || '', whenKo: dp.full ? `${dp.full}${tKo ? ' ' + tKo : ''}` : '',
+    timeEn: tEn, timeKo: tKo, when: dp.cover ? `${dp.cover}${tEn ? ' · ' + tEn : ''}` : '',
+    whenPlace: dp.cover ? `${dp.cover}${d.venueName ? ' · ' + d.venueName : ''}` : '',
+    place: (d.venueName || '').trim() || '장소를 정해 주세요',
+    addr: (d.venueAddr || '').trim(), host,
+    parentsEol: host ? `${host} 올림` : '', parentsHtml: host ? esc2(host) : '', parents: host,
+    greeting: msg, greetingHtml: nl2br(msg),
+    roseDateHtml: dp.full ? `${esc2(dp.full)}${tKo ? '<br>' + esc2(tKo) : ''}` : '',
+    coverTitleHtml: name ? `${esc2(name)}의 ${esc2(kindBig)}을<br>열어보세요` : '',
+    greetHtml: name ? `${esc2(name)}가 <span class="hl">만나요!</span> 하고<br>인사해요` : '',
+    footCandle: name ? `${name}의 ${kindLetter}에 함께해 주세요 🕯️` : '',
+    footHeart: name ? `${name}의 ${kindLetter}에 만나요 🩷` : '',
+    monoSub: `소중한 분들을 ${kindLetter}에 초대합니다`,
+    msgPh: name ? `${name}에게 전하고 싶은 한마디` : '',
+    heartNote: name ? `🩷 ${name}에게 하트 5개를 보냈어요` : '',
+    heartBtnTitle: name ? `${name}에게 하트 보내기` : '',
+    footNames: host || name || '', monoKo: name && dateNum ? `${name} · ${dateNum}` : '',
+    nameYear: name && dp.y ? `${name} · ${dp.y}` : '', year: dp.y ? String(dp.y) : '',
+    stampNum: k.key === 'baek' ? '100' : (k.key === 'family' ? '♡' : '1'), stampTxtHtml: stampEye,
+    heroWord: k.key === 'baek' ? '100' : (k.key === 'family' ? 'FAMILY' : 'ONE'),
+    enScript: k.key === 'baek' ? '100 Days' : (k.key === 'family' ? 'Family Gathering' : 'First Birthday'),
+    handLead, whenNote: name ? `${name}의 ${kindWord} 잔치` : kindWord + ' 잔치',
+    kindWord, kindBig,
+    rsvpLeadHtml: '참석 여부를 알려주시면<br>넉넉히 자리를 준비할게요.'
+  };
+}
+function invV2Links(d) {
+  const place = (d.venueName || '').trim();
+  const addr = (d.venueAddr || '').trim();
+  const q = [place, addr].filter(Boolean).join(' ') || '부산';
+  return {
+    naver: 'https://map.naver.com/p/search/' + encodeURIComponent(q),
+    kakao: (d.lat != null && d.lng != null)
+      ? 'https://map.kakao.com/link/map/' + encodeURIComponent(place || '장소') + ',' + d.lat + ',' + d.lng
+      : 'https://map.kakao.com/?q=' + encodeURIComponent(q),
+    addr
+  };
+}
+function invV2Seed(d) {
+  const name = (d.name || '').trim(), host = (d.host || '').trim();
+  const dp = invDateParts(d);
+  const ts = dp.cover ? Date.UTC(dp.y, dp.m - 1, dp.day) : null;
+  return {
+    v: 2, iso: d.date || '', ts,
+    real: !!(name || d.date || (d.venueName || '').trim() || host || (d.msg || '').trim()),
+    text: invV2Text(d), links: invV2Links(d)
+  };
+}
+function invV2PhotoSrc(p) {
+  if (!p) return '';
+  if (/^(data:|blob:|https?:)/.test(p)) return p;
+  try { return new URL(p, location.href).href; } catch (e) { return p; }
+}
+let invV2FrameEl = null;
+function invV2Send(photosOnly) {
+  if (!invV2FrameEl || !invDraft) return;
+  const d = invDraft;
+  const photos = (d.photos || []).filter(Boolean).map(invV2PhotoSrc);
+  const payload = photosOnly
+    ? { type: 'janchimoa:v2', photos }
+    : Object.assign({ type: 'janchimoa:v2', photos }, invV2Seed(d));
+  try { invV2FrameEl.contentWindow.postMessage(payload, location.origin); } catch (e) {}
+}
+function invV2Message(e) {
+  if (e.origin !== location.origin) return;
+  const m = e.data || {};
+  if (m.type === 'janchimoa:v2:ready') invV2Send(false);
+}
+function invOpenV2(shared) {
+  const root = $('#invRoot');
+  if (!root || !invDraft) return;
+  const s = invStyleV2(invDraft.style);
+  if (!s) { invOpenViewer(shared); return; }
+  invState.mode = 'view';
+  invState.shared = !!shared;
+  invPauseAudio();
+  invMapDestroy();
+  invLbClose(true);
+  const seed = invB64(JSON.stringify(invV2Seed(invDraft)));
+  root.setAttribute('data-v2', '1');
+  root.innerHTML = `<div class="iv-v2">
+      <iframe class="iv-v2-frame" id="ivV2Frame" title="${esc(s.name)} 초대장" src="invite-v2/${s.v2}.html#d=${seed}"></iframe>
+      <div class="iv-v2-bar">
+        <button type="button" class="iv-v2-btn" data-iv="${shared ? 'close' : 'edit'}">${shared ? '닫기' : '← 수정'}</button>
+        <span class="iv-v2-name">${esc(s.name)}</span>
+        ${shared ? '<span class="iv-v2-btn" aria-hidden="true" style="visibility:hidden">닫기</span>'
+          : '<button type="button" class="iv-v2-btn primary" data-iv="share">링크 복사</button>'}
+      </div>
+    </div>`;
+  root.scrollTop = 0;
+  invV2FrameEl = document.getElementById('ivV2Frame');
+  window.removeEventListener('message', invV2Message);
+  window.addEventListener('message', invV2Message);
+  if (invV2FrameEl) {
+    invV2FrameEl.addEventListener('load', () => invV2Send(false));
+  }
+  invNavOpenRoot();
+  if (!shared) invNavOpenView();
+}
+
 function invViewerHTML(d, shared) {
   const hasMusic = d.music !== 'none';
   return `<div class="iv-page iv-view">
@@ -29639,6 +29820,8 @@ function invUnblockAudio() {
 function invOpenViewer(shared) {
   const root = $('#invRoot');
   if (!root || !invDraft) return;
+  if (invIsV2(invDraft.style)) { invOpenV2(!!shared); return; }
+  root.removeAttribute('data-v2');
   invFxStop();
   invMapDestroy();
   invState.mode = 'view';
@@ -30030,7 +30213,9 @@ function invClose() {
   const sheet = document.getElementById('ivLinkSheet');
   if (sheet) sheet.remove();
   const root = $('#invRoot');
-  if (root) { root.innerHTML = ''; root.hidden = true; }
+  if (root) { root.innerHTML = ''; root.hidden = true; root.removeAttribute('data-v2'); }
+  invV2FrameEl = null;
+  window.removeEventListener('message', invV2Message);
   document.body.classList.remove('lock');
   invBehind(false);
   invState.mode = null;

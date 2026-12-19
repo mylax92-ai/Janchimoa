@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>window.__INV_SEED=(function(){try{var m=(location.hash||'').match(/^#d=(.+)$/);if(!m)return null;var s=decodeURIComponent(m[1]).replace(/-/g,'+').replace(/_/g,'/');var bin=atob(s+'='.repeat((4-s.length%4)%4));var u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return JSON.parse(new TextDecoder().decode(u));}catch(e){return null;}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>만나요! 박지유의 첫돌 초대장 · 잔치모아</title>
+<meta name="description" content="박지유의 첫돌을 맞아 드리는 화이트 스튜디오 '만나요!' 스티커 초대장 (가상 데이터 샘플)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;
+  --soft:#f6f6f8;
+  --ink:#1e1e22;
+  --ink-2:#4a4a52;
+  --muted:#8b8b94;
+  --line:#e9e9ee;
+  --pink:#f28ba9;
+  --pink-deep:#e3698f;
+  --pink-soft:#ffeaf1;
+  --pink-pale:#fff4f8;
+  --yellow:#ffd66b;
+  --sky:#9fd6f5;
+  --font-hand:'Gaegu','Jua',cursive;
+  --font-body:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  background:#f0f1f3;
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:15px;
+  line-height:1.7;
+  letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+}
+button,input{font:inherit;color:inherit;}
+button{cursor:pointer;}
+[hidden]{display:none !important;}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+:focus-visible{outline:2.5px solid #3f8fc4;outline-offset:3px;border-radius:10px;}
+
+.page{
+  position:relative;
+  width:100%;
+  min-height:100vh;
+  background:var(--bg);
+  overflow:hidden;
+}
+@media (min-width:560px){
+  body{padding:36px 0;}
+  .page{max-width:440px;margin:0 auto;border-radius:34px;box-shadow:0 30px 70px rgba(30,32,38,.16),0 4px 14px rgba(30,32,38,.06);}
+  .fab-fixed{bottom:44px;}
+}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;
+  width:100%;
+  height:100vh;
+  height:100svh;
+  min-height:640px;
+  max-height:920px;
+  overflow:hidden;
+  background:#fff;
+  isolation:isolate;
+}
+@media (min-width:560px){
+  .hero{height:min(86vh,820px);}
+}
+.hero-photo{position:absolute;inset:0;z-index:0;}
+.hero-photo img{
+  display:block;width:100%;height:100%;
+  object-fit:cover;object-position:50% 52%;
+  user-select:none;-webkit-user-drag:none;
+}
+.hero-fade{position:absolute;left:0;right:0;z-index:1;pointer-events:none;}
+.hero-fade--top{
+  top:0;height:40%;
+  background:linear-gradient(to bottom,#fff 0%,rgba(255,255,255,.9) 12%,rgba(255,255,255,.55) 26%,rgba(255,255,255,0) 100%);
+}
+.hero-fade--bottom{
+  bottom:0;height:24%;
+  background:linear-gradient(to top,rgba(255,255,255,.98) 0%,rgba(255,255,255,.86) 22%,rgba(255,255,255,.4) 58%,rgba(255,255,255,0) 100%);
+}
+.hero-tag{
+  position:absolute;z-index:3;top:18px;left:0;right:0;
+  margin:0;text-align:center;
+  font-size:11px;font-weight:700;letter-spacing:.17em;color:rgba(30,30,34,.58);
+}
+.hero-title{
+  position:absolute;z-index:5;top:46px;left:0;right:0;
+  display:flex;justify-content:center;align-items:flex-start;
+  pointer-events:none;
+}
+.mannayo{
+  --ol:#1f1f24;
+  margin:0;
+  padding:4px 6px 8px;
+  font-family:var(--font-hand);font-weight:700;
+  font-size:70px;line-height:1;letter-spacing:-.02em;
+  color:#fff;
+  white-space:nowrap;
+  transform:rotate(-2.5deg);
+  text-shadow:
+    -3px -3px 0 var(--ol), 0 -3.6px 0 var(--ol), 3px -3px 0 var(--ol),
+    -3.6px 0 0 var(--ol), 3.6px 0 0 var(--ol),
+    -3px 3.2px 0 var(--ol), 0 3.6px 0 var(--ol), 3px 3.2px 0 var(--ol),
+    0 7px 14px rgba(30,30,36,.16);
+  pointer-events:auto;
+  cursor:pointer;
+  user-select:none;-webkit-user-select:none;
+  touch-action:manipulation;
+  -webkit-text-stroke:0;
+}
+.mannayo.boing{animation:boing .5s cubic-bezier(.3,1.5,.5,1);}
+@keyframes boing{
+  0%{transform:rotate(-2.5deg) scale(1);}
+  35%{transform:rotate(1deg) scale(1.12);}
+  70%{transform:rotate(-4deg) scale(.95);}
+  100%{transform:rotate(-2.5deg) scale(1);}
+}
+.hero-heart{
+  position:absolute;right:8px;top:0;
+  width:108px;height:99px;
+  border:0;background:transparent;padding:0;
+  transform:rotate(8deg);
+  pointer-events:auto;
+  filter:drop-shadow(0 10px 16px rgba(226,105,143,.3));
+  animation:heartBob 3.6s ease-in-out infinite;
+  transition:scale .15s ease;
+  touch-action:manipulation;
+}
+.hero-heart svg{display:block;width:100%;height:100%;}
+.hero-heart:active{scale:.93;}
+.hero-heart.boing{animation:heartBoing .5s cubic-bezier(.3,1.5,.5,1);}
+@keyframes heartBob{0%,100%{transform:rotate(8deg) translateY(0);}50%{transform:rotate(5deg) translateY(-6px);}}
+@keyframes heartBoing{
+  0%{transform:rotate(8deg) scale(1);}
+  35%{transform:rotate(14deg) scale(1.18);}
+  70%{transform:rotate(4deg) scale(.93);}
+  100%{transform:rotate(8deg) scale(1);}
+}
+.hero-meta{
+  position:absolute;z-index:4;top:150px;left:0;right:0;
+  display:flex;justify-content:center;align-items:center;gap:7px;
+  pointer-events:none;
+}
+.meta-pill{
+  display:inline-flex;align-items:center;
+  padding:7px 13px 8px;
+  border-radius:999px;
+  background:rgba(255,255,255,.86);
+  border:1.4px solid rgba(30,30,34,.16);
+  font-size:12px;font-weight:700;letter-spacing:.03em;color:var(--ink);
+  box-shadow:0 4px 12px rgba(30,30,36,.06);
+  white-space:nowrap;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.meta-pill--pink{background:var(--pink);border-color:var(--pink-deep);color:#fff;font-family:var(--font-hand);font-size:16px;letter-spacing:0;padding:4px 12px 6px;box-shadow:0 5px 12px rgba(242,139,169,.32);}
+.hero-hint{
+  position:absolute;z-index:4;top:196px;left:0;right:0;
+  margin:0;text-align:center;
+  font-size:11.5px;font-weight:500;color:#8b8b94;letter-spacing:-.01em;
+  transition:opacity .35s ease;
+  pointer-events:none;
+}
+.hero-hint.is-off{opacity:0;}
+.hero-board{position:absolute;inset:0;z-index:4;pointer-events:none;}
+.hero-tray{
+  position:absolute;z-index:6;left:50%;bottom:86px;
+  transform:translateX(-50%);
+  display:flex;align-items:center;gap:3px;
+  padding:5px 6px;
+  border-radius:999px;
+  background:rgba(255,255,255,.82);
+  border:1px solid rgba(30,30,34,.1);
+  box-shadow:0 8px 22px rgba(30,30,36,.1);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  white-space:nowrap;
+}
+.tray-btn{
+  height:34px;min-width:36px;padding:0 8px;
+  border:0;border-radius:999px;background:transparent;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--font-hand);font-weight:700;font-size:16px;line-height:1;color:var(--ink);
+  transition:background .15s ease,transform .1s ease;
+  touch-action:manipulation;
+}
+.tray-btn svg{display:block;height:22px;width:auto;}
+.tray-btn:hover{background:rgba(242,139,169,.16);}
+.tray-btn:active{transform:scale(.9);}
+.hero-bottom{
+  position:absolute;z-index:6;left:16px;right:16px;bottom:22px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.hero-stat{
+  display:inline-flex;align-items:center;gap:2px;
+  padding:8px 12px 9px;
+  border-radius:999px;
+  background:rgba(255,255,255,.82);
+  border:1px solid rgba(30,30,34,.1);
+  font-size:11.5px;font-weight:600;color:#55555e;
+  white-space:nowrap;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:0 4px 12px rgba(30,30,36,.06);
+}
+.hero-stat b{color:var(--ink);font-weight:800;font-size:12.5px;margin:0 1px;font-variant-numeric:tabular-nums;}
+.fab-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:11px 17px 12px 12px;
+  border:0;border-radius:999px;
+  background:linear-gradient(135deg,#f9a1bb 0%,#ef7ea0 100%);
+  color:#fff;font-weight:700;font-size:13.5px;letter-spacing:-.01em;line-height:1;
+  box-shadow:0 8px 20px rgba(239,126,160,.42),inset 0 1px 0 rgba(255,255,255,.5);
+  transition:transform .12s ease,box-shadow .12s ease;
+  white-space:nowrap;
+  touch-action:manipulation;
+}
+.fab-btn svg{display:block;width:22px;height:20px;filter:drop-shadow(0 1px 1px rgba(120,40,64,.22));}
+.fab-btn:hover{transform:translateY(-1px);}
+.fab-btn:active{transform:scale(.95);}
+.fab-fixed{
+  position:fixed;z-index:55;left:50%;bottom:18px;
+  transform:translate(-50%,16px) scale(.94);
+  opacity:0;pointer-events:none;
+  display:inline-flex;align-items:center;gap:7px;
+  padding:13px 20px 14px 15px;
+  border:2px solid #fff;border-radius:999px;
+  background:linear-gradient(135deg,#f9a1bb 0%,#ef7ea0 100%);
+  color:#fff;font-weight:700;font-size:14px;letter-spacing:-.01em;line-height:1;
+  box-shadow:0 14px 32px rgba(210,92,128,.42),inset 0 1px 0 rgba(255,255,255,.5);
+  transition:opacity .25s ease,transform .25s ease;
+  white-space:nowrap;
+  touch-action:manipulation;
+}
+.fab-fixed svg{display:block;width:24px;height:22px;filter:drop-shadow(0 1px 1px rgba(120,40,64,.22));}
+.fab-fixed.is-on{opacity:1;transform:translate(-50%,0) scale(1);pointer-events:auto;}
+.fab-fixed.is-on:active{transform:translate(-50%,0) scale(.95);}
+.fab-fixed.is-hidden{opacity:0 !important;transform:translate(-50%,16px) scale(.94) !important;pointer-events:none !important;}
+
+/* ============ STICKERS ============ */
+.sticker{
+  position:absolute;
+  left:var(--x);top:var(--y);
+  z-index:4;
+  transform:translate(-50%,-50%) rotate(var(--r,0deg));
+  border:0;background:transparent;padding:0;margin:0;
+  line-height:1;
+  pointer-events:auto;
+  cursor:pointer;
+  user-select:none;-webkit-user-select:none;
+  touch-action:manipulation;
+  filter:drop-shadow(0 4px 8px rgba(30,30,36,.14));
+  animation:stickerPop .55s cubic-bezier(.2,1.55,.4,1) both;
+  will-change:transform;
+}
+@keyframes stickerPop{
+  0%{transform:translate(-50%,-50%) rotate(var(--r,0deg)) scale(.2);opacity:0;}
+  62%{transform:translate(-50%,-50%) rotate(calc(var(--r,0deg) + 5deg)) scale(1.14);opacity:1;}
+  100%{transform:translate(-50%,-50%) rotate(var(--r,0deg)) scale(1);opacity:1;}
+}
+.sticker.tap{animation:stickerTap .46s cubic-bezier(.3,1.4,.5,1);}
+@keyframes stickerTap{
+  0%{transform:translate(-50%,-50%) rotate(var(--r,0deg)) scale(1);}
+  35%{transform:translate(-50%,-50%) rotate(calc(var(--r,0deg) + 7deg)) scale(1.28);}
+  70%{transform:translate(-50%,-50%) rotate(calc(var(--r,0deg) - 5deg)) scale(.94);}
+  100%{transform:translate(-50%,-50%) rotate(var(--r,0deg)) scale(1);}
+}
+.sticker svg{display:block;width:100%;height:auto;pointer-events:none;}
+.sticker--heart{width:var(--s,46px);aspect-ratio:100/92;}
+.sticker--star{width:var(--s,42px);aspect-ratio:100/100;}
+.sticker--text{
+  --ol:#1f1f24;
+  font-family:var(--font-hand);font-weight:700;
+  font-size:var(--fs,32px);
+  color:#fff;white-space:nowrap;
+  padding:2px 5px;
+  text-shadow:
+    -2px -2px 0 var(--ol), 0 -2.4px 0 var(--ol), 2px -2px 0 var(--ol),
+    -2.4px 0 0 var(--ol), 2.4px 0 0 var(--ol),
+    -2px 2.2px 0 var(--ol), 0 2.4px 0 var(--ol), 2px 2.2px 0 var(--ol);
+}
+.sticker--pill{
+  font-family:var(--font-hand);font-weight:700;
+  font-size:var(--fs,24px);
+  color:var(--ink);white-space:nowrap;
+  padding:4px 13px 5px;
+  border-radius:999px;
+  border:2px solid var(--ink);
+  box-shadow:2px 3px 0 rgba(30,30,36,.16);
+}
+.sticker--pill.sticker--dday{background:#fff;}
+.sticker--pill.sticker--first{background:var(--yellow);}
+
+/* ============ CONTENT ============ */
+.content{position:relative;background:#fff;}
+.block{padding:46px 26px 0;}
+.block:last-of-type{padding-bottom:8px;}
+.mini-tag{
+  display:inline-flex;align-items:center;gap:7px;
+  margin:0;
+  font-size:10.5px;font-weight:800;letter-spacing:.17em;color:var(--pink-deep);
+  text-transform:uppercase;line-height:1.2;
+}
+.mini-tag::before{content:'';width:16px;height:2px;border-radius:2px;background:var(--pink);flex:none;}
+
+/* intro */
+.intro .greet{
+  margin:12px 0 16px;
+  font-family:var(--font-hand);font-weight:700;
+  font-size:37px;line-height:1.28;letter-spacing:-.01em;color:var(--ink);
+}
+.hl{background:linear-gradient(transparent 57%,#ffd6e2 57%);padding:0 3px;}
+.copy{margin:0;font-size:15px;line-height:1.95;color:#55555e;letter-spacing:-.01em;}
+.parents{margin:18px 0 0;font-size:12.5px;color:var(--muted);}
+.parents b{color:var(--ink);font-weight:700;}
+
+/* when */
+.when-card{
+  margin-top:14px;
+  padding:22px 22px 20px;
+  border-radius:26px;
+  background:var(--soft);
+}
+.when-head{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.date-big{display:block;font-family:var(--font-hand);font-weight:700;font-size:46px;line-height:1.05;letter-spacing:-.01em;color:var(--ink);white-space:nowrap;}
+.dday-pill-big{
+  font-family:var(--font-hand);font-weight:700;font-size:22px;line-height:1.1;
+  padding:4px 13px 5px;border-radius:999px;
+  background:var(--pink);color:#fff;
+  transform:rotate(3deg);
+  box-shadow:0 6px 14px rgba(242,139,169,.32);
+  white-space:nowrap;flex:none;
+}
+.when-en{margin:7px 0 0;font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--pink-deep);}
+.when-kr{margin:14px 0 0;padding-top:14px;border-top:1px dashed #d7d7e0;font-size:14.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em;}
+.when-note{margin:4px 0 0;font-size:12.5px;color:var(--muted);}
+
+/* where */
+.place-name{margin:14px 0 0;font-family:var(--font-hand);font-weight:700;font-size:32px;line-height:1.2;color:var(--ink);}
+.place-hall{margin:1px 0 0;font-size:13.5px;font-weight:500;color:var(--muted);}
+.addr-row{display:flex;align-items:center;gap:8px;margin-top:12px;padding:10px 12px 10px 15px;background:var(--soft);border-radius:16px;}
+.addr{flex:1;font-size:13px;color:var(--ink-2);line-height:1.5;}
+.copy-btn{
+  flex:none;
+  padding:6px 11px 7px;
+  border-radius:999px;
+  border:1.4px solid var(--pink);
+  background:var(--pink-soft);color:#c0476d;
+  font-size:11.5px;font-weight:700;line-height:1.2;
+  white-space:nowrap;
+  transition:transform .12s ease,background .2s ease,border-color .2s ease,color .2s ease;
+}
+.copy-btn:active{transform:scale(.94);}
+.copy-btn.is-copied{background:#e3f6ec;border-color:#4cae87;color:#237454;}
+.map-card{margin-top:14px;border-radius:22px;overflow:hidden;border:1.4px solid var(--line);background:#f7f7fa;}
+.map-card svg{display:block;width:100%;height:auto;}
+.howto{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:9px;}
+.howto li{display:grid;grid-template-columns:52px 1fr;gap:10px;font-size:13px;line-height:1.65;color:#55555e;align-items:start;}
+.howto-k{font-size:11px;font-weight:800;text-align:center;border-radius:8px;padding:2px 0;margin-top:1px;background:var(--pink-soft);color:#c0476d;}
+.howto li:nth-child(2) .howto-k{background:#e6f3fc;color:#3879a6;}
+.howto li:nth-child(3) .howto-k{background:#fff2cc;color:#967010;}
+.contact-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+.contact-chip{
+  flex:1;min-width:144px;
+  display:flex;flex-direction:column;gap:1px;
+  padding:10px 14px;
+  border-radius:16px;
+  background:var(--soft);
+  text-decoration:none;
+  font-size:11.5px;color:var(--muted);line-height:1.4;
+  transition:background .18s ease;
+}
+.contact-chip b{font-size:13.5px;font-weight:700;color:var(--ink);letter-spacing:.01em;}
+.contact-chip:hover{background:#eeeef3;}
+
+/* gift */
+.account-toggle{
+  width:100%;margin-top:14px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:17px 20px;
+  border-radius:22px;
+  border:1.4px solid var(--line);
+  background:#fff;
+  box-shadow:0 8px 22px rgba(30,30,36,.05);
+  text-align:left;
+  transition:box-shadow .18s ease,transform .12s ease;
+}
+.account-toggle:hover{box-shadow:0 10px 26px rgba(30,30,36,.09);}
+.account-toggle:active{transform:translateY(1px);}
+.account-head{display:flex;flex-direction:column;gap:5px;align-items:flex-start;}
+.account-title{font-family:var(--font-hand);font-weight:700;font-size:24px;line-height:1.15;color:var(--ink);}
+.acct-plus{
+  width:30px;height:30px;flex:none;border-radius:50%;
+  background:var(--pink-soft);border:1.4px solid var(--pink);
+  display:grid;place-items:center;
+  font-family:var(--font-hand);font-weight:700;font-size:21px;line-height:1;color:#c0476d;
+  padding-bottom:2px;
+  transition:transform .25s ease,background .2s ease;
+}
+.account-toggle[aria-expanded="true"] .acct-plus{transform:rotate(45deg);background:#e6f3fc;border-color:#7cc0ec;color:#2f76a4;}
+.account-panel{margin-top:8px;animation:panelIn .28s ease both;}
+@keyframes panelIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:none;}}
+.acct-desc{margin:0 2px 4px;font-size:13px;color:var(--ink-2);line-height:1.65;}
+.acct-row{display:flex;align-items:center;gap:8px;padding:11px 12px 11px 13px;margin-top:8px;background:var(--soft);border-radius:16px;}
+.acct-bank{font-size:11px;font-weight:700;background:var(--pink-soft);border-radius:8px;padding:2px 7px;color:#c0476d;white-space:nowrap;}
+.acct-num{font-size:13.5px;font-weight:700;letter-spacing:.01em;white-space:nowrap;}
+.acct-owner{font-size:11.5px;color:var(--muted);margin-right:auto;white-space:nowrap;}
+
+/* rsvp */
+.rsvp-title{margin:12px 0 8px;font-family:var(--font-hand);font-weight:700;font-size:37px;line-height:1.22;color:var(--ink);}
+.rsvp-sub{margin:0 0 14px;font-size:13.5px;color:var(--ink-2);line-height:1.65;}
+.rsvp-card{
+  padding:20px 18px;
+  border-radius:24px;
+  background:var(--soft);
+}
+.seg-field{border:0;margin:0 0 2px;padding:0;min-width:0;}
+.seg{display:flex;gap:8px;}
+.seg-opt{flex:1;position:relative;min-width:0;}
+.seg-opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;}
+.seg-opt span{
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:11px 6px;border-radius:14px;
+  border:1.5px solid #dedee6;background:#fff;
+  font-size:13.5px;font-weight:700;color:var(--ink-2);line-height:1.35;
+  transition:all .18s ease;
+}
+.seg-opt input:checked + span{background:var(--pink);border-color:var(--pink-deep);color:#fff;box-shadow:0 6px 14px rgba(242,139,169,.3);transform:translateY(-1px);}
+.seg-opt input:focus-visible + span{outline:2.5px solid #3f8fc4;outline-offset:2px;}
+.field{margin-top:14px;}
+.field label{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:6px;}
+.field label em{color:var(--pink-deep);font-style:normal;}
+.field-hint{color:var(--muted);font-weight:400;}
+.field input[type=text]{
+  width:100%;padding:12px 14px;
+  border-radius:13px;
+  border:1.5px solid #dedee6;
+  background:#fff;
+  font-size:16px;color:var(--ink);
+  transition:border-color .18s,box-shadow .18s;
+}
+.field input::placeholder{color:#b5b5be;}
+.field input:focus{outline:none;border-color:var(--pink-deep);box-shadow:0 0 0 3px rgba(242,139,169,.22);}
+.stepper{display:inline-flex;align-items:center;gap:2px;background:#fff;border:1.5px solid #dedee6;border-radius:999px;padding:3px;}
+.stepper button{width:38px;height:38px;border-radius:50%;border:0;background:var(--pink-pale);font-size:20px;font-weight:700;line-height:1;color:var(--pink-deep);transition:transform .1s ease,background .15s ease;}
+.stepper button:active:not(:disabled){transform:scale(.92);background:var(--pink-soft);}
+.stepper button:disabled{opacity:.35;cursor:default;}
+.stepper output{min-width:34px;text-align:center;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;}
+.stepper-unit{font-size:12px;color:var(--muted);margin:0 9px 0 2px;}
+.form-error{margin:12px 0 0;font-size:12.5px;font-weight:700;color:#c64848;background:#fdf0ef;border:1.4px dashed rgba(198,72,72,.4);border-radius:11px;padding:8px 11px;}
+.submit-btn{
+  width:100%;margin-top:18px;
+  padding:14px 16px;
+  border:1.6px solid var(--ink);border-radius:16px;
+  background:var(--ink);color:#fff;
+  font-weight:700;font-size:15px;letter-spacing:-.01em;
+  box-shadow:0 8px 18px rgba(30,30,36,.18);
+  transition:transform .14s ease,box-shadow .14s ease;
+}
+.submit-btn:hover{transform:translateY(-1px);}
+.submit-btn:active{transform:translateY(1px) scale(.99);box-shadow:0 3px 8px rgba(30,30,36,.16);}
+.rsvp-done{text-align:center;padding:4px 2px 2px;animation:panelIn .3s ease both;}
+.done-badge{
+  width:56px;height:56px;margin:0 auto 10px;border-radius:50%;
+  background:linear-gradient(135deg,#f9a1bb,#ef7ea0);
+  display:grid;place-items:center;
+  color:#fff;font-size:25px;font-weight:800;
+  box-shadow:0 8px 18px rgba(239,126,160,.4);
+  transform:rotate(-5deg);
+}
+.done-title{margin:0 0 8px;font-family:var(--font-hand);font-weight:700;font-size:26px;line-height:1.3;color:var(--ink);}
+.done-summary{margin:0 0 6px;font-size:14.5px;font-weight:700;color:var(--ink);}
+.done-msg{margin:0 auto 8px;font-size:13.5px;color:var(--ink-2);background:#fff;border:1.4px dashed #e0e0e8;border-radius:12px;padding:9px 12px;max-width:280px;line-height:1.6;}
+.done-msg:empty{display:none;}
+.done-hearts{margin:0 0 14px;font-size:12px;font-weight:700;color:var(--pink-deep);}
+.ghost-btn{padding:8px 16px;border-radius:999px;border:1.5px solid #d5d5de;background:#fff;font-size:12.5px;font-weight:700;color:var(--ink-2);transition:background .18s;}
+.ghost-btn:hover{background:#f7f7f9;}
+
+/* heart send bar */
+.heart-send{
+  margin-top:12px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:14px 14px 14px 18px;
+  border-radius:22px;
+  background:linear-gradient(135deg,#fff1f6 0%,#ffe4ee 100%);
+  border:1.4px solid #ffd3e2;
+}
+.heart-send-txt{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.heart-send-txt b{font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em;}
+.heart-send-txt span{font-size:11px;color:#a76b80;line-height:1.4;}
+.heart-send-btn{
+  flex:none;
+  display:inline-flex;align-items:center;gap:5px;
+  padding:10px 14px 11px 11px;
+  border:0;border-radius:999px;
+  background:linear-gradient(135deg,#f9a1bb 0%,#ef7ea0 100%);
+  color:#fff;font-weight:700;font-size:12.5px;line-height:1;white-space:nowrap;
+  box-shadow:0 6px 14px rgba(239,126,160,.38),inset 0 1px 0 rgba(255,255,255,.5);
+  transition:transform .12s ease;
+}
+.heart-send-btn svg{display:block;width:19px;height:17px;}
+.heart-send-btn:active{transform:scale(.94);}
+.heart-send-btn.boing{animation:heartBoing2 .45s cubic-bezier(.3,1.5,.5,1);}
+@keyframes heartBoing2{0%{transform:scale(1);}35%{transform:scale(1.12) rotate(-3deg);}70%{transform:scale(.95);}100%{transform:scale(1);}}
+
+/* guestbook */
+.guestbook{margin-top:12px;}
+.guest-msg{
+  margin-top:8px;padding:12px 15px;
+  background:#fff;border:1.4px solid var(--line);
+  border-radius:18px 18px 18px 4px;
+  box-shadow:0 6px 16px rgba(30,30,36,.04);
+  animation:panelIn .3s ease both;
+}
+.guest-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:11.5px;color:var(--muted);}
+.guest-head b{color:var(--ink);font-weight:700;font-size:12.5px;}
+.guest-text{margin:5px 0 0;font-size:13.5px;line-height:1.6;color:#3d3d45;}
+
+/* footer */
+.foot{padding:50px 26px 118px;text-align:center;}
+.foot-heart{width:26px;height:24px;margin:0 auto 8px;display:block;filter:drop-shadow(0 3px 5px rgba(226,105,143,.25));}
+.foot-hand{margin:0 0 6px;font-family:var(--font-hand);font-weight:700;font-size:23px;line-height:1.35;color:var(--ink);}
+.foot-names{margin:0 0 14px;font-size:12px;letter-spacing:.09em;color:var(--muted);}
+.foot-brand{margin:0;font-size:10.5px;color:#b4b4bc;}
+
+/* toast + floating hearts */
+#toast{
+  position:fixed;left:50%;bottom:148px;
+  transform:translate(-50%,12px);
+  width:max-content;max-width:calc(100vw - 40px);
+  padding:10px 18px 11px;border-radius:999px;
+  background:rgba(30,30,34,.92);color:#fff;
+  font-size:13px;font-weight:600;line-height:1.45;text-align:center;
+  box-shadow:0 10px 26px rgba(30,30,36,.24);
+  opacity:0;pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease;
+  z-index:90;
+}
+#toast.is-on{opacity:1;transform:translate(-50%,0);}
+#floatLayer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:70;}
+.float-heart{
+  position:absolute;
+  width:var(--s,26px);
+  opacity:0;
+  transform:translate(-50%,-50%);
+  filter:drop-shadow(0 2px 4px rgba(226,105,143,.28));
+  animation:heartFloat var(--dur,1.2s) cubic-bezier(.2,.7,.3,1) var(--delay,0s) forwards;
+  will-change:transform,opacity;
+}
+.float-heart svg{display:block;width:100%;height:auto;}
+@keyframes heartFloat{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(0deg);}
+  18%{opacity:1;transform:translate(calc(-50% + var(--dx) * .35),calc(-50% + var(--rise) * .35)) scale(1.05) rotate(var(--rot));}
+  100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--rise))) scale(.72) rotate(calc(var(--rot) * 2));}
+}
+
+@media (max-width:374px){
+  .date-big{font-size:41px;}
+}
+@media (max-width:359px){
+  .mannayo{font-size:60px;}
+  .hero-heart{width:92px;height:84px;}
+  .date-big{font-size:37px;}
+  .intro .greet,.rsvp-title{font-size:32px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important;}
+}
+</style>
+
+<style id="v2-bridge-style">
+  html[data-real="1"] [data-sample-only][hidden], html[data-real="0"] [data-real-only][hidden]{display:none!important}
+  .v2-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .v2-links a,.v2-links button{flex:1 1 40%;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:44px;padding:0 12px;border:1px solid var(--line-strong,rgba(40,36,30,.28));border-radius:10px;
+    background:transparent;color:inherit;font:inherit;font-size:12.5px;font-weight:600;text-decoration:none;cursor:pointer}
+  .v2-links a:active,.v2-links button:active{opacity:.7}
+  .v2-note{margin-top:12px;font-size:11.5px;line-height:1.75;color:var(--muted,#8a8478)}
+  .v2-demo-note{margin-top:10px;font-size:11px;line-height:1.7;color:var(--muted,#8a8478);opacity:.9}
+  .v2-shot{position:relative;margin:26px 22px 6px;padding:12px 12px 0;background:#fff;border:1px solid rgba(43,42,39,.1);
+    box-shadow:0 10px 24px rgba(40,36,30,.12);transform:rotate(-1.4deg)}
+  .v2-shot::before{content:'';position:absolute;top:-10px;left:50%;width:84px;height:20px;margin-left:-42px;
+    background:rgba(245,200,76,.55);transform:rotate(2deg)}
+  .v2-shot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#f2f0ea}
+  .v2-shot figcaption{padding:10px 2px 12px;font-size:12px;color:var(--ink-2,#55524d);text-align:center}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="heartGrad" x1="18%" y1="8%" x2="82%" y2="96%">
+      <stop offset="0%" stop-color="#FFD9E4"/>
+      <stop offset="46%" stop-color="#F795B2"/>
+      <stop offset="100%" stop-color="#EA6E93"/>
+    </linearGradient>
+    <radialGradient id="heartShine" cx="34%" cy="26%" r="48%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <symbol id="glossHeart" viewBox="0 0 100 92">
+      <path d="M50 86 C 20 66, 4 48, 4 28 C 4 12, 16 2, 31 2 C 40 2, 47 7, 50 14 C 53 7, 60 2, 69 2 C 84 2, 96 12, 96 28 C 96 48, 80 66, 50 86 Z" fill="url(#heartGrad)" stroke="#e06087" stroke-width="1.2" stroke-linejoin="round"/>
+      <ellipse cx="30" cy="22" rx="15" ry="9" fill="url(#heartShine)" transform="rotate(-24 30 22)"/>
+      <ellipse cx="72" cy="19" rx="5" ry="3.2" fill="#ffffff" opacity=".85" transform="rotate(28 72 19)"/>
+      <path d="M9 32 C 12 51, 26 65, 43 78" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".26"/>
+    </symbol>
+    <symbol id="starSticker" viewBox="0 0 100 100">
+      <path d="M50 7 C 52 7, 54 9, 55 12 L 63 34 L 88 36 C 92 36, 94 40, 91 43 L 72 58 L 79 86 C 80 90, 77 93, 73 91 L 50 76 L 27 91 C 23 93, 20 90, 21 86 L 28 58 L 9 43 C 6 40, 8 36, 12 36 L 37 34 L 45 12 C 46 9, 48 7, 50 7 Z" fill="#FFD66B" stroke="#1e1e22" stroke-width="4" stroke-linejoin="round"/>
+      <ellipse cx="38" cy="30" rx="7" ry="4" fill="#fff" opacity=".55" transform="rotate(-28 38 30)"/>
+      <circle cx="62" cy="52" r="3.6" fill="#1e1e22" opacity=".82"/>
+      <circle cx="43" cy="52" r="3.6" fill="#1e1e22" opacity=".82"/>
+      <path d="M45 62 C 48 66, 53 66, 56 62" fill="none" stroke="#1e1e22" stroke-width="3.2" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="page">
+  <main>
+    <!-- ============ HERO (full-bleed) ============ -->
+    <section class="hero" id="hero" aria-label="만나요! 박지유의 첫돌 초대 커버">
+      <div class="hero-photo">
+        <img data-photo="0" src="img/98cf4612fc63.webp" alt="화이트 스튜디오에 놓인 첫돌 오브제 스틸라이프 — 작은 곰인형, 니트 신발, 흰 꽃, 풍선" width="756" height="1344" draggable="false">
+      </div>
+      <div class="hero-fade hero-fade--top" aria-hidden="true"></div>
+      <div class="hero-fade hero-fade--bottom" aria-hidden="true"></div>
+
+      <p class="hero-tag"><span data-bind="tagLine">박지유 · 1st BIRTHDAY</span></p>
+
+      <div class="hero-title">
+        <h1 class="mannayo" id="mannayoBtn" role="button" tabindex="0" aria-label="만나요! 캡션을 눌러 스티커 붙이기">만나요!</h1>
+        <button class="hero-heart" id="heroHeart" type="button" aria-label="하트 스티커 붙이기">
+          <svg viewBox="0 0 100 92" aria-hidden="true"><use href="#glossHeart"/></svg>
+        </button>
+      </div>
+
+      <div class="hero-meta">
+        <span class="meta-pill" data-bind="dateEn">2027. 03. 20 SAT</span>
+        <span class="meta-pill meta-pill--pink" id="heroDday">D-91</span>
+      </div>
+      <p class="hero-hint" id="heroHint">사진을 톡톡 눌러 마음을 보내보세요</p>
+
+      <div class="hero-board" id="heroBoard"></div>
+
+      <div class="hero-tray" role="group" aria-label="스티커 종류">
+        <button type="button" class="tray-btn" data-sticker="heart" aria-label="하트 스티커 붙이기"><svg viewBox="0 0 100 92" aria-hidden="true"><use href="#glossHeart"/></svg></button>
+        <button type="button" class="tray-btn" data-sticker="star" aria-label="별 스티커 붙이기"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#starSticker"/></svg></button>
+        <button type="button" class="tray-btn" data-sticker="mannayo" aria-label="만나요! 스티커 붙이기">만나요!</button>
+        <button type="button" class="tray-btn" data-sticker="dday" aria-label="디데이 스티커 붙이기" id="trayDday">D-91</button>
+        <button type="button" class="tray-btn" data-sticker="first" aria-label="1st 스티커 붙이기">1st</button>
+      </div>
+
+      <div class="hero-bottom">
+        <span class="hero-stat" id="heroStat">스티커 <b id="statStickers">0</b> · 마음 <b id="statHearts">0</b></span>
+        <button type="button" class="fab-btn" id="placeBtn">
+          <svg viewBox="0 0 100 92" aria-hidden="true"><use href="#glossHeart"/></svg>
+          <span>스티커 붙이기</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="content">
+      <!-- ============ INTRO ============ -->
+      <section class="block intro" id="invite" aria-label="초대 인사">
+        <p class="mini-tag">Invitation</p>
+        <h2 class="greet" data-html="greetHtml">지유가 <span class="hl">만나요!</span> 하고<br>인사해요</h2>
+        <p class="copy" data-html="greetingHtml">
+          어느덧 지유가 태어난 지 꼬박 365일.<br>
+          처음 웃고, 처음 뒤집고, 처음 걸음마를 뗀<br>
+          우리에게 가장 반짝이는 한 해였어요.<br>
+          지유의 첫 번째 생일, 함께 와 주실래요?
+        </p>
+        <p class="parents" data-html="parentsHtml">아빠 <b>박도현</b> · 엄마 <b>정서아</b> 드림</p>
+      </section>
+
+      <!-- ============ WHEN ============ -->
+      <section class="block when" aria-labelledby="whenTitle">
+        <div class="when-head">
+          <p class="mini-tag">When · 일시</p>
+          <span class="dday-pill-big" id="ddayPill">D-91</span>
+        </div>
+        <div class="when-card">
+          <span class="date-big" data-bind="dateNum">2027. 03. 20</span>
+          <p class="when-en" id="whenTitle" data-bind="dateWdEn">SATURDAY · 11:30 AM</p>
+          <p class="when-kr" data-bind="whenKo">2027년 3월 20일 토요일 · 오전 11시 30분</p>
+          <p class="when-note" data-bind="whenNote">점심 식사는 12시부터 시작해요</p>
+        </div>
+      </section>
+
+      <!-- ============ WHERE ============ -->
+      <section class="block where" aria-labelledby="whereTitle">
+        <p class="mini-tag">Where · 장소</p>
+        <h3 class="place-name" id="whereTitle" data-bind="place">화이트 모먼트 스튜디오</h3>
+        <p class="place-hall" data-sample-only>2층 가든홀</p>
+        <div class="addr-row">
+          <span class="addr" data-bind="addr">부산광역시 해운대구 달맞이길 00</span>
+          <button type="button" class="copy-btn" data-copy-addr="1" data-copy="부산광역시 해운대구 달맞이길 00" aria-label="주소 복사">주소 복사</button>
+        </div>
+        <div class="map-card" data-sample-only>
+          <svg viewBox="0 0 340 190" role="img" aria-label="해운대역 3번 출구에서 화이트 모먼트 스튜디오까지 도보 6분 약도" focusable="false">
+            <rect width="340" height="190" fill="#f7f7fa"/>
+            <rect x="18" y="24" width="64" height="36" rx="9" fill="#ffeaf1"/>
+            <rect x="222" y="116" width="92" height="42" rx="9" fill="#e8f6ee"/>
+            <rect x="26" y="86" width="46" height="20" rx="7" fill="#e8f4fd"/>
+            <!-- roads -->
+            <path d="M-12 132 C 70 120, 150 140, 352 118" stroke="#ffffff" stroke-width="22" fill="none" stroke-linecap="round"/>
+            <path d="M-12 132 C 70 120, 150 140, 352 118" stroke="#dcdce4" stroke-width="1.3" fill="none" stroke-dasharray="6 7"/>
+            <path d="M118 -12 C 128 58, 106 122, 122 204" stroke="#ffffff" stroke-width="18" fill="none" stroke-linecap="round"/>
+            <path d="M118 -12 C 128 58, 106 122, 122 204" stroke="#dcdce4" stroke-width="1.3" fill="none" stroke-dasharray="6 7"/>
+            <text x="196" y="143" font-size="9.5" font-weight="500" fill="#9a9aa4" letter-spacing="1" transform="rotate(4 196 143)" font-family="'Noto Sans KR',sans-serif">달맞이길</text>
+            <!-- route -->
+            <path d="M62 138 C 80 108, 118 110, 150 92 C 190 69, 220 61, 260 52" fill="none" stroke="#f28ba9" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="1 9"/>
+            <!-- station -->
+            <circle cx="46" cy="148" r="15" fill="#9fd6f5" stroke="#1e1e22" stroke-width="2"/>
+            <text x="46" y="153" text-anchor="middle" font-size="13" font-weight="800" fill="#1e1e22" font-family="'Noto Sans KR',sans-serif">3</text>
+            <text x="46" y="180" text-anchor="middle" font-size="10.5" font-weight="500" fill="#4a4a52" font-family="'Noto Sans KR',sans-serif">해운대역 3번 출구</text>
+            <!-- venue pin -->
+            <g transform="translate(272 46)">
+              <path d="M0 16 C -14 -2, -18 -8, -18 -16 C -18 -27, -8 -34, 0 -34 C 8 -34, 18 -27, 18 -16 C 18 -8, 14 -2, 0 16 Z" fill="#f28ba9" stroke="#1e1e22" stroke-width="2"/>
+              <circle cx="0" cy="-16" r="6" fill="#fff"/>
+            </g>
+            <text x="248" y="27" text-anchor="end" font-size="11.5" font-weight="700" fill="#1e1e22" font-family="'Noto Sans KR',sans-serif">화이트 모먼트</text>
+            <text x="248" y="41" text-anchor="end" font-size="10" font-weight="500" fill="#8b8b94" font-family="'Noto Sans KR',sans-serif">스튜디오 2층 가든홀</text>
+            <!-- walk pill -->
+            <g transform="translate(158 122)">
+              <rect x="-30" y="-11" width="60" height="22" rx="11" fill="#fff" stroke="#1e1e22" stroke-width="1.4"/>
+              <text x="0" y="4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e1e22" font-family="'Noto Sans KR',sans-serif">도보 6분</text>
+            </g>
+          </svg>
+        </div>
+        <div class="v2-links" data-real-only hidden>
+          <a data-v2="naver" href="#" target="_blank" rel="noopener">네이버 지도</a>
+          <a data-v2="kakao" href="#" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+        <ul class="howto" data-sample-only>
+          <li><span class="howto-k">지하철</span><span>도시철도 2호선 해운대역 3번 출구 도보 6분</span></li>
+          <li><span class="howto-k">버스</span><span>해운대해수욕장입구 하차 · 100 · 139 · 141번</span></li>
+          <li><span class="howto-k">주차</span><span>건물 지하주차장 2시간 무료 (초대장 제시) · 만차 시 인근 공영주차장</span></li>
+        </ul>
+        <div class="contact-row" data-sample-only>
+          <a class="contact-chip" href="tel:010-0000-0000"><span>아빠 · 박도현</span><b>010-0000-0000</b></a>
+          <a class="contact-chip" href="tel:010-0000-0000"><span>엄마 · 정서아</span><b>010-0000-0000</b></a>
+        </div>
+      </section>
+
+      <!-- ============ GIFT ============ -->
+      <section class="block gift" aria-label="마음 전하실 곳">
+        <button class="account-toggle" id="accountToggle" type="button" aria-expanded="false" aria-controls="accountPanel">
+          <span class="account-head">
+            <span class="mini-tag">Gift</span>
+            <span class="account-title">마음 전하실 곳</span>
+          </span>
+          <span class="acct-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="account-panel" id="accountPanel" hidden>
+          <p class="acct-desc">참석이 어려우신 분은 보내는 분께 직접 마음을 전해 주세요.</p>
+        </div>
+      </section>
+
+      <!-- ============ RSVP + HEART + GUESTBOOK ============ -->
+      <section class="block rsvp" aria-labelledby="rsvpTitle">
+        <p class="mini-tag">RSVP · 참석 여부</p>
+        <h2 class="rsvp-title" id="rsvpTitle" data-bind="rsvpTitle">만나요! 알려주세요</h2>
+        <p class="rsvp-sub" data-html="rsvpLeadHtml">3월 15일(월)까지 알려주시면<br>지유가 넉넉히 자리를 준비할게요.</p>
+
+        <div class="rsvp-card">
+          <form id="rsvpForm" novalidate>
+            <fieldset class="seg-field">
+              <legend class="sr-only">참석 여부 선택</legend>
+              <div class="seg">
+                <label class="seg-opt"><input type="radio" name="attend" value="yes" checked><span>참석할게요</span></label>
+                <label class="seg-opt"><input type="radio" name="attend" value="no"><span>아쉽지만 못 가요</span></label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="rsvpName">성함 <em>*</em></label>
+              <input id="rsvpName" name="name" type="text" placeholder="성함을 적어주세요" maxlength="20" autocomplete="name">
+            </div>
+            <div class="field" id="partyField">
+              <label id="partyLabel">함께 오시는 인원 <span class="field-hint">(본인 포함)</span></label>
+              <div class="stepper" role="group" aria-labelledby="partyLabel">
+                <button type="button" id="minusBtn" aria-label="인원 줄이기">−</button>
+                <output id="partyCount" aria-live="polite">1</output>
+                <button type="button" id="plusBtn" aria-label="인원 늘리기">＋</button>
+                <span class="stepper-unit">명</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="rsvpMsg">방명록 한마디 <span class="field-hint">(선택)</span></label>
+              <input id="rsvpMsg" name="message" type="text" placeholder="지유에게 남길 한마디" data-bind-ph="msgPh" maxlength="60">
+            </div>
+            <p class="form-error" id="rsvpError" role="alert" hidden></p>
+            <button type="submit" class="submit-btn">참석 여부 보내기</button>
+          </form>
+
+                    <p class="v2-demo-note">※ 미리보기용 템플릿이라 참석 여부는 이 기기에만 저장돼요.</p>
+          <div class="rsvp-done" id="rsvpDone" hidden>
+            <div class="done-badge" aria-hidden="true">✓</div>
+            <p class="done-title">만나요! 전해졌어요</p>
+            <p class="done-summary" id="doneSummary"></p>
+            <p class="done-msg" id="doneMsg"></p>
+            <p class="done-hearts" id="doneHearts" data-bind="heartNote">🩷 지유에게 하트 5개를 보냈어요</p>
+            <button type="button" class="ghost-btn" id="rsvpReset">다시 쓰기</button>
+          </div>
+        </div>
+
+        <div class="heart-send">
+          <div class="heart-send-txt">
+            <b data-bind="heartBtnTitle">지유에게 하트 보내기</b>
+            <span>누를 때마다 하트 3개가 날아가요</span>
+          </div>
+          <button type="button" class="heart-send-btn" id="sendHeartBtn">
+            <svg viewBox="0 0 100 92" aria-hidden="true"><use href="#glossHeart"/></svg>
+            <span>하트 보내기</span>
+          </button>
+        </div>
+
+        <div class="guestbook" id="guestbook" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <footer class="foot">
+      <svg class="foot-heart" viewBox="0 0 100 92" aria-hidden="true"><use href="#glossHeart"/></svg>
+      <p class="foot-hand" data-bind="footHeart">지유의 첫 생일에 만나요 🩷</p>
+      <p class="foot-names" data-bind="footNames">박도현 · 정서아 · 박지유</p>
+      <p class="foot-brand">무료 모바일 초대장 · 잔치모아</p>
+    </footer>
+  </main>
+
+  <button type="button" class="fab-fixed" id="fabFixed" aria-label="스티커 붙이기 — 커버에 스티커가 붙어요">
+    <svg viewBox="0 0 100 92" aria-hidden="true"><use href="#glossHeart"/></svg>
+    <span>스티커 붙이기</span>
+  </button>
+</div>
+
+<div id="floatLayer" aria-hidden="true"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  var EVENT_DATE = (window.__INV_SEED&&window.__INV_SEED.iso)||'2027-03-20';
+  var MAX_STICKERS = 30;
+  var STORE_STICKERS = 'janchimoa_v2_05_stickers';
+  var STORE_HEARTS = 'janchimoa_v2_05_hearts';
+  var STORE_RSVP = 'janchimoa_v2_05_rsvp';
+  var STORE_GUEST = 'janchimoa_v2_05_guestbook';
+
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------- D-Day (KST) ---------- */
+  function getDDay(dateStr){
+    try{
+      var parts = new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date()).split('-');
+      var today = Date.UTC(+parts[0], +parts[1] - 1, +parts[2]);
+      var p = dateStr.split('-');
+      var target = Date.UTC(+p[0], +p[1] - 1, +p[2]);
+      var diff = Math.round((target - today) / 86400000);
+      if(diff > 0) return 'D-' + diff;
+      if(diff === 0) return 'D-DAY';
+      return 'D+' + Math.abs(diff);
+    }catch(e){ return 'D-91'; }
+  }
+  var dday = getDDay(EVENT_DATE);
+  ['heroDday', 'ddayPill', 'trayDday'].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.textContent = dday;
+  });
+  var trayDday = document.getElementById('trayDday');
+  if(trayDday) trayDday.setAttribute('aria-label', dday + ' 스티커 붙이기');
+
+  /* ---------- toast ---------- */
+  var toastEl = $('#toast');
+  var toastTimer = null;
+  function showToast(msg){
+    if(!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('is-on'); }, 2100);
+  }
+
+  /* ---------- storage helpers ---------- */
+  function loadJSON(key, fallback){
+    try{ var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }catch(e){ return fallback; }
+  }
+  function saveJSON(key, val){
+    try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){}
+  }
+  function loadNum(key){
+    try{ var n = parseInt(localStorage.getItem(key), 10); return isFinite(n) && n > 0 ? n : 0; }catch(e){ return 0; }
+  }
+  function saveNum(key, val){
+    try{ localStorage.setItem(key, String(val)); }catch(e){}
+  }
+
+  /* ---------- state ---------- */
+  var stickers = loadJSON(STORE_STICKERS, []);
+  if(!Array.isArray(stickers)) stickers = [];
+  var hearts = Math.min(999, loadNum(STORE_HEARTS));
+  var guestbook = loadJSON(STORE_GUEST, []);
+  if(!Array.isArray(guestbook)) guestbook = [];
+
+  var hero = $('#hero');
+  var heroBoard = $('#heroBoard');
+  var floatLayer = $('#floatLayer');
+  var heroHint = $('#heroHint');
+  var statStickers = $('#statStickers');
+  var statHearts = $('#statHearts');
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if(reduceMotion && floatLayer) floatLayer.style.display = 'none';
+
+  /* ---------- floating glossy hearts ---------- */
+  function floatHearts(x, y, n, opts){
+    if(reduceMotion || !floatLayer) return;
+    opts = opts || {};
+    n = n || 3;
+    for(var i = 0; i < n; i++){
+      var el = document.createElement('span');
+      el.className = 'float-heart';
+      var size = (opts.size || 20) + Math.random() * 16;
+      var dx = (Math.random() * 76 - 38);
+      var rise = -(70 + Math.random() * 90) * (opts.riseMult || 1);
+      el.style.cssText =
+        'left:' + (x + (Math.random() * 24 - 12)).toFixed(1) + 'px;' +
+        'top:' + (y + (Math.random() * 14 - 7)).toFixed(1) + 'px;' +
+        '--s:' + size.toFixed(1) + 'px;' +
+        '--dx:' + dx.toFixed(1) + 'px;' +
+        '--rise:' + rise.toFixed(1) + 'px;' +
+        '--rot:' + ((Math.random() * 40) - 20).toFixed(0) + 'deg;' +
+        '--delay:' + (i * 0.07 + Math.random() * 0.05).toFixed(2) + 's;' +
+        '--dur:' + (1.05 + Math.random() * 0.45).toFixed(2) + 's;';
+      el.innerHTML = '<svg viewBox="0 0 100 92" aria-hidden="true"><use href="#glossHeart"/></svg>';
+      floatLayer.appendChild(el);
+      (function(node){
+        setTimeout(function(){ if(node.parentNode) node.parentNode.removeChild(node); }, 1850);
+      })(el);
+    }
+  }
+  function floatHeartsFromEl(el, n, opts){
+    if(!el) return;
+    var r = el.getBoundingClientRect();
+    floatHearts(r.left + r.width / 2, r.top + r.height / 2, n || 3, opts);
+  }
+
+  /* ---------- counters ---------- */
+  function updateStats(){
+    if(statStickers) statStickers.textContent = String(stickers.length);
+    if(statHearts) statHearts.textContent = String(hearts);
+    var btn = $('#sendHeartBtn');
+    if(btn) btn.setAttribute('aria-label', '지유에게 하트 보내기 — 지금까지 보낸 마음 ' + hearts + '개');
+  }
+  function addHearts(n){
+    hearts = Math.min(999, hearts + n);
+    saveNum(STORE_HEARTS, hearts);
+    updateStats();
+  }
+  function hideHint(){
+    if(heroHint) heroHint.classList.add('is-off');
+  }
+
+  /* ---------- stickers ---------- */
+  var TYPE_META = {
+    heart:   { cls:'sticker--heart', toast:'하트 스티커를 붙였어요 🩷' },
+    star:    { cls:'sticker--star',  toast:'별 스티커를 붙였어요 ⭐' },
+    mannayo: { cls:'sticker--text',  toast:'만나요! 스티커를 붙였어요' },
+    dday:    { cls:'sticker--pill sticker--dday', toast:dday + ' 스티커를 붙였어요' },
+    first:   { cls:'sticker--pill sticker--first', toast:'1st 스티커를 붙였어요 🎈' }
+  };
+  var TYPE_KEYS = ['heart', 'star', 'mannayo', 'dday', 'first'];
+
+  function randomType(){
+    var r = Math.random();
+    if(r < 0.3) return 'heart';
+    if(r < 0.5) return 'star';
+    if(r < 0.7) return 'mannayo';
+    if(r < 0.85) return 'dday';
+    return 'first';
+  }
+
+  function createStickerEl(st, animate){
+    var type = TYPE_META[st.t] ? st.t : 'heart';
+    var meta = TYPE_META[type];
+    var el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'sticker ' + meta.cls;
+    el.style.setProperty('--x', (st.x).toFixed(2) + '%');
+    el.style.setProperty('--y', (st.y).toFixed(2) + '%');
+    el.style.setProperty('--r', (st.r || 0).toFixed(1) + 'deg');
+    if(type === 'heart') el.style.setProperty('--s', st.s + 'px');
+    else if(type === 'star') el.style.setProperty('--s', st.s + 'px');
+    else el.style.setProperty('--fs', st.s + 'px');
+
+    var label = type === 'mannayo' ? '만나요!' : (type === 'dday' ? dday : (type === 'first' ? '1st' : (type === 'heart' ? '하트' : '별')));
+    el.setAttribute('aria-label', label + ' 스티커 — 탭하면 하트가 피어나요');
+
+    if(type === 'heart'){
+      el.innerHTML = '<svg viewBox="0 0 100 92" aria-hidden="true"><use href="#glossHeart"/></svg>';
+    }else if(type === 'star'){
+      el.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#starSticker"/></svg>';
+    }else if(type === 'mannayo'){
+      el.textContent = '만나요!';
+    }else if(type === 'dday'){
+      el.textContent = dday;
+    }else{
+      el.textContent = '1st';
+    }
+    if(animate === false){
+      el.style.animation = 'none';
+    }
+    el.addEventListener('click', function(e){
+      e.stopPropagation();
+      hideHint();
+      el.classList.remove('tap');
+      void el.offsetWidth;
+      el.classList.add('tap');
+      floatHeartsFromEl(el, 2, { size:16 });
+      addHearts(1);
+    });
+    el.addEventListener('animationend', function(ev){
+      if(ev.animationName === 'stickerTap') el.classList.remove('tap');
+    });
+    return el;
+  }
+
+  function renderAllStickers(){
+    if(!heroBoard) return;
+    heroBoard.innerHTML = '';
+    stickers.forEach(function(st, i){
+      var el = createStickerEl(st, i < 12);
+      if(i < 12) el.style.animationDelay = (i * 0.035).toFixed(2) + 's';
+      heroBoard.appendChild(el);
+    });
+    updateStats();
+  }
+
+  function randBetween(a, b){ return a + Math.random() * (b - a); }
+
+  function pickSpot(minDistPx){
+    // rejection sampling so stickers do not pile up on each other or on the title/tray zones
+    var best = null, bestScore = -1;
+    for(var tries = 0; tries < 50; tries++){
+      var cx = randBetween(13, 69);
+      var cy = randBetween(28, 72);
+      var closest = 9999;
+      for(var i = 0; i < stickers.length; i++){
+        var ddx = (cx - stickers[i].x) * 3.9;   // ~px per % of 390px width
+        var ddy = (cy - stickers[i].y) * 8.44;  // ~px per % of 844px height
+        var d = Math.sqrt(ddx * ddx + ddy * ddy);
+        if(d < closest) closest = d;
+      }
+      if(closest >= minDistPx) return { x: cx, y: cy };
+      if(closest > bestScore){ bestScore = closest; best = { x: cx, y: cy }; }
+    }
+    return best;
+  }
+
+  function makeSticker(type){
+    var big = (type === 'mannayo' || type === 'dday' || type === 'first');
+    var spot = pickSpot(big ? 62 : 42);
+    var st = { t: type, x: spot.x, y: spot.y, r: randBetween(-13, 13) };
+    if(type === 'heart') st.s = Math.round(randBetween(38, 54));
+    else if(type === 'star') st.s = Math.round(randBetween(34, 48));
+    else if(type === 'mannayo') st.s = Math.round(randBetween(27, 35));
+    else st.s = Math.round(randBetween(21, 26));
+    return st;
+  }
+
+  function placeSticker(type, opts){
+    opts = opts || {};
+    if(!TYPE_META[type]) type = 'heart';
+    if(stickers.length >= MAX_STICKERS){
+      showToast('스티커가 가득 찼어요! 마음으로 응원해 주세요 🩷');
+      return null;
+    }
+    var st = makeSticker(type);
+    stickers.push(st);
+    saveJSON(STORE_STICKERS, stickers);
+    if(heroBoard){
+      var el = createStickerEl(st, true);
+      heroBoard.appendChild(el);
+    }
+    updateStats();
+    hideHint();
+    var toastMsg = TYPE_META[type].toast + (opts.toastSuffix || '');
+    showToast(toastMsg);
+    if(!reduceMotion && hero){
+      var r = hero.getBoundingClientRect();
+      var sx = r.left + (st.x / 100) * r.width;
+      var sy = r.top + (st.y / 100) * r.height;
+      // only float if the anchor is within the visible viewport area
+      if(sy > 0 && sy < window.innerHeight){
+        floatHearts(sx, sy, 2, { size:14, riseMult: 0.7 });
+      }
+    }
+    return st;
+  }
+
+  /* ---------- hero interactions ---------- */
+  var mannayoBtn = $('#mannayoBtn');
+  var heroHeart = $('#heroHeart');
+  var placeBtn = $('#placeBtn');
+  var fabFixed = $('#fabFixed');
+
+  function boing(el){
+    if(!el) return;
+    var cls = el === heroHeart ? 'boing' : 'boing';
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+    setTimeout(function(){ el.classList.remove(cls); }, 560);
+  }
+
+  if(mannayoBtn){
+    mannayoBtn.addEventListener('click', function(e){
+      e.stopPropagation();
+      boing(mannayoBtn);
+      placeSticker('mannayo');
+    });
+    mannayoBtn.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        mannayoBtn.click();
+      }
+    });
+  }
+  if(heroHeart){
+    heroHeart.addEventListener('click', function(e){
+      e.stopPropagation();
+      boing(heroHeart);
+      floatHeartsFromEl(heroHeart, 3, { size:22 });
+      addHearts(1);
+      placeSticker('heart');
+    });
+  }
+  $$('.tray-btn').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var type = btn.getAttribute('data-sticker');
+      placeSticker(type);
+      floatHeartsFromEl(btn, 1, { size:14, riseMult: 0.8 });
+    });
+  });
+  if(placeBtn){
+    placeBtn.addEventListener('click', function(e){
+      e.stopPropagation();
+      floatHeartsFromEl(placeBtn, 2, { size:16 });
+      placeSticker(randomType());
+    });
+  }
+  if(fabFixed){
+    fabFixed.addEventListener('click', function(e){
+      e.stopPropagation();
+      floatHeartsFromEl(fabFixed, 2, { size:18 });
+      placeSticker(randomType(), { toastSuffix: ' · 위로 올려 확인해 보세요 🩷' });
+    });
+  }
+  // tapping empty photo area sends hearts
+  if(hero){
+    hero.addEventListener('click', function(e){
+      if(e.target.closest('button, .sticker, .hero-tray, .hero-board, h1, a')) return;
+      hideHint();
+      floatHearts(e.clientX, e.clientY, 3, { size:22 });
+      addHearts(1);
+    });
+  }
+
+  /* ---------- fixed FAB visibility ---------- */
+  function updateFab(){
+    if(!fabFixed || !hero) return;
+    var r = hero.getBoundingClientRect();
+    var heroOut = r.bottom < Math.min(160, window.innerHeight * 0.25);
+    fabFixed.classList.toggle('is-on', heroOut);
+  }
+  window.addEventListener('scroll', updateFab, { passive: true });
+  window.addEventListener('resize', updateFab);
+
+  /* ---------- copy buttons ---------- */
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text, btn){
+    function done(ok){
+      showToast(ok ? '복사됐어요!' : '복사에 실패했어요. 길게 눌러 복사해 주세요');
+      if(ok && btn){
+        if(!btn.getAttribute('data-label')) btn.setAttribute('data-label', btn.textContent);
+        btn.textContent = '복사됨!';
+        btn.classList.add('is-copied');
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(function(){
+          btn.textContent = btn.getAttribute('data-label');
+          btn.classList.remove('is-copied');
+        }, 1600);
+      }
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(fallbackCopy(text)); });
+    }else{
+      done(fallbackCopy(text));
+    }
+  }
+  $$('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      copyText(btn.getAttribute('data-copy') || '', btn);
+    });
+  });
+
+  /* ---------- gift account accordion ---------- */
+  var acctToggle = $('#accountToggle');
+  var acctPanel = $('#accountPanel');
+  acctToggle.addEventListener('click', function(){
+    var open = acctToggle.getAttribute('aria-expanded') === 'true';
+    acctToggle.setAttribute('aria-expanded', String(!open));
+    acctPanel.hidden = open;
+  });
+
+  /* ---------- RSVP + guestbook + hearts ---------- */
+  var form = $('#rsvpForm');
+  var doneEl = $('#rsvpDone');
+  var nameInput = $('#rsvpName');
+  var msgInput = $('#rsvpMsg');
+  var partyOutput = $('#partyCount');
+  var minusBtn = $('#minusBtn');
+  var plusBtn = $('#plusBtn');
+  var partyField = $('#partyField');
+  var errorEl = $('#rsvpError');
+  var doneSummary = $('#doneSummary');
+  var doneMsg = $('#doneMsg');
+  var doneHearts = $('#doneHearts');
+  var guestbookEl = $('#guestbook');
+  var sendHeartBtn = $('#sendHeartBtn');
+  var party = 1;
+
+  function getAttend(){
+    var c = form.querySelector('input[name="attend"]:checked');
+    return c ? c.value : 'yes';
+  }
+  function setAttendUI(){
+    partyField.hidden = (getAttend() === 'no');
+  }
+  function setParty(v){
+    party = Math.max(1, Math.min(10, v));
+    partyOutput.textContent = String(party);
+    minusBtn.disabled = party <= 1;
+    plusBtn.disabled = party >= 10;
+  }
+  minusBtn.addEventListener('click', function(){ setParty(party - 1); });
+  plusBtn.addEventListener('click', function(){ setParty(party + 1); });
+  $$('input[name="attend"]', form).forEach(function(r){ r.addEventListener('change', setAttendUI); });
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+    });
+  }
+  function renderGuestbook(){
+    if(!guestbookEl) return;
+    guestbookEl.innerHTML = '';
+    guestbook.slice().reverse().forEach(function(g){
+      var item = document.createElement('div');
+      item.className = 'guest-msg';
+      var when = '';
+      try{
+        var d = new Date(g.at);
+        if(!isNaN(d.getTime())) when = ' · ' + (d.getMonth() + 1) + '.' + d.getDate() + '.';
+      }catch(e){}
+      var meta = g.attend === 'yes' ? ('참석 · ' + (g.party || 1) + '명') : '불참';
+      item.innerHTML =
+        '<div class="guest-head"><b>' + esc(g.name) + '</b><span>' + esc(meta) + when + '</span></div>' +
+        (g.message ? '<p class="guest-text">' + esc(g.message) + '</p>' : '');
+      guestbookEl.appendChild(item);
+    });
+  }
+  function renderDone(data){
+    form.hidden = true;
+    doneEl.hidden = false;
+    doneSummary.textContent = data.attend === 'yes'
+      ? ('참석 · ' + data.name + '님 · ' + (data.party || 1) + '명')
+      : ('불참 · ' + data.name + '님');
+    doneMsg.textContent = data.message ? ('“' + data.message + '”') : '';
+  }
+  function renderForm(){
+    doneEl.hidden = true;
+    form.hidden = false;
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var attend = getAttend();
+    var name = (nameInput.value || '').trim();
+    if(!name){
+      errorEl.textContent = '성함을 적어 주세요 :)';
+      errorEl.hidden = false;
+      nameInput.focus();
+      return;
+    }
+    errorEl.hidden = true;
+    var data = {
+      attend: attend,
+      name: name,
+      party: attend === 'yes' ? party : 0,
+      message: (msgInput.value || '').trim(),
+      savedAt: new Date().toISOString()
+    };
+    saveJSON(STORE_RSVP, data);
+    if(data.message){
+      guestbook.push({ name: data.name, attend: data.attend, party: data.party, message: data.message, at: data.savedAt });
+      if(guestbook.length > 20) guestbook = guestbook.slice(-20);
+      saveJSON(STORE_GUEST, guestbook);
+      renderGuestbook();
+    }
+    renderDone(data);
+    // RSVP reward: 5 hearts + a heart sticker on the cover
+    addHearts(5);
+    floatHeartsFromEl($('.done-badge'), 5, { size:22, riseMult: 1.25 });
+    placeSticker('heart', { toastSuffix: '' });
+    showToast('참석 여부가 전해졌어요! 하트 5개를 보냈어요 🩷');
+  });
+  $('#rsvpReset').addEventListener('click', function(){
+    try{ localStorage.removeItem(STORE_RSVP); }catch(e){}
+    form.reset();
+    setParty(1);
+    errorEl.hidden = true;
+    setAttendUI();
+    renderForm();
+    showToast('다시 작성할 수 있어요');
+  });
+  nameInput.addEventListener('input', function(){
+    if(nameInput.value.trim()) errorEl.hidden = true;
+  });
+  // keep the floating sticker FAB out of the way while typing in the RSVP form
+  form.addEventListener('focusin', function(){
+    if(fabFixed) fabFixed.classList.add('is-hidden');
+  });
+  form.addEventListener('focusout', function(){
+    setTimeout(function(){
+      if(fabFixed && !form.contains(document.activeElement)) fabFixed.classList.remove('is-hidden');
+    }, 40);
+  });
+  if(sendHeartBtn){
+    sendHeartBtn.addEventListener('click', function(){
+      sendHeartBtn.classList.remove('boing');
+      void sendHeartBtn.offsetWidth;
+      sendHeartBtn.classList.add('boing');
+      floatHeartsFromEl(sendHeartBtn, 3, { size:24, riseMult: 1.3 });
+      addHearts(3);
+    });
+  }
+
+  /* ---------- init ---------- */
+  setParty(1);
+  setAttendUI();
+  renderAllStickers();
+  renderGuestbook();
+  updateStats();
+  updateFab();
+  var saved = loadJSON(STORE_RSVP, null);
+  if(saved && saved.name){ renderDone(saved); }
+  // safety: hide hint when stickers already exist
+  if(stickers.length > 0) hideHint();
+})();
+</script>
+<script src="bind.js"></script>
+</body>
+</html>
