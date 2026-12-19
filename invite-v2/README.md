@@ -39,9 +39,11 @@
 - 각 템플릿 HTML 에 `<section data-v2-gallery hidden>` + `<div data-v2-gallery-list>` 를 두고,
   `bind.js` 가 사진을 채우고 보이기/숨기기를 결정합니다.
   - 갤러리 사진이 있으면 그 사진으로 채웁니다.
-  - 갤러리 사진이 없으면(대표 사진 1장뿐이거나 공유 링크에 사진이 없음) 섹션을 숨깁니다.
+  - 공유 링크(shared)인데 사진이 없거나, 대표 사진 1장뿐이면 섹션을 숨깁니다.
   - 미리보기 샘플 상태(공유 링크가 아니고 사진이 없음)에서는 각 템플릿이
-    `window.__V2_GALLERY_SAMPLES` 로 넘긴 예시 사진(기존 `img/*.webp`)으로 채웁니다.
+    `window.__V2_GALLERY_SLOTS` 로 넘긴 칸 수만큼 **이모지 플레이스홀더 카드**(📷/🖼️ + `PHOTO 01`·`사진 자리 01` 캡션)로 채웁니다.
+    (문구는 `window.__V2_GALLERY_CAPTION`, 아이콘은 `window.__V2_GALLERY_ICONS`)
+  - 플레이스홀더 카드는 버튼이 아니라서 눌러도 라이트박스가 열리지 않습니다(실제 사진만 확대).
 - `data-v2-gallery-list` 값은 배치 방식: `wide-grid`(투아워게스트 에디토리얼 그리드) · `slide`(살롱드레터 화보 슬라이드) · `grid`(디방·디엔네·다니 2열).
 - 사진을 누르면 `bind.js` 가 넣는 공용 라이트박스(`#v2gLb`, 좌우 이동·스와이프·Esc 닫기)로 크게 봅니다.
 - `window.__V2.shared` 로 공유 링크 여부를 넘깁니다(앱 `#d=` 시드의 `shared`).

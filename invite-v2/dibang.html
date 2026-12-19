@@ -321,6 +321,11 @@ img{display:block;max-width:100%}
   .db-gal .v2g-cap::before{content:"PHOTO "}
   .db-gal .v2g-item.v2g-last-solo{grid-column:1/-1}
   .db-gal .v2g-item.v2g-last-solo img{aspect-ratio:4/3}
+  /* 샘플(미리보기) 플레이스홀더 카드 — 민트 봉투에서 꺼낸 빈 포토카드 */
+  .db-gal .v2g-ph-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;aspect-ratio:1;background:var(--chip);border:1px dashed rgba(110,156,139,.5);border-radius:2px}
+  .db-gal .v2g-ph.v2g-last-solo .v2g-ph-box{aspect-ratio:4/3}
+  .db-gal .v2g-ph-ico{font-size:30px;line-height:1;filter:saturate(.72);opacity:.9}
+  .db-gal .v2g-ph-label{display:block;padding:7px 2px 8px;font-family:var(--sans);font-size:7.5px;font-weight:600;letter-spacing:.2em;text-indent:.2em;color:var(--accent);text-align:center}
 </style>
 </head>
 <body>
@@ -748,7 +753,7 @@ img{display:block;max-width:100%}
   };
 })();
 </script>
-<script>window.__V2_GALLERY_SAMPLES = ['img/hayul-hanbok-hero-dibang.webp', 'img/hayul-hanbok-band.webp', 'img/hayul-hanbok-hero-salon.webp'];</script>
+<script>window.__V2_GALLERY_SLOTS = 3; window.__V2_GALLERY_CAPTION = 'PHOTO'; window.__V2_GALLERY_ICONS = ['📷'];</script>
 <script src="bind.js"></script>
 </body>
 </html>

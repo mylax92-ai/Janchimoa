@@ -3,8 +3,11 @@
    - 해시·메시지가 없으면 템플릿에 들어 있는 샘플 그대로 보여 준다.
    - 사진: photos[0] = 대표 사진, photos[1..8] = 사진첩(갤러리) 사진.
      · 갤러리 사진이 없으면 사진첩 섹션을 숨긴다(빈 영역 방지).
-     · 미리보기 샘플 상태(공유 링크가 아님)에서는 템플릿이 window.__V2_GALLERY_SAMPLES 로
-       넘긴 예시 사진으로 사진첩을 채운다. 공유 링크(shared)인데 사진이 없으면 숨긴다.
+     · 미리보기 샘플 상태(공유 링크가 아님)에서는 템플릿이 window.__V2_GALLERY_SLOTS 로
+       넘긴 칸 수만큼 이모지 플레이스홀더 카드(📷 등)로 사진첩을 채운다.
+       (캡션 문구는 window.__V2_GALLERY_CAPTION, 아이콘 목록은 window.__V2_GALLERY_ICONS — 없으면 기본값)
+       플레이스홀더는 누를 수 없고 라이트박스도 열지 않는다.
+       공유 링크(shared)인데 사진이 없으면 숨긴다.
    - 개인정보는 이 파일을 거치지 않고 DOM에만 반영된다(저장·전송 없음). */
 (function () {
   'use strict';
@@ -12,7 +15,8 @@
   var real = false;
   var shared = !!(seed && seed.shared);
   var photos = [];          /* 부모가 넘긴 사진 목록: [0]=대표, [1..]=갤러리 */
-  var gallery = [];         /* 지금 사진첩에 그려진 사진 목록 */
+  var gallery = [];         /* 지금 사진첩에 그려진 실제 사진 주소 목록(플레이스홀더 제외) */
+  var galleryPh = 0;        /* 지금 사진첩에 그려진 플레이스홀더 카드 수 */
   var lbIndex = 0;
   var embedded = false;
   try { embedded = !!(window.parent && window.parent !== window); } catch (e) { embedded = true; }
@@ -91,35 +95,58 @@
   }
 
   /* ── 사진첩(갤러리) ── */
+  /* 항목은 실제 사진 주소(문자열) 또는 { ph: true }(샘플용 플레이스홀더 카드) */
   function galleryItems() {
     if (photos.length) return photos.length >= 2 ? photos.slice(1, 9) : [];
     if (shared) return [];
-    var sm = window.__V2_GALLERY_SAMPLES;
-    return Array.isArray(sm) ? sm.slice(0, 8) : [];
+    var n = parseInt(window.__V2_GALLERY_SLOTS, 10) || 0;
+    n = Math.max(0, Math.min(n, 8));
+    var out = [];
+    for (var i = 0; i < n; i++) out.push({ ph: true });
+    return out;
   }
+  function phEmoji(i) {
+    var ic = window.__V2_GALLERY_ICONS;
+    if (!Array.isArray(ic) || !ic.length) ic = ['📷'];
+    return String(ic[i % ic.length]);
+  }
+  function phCaption() { return window.__V2_GALLERY_CAPTION || 'PHOTO'; }
   function renderGallery() {
-    gallery = galleryItems();
+    var items = galleryItems();
+    gallery = items.filter(function (x) { return typeof x === 'string'; });
+    galleryPh = items.length - gallery.length;
     $$('[data-v2-gallery]').forEach(function (sec) {
       var list = sec.querySelector('[data-v2-gallery-list]');
       if (!list) return;
-      if (!gallery.length) {
+      if (!items.length) {
         sec.hidden = true;
         list.innerHTML = '';
         list.removeAttribute('data-n');
+        list.removeAttribute('data-ph');
         return;
       }
       var mode = list.getAttribute('data-v2-gallery-list') || 'grid';
       var solo = false;
-      if (mode === 'wide-grid') solo = gallery.length >= 2 && gallery.length % 2 === 0;
-      else if (mode === 'grid') solo = gallery.length % 2 === 1;
-      list.innerHTML = gallery.map(function (src, i) {
-        var cls = 'v2g-item' + (solo && i === gallery.length - 1 ? ' v2g-last-solo' : '');
+      if (mode === 'wide-grid') solo = items.length >= 2 && items.length % 2 === 0;
+      else if (mode === 'grid') solo = items.length % 2 === 1;
+      list.innerHTML = items.map(function (it, i) {
+        var cls = 'v2g-item' + (solo && i === items.length - 1 ? ' v2g-last-solo' : '');
         var num = (i + 1 < 10 ? '0' : '') + (i + 1);
-        return '<figure class="' + cls + '" data-v2-lb="' + i + '" role="button" tabindex="0" aria-label="사진 ' + (i + 1) + ' 크게 보기">' +
-          '<img src="' + esc(src) + '" alt="사진 ' + (i + 1) + '" loading="lazy" draggable="false">' +
-          '<figcaption class="v2g-cap" aria-hidden="true">' + num + '</figcaption></figure>';
+        if (typeof it === 'string') {
+          return '<figure class="' + cls + '" data-v2-lb="' + i + '" role="button" tabindex="0" aria-label="사진 ' + (i + 1) + ' 크게 보기">' +
+            '<img src="' + esc(it) + '" alt="사진 ' + (i + 1) + '" loading="lazy" draggable="false">' +
+            '<figcaption class="v2g-cap" aria-hidden="true">' + num + '</figcaption></figure>';
+        }
+        /* 플레이스홀더: 버튼 아님(data-v2-lb 없음) → 눌러도 라이트박스가 열리지 않는다 */
+        return '<figure class="' + cls + ' v2g-ph" data-v2-ph="' + i + '" aria-label="사진 자리 ' + (i + 1) + '">' +
+          '<div class="v2g-ph-box" aria-hidden="true">' +
+            '<span class="v2g-ph-ico">' + phEmoji(i) + '</span>' +
+            '<span class="v2g-ph-label">' + esc(phCaption()) + ' ' + num + '</span>' +
+          '</div></figure>';
       }).join('');
-      list.setAttribute('data-n', String(gallery.length));
+      list.setAttribute('data-n', String(items.length));
+      if (galleryPh) list.setAttribute('data-ph', String(galleryPh));
+      else list.removeAttribute('data-ph');
       sec.hidden = false;
     });
   }
@@ -133,6 +160,7 @@
       'html.v2g-open,html.v2g-open body{overflow:hidden!important}',
       '[data-v2-gallery][hidden]{display:none!important}',
       '.v2g-item{cursor:zoom-in;-webkit-tap-highlight-color:transparent}',
+      '.v2g-item.v2g-ph{cursor:default!important}',
       '.v2g-lb{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(14,12,10,.95);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:0;margin:0;width:100vw;height:100vh}',
       '.v2g-lb[hidden]{display:none!important}',
       '.v2g-lb-img{display:block;max-width:100vw;max-height:100vh;width:auto;height:auto;object-fit:contain;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;user-select:none;-webkit-user-drag:none}',
@@ -295,6 +323,7 @@
     get shared() { return shared; },
     get hasSeed() { return !!seed; },
     get gallery() { return gallery.slice(); },
+    get galleryPlaceholders() { return galleryPh; },
     apply: receive,
     photos: applyPhotos,
     lbOpen: lbOpen,
