@@ -4,8 +4,8 @@
    - 사진: photos[0] = 대표 사진, photos[1..8] = 사진첩(갤러리) 사진.
      · 갤러리 사진이 없으면 사진첩 섹션을 숨긴다(빈 영역 방지).
      · 미리보기 샘플 상태(공유 링크가 아님)에서는 템플릿이 window.__V2_GALLERY_SLOTS 로
-       넘긴 칸 수만큼 플레이스홀더 카드(🎈 + '사진넣기', 번호·하트 없음)로 사진첩을 채운다.
-       (문구 window.__V2_GALLERY_CAPTION 기본 '사진넣기', 아이콘 window.__V2_GALLERY_ICONS 기본 ['🎈'])
+       넘긴 칸 수만큼 플레이스홀더 카드(🤍 + '사진넣기', 번호 없음)로 사진첩을 채운다.
+       (문구 window.__V2_GALLERY_CAPTION 기본 '사진넣기', 아이콘 window.__V2_GALLERY_ICONS 기본 ['🤍'])
        플레이스홀더는 누를 수 없고 라이트박스도 열지 않는다.
        공유 링크(shared)인데 사진이 없으면 숨긴다.
    - 개인정보는 이 파일을 거치지 않고 DOM에만 반영된다(저장·전송 없음). */
@@ -109,7 +109,7 @@
     var ic = window.__V2_GALLERY_ICONS;
     if (Array.isArray(ic)) ic = ic.filter(function (x) { return x; });
     else ic = [];
-    return String(ic.length ? ic[0] : '🎈');
+    return String(ic.length ? ic[0] : '🤍');
   }
   function phCaption() { return window.__V2_GALLERY_CAPTION || '사진넣기'; }
   function renderGallery() {
