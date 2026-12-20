@@ -1646,7 +1646,7 @@ const naverMap  = q => 'https://map.naver.com/p/search/' + encodeURIComponent(q)
    업체 1곳 필드:
    id, name, lat, lng(지도 좌표), area(권역: 문자열 또는 배열), district, summary,
    purposes(['baek','family','rent'] 중 해당 목적),
-   owner_registered(true = 사장님이 직접 신청·등록한 업체 — 추천순에서 최상단),
+   owner_registered(true = 사장님이 직접 신청·등록한 업체 — 추천순에서 최상단, 최신순은 추가·수정 날짜순),
    price_min(원, 모르면 null), price_unit('person'=1인 / 'set'=건당),
    unit_price(답례품 1인분 단가 — 하객 한 명에게 건네는 구성의 값), unit_note(그 1인분 구성 설명),
    unit_basis('item'=한 개로 여러 명이 나눠 쓰는 품목이라 하객 수를 곱하지 않음 — 떡케이크 등),
@@ -26310,7 +26310,7 @@ function rebuildAll() {
     ALL.push({ ...merged, purposes: merged.purposes || ['baek', 'family', 'rent'], owner_registered: true });
   });
   /* 관리자가 지정한 대표사진 순서가 있으면 덮어쓴다 (1번째 = 대표) */
-  /* _ix = 전체 수록 순서 — 사장님 직접 등록 업체끼리는 서버가 준 created_at 내림차순 그대로 */
+  /* _ix = 전체 수록 순서 (참고용 — 최신순은 updated_at·tailIdx, 추천순은 recScore 기준으로 정렬) */
   ALL.forEach((it, i) => {
     it._ix = i;
     const ov = PHOTO_OVERRIDES[String(it.id)];
@@ -26522,7 +26522,9 @@ function renderSortBtn() {
   b.innerHTML = esc(sortLabel()) + ic('down', 14);
   b.classList.toggle('on', state.sort !== 'rec');
 }
-/* 추천순 = 사진이 있는 업체 우선 → 사장님 직접 등록 업체 우선 → 찜(하트) 많은 순 → 사진·후기·플레이스가 탄탄한 순
+/* 추천순 = ①사진 있는 업체 → ②사장님 직접 등록 업체
+   → 직접 등록끼리는 ③가격을 기입한 곳 → ④추천 점수(recScore) → ⑤찜(하트) 많은 순
+   → 그 밖의 업체는 찜(하트) 많은 순 → 추천 점수 순
    (사진이 많고 예쁜 곳, 블로그 후기가 쌓인 곳, 네이버 플레이스 리뷰가 있는 곳, 가격·정보가 채워진 곳을 위로)
    사진이 한 장도 없는 업체는 사장님 직접 등록·추천 점수와 상관없이 사진 있는 업체 뒤로 모두 밀린다.
    쿠팡 답례품도 같은 기준으로 점수를 매겨 전체 화면에 자연스럽게 섞여 오른다. */
@@ -26531,18 +26533,36 @@ const isOwnerRegistered = it => it.owner_registered === true;
 const hasPhoto = it => !!(it.photo || (Array.isArray(it.photos) && it.photos.length > 0));
 /* 쿠팡 파트너스 상품 — 최신순 '전체' 화면에서만 뒤로 보내고, 답례품 분야에서는 그대로 최신순 */
 const isCoupang = it => !!(it.links && it.links.coupang);
+/* 숫자 가격(price_min) — 관리자 수정값은 "70000" 같은 문자열로 들어올 수 있어 숫자로 바꿔서 본다 */
+function priceNumber(it) {
+  const raw = it && it.price_min;
+  if (raw == null || raw === '') return null;
+  const n = typeof raw === 'number' ? raw : Number(String(raw).replace(/[^0-9.]/g, ''));
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+/* 가격을 기입한 업체 — 숫자 가격이나 유효한 가격 문구(price_text)가 있으면 true ("가격 문의"는 제외) */
+function hasPriceInput(it) {
+  if (priceNumber(it) != null) return true;
+  const t = String((it && it.price_text) || '').trim();
+  if (!t || /^(가격\s*)?문의$/.test(t)) return false;
+  return /[0-9]|만|원|달러/.test(t);
+}
 function recScore(it) {
   let s = 0;
-  /* 사진 충실도 — 많고 잘 채워진 사진일수록 가점 */
-  const pc = (it.photos || []).length;
+  /* 사진 충실도 — 많고 잘 채워진 사진일수록 가점 (서버 입점 업체는 photo만 오고 사진 목록은 덮어쓰기로 채워짐) */
+  const pc = Math.max((it.photos || []).length, it.photo ? 1 : 0);
   if (pc >= 3) s += 16;
   else if (pc === 2) s += 12;
   else if (pc === 1) s += 6;
   /* 실제 리뷰·플레이스 — 네이버 플레이스 보유 + 모아둔 블로그 후기 개당 */
   if (it.links && it.links.place) s += 15;
   s += Math.min((it.blog || []).length, 3) * 10;
-  /* 가격·기본정보 */
-  if (it.price_min != null) s += it.price_status === 'verified' ? 25 : 18;
+  /* 가격 — 기입한 업체에 큰 가점. 숫자 가격이 확인된 곳이 가장 높고, 가격 문구만 있는 곳도 우대 */
+  if (hasPriceInput(it)) {
+    if (priceNumber(it) != null) s += it.price_status === 'verified' ? 45 : 35;
+    else s += 28;
+  }
+  /* 기본정보 — 소개글·전화번호·링크·단독룸·주차 */
   if (it.summary) s += 5;
   if (it.phone) s += 4;
   if (it.links && Object.keys(it.links).length) s += 4;
@@ -26568,11 +26588,15 @@ function distLabel(it) {
 }
 function sortedItems(items) {
   const arr = items.slice();
-  /* 1순위 사진 있는 업체 → 2순위 사장님 직접 등록 → 3순위 누적 찜 많은 순 → 4순위 기존 추천 점수 */
+  /* 1순위 사진 있는 업체 → 2순위 사장님 직접 등록.
+     사장님 직접 등록 업체끼리는 ①가격을 기입한 곳 → ②정보 퀄리티 점수(recScore) → ③찜 많은 순.
+     그 밖의 업체는 기존대로 찜 많은 순 → 추천 점수 순. */
   const rec = (a, b) => (hasPhoto(b) - hasPhoto(a))
     || (isOwnerRegistered(b) - isOwnerRegistered(a))
-    || (likeCount(b.id) - likeCount(a.id))
-    || recScore(b) - recScore(a) || a.name.localeCompare(b.name, 'ko');
+    || (isOwnerRegistered(a)
+      ? (hasPriceInput(b) - hasPriceInput(a)) || (recScore(b) - recScore(a)) || (likeCount(b.id) - likeCount(a.id))
+      : (likeCount(b.id) - likeCount(a.id)) || (recScore(b) - recScore(a)))
+    || a.name.localeCompare(b.name, 'ko');
   if (state.sort === 'latest') {
     arr.sort(latestCmp);
   } else if (state.sort === 'price') {
@@ -26596,16 +26620,14 @@ function sortedItems(items) {
   }
   return arr;
 }
-/* 최신순 — ①사장님이 직접 등록한 곳이 최상단(그들끼리는 최근 등록 순)
-   ②그 뒤로 최근에 추가·업데이트된 순: updated_at(YYYY-MM-DD)이 있으면 그 날짜 내림차순,
-     없으면 데이터 배열의 뒤쪽에 있을수록 새로 넣은 것이라 tailIdx 오름차순으로 본다.
-     tailIdx가 같으면 카테고리 순서를 그대로 둬서(안정 정렬) 전체 보기에서도
-     한 분야가 통째로 밀리지 않고 각 분야의 최근 추가분부터 고르게 올라온다. */
+/* 최신순 — 사장님 직접 등록 여부와 상관없이 최근에 추가·업데이트된 순:
+   updated_at(YYYY-MM-DD 또는 ISO)이 있으면 그 시각 내림차순,
+   없으면 데이터 배열의 뒤쪽에 있을수록 새로 넣은 것이라 tailIdx 오름차순으로 본다.
+   tailIdx가 같으면 카테고리 순서를 그대로 둬서(안정 정렬) 전체 보기에서도
+   한 분야가 통째로 밀리지 않고 각 분야의 최근 추가분부터 고르게 올라온다. */
 const updTsOf = it => { const t = Date.parse(it.updated_at || ''); return Number.isNaN(t) ? null : t; };
 const tailIdxOf = it => (it._ci == null || it._cl == null) ? null : it._cl - 1 - it._ci;
 function latestCmp(a, b) {
-  if (isOwnerRegistered(a) !== isOwnerRegistered(b)) return isOwnerRegistered(b) - isOwnerRegistered(a);
-  if (isOwnerRegistered(a)) return (a._ix ?? 0) - (b._ix ?? 0);
   /* 전체 보기(state.cat 없음)에서만 쿠팡 상품을 뒤로 — 분야를 고르면(예: 답례품) 최신순 그대로 */
   if (!state.cat && isCoupang(a) !== isCoupang(b)) return isCoupang(a) - isCoupang(b);
   const at = updTsOf(a), bt = updTsOf(b);
@@ -26634,7 +26656,7 @@ function requestGeo(then, silent) {
 function openSortSheet() {
   const body = () => `<p class="hint">보고 싶은 순서대로 골라 주세요.</p>
     <div class="sort-list">${SORTS.map(s => `<button class="sort-row ${state.sort === s.key ? 'on' : ''}" data-s="sort" data-v="${s.key}" aria-pressed="${state.sort === s.key}"><span>${s.label}</span>${state.sort === s.key ? ic('check', 18, 2.5) : ''}</button>`).join('')}</div>
-    <p class="hint" style="margin:14px 0 0">최신순은 ①사장님이 직접 등록한 곳 ②최근에 새로 추가·업데이트된 순서로 보여드려요. 추천순은 사진이 있는 업체 중에서 ①사장님이 직접 등록한 곳 ②찜을 많이 받은 순 ③사진이 많고 예쁜지·블로그 후기와 네이버 플레이스 리뷰가 있는지·가격과 정보가 얼마나 채워졌는지 순서로 보여드려요. 사진이 없는 업체는 뒤쪽에 모아 보여드려요. 거리순은 서면을 기준으로 계산하고, 위치를 허용하면 지금 있는 자리에서 가까운 순서로 바뀌어요.</p>`;
+    <p class="hint" style="margin:14px 0 0">최신순은 사장님 직접 등록 여부와 상관없이 최근에 새로 추가·업데이트된 순서로 보여드려요(전체 보기에서는 쿠팡 답례품 상품이 뒤로 가요). 추천순은 사진이 있는 업체 중에서 ①사장님이 직접 등록한 곳 ②그중 가격을 기입한 곳 ③사진이 많고 예쁜지·블로그 후기와 네이버 플레이스 리뷰가 있는지·소개글·전화번호·링크·단독룸·주차 같은 정보가 얼마나 채워졌는지(추천 점수) 순서로 보여드려요. 사진이 없는 업체는 뒤쪽에 모아 보여드려요. 가격 낮은순은 가격이 싼 순서이고, 거리순은 서면을 기준으로 계산하고 위치를 허용하면 지금 있는 자리에서 가까운 순서로 바뀌어요.</p>`;
   const s = openSheet({ head: '<h3>정렬</h3>', label: '정렬 방식', body: body() });
   s.sh.addEventListener('click', e => {
     const b = e.target.closest('[data-s="sort"]'); if (!b) return;
@@ -31392,7 +31414,7 @@ async function jmLoadLikes() {
     });
     if (map && typeof map === 'object' && !Array.isArray(map)) {
       LIKES = map; jmPaintLikes();
-      /* 추천순 정렬에 하트 수를 먼저 반영 — 받아온 뒤 목록을 다시 그려요 */
+      /* 추천순 정렬에 하트 수를 반영 — 받아온 뒤 목록을 다시 그려요 */
       if (state.view === 'home') renderList();
     }
   } catch (e) {}
@@ -31413,7 +31435,7 @@ function jmLikeToggle(id, on) {
   }).then(n => {
     if (typeof n === 'number') {
       LIKES[id] = n; jmPaintLikes();
-      /* 추천순에 바로 반영 — 목록을 다시 그린다(하트 수가 점수보다 먼저) */
+      /* 추천순에 바로 반영 — 목록을 다시 그린다(직접 등록 업체는 점수 다음, 그 밖의 업체는 하트 수가 먼저) */
       if (state.view === 'home') renderList();
     }
     return n;
