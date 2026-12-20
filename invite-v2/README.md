@@ -10,7 +10,7 @@
 | `salon` | 살롱드레터 | `salon.html` | 오르골 멜로디 BGM 재생/정지 |
 | `dibang` | 디방 | `dibang.html` | 민트 리본 봉투 열기/다시 보기 |
 | `dienhome` | 디엔네 | `dienhome.html` | 크레용 촛불 톡 → 축복·다시 켜기 (아기 이름 받침에 맞춰 "이를/를") |
-| `dani` | 김다은 | `dani.html` | 만나요 스티커·하트 붙이기 |
+| `dani` | 스티커카드 | `dani.html` | 만나요 스티커·하트 붙이기 |
 
 ## 데이터가 들어오는 길
 
