@@ -1580,6 +1580,261 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .adm-owrow .ow-rev{flex:none;height:28px;padding:0 11px;border-radius:999px;background:#F4F5F6;color:#666B72;font-size:11px;font-weight:800}
 .adm-owrow .ow-rev.done{background:transparent;color:#B4B8BE;font-weight:700}
 
+/* ═════════════════════════════════════════════════════════════
+   UI v3 — 업체 상세(풀블리드) · 모바일 초대장 편집
+   토큰: 캔버스 #FFFFFF · 8px 밴드 #F4F5F7 · 채움 #F3F5F7 · 헤어라인 #F0F1F3
+        잉크 #191F28 · 본문 #333D4B · 보조 #4E5968 · 뮤트 #6B7684 · 페일 #8B95A1
+        포인트 옥색 #2AA7AE · 작은 글씨 #1A7F86 · 틴트 #EFF8F9 · 그림자 0
+   ═════════════════════════════════════════════════════════════ */
+
+/* ── 1. 업체 상세 (sheet.sheet-detail) ───────────────────── */
+.sheet.sheet-detail{background:#FFFFFF}
+.sheet-detail:focus{outline:none}
+.sheet-detail .sheet-body{padding:0;background:#FFFFFF}
+.sheet-detail .d-hero{position:relative;width:100%;background:#E9ECEF;overflow:hidden}
+.sheet-detail .d-gwrap{position:relative}
+.sheet-detail .d-gallery{display:flex;width:100%;aspect-ratio:4/3;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:0;background:#E9ECEF}
+.sheet-detail .d-gallery::-webkit-scrollbar{display:none}
+.sheet-detail .d-gallery img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;background:#E9ECEF}
+.sheet-detail .d-hero.d-photo{aspect-ratio:4/3;border-radius:0}
+.sheet-detail .d-hero.d-photo .photo,.sheet-detail .d-photo .photo{width:100%;height:100%;object-fit:cover;display:block;background:#E9ECEF}
+.sheet-detail .d-photo .ph{width:34%;top:50%}
+.sheet-detail .d-hero.d-photo .ea{padding:calc(60px + env(safe-area-inset-top)) 24px 18px}
+.sheet-detail .d-hero.d-photo .ea .eb{height:24px;padding:0 11px;font-size:12px}
+.sheet-detail .d-hero.d-photo .ea .es{margin-top:8px;font-size:14px;color:#5C6367}
+.sheet-detail .d-hero.d-photo .ea .ep{padding-top:4px;font-size:12px}
+.sheet-detail .d-scrim{position:absolute;left:0;right:0;top:0;height:104px;z-index:2;background:linear-gradient(180deg,rgba(9,13,18,.34) 0%,rgba(9,13,18,0) 100%);pointer-events:none}
+.sheet-detail .d-floatbar{position:absolute;left:0;right:0;top:0;z-index:3;height:calc(54px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 4px 0;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.sheet-detail .d-floatbar > *{pointer-events:auto}
+.sheet-detail .d-fbtn{width:44px;height:44px;display:grid;place-items:center;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.32))}
+.sheet-detail .d-gcount{position:absolute;right:16px;bottom:14px;z-index:3;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:rgba(15,20,26,.56);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:#fff;font-size:12px;font-weight:600;letter-spacing:0}
+.sheet-detail .dt-head{padding:22px 24px 18px}
+.sheet-detail .dt-loc{font-size:13px;font-weight:500;color:#6B7684;line-height:1.3}
+.sheet-detail .dt-title{margin-top:6px;font-size:21px;font-weight:700;line-height:1.34;letter-spacing:-.025em;color:#191F28}
+.sheet-detail .dt-price-row{display:flex;align-items:baseline;gap:10px;margin-top:12px}
+.sheet-detail .dt-price{font-size:22px;font-weight:700;letter-spacing:-.03em;color:#191F28;line-height:1.2}
+.sheet-detail .dt-report{font-size:12px;font-weight:500;color:#8B95A1;letter-spacing:-.01em;text-decoration:underline;text-decoration-color:#D3D8DE;text-underline-offset:3px}
+.sheet-detail .dt-hr{height:1px;background:#F0F1F3}
+.sheet-detail .dt-band{height:8px;background:#F4F5F7}
+.sheet-detail .dt-head .badge{margin-top:8px}
+.sheet-detail .badge.b-ok{background:#EFF8F9;color:#1A7F86}
+.sheet-detail .badge.b-ask{background:#F3F5F7;color:#6B7684}
+/* 인원 스텝퍼 + 총액 — 헤어라인 인라인 */
+.sheet-detail .d-pcalc{margin:0;padding:0;border:0;border-radius:0;background:#FFFFFF}
+.sheet-detail .d-pcalc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;height:52px;padding:0 24px}
+.sheet-detail .d-pcalc-lab{display:flex;flex-direction:row;align-items:baseline;font-size:14px;font-weight:500;color:#4E5968;letter-spacing:-.015em}
+.sheet-detail .d-pcalc-lab em{font-size:12px;font-weight:400;color:#8B95A1;letter-spacing:0;margin-left:5px}
+.sheet-detail .d-pcalc .gc-step{display:flex;align-items:center;gap:2px;padding:0;border-radius:0;background:none;box-shadow:none}
+.sheet-detail .d-pcalc .gc-step button{width:28px;height:28px;border-radius:50%;border:1px solid #E5E8EB;display:grid;place-items:center;color:#191F28;background:#fff}
+.sheet-detail .d-pcalc .gc-step button:active{background:#F3F5F7}
+.sheet-detail .d-pcalc .gc-step input{width:42px;height:28px;padding:0;font-size:15px;font-weight:600;letter-spacing:-.01em;text-align:center;background:none;border:0;color:#191F28}
+.sheet-detail .d-pcalc .gc-step em{font-size:13px;color:#6B7684;padding:0 2px 0 0;margin-left:-3px}
+.sheet-detail .d-pcalc-total{display:flex;align-items:center;justify-content:space-between;height:46px;margin:0;padding:0 24px;border-top:1px solid #F0F1F3}
+.sheet-detail .d-pcalc-total span{display:block;font-size:13px;color:#6B7684;letter-spacing:-.01em}
+.sheet-detail .d-pcalc-total b{font-size:17px;font-weight:700;letter-spacing:-.02em;color:#191F28}
+.sheet-detail .d-pcalc-foot{margin:0;padding:0 24px 13px;font-size:11.5px;line-height:1.4;color:#8B95A1;letter-spacing:-.005em}
+/* 소개글 */
+.sheet-detail .dt-pnote{padding:22px 24px 26px;font-size:14.5px;line-height:1.68;color:#333D4B;letter-spacing:-.012em;white-space:pre-line}
+.sheet-detail .d-pnote{font-size:14.5px;line-height:1.68;color:#333D4B;letter-spacing:-.012em}
+.sheet-detail .dt-head .d-pnote,.sheet-detail .dt-head + .d-pnote{margin:0}
+/* 섹션 */
+.sheet-detail .dt-sec{padding:26px 24px}
+.sheet-detail .dt-sec:empty{display:none}
+.sheet-detail .dt-sec-t{font-size:16px;font-weight:700;letter-spacing:-.02em;color:#191F28;line-height:1.3}
+.sheet-detail .dt-sec-t .cnt{font-weight:600;color:#8B95A1;margin-left:4px}
+.sheet-detail .d-sec{font-size:16px;font-weight:700;letter-spacing:-.02em;color:#191F28;line-height:1.3;margin:0}
+.sheet-detail .d-sec .num{font-weight:600;color:#8B95A1;margin-left:4px}
+/* 기본 정보 — 헤어라인 스펙 행 */
+.sheet-detail .dt-spec{margin-top:6px}
+.sheet-detail .dt-spec-row{display:flex;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid #F0F1F3}
+.sheet-detail .dt-spec-row:last-child{border-bottom:0;padding-bottom:2px}
+.sheet-detail .dt-spec-row dt{flex:none;width:84px;font-size:14px;color:#6B7684;letter-spacing:-.01em}
+.sheet-detail .dt-spec-row dd{flex:1;min-width:0;font-size:14.5px;font-weight:500;color:#191F28;letter-spacing:-.012em;overflow-wrap:anywhere}
+.sheet-detail .dt-spec-row dd a{color:#1A7F86}
+/* 사장님 사진 · 상품 · 사진첩 */
+.sheet-detail #dPhotoOrder{padding:14px 24px 0}
+.sheet-detail #dPhotoOrder:empty{display:none}
+.sheet-detail #dExtraTop{padding:22px 24px 0}
+.sheet-detail #dExtraTop:empty{display:none}
+.sheet-detail #dExtraBottom{padding:0 24px}
+.sheet-detail #dExtraBottom:empty{display:none}
+.sheet-detail .jm-sec-t{margin:0 0 8px}
+.sheet-detail .jm-gals{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin:12px -24px 0}
+.sheet-detail .jm-gal{border-radius:0;background:#F4F5F7}
+.sheet-detail #dCatalog:empty{display:none}
+.sheet-detail #dCatalog .pk-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:26px 24px 0}
+.sheet-detail #dCatalog .pk-h{margin:0}
+.sheet-detail #dCatalog .pf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin:14px 0 0}
+.sheet-detail #dCatalog .pf-item{position:relative;aspect-ratio:1;border-radius:0;overflow:hidden;background:#F4F5F7;min-width:0;cursor:zoom-in}
+.sheet-detail #dCatalog .pf-item img{width:100%;height:100%;object-fit:cover;display:block;min-width:0}
+.sheet-detail #dCatalog .pk-list{padding:0 24px}
+.sheet-detail #dCatalog .pk-card{border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px #F0F1F3}
+.sheet-detail #dCatalog .pk-price{color:#1A7F86}
+.sheet-detail #dCatalog .pk-empty{margin:10px 24px 0;border-radius:10px;background:#F3F5F7;color:#6B7684}
+.sheet-detail #dCatalog .pk-add{background:#EFF8F9;color:#1A7F86}
+/* 블로그 후기 — 헤어라인 리스트 */
+.sheet-detail .blogs{display:flex;flex-direction:column;gap:0;margin-top:4px}
+.sheet-detail .blog{display:flex;align-items:center;gap:10px;padding:15px 0;border-radius:0;background:none;border-bottom:1px solid #F0F1F3;font-size:14.5px;font-weight:400;color:#333D4B;letter-spacing:-.012em}
+.sheet-detail .blog:last-child{border-bottom:0;padding-bottom:2px}
+.sheet-detail .blog svg{color:#B0B8C1;flex:none}
+.sheet-detail .blog-empty{font-size:13px;color:#6B7684;margin:0 0 8px}
+/* 지도 · 전화 · 업체 링크 */
+.sheet-detail .dt-acts{display:grid;gap:8px}
+.sheet-detail .dt-acts .act{flex-direction:row;align-items:center;justify-content:center;gap:6px;height:48px;border-radius:12px;background:#F3F5F7;color:#191F28;font-size:14.5px;font-weight:600;letter-spacing:-.02em}
+.sheet-detail .dt-acts .act svg{color:#2AA7AE}
+.sheet-detail .dt-acts .act-tel{background:#2AA7AE;color:#fff}
+.sheet-detail .dt-acts .act-tel svg{color:#fff}
+.sheet-detail .dt-linkrow{display:flex;align-items:center;gap:0;margin-top:18px;flex-wrap:wrap}
+.sheet-detail .dt-linkrow a{display:inline-flex;align-items:center;gap:1px;height:28px;padding:0 14px 0 0;font-size:13.5px;font-weight:600;color:#4E5968;letter-spacing:-.015em}
+.sheet-detail .dt-linkrow a + a{padding-left:14px;border-left:1px solid #E5E8EB}
+.sheet-detail .dt-linkrow svg{color:#8B95A1}
+/* 쿠팡 / 브랜드커넥트 고지 */
+.sheet-detail .d-partners{margin:0 24px 16px;padding:11px 13px;border-radius:12px;background:#F4F5F7;font-size:11.5px;color:#6B7684;line-height:1.55}
+/* 출처 · 기준일 */
+.sheet-detail .d-src{margin:0;padding:22px 24px 36px;border-radius:0;background:none}
+.sheet-detail .d-src p{font-size:12px;line-height:1.65;color:#8B95A1;letter-spacing:-.005em}
+.sheet-detail .d-src-btn{display:inline;margin:0;font-size:12px;font-weight:600;color:#6B7684;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#CFD5DC}
+.sheet-detail .d-src-btn svg{display:none}
+.sheet-detail .d-src .d-note{margin:10px 0 0;padding:0;font-size:11.5px;line-height:1.6;color:#A6AFBA}
+/* 하단 고정 바 — 헤어라인 + 플랫 화이트 */
+.sheet-detail .sheet-foot{display:flex;align-items:center;gap:8px;padding:10px 20px calc(12px + env(safe-area-inset-bottom));background:#FFFFFF;border-top:1px solid #F0F1F3;box-shadow:none}
+.sheet-detail .sheet-foot .foot-heart{flex:none;display:inline-flex;align-items:center;gap:4px;width:auto;min-width:0;height:48px;padding:0 10px 0 4px;border-radius:0;background:none;font-size:13.5px;font-weight:600;color:#191F28}
+.sheet-detail .sheet-foot .foot-heart svg{color:#191F28;flex:none}
+.sheet-detail .sheet-foot .foot-heart b{font-weight:600}
+.sheet-detail .sheet-foot .foot-heart.on{color:#E0775E}
+.sheet-detail .sheet-foot .foot-heart.on svg{color:#E0775E;fill:currentColor}
+.sheet-detail .sheet-foot .btn{flex:1;height:48px;border-radius:12px;background:#2AA7AE;color:#fff;box-shadow:none;font-size:16px;font-weight:600;letter-spacing:-.02em}
+.sheet-detail .sheet-foot .btn-line{background:#EFF8F9;color:#1A7F86;box-shadow:inset 0 0 0 1px #CDEBEE}
+
+/* ── 2. 모바일 초대장 편집 (선택자 모두 .iv-ed 범위) ───────── */
+.iv-ed.iv-page{background:#FFFFFF;color:#191F28;padding-bottom:0}
+.iv-ed .iv-ed-top{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:4px;height:calc(50px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 6px 0 4px;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:0}
+.iv-ed .iv-ed-top .icon-btn{width:40px;height:40px;color:#191F28}
+.iv-ed .iv-ed-top h2{flex:1;font-family:inherit;font-size:16px;font-weight:700;letter-spacing:-.025em;color:#191F28;margin-left:2px}
+.iv-ed .iv-ed-top .prev{height:36px;padding:0 12px;border:0;border-radius:0;background:none;font-size:14px;font-weight:600;color:#1A7F86;letter-spacing:-.015em;display:inline-flex;align-items:center}
+.iv-ed .iv-ed-body{padding:0;background:#FFFFFF}
+.iv-ed .iv-ed-prev{padding:8px 24px 16px;background:#FFFFFF}
+/* 컴팩트 미리보기 바 — v3 톤 */
+.iv-ed .iv-cbar{border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px #E5E8EB;padding:6px 8px 6px 7px}
+.iv-ed .iv-cbar-tx b{color:#191F28}
+.iv-ed .iv-cbar-tx span{color:#8B95A1}
+.iv-ed .iv-cbar-btn{border:1px solid #E5E8EB;background:#fff;color:#333D4B;font-weight:600;height:30px;padding:0 11px}
+.iv-ed .iv-cbar-btn[aria-expanded="true"]{background:#F3F5F7;border-color:#191F28}
+.iv-ed .iv-cbar-btn.go{background:#2AA7AE;border-color:#2AA7AE;color:#fff}
+.iv-ed #ivMini{margin-top:10px}
+/* 섹션 — 8px 밴드로 구분 */
+.iv-ed .iv-step{margin:0;padding:18px 24px 20px;border-top:8px solid #F4F5F7;background:#FFFFFF}
+.iv-ed .iv-step:first-child{margin-top:0}
+.iv-ed .iv-step.iv-step-top{margin-top:0;border-top:0}
+.iv-ed .iv-step-h{display:flex;align-items:baseline;gap:8px;margin-bottom:12px}
+.iv-ed .iv-step-h i{display:none}
+.iv-ed .iv-step-h b{font-size:16px;font-weight:700;letter-spacing:-.02em;color:#191F28;line-height:1.3}
+.iv-ed .iv-step-h em{margin-left:auto;font-style:normal;font-size:12px;color:#8B95A1;letter-spacing:-.01em}
+.iv-ed .iv-step.is-off .iv-step-h b{color:#8B95A1}
+.iv-ed .iv-ed-note{margin:8px 0 0;font-size:11.5px;line-height:1.45;color:#8B95A1;letter-spacing:-.005em}
+.iv-ed .iv-count{margin-left:auto;font-family:inherit;font-size:12px;color:#8B95A1;letter-spacing:-.01em}
+/* 표지 스타일 카드 — 실서버 4열 8종 그대로 (흰 카드·#E9E4D9 인셋·선택 #2B2925) */
+.iv-ed .iv-tpl{gap:6px}
+.iv-ed .iv-tpl button{padding:5px 5px 6px;border-radius:11px;background:#fff;box-shadow:inset 0 0 0 1px #E9E4D9}
+.iv-ed .iv-tpl button[aria-pressed="true"]{box-shadow:inset 0 0 0 1.6px #2B2925}
+.iv-ed .iv-tpl .th{margin-bottom:4px;border-radius:8px}
+.iv-ed .iv-tpl b{color:#2B2925}
+/* 초대장 구성 — 2열 미니멀 토글 (ON #2B2F36 / OFF #D8DCE2) */
+.iv-ed .iv-togs{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+.iv-ed .iv-tog{display:flex;align-items:center;justify-content:space-between;gap:8px;height:30px;width:100%;padding:0;text-align:left}
+.iv-ed .iv-tog span{font-size:13.5px;font-weight:600;letter-spacing:-.015em;color:#191F28}
+.iv-ed .iv-tog.off span{font-weight:500;color:#8B95A1}
+.iv-ed .iv-sw{position:relative;display:block;flex:none;width:36px;height:21px;border-radius:999px;background:#D8DCE2;transition:background .18s ease}
+.iv-ed .iv-sw::after{content:'';position:absolute;top:1.5px;left:1.5px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.18);transition:left .18s ease}
+.iv-ed .iv-tog.on .iv-sw{background:#2B2F36}
+.iv-ed .iv-tog.on .iv-sw::after{left:16.5px}
+/* 아이 정보 — 밑줄 탭 + 채움 인풋 */
+.iv-ed .iv-seg{display:flex;gap:0;padding:0;border-radius:0;background:none;border-bottom:1px solid #F0F1F3}
+.iv-ed .iv-seg button{flex:1;position:relative;height:32px;border-radius:0;background:none;font-size:14px;font-weight:500;color:#8B95A1;letter-spacing:-.015em;box-shadow:none}
+.iv-ed .iv-seg button[aria-pressed="true"]{background:none;color:#191F28;font-weight:700;box-shadow:none}
+.iv-ed .iv-seg button[aria-pressed="true"]::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#2AA7AE}
+.iv-ed .iv-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.iv-ed .iv-ed-body .field-label{margin:10px 0 4px;font-size:12px;font-weight:500;color:#6B7684;letter-spacing:-.01em;line-height:1.3}
+.iv-ed .iv-ed-body .field-label:first-child{margin-top:10px}
+.iv-ed .iv-ed-body .field-label span{font-weight:400;color:#A6AFBA;margin-left:3px}
+.iv-ed .iv-ed-body .input{width:100%;height:36px;padding:0 12px;border:0;border-radius:10px;background:#F3F5F7;box-shadow:none;font-size:14.5px;font-weight:500;color:#191F28;letter-spacing:-.01em;outline:0}
+.iv-ed .iv-ed-body .input::placeholder{color:#A6AFBA;font-weight:400}
+.iv-ed .iv-ed-body .input:focus{background:#FFFFFF;box-shadow:inset 0 -2px 0 0 #2AA7AE}
+.iv-ed .iv-ed-body textarea.input{height:auto;min-height:150px;padding:11px 12px;line-height:1.7;resize:none}
+/* 색감 */
+.iv-ed .iv-pal span{font-size:11px;color:#6B7684}
+.iv-ed .iv-pal button[aria-pressed="true"] i{box-shadow:0 0 0 2px #FFFFFF,0 0 0 3.4px #2B2F36}
+.iv-ed .iv-pal button[aria-pressed="true"] span{color:#191F28;font-weight:700}
+/* 사진 */
+.iv-ed .iv-cover-slot{border-radius:10px;background:#F3F5F7;box-shadow:none;color:#6B7684}
+.iv-ed .iv-cover-slot .ph svg{color:#8B95A1}
+.iv-ed .iv-cover-slot .ph b{color:#333D4B}
+.iv-ed .iv-cover-slot .ph em{color:#8B95A1}
+.iv-ed .iv-thumbs .iv-sq{border-radius:8px;background:#F3F5F7;color:#8B95A1}
+.iv-ed .iv-thumbs .iv-sq.add{box-shadow:none;border:1px dashed #D8DCE2;background:#FFFFFF;color:#8B95A1}
+.iv-ed .iv-sample-note{border-radius:10px;background:#EFF8F9;box-shadow:none;color:#3D5C60}
+/* 장소 검색 */
+.iv-ed .iv-res{margin-top:8px;border-radius:10px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E5E8EB}
+.iv-ed .iv-res button{border-bottom:1px solid #F0F1F3}
+.iv-ed .iv-res b{color:#191F28}
+.iv-ed .iv-res span,.iv-ed .iv-res .more{color:#6B7684}
+.iv-ed .iv-picked{border-radius:10px;background:#F3F5F7}
+.iv-ed .iv-picked .pin{background:#FFFFFF;color:#1A7F86}
+.iv-ed .iv-picked span{color:#6B7684}
+.iv-ed .iv-picked .x{color:#1A7F86}
+.iv-ed .iv-toggler{display:block;margin-top:9px;padding:2px 0;font-size:11.5px;font-weight:600;color:#1A7F86;text-align:left;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#CDEBEE}
+/* 초대장 구성 박스 켜기/끄기 · 계좌 */
+.iv-ed .iv-secb{flex:none;display:inline-flex;align-items:center;height:26px;padding:0 10px;border:0;border-radius:999px;background:#F3F5F7;font-size:11px;font-weight:600;letter-spacing:-.01em;color:#4E5968;white-space:nowrap}
+.iv-ed .iv-secb.off{border:0;background:#F3F5F7;color:#8B95A1}
+.iv-ed .iv-secb:active{background:#E8EBEF}
+.iv-ed .iv-sec-off{margin:0;padding:11px 13px;border-radius:10px;background:#F3F5F7;font-size:11.5px;line-height:1.55;color:#8B95A1}
+.iv-ed .iv-addacc{height:44px;border-radius:10px;border:1px dashed #D8DCE2;background:#FFFFFF;font-size:12px;color:#4E5968}
+.iv-ed .iv-addacc:active{background:#F3F5F7}
+.iv-ed .iv-acc-card{padding:13px 13px 14px;border-radius:12px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E5E8EB}
+.iv-ed .iv-acc-head b{color:#191F28}
+.iv-ed .iv-acc-del{color:#C2543C}
+.iv-ed .iv-acc-card .field-label span{color:#A6AFBA}
+/* 화면 효과 */
+.iv-ed .iv-fx button{min-height:60px;border-radius:10px;background:#F3F5F7;box-shadow:none;color:#6B7684}
+.iv-ed .iv-fx button[aria-pressed="true"]{background:#EFF8F9;color:#1A7F86;box-shadow:inset 0 0 0 1.5px #2AA7AE}
+/* 배경음악 */
+.iv-ed .iv-bgm-row{border-radius:12px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E5E8EB}
+.iv-ed .iv-bgm-row.on{box-shadow:inset 0 0 0 1.5px #2AA7AE}
+.iv-ed .iv-bgm-row .rad{box-shadow:inset 0 0 0 1.2px #C5CCD4}
+.iv-ed .iv-bgm-row.on .rad{box-shadow:inset 0 0 0 1.2px #2AA7AE}
+.iv-ed .iv-bgm-row.on .rad::after{background:#2AA7AE}
+.iv-ed .iv-bgm-row .tt b{color:#191F28}
+.iv-ed .iv-bgm-row .tt span{color:#8B95A1}
+.iv-ed .iv-bgm-row .pp{background:#F3F5F7;color:#4E5968}
+.iv-ed .iv-bgm-row.playing .pp{background:#2AA7AE;color:#FFFFFF}
+.iv-ed .iv-bgm-note{color:#8B95A1}
+/* AI 아기 인사 인트로 — 옅은 옥빛 배너 */
+.iv-ed .iv-intro-step{padding:14px 24px 18px;border-top:8px solid #F4F5F7;background:#FFFFFF}
+.iv-ed .gv-inv.intro-strip{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;border-radius:12px;background:#EFF8F9;box-shadow:none;text-align:left}
+.iv-ed .gv-inv.intro-strip .gv-dot{display:none}
+.iv-ed .gv-inv.intro-strip .gv-tx{gap:3px}
+.iv-ed .gv-inv.intro-strip .intro-title{font-size:13.5px;font-weight:600;letter-spacing:-.015em;color:#191F28;line-height:1.35}
+.iv-ed .gv-inv.intro-strip .intro-price{gap:5px;line-height:1.25}
+.iv-ed .gv-inv.intro-strip .intro-price b{font-size:14.5px;font-weight:700;letter-spacing:-.02em;color:#1A7F86}
+.iv-ed .gv-inv.intro-strip .intro-price s{font-size:11px;font-weight:500;color:#9FB0BE}
+.iv-ed .gv-inv.intro-strip .intro-badge{display:inline;height:auto;padding:0;border-radius:0;background:none;color:#6B7684;font-size:11px;font-weight:500;letter-spacing:-.01em}
+.iv-ed .gv-inv.intro-strip .intro-sub{display:none}
+.iv-ed .gv-inv.intro-strip .gv-go{flex:none;display:inline-flex;align-items:center;gap:1px;height:auto;padding:0;border-radius:0;background:none;color:#1A7F86;font-size:12.5px;font-weight:600;letter-spacing:-.015em;white-space:nowrap}
+.iv-ed .gv-inv.intro-strip .gv-go svg{color:#1A7F86}
+.iv-ed .gv-inv.intro-strip.done .gv-go{background:none;color:#1A7F86}
+/* 하단 고정 CTA */
+.iv-ed .iv-ed-foot{position:sticky;bottom:0;z-index:14;padding:8px 20px calc(8px + env(safe-area-inset-bottom));background:#FFFFFF;border-top:1px solid #F0F1F3}
+.iv-ed .iv-ed-foot .btn{width:100%;height:44px;border-radius:12px;background:#2AA7AE;color:#FFFFFF;box-shadow:none;font-size:15.5px;font-weight:600;letter-spacing:-.02em}
+.iv-ed .iv-ed-foot p{margin-top:5px;text-align:center;font-size:11px;line-height:1.3;color:#8B95A1;letter-spacing:-.005em}
+.iv-ed .iv-ed-foot .iv-ed-price{display:block;margin-top:5px;font-size:11px;font-weight:400;line-height:1.3;color:#8B95A1}
+.iv-ed .iv-ed-foot .iv-ed-price b{font-weight:600;color:#6B7684}
+.iv-ed .iv-ed-foot .iv-ed-price span::before{content:'·';margin:0 5px;color:#C5CCD4}
+.iv-ed .iv-ed-foot .iv-ed-time{margin-top:0;font-size:11px;color:#8B95A1}
+@media (max-width:359px){
+  .iv-ed .iv-togs{column-gap:16px}
+  .iv-ed .iv-cbar-btn{padding:0 8px}
+}
+
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 <script type="application/ld+json">
@@ -29762,6 +30017,21 @@ async function shareApp() {
     ? '링크가 복사되었어요! 카톡에 붙여넣어 공유해 주세요'
     : '주소창의 링크를 길게 눌러 복사한 뒤 붙여넣어 주세요');
 }
+/* 업체 상세 공유 — 앱 링크 + 업체 이름 */
+async function shareVenue(it) {
+  if (!it) return;
+  const url = window.location.origin;
+  const title = it.name + ' · 잔치모아';
+  const text = [it.name, regionText(it), it.category].filter(Boolean).join(' · ');
+  if (navigator.share) {
+    try { await navigator.share({ title, text, url }); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  const ok = await copyText(url);
+  toast(ok
+    ? '링크가 복사되었어요! 카톡에 붙여넣어 공유해 주세요'
+    : '주소창의 링크를 길게 눌러 복사한 뒤 붙여넣어 주세요');
+}
 
 /* =========================================================
    필터링
@@ -30200,10 +30470,10 @@ function pcDetailHTML(it) {
       </div>
     </div>
     <div class="d-pcalc-total">
-      <span>예상 총액<small id="pcExpr">1인 ${man(u)}원 × ${g}명</small></span>
-      <b class="num" id="pcTotal">${won(u * g)}</b>
+      <span class="num" id="pcLabel">${g}명 기준 예상 총액</span>
+      <b class="num" id="pcTotal">약 ${won(u * g)}</b>
     </div>
-    <p class="d-pcalc-foot">실제 금액은 업체에 한 번 더 확인해 주세요</p>
+    <p class="d-pcalc-foot">실제 금액은 업체에 한 번 더 확인해 주세요 · <span class="num" id="pcExpr">1인 ${man(u)}원 × ${g}명</span></p>
   </div>`;
 }
 /* 상세 안에서 인원 ±5 · 직접 입력 → 총액만 다시 계산 (홈 목록은 건드리지 않음) */
@@ -30213,9 +30483,10 @@ function bindPlaceCalc(sh, it) {
   const inp = root.querySelector('#pcGuests');
   const sync = () => {
     const g = pcGuests();
-    const ex = root.querySelector('#pcExpr'), tt = root.querySelector('#pcTotal');
+    const ex = root.querySelector('#pcExpr'), tt = root.querySelector('#pcTotal'), lb = root.querySelector('#pcLabel');
     if (ex) ex.textContent = `1인 ${man(u)}원 × ${g}명`;
-    if (tt) tt.textContent = won(u * g);
+    if (lb) lb.textContent = `${g}명 기준 예상 총액`;
+    if (tt) tt.textContent = '약 ' + won(u * g);
   };
   root.addEventListener('click', e => {
     const b = e.target.closest('[data-pcd]'); if (!b) return;
@@ -31010,17 +31281,17 @@ window.addEventListener('popstate', e => {
    시트 (바텀시트 / 상세 전체시트)
    ========================================================= */
 let sheet = null;
-function openSheet({ head, body, foot = '', full = false, label = '' }) {
+function openSheet({ head, body, foot = '', full = false, label = '', bare = false, cls = '' }) {
   closeSheet(true);
   const ov = document.createElement('div');
   ov.className = 'overlay';
   const sh = document.createElement('div');
-  sh.className = 'sheet' + (full ? ' full' : '');
+  sh.className = 'sheet' + (full ? ' full' : '') + (cls ? ' ' + cls : '');
   sh.setAttribute('role', 'dialog');
   sh.setAttribute('aria-modal', 'true');
   sh.setAttribute('aria-label', label);
-  sh.innerHTML = `<div class="grab" aria-hidden="true"></div>
-    <div class="sheet-head">${head}<button class="icon-btn" data-act="close" aria-label="닫기">${ic('close', 22)}</button></div>
+  sh.innerHTML = `${bare ? '' : `<div class="grab" aria-hidden="true"></div>
+    <div class="sheet-head">${head}<button class="icon-btn" data-act="close" aria-label="닫기">${ic('close', 22)}</button></div>`}
     <div class="sheet-body">${body}</div>
     ${foot ? `<div class="sheet-foot">${foot}</div>` : ''}`;
   document.body.append(ov, sh);
@@ -31033,7 +31304,11 @@ function openSheet({ head, body, foot = '', full = false, label = '' }) {
   sheet = { ov, sh, prevFocus: document.activeElement, nav: null };
   /* 기기 뒤로가기로 이 시트만 닫히도록 겹을 하나 쌓아요 */
   sheet.nav = jmNavOpen('sheet', () => closeSheet(true));
-  setTimeout(() => { const b = sh.querySelector('[data-act="close"]'); b && b.focus({ preventScroll: true }); }, 60);
+  setTimeout(() => {
+    /* 상세 v3처럼 히어로 위 투명 닫기 버튼만 있는 시트는 포커스 링이 X 위에 뜨지 않게 대화상자 자체로 포커스를 옮겨요 */
+    if (bare) { sh.setAttribute('tabindex', '-1'); try { sh.focus({ preventScroll: true }); } catch (e) {} }
+    else { const b = sh.querySelector('[data-act="close"]'); b && b.focus({ preventScroll: true }); }
+  }, 60);
   return sheet;
 }
 function closeSheet(instant) {
@@ -31056,9 +31331,6 @@ function openDetail(id) {
   /* 상세 조회 집계 — 업체ID·이름만 익명으로 (관리자 브라우저는 제외) */
   jmTrackEvent('venue_view', it.id, it.name);
   const venue = it.category === VENUE;
-  const badge = it.price_status === 'verified' ? '<span class="badge b-ok">가격 확인</span>'
-    : it.price_status === 'reported' && it.price_min != null ? '<span class="badge b-rep">가격 제보</span>'
-    : '<span class="badge b-ask">가격 문의</span>';
   const priceVal = it.price_text
     ? (it.price_note ? `${it.price_note} ${it.price_text}` : it.price_text)
     : it.price_min == null ? '문의' : won(it.price_min) + (venue ? '' : '~');
@@ -31101,12 +31373,12 @@ function openDetail(id) {
   const topActs = [];
   const skipKeys = [];
   let topLinkKey = '';
-  if (hasMap) topActs.push(`<a class="act" href="${esc(mapHref)}" target="_blank" rel="noopener" data-track="map" data-vid="${esc(it.id)}">${ic('pin', 20)}네이버 지도</a>`);
+  if (hasMap) topActs.push(`<a class="act act-map" href="${esc(mapHref)}" target="_blank" rel="noopener" data-track="map" data-vid="${esc(it.id)}">${ic('pin', 20)}네이버 지도</a>`);
   if (shopUrl) { topActs.push(`<a class="act act-shop" href="${esc(shopUrl)}" target="_blank" rel="noopener" data-track="link" data-vid="${esc(it.id)}" data-vname="${esc(it.name)}">${ic('bag', 20)}${esc(shopLabel)}</a>`); skipKeys.push(shopKey); }
-  if (phoneCallable) topActs.push(`<a class="act" href="tel:${esc(telNo)}" data-track="phone" data-vid="${esc(it.id)}">${ic('phone', 20)}전화</a>`);
-  else if (safeUrl(lk.kakao)) { topLinkKey = 'kakao'; topActs.push(`<a class="act" href="${esc(safeUrl(lk.kakao))}" target="_blank" rel="noopener">${ic('chat', 20)}카카오톡 문의</a>`); }
-  else if (safeUrl(lk.instagram)) { topLinkKey = 'instagram'; topActs.push(`<a class="act" href="${esc(safeUrl(lk.instagram))}" target="_blank" rel="noopener">${ic('insta', 20)}인스타그램 문의</a>`); }
-  else if (!topActs.length) topActs.push(`<a class="act" aria-disabled="true">${ic('phone', 20)}전화</a>`);
+  if (phoneCallable) topActs.push(`<a class="act act-tel" href="tel:${esc(telNo)}" data-track="phone" data-vid="${esc(it.id)}">${ic('phone', 20)}전화</a>`);
+  else if (safeUrl(lk.kakao)) { topLinkKey = 'kakao'; topActs.push(`<a class="act act-tel" href="${esc(safeUrl(lk.kakao))}" target="_blank" rel="noopener">${ic('chat', 20)}카카오톡 문의</a>`); }
+  else if (safeUrl(lk.instagram)) { topLinkKey = 'instagram'; topActs.push(`<a class="act act-tel" href="${esc(safeUrl(lk.instagram))}" target="_blank" rel="noopener">${ic('insta', 20)}인스타그램 문의</a>`); }
+  else if (!topActs.length) topActs.push(`<a class="act act-map" aria-disabled="true">${ic('phone', 20)}전화</a>`);
   /* 위 버튼이 이미 그 링크로 가면 아래 링크 목록에서 또 띄우지 않아요 */
   if (hasMap && placeUrl) skipKeys.push('place');
   if (topLinkKey) skipKeys.push(topLinkKey);
@@ -31117,46 +31389,89 @@ function openDetail(id) {
     if (k === 'family') return `${it.name} 가족모임`;
     return `${it.name} 후기`;
   })();
+  /* 풀블리드 4:3 히어로 — 투명 플로팅 닫기/공유 + 우하단 사진 번호 필 */
+  const photos = it.photos || [];
+  const heroBar = `<div class="d-scrim"></div>
+    <div class="d-floatbar">
+      <button type="button" class="d-fbtn" data-act="close" aria-label="닫기">${ic('close', 24, 1.9)}</button>
+      <button type="button" class="d-fbtn" data-act="share-venue" data-id="${esc(it.id)}" aria-label="공유">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.5"/><path d="m7.5 8 4.5-4.5L16.5 8"/><path d="M5 12.5v5.2A2.3 2.3 0 0 0 7.3 20h9.4a2.3 2.3 0 0 0 2.3-2.3v-5.2"/></svg>
+      </button>
+    </div>`;
+  const heroHTML = photos.length > 1
+    ? `<div class="d-hero d-gwrap">
+        <div class="d-gallery" id="dGallery" aria-label="업체 사진">${photos.map(src => `<img src="${esc(src)}" alt="" loading="lazy">`).join('')}</div>
+        <span class="d-gcount num" id="dGCount">1 / ${photos.length}</span>
+        ${heroBar}
+      </div>`
+    : `<div class="d-hero d-photo"${it.photo ? '' : ` style="background:${pastelBg(it)}"`}>${photoHTML(it, 'detail')}${heroBar}</div>`;
+  const statusBadge = it.price_status === 'verified' ? '<span class="badge b-ok">가격 확인</span>' : '';
   const body = `
-    ${(it.photos || []).length > 1
-      ? `<div class="d-gwrap"><div class="d-gallery" id="dGallery" aria-label="업체 사진">${it.photos.map(src => `<img src="${esc(src)}" alt="" loading="lazy">`).join('')}</div><span class="d-gcount num" id="dGCount">사진 ${it.photos.length}장</span></div>`
-      : `<div class="d-photo"${it.photo ? '' : ` style="background:${pastelBg(it)}"`}>${photoHTML(it, 'detail')}</div>`}
+    ${heroHTML}
     ${adminOK ? '<div id="dPhotoOrder"></div>' : ''}
-    <div id="dExtraTop"></div>
-    <h2 class="d-title">${esc(it.name)}</h2>
-    <p class="d-sub">${esc(regionText(it))} · ${esc(it.category)}</p>
-    <p class="own-like" data-ownlike="${esc(it.id)}">받은 하트 <b class="num">${likeCount(it.id)}</b>개</p>
-    <div class="d-price"><b class="num">${esc(priceLabel(it))}</b>${badge}</div>
-    ${it.category === '답례품' ? giftCalcNote(it) : ''}
-    ${it.category === VENUE ? pcDetailHTML(it) : ''}
-    ${it.note ? `<p class="d-pnote">${esc(it.note)}</p>` : ''}
-    <h3 class="d-sec">기본 정보</h3>
-    <dl class="info">${info.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-    <div id="dCatalog"></div>
-    <h3 class="d-sec">네이버 블로그 후기</h3>
-    <div class="blogs">
-      ${blogs.length ? blogs.map(b => `<a class="blog" href="${esc(b.url)}" target="_blank" rel="noopener"><span>${esc(b.title)}</span>${ic('right', 16)}</a>`).join('')
-        : `<p class="blog-empty">아직 모아둔 후기가 없어요.</p>
-           <a class="blog" href="${naverBlog(reviewQuery)}" target="_blank" rel="noopener"><span>네이버 블로그에서 후기 찾아보기</span>${ic('right', 16)}</a>`}
+    <div class="dt-head">
+      <p class="dt-loc">${esc(regionText(it))} · ${esc(it.category)}</p>
+      <h1 class="dt-title">${esc(it.name)}</h1>
+      <div class="dt-price-row">
+        <b class="dt-price num">${esc(priceLabel(it))}</b>
+        <button type="button" class="dt-report" data-act="fixreq" data-id="${esc(it.id)}">가격 제보</button>
+      </div>
+      ${statusBadge}
     </div>
-    <div class="acts" style="grid-template-columns:repeat(${topActs.length},1fr)">${topActs.join('')}</div>
-    ${linkButtons(it, skipKeys)}
+    ${it.category === '답례품' ? giftCalcNote(it) : ''}
+    ${it.category === VENUE && placeUnit(it) ? `<div class="dt-hr"></div>${pcDetailHTML(it)}<div class="dt-hr"></div>` : ''}
+    ${it.note ? `<p class="dt-pnote">${esc(it.note)}</p>` : ''}
+    <div id="dExtraTop"></div>
+    <div class="dt-band"></div>
+    <section class="dt-sec">
+      <h2 class="dt-sec-t">기본 정보</h2>
+      <dl class="dt-spec">${info.map(([k, v]) => `<div class="dt-spec-row"><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+    </section>
+    <div id="dCatalog"></div>
+    <div class="dt-band"></div>
+    <section class="dt-sec">
+      <h2 class="dt-sec-t">네이버 블로그 후기</h2>
+      <div class="blogs">
+        ${blogs.length ? blogs.map(b => `<a class="blog" href="${esc(b.url)}" target="_blank" rel="noopener"><span>${esc(b.title)}</span>${ic('right', 16)}</a>`).join('')
+          : `<p class="blog-empty">아직 모아둔 후기가 없어요.</p>
+             <a class="blog" href="${naverBlog(reviewQuery)}" target="_blank" rel="noopener"><span>네이버 블로그에서 후기 찾아보기</span>${ic('right', 16)}</a>`}
+      </div>
+    </section>
+    <div class="dt-band"></div>
+    <section class="dt-sec">
+      <div class="dt-acts" style="grid-template-columns:repeat(${topActs.length},1fr)">${topActs.join('')}</div>
+      ${linkButtons(it, skipKeys)}
+    </section>
     <div id="dExtraBottom"></div>
     ${safeUrl(lk.coupang) ? `<p class="d-partners">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>` : ''}
     ${safeUrl(lk.brandconnect) ? `<p class="d-partners">이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>` : ''}
-    <div class="d-src">
-      <p>업체 공식 공개 자료를 바탕으로 정리했으며, 정보·사진 수정 또는 삭제 요청 시 즉시 반영합니다.</p>
-      ${adminOK ? `<button type="button" class="d-src-btn" data-act="adm-edit" data-id="${esc(it.id)}">관리자 편집 · 사진 · 숨기기 ${ic('right', 13, 2.2)}</button>` : ''}
-      <button type="button" class="d-src-btn" data-act="fixreq" data-id="${it.id}">${JM_SESSION ? (jmIsOwner(it.id) ? '내 업체 정보 수정' : '정보 수정 · 사장님 연결') : '정보 수정 · 삭제 요청'} ${ic('right', 13, 2.2)}</button>
-    </div>
-    <p class="d-note">${esc(APP.name)} · ${fmtDate(DATA.meta.verified_date)} 기준 정보예요. 가격·운영 여부는 방문 전 업체에 한 번 더 확인해 주세요.</p>`;
+    <div class="dt-band"></div>
+    <div class="dt-src d-src">
+      <p>업체 공식 공개 자료를 바탕으로 정리했으며, 정보·사진 수정 또는 삭제 요청 시 즉시 반영합니다.
+        ${adminOK ? `<button type="button" class="d-src-btn" data-act="adm-edit" data-id="${esc(it.id)}">관리자 편집 · 사진 · 숨기기</button>` : ''}
+        <button type="button" class="d-src-btn" data-act="fixreq" data-id="${it.id}">${JM_SESSION ? (jmIsOwner(it.id) ? '내 업체 정보 수정' : '정보 수정 · 사장님 연결') : '정보 수정 · 삭제 요청'}</button>
+      </p>
+      <p class="d-note">${esc(APP.name)} · ${fmtDate(DATA.meta.verified_date)} 기준 정보예요. 가격·운영 여부는 방문 전 업체에 한 번 더 확인해 주세요.</p>
+    </div>`;
   const foot = () => {
     const s = state.saved.includes(it.id), c = state.compare.includes(it.id);
-    return `<button class="foot-heart ${s ? 'on' : ''}" data-act="heart" data-id="${it.id}" aria-label="${s ? '찜 해제' : '찜하기'}" aria-pressed="${s}">${ic('heart', 24)}</button>
+    return `<button class="foot-heart ${s ? 'on' : ''}" data-act="heart" data-id="${it.id}" aria-label="${s ? '찜 해제' : '찜하기'}" aria-pressed="${s}" data-ownlike="${esc(it.id)}">${ic('heart', 25, 1.8)}<span class="num"><b>${likeCount(it.id)}</b></span></button>
       <button class="btn ${c ? 'btn-line' : 'btn-primary'}" data-act="cmp" data-id="${it.id}">${c ? ic('check', 18, 2.5) + '비교에 담김' : '비교에 담기'}</button>`;
   };
-  const s = openSheet({ head: `<span class="sheet-brand">${esc(APP.name)}</span>`, body, foot: foot(), full: true, label: `${it.name} 상세` });
+  const s = openSheet({ body, foot: foot(), full: true, label: `${it.name} 상세`, bare: true, cls: 'sheet-detail' });
   s.update = () => { const f = s.sh.querySelector('.sheet-foot'); if (f) f.innerHTML = foot(); };
+  /* 히어로 사진 갤러리 — 스와이프한 사진 번호(1 / N) 갱신 · 탭하면 크게 보기 */
+  const galEl = s.sh.querySelector('#dGallery'), gcntEl = s.sh.querySelector('#dGCount');
+  if (galEl && gcntEl) {
+    const total = photos.length;
+    galEl.addEventListener('scroll', () => {
+      const idx = Math.min(total, Math.round(galEl.scrollLeft / Math.max(1, galEl.clientWidth)) + 1);
+      gcntEl.textContent = `${idx} / ${total}`;
+    }, { passive: true });
+    galEl.addEventListener('click', e => {
+      const img = e.target.closest('img'); if (img) jmOpenPhoto(img.getAttribute('src'), '');
+    });
+  }
   /* 예상 총액 — 상세 안에서 인원을 조절해 계산 (홈 목록에는 표시하지 않음) */
   bindPlaceCalc(s.sh, it);
   /* 관리자 전용 — 대표사진 순서 편집 (일반 방문자·사장님 화면에는 없음) */
@@ -31194,12 +31509,12 @@ function linkButtons(it, skipKey) {
   const btns = LINK_TYPES.filter(t => safeUrl(lk[t.key]) && skip.indexOf(t.key) < 0);
   if (!btns.length) return '';
   /* 네이버 플레이스 · 카카오맵은 '지도보기' 클릭으로, 나머지는 링크 클릭으로 집계 */
-  return `<h3 class="d-sec">업체 링크</h3><div class="links">${btns.map(t => {
+  return `<div class="dt-linkrow">${btns.map(t => {
     const isMap = (t.key === 'place' || t.key === 'kakaomap');
     const track = isMap
       ? ` data-track="map" data-vid="${esc(it.id)}"`
       : ` data-track="link" data-vid="${esc(it.id)}" data-vname="${esc(it.name)}"`;
-    return `<a class="link-btn" href="${esc(safeUrl(lk[t.key]))}" target="_blank" rel="noopener"${track}>${ic(t.icon, 18)}${t.label}</a>`;
+    return `<a href="${esc(safeUrl(lk[t.key]))}" target="_blank" rel="noopener"${track}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>${t.label}</a>`;
   }).join('')}</div>`;
 }
 /* http/https 주소만 허용 (주소 앞에 https:// 없으면 붙여줌) */
@@ -31964,7 +32279,7 @@ async function jmSavePhotoOrder(venueId, photos, s) {
     const gal = sh.sh.querySelector('#dGallery');
     const cnt = sh.sh.querySelector('#dGCount');
     if (gal) { gal.innerHTML = fresh.photos.map(src => `<img src="${esc(src)}" alt="" loading="lazy">`).join(''); gal.scrollLeft = 0; }
-    if (cnt) cnt.textContent = `사진 ${fresh.photos.length}장`;
+    if (cnt) cnt.textContent = `1 / ${fresh.photos.length}`;
     jmRenderPhotoOrder(fresh, sh);
   }
   toast('대표사진 순서를 저장했어요');
@@ -33080,14 +33395,12 @@ function invEditorHTML(d) {
     </div>`).join('');
   const count = (d.photos || []).length;
   const secs = invSections(d);
-  const secChips = INV_SECTION_DEFS.map(x => {
+  /* 초대장 구성 — 2열 미니멀 토글 스위치 (ON #2B2F36 / OFF #D8DCE2) · 기존 6종 박스 켜기/끄기와 같은 data-iv="togsec" 로직 */
+  const secTogs = INV_SECTION_DEFS.map(x => {
     const on = secs[x.key] !== false;
-    return `<button type="button" class="iv-chip${on ? ' on' : ''}" data-iv="togsec" data-v="${x.key}" aria-pressed="${on}" aria-label="${esc(x.label)} ${on ? '빼기' : '넣기'}">
-        <span class="iv-chip-k">${esc(x.label)}</span><i aria-hidden="true">${on ? '✓' : '+'}</i>
-      </button>`;
+    return `<button type="button" class="iv-tog${on ? ' on' : ' off'}" role="switch" aria-checked="${on}" data-iv="togsec" data-v="${x.key}" aria-label="${esc(x.label)} ${on ? '끄기' : '켜기'}"><span>${esc(x.label)}</span><i class="iv-sw" aria-hidden="true"></i></button>`;
   }).join('');
-  let seq = 0;
-  const no = () => String(++seq).padStart(2, '0');
+  const chev = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>`;
 
   return `<div class="iv-page iv-ed">
     <div class="iv-ed-top">
@@ -33096,96 +33409,99 @@ function invEditorHTML(d) {
       <button type="button" class="prev" data-iv="preview">미리보기</button>
     </div>
     <div class="iv-ed-body">
-      ${cbar}
-      <div id="ivMini"${invPreviewOpen ? '' : ' hidden'}>${invMiniHTML(d)}</div>
-
-      <div class="iv-step iv-secbar">
-        <div class="iv-step-h"><i>BOX</i><b>초대장 구성 박스</b><em>필요한 것만 켜고 끄기</em></div>
-        <div class="iv-chips" role="group" aria-label="초대장 구성 박스">${secChips}</div>
-        <p class="iv-ed-note">끈 박스는 초대장에서 빠져요. 나중에 다시 넣을 수 있어요.</p>
+      <div class="iv-ed-prev">
+        ${cbar}
+        <div id="ivMini"${invPreviewOpen ? '' : ' hidden'}>${invMiniHTML(d)}</div>
       </div>
 
       <div class="iv-step iv-step-top">
-        <div class="iv-step-h"><i>${no()}</i><b>표지 스타일</b><em>${INV_STYLES.length}가지</em></div>
+        <div class="iv-step-h"><b>표지 스타일</b><em>${INV_STYLES.length}가지</em></div>
         <div class="iv-tpl" role="group" aria-label="표지 스타일">${styles}</div>
         ${v2 ? `<p class="iv-ed-note">색감·화면효과는 템플릿에 고정 · 배경음악은 아래에서 자유롭게</p>` : ''}
       </div>
 
       <div class="iv-step">
-        <div class="iv-step-h"><i>${no()}</i><b>아이 정보</b><em>이름 · 날짜</em></div>
+        <div class="iv-step-h"><b>초대장 구성</b><em>필요한 것만 켜고 끄기</em></div>
+        <div class="iv-togs" role="group" aria-label="초대장 구성 항목">${secTogs}</div>
+        <p class="iv-ed-note">끈 박스는 초대장에서 빠져요. 나중에 다시 넣을 수 있어요.</p>
+      </div>
+
+      <div class="iv-step">
+        <div class="iv-step-h"><b>아이 정보</b><em>이름 · 날짜</em></div>
         <div class="iv-seg" role="group" aria-label="행사 종류">${kinds}</div>
-        <label class="field-label" for="ivName" style="margin-top:12px">주인공 이름</label>
+        <label class="field-label" for="ivName">주인공 이름</label>
         <input class="input" id="ivName" data-field="name" maxlength="16" value="${esc(d.name)}" placeholder="예: 김하율">
-        <div class="iv-row2" style="margin-top:8px">
-          <div><label class="field-label" for="ivDate">날짜</label><input class="input" id="ivDate" type="date" data-field="date" value="${d.date || ''}"></div>
-          <div><label class="field-label" for="ivTime">시간</label><input class="input" id="ivTime" type="time" data-field="time" value="${d.time || '12:00'}"></div>
+        <div class="iv-row2">
+          <div><label class="field-label" for="ivDate">날짜</label><input class="input num" id="ivDate" type="date" data-field="date" value="${d.date || ''}"></div>
+          <div><label class="field-label" for="ivTime">시간</label><input class="input num" id="ivTime" type="time" data-field="time" value="${d.time || '12:00'}"></div>
         </div>
-        <label class="field-label" for="ivTitle" style="margin-top:8px">초대장 제목 <span style="color:#B3AC9C;font-weight:500">· 비우면 자동</span></label>
+        <label class="field-label" for="ivTitle">초대장 제목 <span>· 비우면 자동</span></label>
         <input class="input" id="ivTitle" data-field="title" maxlength="40" value="${esc(d.title || '')}" placeholder="${esc(invTitle(Object.assign({}, d, { title: '' })))}" autocomplete="off">
         <p class="iv-ed-note">제목을 직접 쓰면 그대로 쓰여요. 지우면 이름과 행사 종류로 다시 만들어요.</p>
       </div>
 
       ${v2 ? '' : `<div class="iv-step">
-        <div class="iv-step-h"><i>${no()}</i><b>색감</b><em>4가지</em></div>
+        <div class="iv-step-h"><b>색감</b><em>4가지</em></div>
         <div class="iv-pal" role="group" aria-label="색감">${pal}</div>
       </div>`}
 
       <div class="iv-step${secs.gallery ? '' : ' is-off'}">
-        <div class="iv-step-h"><i>${no()}</i><b>사진</b><span class="iv-count">${count} / ${INV_MAX_PHOTOS}</span>${invSecToggleHTML('gallery', secs.gallery)}</div>
+        <div class="iv-step-h"><b>사진</b><span class="iv-count num">${count} / ${INV_MAX_PHOTOS}</span>${invSecToggleHTML('gallery', secs.gallery)}</div>
         ${secs.gallery ? `${count === 0 ? `<p class="iv-sample-note">지금은 <b>예시 사진</b>이 보여요 · 내 사진을 올리면 바로 바뀝니다</p>` : ''}
         ${invPhotoHTML(d)}
         <p class="iv-ed-note">${v2 ? '첫 번째 사진은 대표 사진, 나머지는 사진첩(갤러리)으로 최대 8장까지 들어가요. 사진을 누르면 대표 사진이 돼요.' : '갤러리에서 여러 장을 한 번에 골라도 모두 들어가요. 사진을 누르면 대표 사진이 돼요.'}</p>` : invSecOffHTML('사진첩 박스가 초대장에서 빠져요 · 대표 사진은 표지에 그대로 남아요')}
       </div>
 
       <div class="iv-step${secs.place ? '' : ' is-off'}">
-        <div class="iv-step-h"><i>${no()}</i><b>장소</b><em>목록에서 고르면 지도까지</em>${invSecToggleHTML('place', secs.place)}</div>
+        <div class="iv-step-h"><b>장소</b><em>목록에서 고르면 지도까지</em>${invSecToggleHTML('place', secs.place)}</div>
         ${secs.place ? `<div id="ivPlaceBox">${invPlaceBoxHTML(d)}</div>` : invSecOffHTML('오시는 길 박스가 초대장에서 빠져요')}
       </div>
 
       <div class="iv-step${secs.letter ? '' : ' is-off'}">
-        <div class="iv-step-h"><i>${no()}</i><b>초대의 글</b><em>${d.msgTouched ? '직접 고쳤어요' : '자동으로 넣었어요'}</em>${invSecToggleHTML('letter', secs.letter)}</div>
+        <div class="iv-step-h"><b>초대의 글</b><em>${d.msgTouched ? '직접 고쳤어요' : '자동으로 넣었어요'}</em>${invSecToggleHTML('letter', secs.letter)}</div>
         ${secs.letter ? `<textarea class="input" data-field="msg" maxlength="420" aria-label="초대의 글">${esc(d.msg || invLetter(d.kind, d.name))}</textarea>
         <button type="button" class="iv-toggler" data-iv="resetmsg">기본 문구로 되돌리기</button>
-        <label class="field-label" for="ivHost" style="margin-top:16px">보내는 사람 <span style="color:#B3AC9C;font-weight:500">· 선택</span></label>
+        <label class="field-label" for="ivHost">보내는 사람 <span>· 선택</span></label>
         <input class="input" id="ivHost" data-field="host" maxlength="30" value="${esc(d.host)}" placeholder="예: 김지호 · 박민지">` : invSecOffHTML('초대의 글 박스가 초대장에서 빠져요')}
       </div>
 
-      <div class="iv-step">
-        <div class="iv-step-h"><i>${no()}</i><b>마음 전하실 곳</b><em>계좌 · 선택</em>${secs.account ? invSecToggleHTML('account', true) : ''}</div>
+      <div class="iv-step${secs.account ? '' : ' is-off'}">
+        <div class="iv-step-h"><b>마음 전하실 곳</b><em>계좌 · 선택</em>${secs.account ? invSecToggleHTML('account', true) : ''}</div>
         ${secs.account ? `${invAccountEditorHTML(d)}
         <p class="iv-ed-note">계좌는 최대 2개까지 넣을 수 있어요. 하객 화면에 '계좌번호 복사' 버튼이 함께 나와요.</p>` : `<button type="button" class="iv-addacc" data-iv="togsec" data-v="account">+ 마음 전하실 곳 추가하기 (선택)</button>`}
       </div>
 
       <div class="iv-step${secs.wish ? '' : ' is-off'}">
-        <div class="iv-step-h"><i>${no()}</i><b>덕담</b><em>방명록</em>${invSecToggleHTML('wish', secs.wish)}</div>
+        <div class="iv-step-h"><b>덕담</b><em>방명록</em>${invSecToggleHTML('wish', secs.wish)}</div>
         ${secs.wish ? `<p class="iv-ed-note" style="margin-top:0">하객이 축하의 한마디를 남기는 방명록 박스예요. 초대장 아래쪽에 붙어요.</p>` : invSecOffHTML('덕담(방명록) 박스가 초대장에서 빠져요')}
       </div>
 
       <div class="iv-step${secs.cal ? '' : ' is-off'}">
-        <div class="iv-step-h"><i>${no()}</i><b>달력</b><em>SAVE THE DATE</em>${invSecToggleHTML('cal', secs.cal)}</div>
-        ${secs.cal ? `<p class="iv-ed-note" style="margin-top:0">날짜를 달력으로 보여 주는 박스예요. 날짜·시간은 02 아이 정보에서 바꿔요.</p>` : invSecOffHTML('달력 박스가 초대장에서 빠져요')}
+        <div class="iv-step-h"><b>달력</b><em>SAVE THE DATE</em>${invSecToggleHTML('cal', secs.cal)}</div>
+        ${secs.cal ? `<p class="iv-ed-note" style="margin-top:0">날짜를 달력으로 보여 주는 박스예요. 날짜·시간은 아이 정보에서 바꿔요.</p>` : invSecOffHTML('달력 박스가 초대장에서 빠져요')}
       </div>
 
       ${v2 ? '' : `<div class="iv-step">
-        <div class="iv-step-h"><i>${no()}</i><b>화면 효과</b></div>
+        <div class="iv-step-h"><b>화면 효과</b></div>
         <div class="iv-fx" role="group" aria-label="화면 효과">${fx}</div>
       </div>`}
 
       <div class="iv-step">
-        <div class="iv-step-h"><i>${no()}</i><b>배경음악</b><em>저작권 걱정 없는 자체 연주</em></div>
+        <div class="iv-step-h"><b>배경음악</b><em>저작권 걱정 없는 자체 연주</em></div>
         <div class="iv-bgm" role="group" aria-label="배경음악">${bgm}</div>
         <p class="iv-bgm-note">※ 아이폰은 벨소리 모드에서 소리가 들려요</p>
       </div>
 
-      <button type="button" class="gv-inv intro-strip${intro.asked ? ' done' : ''}" data-iv="intro" aria-label="AI 아기 인사 인트로 11,900원 신청하기">
-        <span class="gv-dot" aria-hidden="true">👶</span>
-        <span class="gv-tx">
-          <b class="intro-title">AI 아기 인사 인트로</b>
-          <span class="intro-price"><b>11,900원</b><s>29,900원</s><i class="intro-badge">오픈 할인 ~1/20(수)까지</i></span>
-          <span class="intro-sub">${introCardSub()}</span>
-        </span>
-        <span class="gv-go">${intro.asked ? '신청 완료' : '신청하기'}</span>
-      </button>
+      <div class="iv-step iv-intro-step">
+        <button type="button" class="gv-inv intro-strip${intro.asked ? ' done' : ''}" data-iv="intro" aria-label="AI 아기 인사 인트로 11,900원 신청하기">
+          <span class="gv-tx">
+            <b class="intro-title">AI 아기 인사 인트로</b>
+            <span class="intro-price"><b>11,900원</b><s>29,900원</s><i class="intro-badge">오픈 할인 ~1/20(수)까지</i></span>
+            <span class="intro-sub">${introCardSub()}</span>
+          </span>
+          <span class="gv-go">${intro.asked ? '신청 완료' : '신청하기'}${chev}</span>
+        </button>
+      </div>
     </div>
     <div class="iv-ed-foot">
       <button type="button" class="btn btn-primary" data-iv="finish">초대장 완성하기</button>
@@ -35194,6 +35510,7 @@ document.addEventListener('click', e => {
     case 'mapcat': setMapCat(el.dataset.key); break;
     case 'clear-data': openClearSheet(); break;
     case 'share-app': shareApp(); break;
+    case 'share-venue': shareVenue(byId(id)); break;
     case 'admin': openAdmin(); break;
     case 'owner': if (JM_SESSION) openOwnerPanel(); else openOwnerAuth('login'); break;
     case 'owner-photo': openTagPhotoSheet(); break;
