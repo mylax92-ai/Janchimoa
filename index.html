@@ -1580,7 +1580,7 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
         <span class="gv-dot" aria-hidden="true">👶</span>
         <span class="gv-tx">
           <b class="intro-title">AI 아기 인사 인트로</b>
-          <span class="intro-price"><b>11,900원</b><s>29,900원</s><i class="intro-badge">오픈 기념 선착순 10건</i></span>
+          <span class="intro-price"><b>11,900원</b><s>29,900원</s><i class="intro-badge">오픈 할인 ~1/20(수)까지</i></span>
           <span class="intro-sub" id="gvStripSub">아기 사진 한 장으로 만드는 10초 인사 영상 · 모바일 초대장·식전 오프닝용</span>
         </span>
         <span class="gv-go">신청하기</span>
@@ -30062,7 +30062,7 @@ function bindPlaceCalc(sh, it) {
   }, true);
 }
 
-/* ── AI 아기 인사 인트로 11,900원 (오픈 기념 선착순 10건) — 계좌이체 주문 ── */
+/* ── AI 아기 인사 인트로 11,900원 (오픈 기념 할인 ~1/20(수)까지 · 이후 29,900원) — 계좌이체 주문 ── */
 const INTRO_KEY = STORE_KEY + '.intro';
 const INTRO_BANK = { name: '부산은행', num: '112-212-547-8209', holder: '김*경' };
 const intro = { asked: false };
@@ -30165,7 +30165,7 @@ function openIntroAsk(source) {
     head: '<h3>AI 아기 인사 인트로</h3>', label: 'AI 아기 인사 인트로 11,900원 신청',
     body: `<div class="intro-hero">
         <p class="price">11,900원<s>29,900원</s></p>
-        <p class="intro-cap"><b>오픈 기념 선착순 10건</b> · 종료 후 29,900원</p>
+        <p class="intro-cap"><b>오픈 기념 할인 ~1/20(수)까지</b> · 이후 29,900원</p>
       </div>
       <p class="intro-desc"><b>아기 사진 한 장</b>으로 아기가 웃으며 손을 흔들어 인사하는 <b>10초 세로(9:16) 영상 MP4</b>를 만들어 드려요. 모바일 초대장·식전 오프닝용.<br>카톡·문자로 전달 · 입금 확인 후 24시간 내</p>
       <label class="field-label" for="introBaby">아기 이름 / 호칭<span class="sub">필수 · 10자 이내</span></label>
@@ -30186,7 +30186,7 @@ function openIntroAsk(source) {
       <input class="input" id="introContact" maxlength="80" placeholder="${esc(INTRO_TYPES[0].ph)}" aria-label="연락처" autocomplete="off">
       <label class="field-label" for="introDate">행사 날짜<span class="sub">선택</span></label>
       <input class="input" id="introDate" type="date" aria-label="행사 날짜">
-      <label class="intro-check"><input type="checkbox" id="introAgree"><span class="ick" aria-hidden="true">✓</span><span>사진은 영상 제작에만 쓰고, 영상 전달 후 바로 삭제할게요</span></label>`,
+      <label class="intro-check"><input type="checkbox" id="introAgree"><span class="ick" aria-hidden="true">✓</span><span>보내주신 사진은 인트로 영상 제작에만 사용해요. 후기·샘플로 공개하지 않고, 영상 전달 후 바로 삭제해요</span></label>`,
     foot: '<button class="btn btn-primary" data-s="introsend">신청하기 · 11,900원</button>'
   });
   const kindsEl = s.sh.querySelector('#introKinds');
@@ -30240,7 +30240,7 @@ function openIntroAsk(source) {
     if (!photo) { toast('아기 사진 1장을 올려 주세요'); const box = q('#introPhotoBox'); if (box) box.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
     if (!dep.value.trim()) { toast('입금자명을 적어 주세요'); dep.focus(); return; }
     if (!introValid(type, contact.value)) { const t = INTRO_TYPES.find(x => x.key === type) || INTRO_TYPES[0]; toast(t.err); contact.focus(); return; }
-    if (!agree.checked) { toast('사진 사용에 동의해 주세요'); agree.focus(); return; }
+    if (!agree.checked) { toast('사진 사용 안내에 동의해 주세요'); agree.focus(); return; }
     busy = true;
     btn.disabled = true; btn.textContent = '보내는 중…';
     const ok = await introSend({
@@ -32572,7 +32572,7 @@ function invEditorHTML(d) {
         <span class="gv-dot" aria-hidden="true">👶</span>
         <span class="gv-tx">
           <b class="intro-title">AI 아기 인사 인트로</b>
-          <span class="intro-price"><b>11,900원</b><s>29,900원</s><i class="intro-badge">오픈 기념 선착순 10건</i></span>
+          <span class="intro-price"><b>11,900원</b><s>29,900원</s><i class="intro-badge">오픈 할인 ~1/20(수)까지</i></span>
           <span class="intro-sub">${introCardSub()}</span>
         </span>
         <span class="gv-go">${intro.asked ? '신청 완료' : '신청하기'}</span>
