@@ -1459,6 +1459,8 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .intro-check .ick{flex:none;width:18px;height:18px;margin-top:1px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1.5px #CDD8DA;display:grid;place-items:center;color:#fff;font-size:11px;line-height:1}
 .intro-check input:checked + .ick{background:var(--aqua);box-shadow:inset 0 0 0 1.5px var(--aqua)}
 .intro-check input:focus-visible + .ick{outline:2px solid var(--aqua-deep);outline-offset:2px}
+.intro-greet-check{margin-top:8px;padding:10px 12px;align-items:center;font-weight:700;color:var(--ink)}
+.intro-greet-hint{margin:6px 0 0;font-size:11.5px;line-height:1.55;color:#8E9499}
 .intro-done{padding:6px 0 2px;text-align:center}
 .intro-done .ok{width:48px;height:48px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:#EAF6F0;color:#5D9A78;font-size:22px;line-height:1}
 .intro-done h4{font-size:18px;font-weight:800;letter-spacing:-.03em}
@@ -30546,6 +30548,14 @@ function introValid(type, v) {
   if (type === 'phone') return v.replace(/[^0-9]/g, '').length >= 9;
   return v.length >= 2;
 }
+/* 기본 인삿말 — 이름을 넣으면 그 이름으로, 비어 있으면 저의 첫 생일 문구로 */
+function introDefaultGreet(name) {
+  const n = String(name || '').trim().slice(0, 10);
+  if (!n) return '안녕하세요! 오늘 저의 첫 생일을 축하하러 와주셔서 정말 감사합니다!';
+  const c = n.charCodeAt(n.length - 1) - 0xAC00;
+  const batchim = c >= 0 && c < 11172 && (c % 28) !== 0;
+  return `안녕하세요! 오늘 첫돌을 맞은 ${n}${batchim ? '이에요' : '예요'}. 와주셔서 감사합니다!`.slice(0, 60);
+}
 /* 사진 압축 — 긴 변 1024px 이하 · JPEG 0.82 · 압축 후 1.5MB 넘으면 거절 */
 function introCompressPhoto(file) {
   return new Promise(resolve => {
@@ -30652,8 +30662,9 @@ function openIntroAsk(source) {
       <span class="field-label">아기 성별<span class="sub">필수</span></span>
       <div class="gv-kinds intro-sex" id="introGenders" role="group" aria-label="아기 성별">${genders()}</div>
       <label class="field-label" for="introGreet">희망 인삿말<span class="sub">선택 · 60자 이내</span></label>
-      <input class="input" id="introGreet" maxlength="60" placeholder="예: 서아의 첫돌에 놀러 오세요!" aria-label="희망 인삿말" autocomplete="off">
-      <p class="hint" style="margin:6px 0 0">비우면 기본 멘트로 만들어 드려요</p>
+      <input class="input" id="introGreet" maxlength="60" placeholder="예: 서아의 첫돌에 놀러 오세요!" aria-label="희망 인삿말" autocomplete="off" value="${esc(introDefaultGreet(''))}">
+      <label class="intro-check intro-greet-check"><input type="checkbox" id="introGreetDefault" checked><span class="ick" aria-hidden="true">✓</span><span>기본 인삿말 그대로 하기</span></label>
+      <p class="intro-greet-hint">입력칸을 직접 고치면 체크가 풀리고, 다시 체크하면 기본 인삿말로 돌아와요</p>
       <span class="field-label">아기 사진 1장<span class="sub">필수</span></span>
       <div class="intro-photo" id="introPhotoBox">
         <input type="file" id="introPhoto" accept="image/*" aria-label="아기 사진 1장 올리기">
@@ -30678,6 +30689,14 @@ function openIntroAsk(source) {
       <label class="intro-check"><input type="checkbox" id="introAgree"><span class="ick" aria-hidden="true">✓</span><span>위 제작·수정 불가 및 사진 비공개 안내를 모두 확인하고 동의해요</span></label>`,
     foot: '<button class="btn btn-primary" data-s="introsend">신청하기 · 11,900원</button>'
   });
+  const greetInp = s.sh.querySelector('#introGreet'), greetBaby = s.sh.querySelector('#introBaby'), greetDef = s.sh.querySelector('#introGreetDefault');
+  if (greetInp && greetBaby && greetDef) {
+    greetDef.checked = true;
+    greetInp.value = introDefaultGreet(greetBaby.value);
+    greetBaby.addEventListener('input', () => { if (greetDef.checked) greetInp.value = introDefaultGreet(greetBaby.value); });
+    greetInp.addEventListener('input', () => { if (greetDef.checked) greetDef.checked = false; });
+    greetDef.addEventListener('change', () => { if (greetDef.checked) greetInp.value = introDefaultGreet(greetBaby.value); });
+  }
   const gendersEl = s.sh.querySelector('#introGenders');
   if (gendersEl) gendersEl.addEventListener('click', e => {
     const b = e.target.closest('[data-ig]'); if (!b) return;
@@ -30739,8 +30758,10 @@ function openIntroAsk(source) {
     if (!agree.checked) { toast('제작 및 사진 사용 안내에 동의해 주세요'); agree.focus(); return; }
     busy = true;
     btn.disabled = true; btn.textContent = '보내는 중…';
+    const greetDef = q('#introGreetDefault');
+    const greetVal = (greetDef && greetDef.checked) ? introDefaultGreet(baby.value) : greet.value;
     const ok = await introSend({
-      baby_name: baby.value, baby_gender: gender, greeting: greet.value, photo_data: photo,
+      baby_name: baby.value, baby_gender: gender, greeting: greetVal, photo_data: photo,
       depositor: dep.value, contact_type: type, contact: contact.value,
       event_date: date.value, source: source || 'home'
     });
