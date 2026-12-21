@@ -1664,30 +1664,35 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .sheet-detail #dCatalog:empty{display:none}
 .sheet-detail #dCatalog .pk-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:26px 24px 0}
 .sheet-detail #dCatalog .pk-h{margin:0}
-.sheet-detail #dCatalog .pf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin:14px 0 0}
-.sheet-detail #dCatalog .pf-item{position:relative;aspect-ratio:1;border-radius:0;overflow:hidden;background:#F4F5F7;min-width:0;cursor:zoom-in}
+/* 사진첩 — 가로 스크롤 스와이프 카드 */
+.sheet-detail #dCatalog .pf-grid{display:flex;gap:8px;margin:12px 0 0;padding:0 20px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:20px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.sheet-detail #dCatalog .pf-grid::-webkit-scrollbar{display:none}
+.sheet-detail #dCatalog .pf-item{position:relative;flex:0 0 132px;width:132px;height:100px;aspect-ratio:auto;border-radius:10px;overflow:hidden;background:#F4F5F7;min-width:0;cursor:zoom-in;scroll-snap-align:start}
 .sheet-detail #dCatalog .pf-item img{width:100%;height:100%;object-fit:cover;display:block;min-width:0}
 .sheet-detail #dCatalog .pk-list{padding:0 24px}
 .sheet-detail #dCatalog .pk-card{border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px #F0F1F3}
 .sheet-detail #dCatalog .pk-price{color:#1A7F86}
-.sheet-detail #dCatalog .pk-empty{margin:10px 24px 0;border-radius:10px;background:#F3F5F7;color:#6B7684}
-.sheet-detail #dCatalog .pk-add{background:#EFF8F9;color:#1A7F86}
-/* 블로그 후기 — 헤어라인 리스트 */
-.sheet-detail .blogs{display:flex;flex-direction:column;gap:0;margin-top:4px}
-.sheet-detail .blog{display:flex;align-items:center;gap:10px;padding:15px 0;border-radius:0;background:none;border-bottom:1px solid #F0F1F3;font-size:14.5px;font-weight:400;color:#333D4B;letter-spacing:-.012em}
-.sheet-detail .blog:last-child{border-bottom:0;padding-bottom:2px}
+.sheet-detail #dCatalog .pk-empty{margin:12px 24px 0;padding:18px 14px;border-radius:10px;background:#FAFBFD;border:1px dashed #D5DBE2;color:#6B7684;font-size:12.5px}
+.sheet-detail #dCatalog .pk-add{height:32px;padding:0 12px;border-radius:8px;background:#EFF8F9;color:#1A7F86;font-size:12px}
+.sheet-detail #dCatalog .pk-add:active{background:#DFF3F5}
+/* 블로그 후기 — 카드 리스트 */
+.sheet-detail .blogs{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.sheet-detail .blog{display:flex;align-items:center;gap:10px;padding:13px 14px;border-radius:10px;background:#F7F8FA;border:1px solid #ECEFF3;font-size:14px;font-weight:500;color:#191F28;letter-spacing:-.012em}
+.sheet-detail .blog:active{background:#EEF1F5}
+.sheet-detail .blog .blog-ic{flex:0 0 18px;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;background:#03C75A;color:#fff;font-size:11px;font-weight:800;line-height:1;letter-spacing:0}
 .sheet-detail .blog svg{color:#B0B8C1;flex:none}
-.sheet-detail .blog-empty{font-size:13px;color:#6B7684;margin:0 0 8px}
+.sheet-detail .blog-empty{font-size:13px;color:#6B7684;margin:0}
 /* 지도 · 전화 · 업체 링크 */
 .sheet-detail .dt-acts{display:grid;gap:8px}
 .sheet-detail .dt-acts .act{flex-direction:row;align-items:center;justify-content:center;gap:6px;height:48px;border-radius:12px;background:#F3F5F7;color:#191F28;font-size:14.5px;font-weight:600;letter-spacing:-.02em}
 .sheet-detail .dt-acts .act svg{color:#2AA7AE}
 .sheet-detail .dt-acts .act-tel{background:#2AA7AE;color:#fff}
 .sheet-detail .dt-acts .act-tel svg{color:#fff}
-.sheet-detail .dt-linkrow{display:flex;align-items:center;gap:0;margin-top:18px;flex-wrap:wrap}
-.sheet-detail .dt-linkrow a{display:inline-flex;align-items:center;gap:1px;height:28px;padding:0 14px 0 0;font-size:13.5px;font-weight:600;color:#4E5968;letter-spacing:-.015em}
-.sheet-detail .dt-linkrow a + a{padding-left:14px;border-left:1px solid #E5E8EB}
-.sheet-detail .dt-linkrow svg{color:#8B95A1}
+.sheet-detail .dt-linkrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.sheet-detail .dt-linkrow a{display:flex;align-items:center;justify-content:center;gap:6px;height:40px;min-width:0;padding:0 10px;border-radius:10px;background:#FFFFFF;border:1px solid #E5E8EB;font-size:13px;font-weight:600;color:#333D4B;letter-spacing:-.015em}
+.sheet-detail .dt-linkrow a:active{background:#F7F8FA}
+.sheet-detail .dt-linkrow a svg{color:#6B7684;flex:none}
+.sheet-detail .dt-linkrow a span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* 쿠팡 / 브랜드커넥트 고지 */
 .sheet-detail .d-partners{margin:0 24px 16px;padding:11px 13px;border-radius:12px;background:#F4F5F7;font-size:11.5px;color:#6B7684;line-height:1.55}
 /* 출처 · 기준일 */
@@ -31432,9 +31437,9 @@ function openDetail(id) {
     <section class="dt-sec">
       <h2 class="dt-sec-t">네이버 블로그 후기</h2>
       <div class="blogs">
-        ${blogs.length ? blogs.map(b => `<a class="blog" href="${esc(b.url)}" target="_blank" rel="noopener"><span>${esc(b.title)}</span>${ic('right', 16)}</a>`).join('')
+        ${blogs.length ? blogs.map(b => `<a class="blog" href="${esc(b.url)}" target="_blank" rel="noopener"><span class="blog-ic" aria-hidden="true">B</span><span>${esc(b.title)}</span>${ic('right', 16)}</a>`).join('')
           : `<p class="blog-empty">아직 모아둔 후기가 없어요.</p>
-             <a class="blog" href="${naverBlog(reviewQuery)}" target="_blank" rel="noopener"><span>네이버 블로그에서 후기 찾아보기</span>${ic('right', 16)}</a>`}
+             <a class="blog" href="${naverBlog(reviewQuery)}" target="_blank" rel="noopener"><span class="blog-ic" aria-hidden="true">B</span><span>네이버 블로그에서 후기 찾아보기</span>${ic('right', 16)}</a>`}
       </div>
     </section>
     <div class="dt-band"></div>
@@ -31514,7 +31519,7 @@ function linkButtons(it, skipKey) {
     const track = isMap
       ? ` data-track="map" data-vid="${esc(it.id)}"`
       : ` data-track="link" data-vid="${esc(it.id)}" data-vname="${esc(it.name)}"`;
-    return `<a href="${esc(safeUrl(lk[t.key]))}" target="_blank" rel="noopener"${track}><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>${t.label}</a>`;
+    return `<a href="${esc(safeUrl(lk[t.key]))}" target="_blank" rel="noopener"${track}>${ic(t.icon, 16)}<span>${t.label}</span></a>`;
   }).join('')}</div>`;
 }
 /* http/https 주소만 허용 (주소 앞에 https:// 없으면 붙여줌) */
