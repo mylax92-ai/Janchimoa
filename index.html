@@ -1345,6 +1345,58 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .gv-kinds button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .gv-inv{display:flex;align-items:center;gap:11px;width:100%;padding:13px 14px;border-radius:14px;text-align:left;background:linear-gradient(150deg,#FFF8F4,#FBFDFD);box-shadow:inset 0 0 0 1px #F0E7E1}
 .gv-inv .gv-tx b{font-size:13px}
+/* ── AI 아기 인사 인트로 11,900원 카드 ── */
+.intro-strip{padding:13px 13px 13px 14px}
+.intro-strip .gv-go{padding:0 11px}
+.gv-tx .intro-price{display:flex;align-items:center;flex-wrap:wrap;gap:5px;line-height:1.25}
+.intro-price b{font-size:13.5px;font-weight:800;letter-spacing:-.03em;color:#C0674E;font-variant-numeric:tabular-nums}
+.intro-price s{font-size:10.5px;font-weight:600;color:#A9ADB2;text-decoration:line-through}
+.intro-badge{display:inline-flex;align-items:center;height:18px;padding:0 7px;border-radius:999px;background:#FFF0E8;color:#C0674E;font-size:10px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.gv-tx .intro-sub{font-size:11px;line-height:1.45;color:#8E9499}
+.intro-strip.done .gv-dot,.gv-inv.done .gv-dot{background:#EAF6F0;color:#5D9A78}
+.intro-strip.done .gv-go,.gv-inv.done .gv-go{background:#EAF6F0;color:#5D9A78}
+.gv-inv.intro-strip{padding:13px 14px}
+/* 신청 시트 */
+.intro-hero .price{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px;margin:0;font-size:25px;font-weight:800;letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.15}
+.intro-hero .price s{font-size:13px;font-weight:600;color:#A9ADB2;text-decoration:line-through}
+.intro-hero .intro-cap{margin:6px 0 0;font-size:11.5px;font-weight:600;color:#9EA1A7}
+.intro-hero .intro-cap b{color:#C0674E;font-weight:800}
+.intro-desc{margin:12px 0 0;font-size:12.5px;line-height:1.65;color:var(--ink2)}
+.intro-desc b{color:var(--ink);font-weight:700}
+.intro-photo{position:relative;border-radius:14px;background:var(--fill);box-shadow:inset 0 0 0 1.5px #DCE7E9;overflow:hidden}
+.intro-photo input[type=file]{position:absolute;inset:0;z-index:2;width:100%;height:100%;opacity:0;cursor:pointer}
+.intro-photo-empty{display:flex;flex-direction:column;align-items:center;gap:3px;padding:18px 12px;text-align:center}
+.intro-photo-empty b{font-size:12.5px;font-weight:700;color:var(--ink)}
+.intro-photo-empty span{font-size:11px;color:#8E9499}
+.intro-photo.has{box-shadow:inset 0 0 0 1.5px #D6E6E8;background:#fff}
+.intro-photo-prev{display:flex;align-items:center;gap:11px;padding:9px}
+.intro-photo-prev img{width:56px;height:56px;object-fit:cover;border-radius:10px;flex:none}
+.intro-photo-prev .ptx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:left}
+.intro-photo-prev .ptx b{font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.intro-photo-prev .ptx span{font-size:11px;color:#8E9499}
+.intro-photo-prev .pchg{flex:none;font-size:11px;font-weight:800;color:var(--aqua-deep)}
+.intro-check{position:relative;display:flex;align-items:flex-start;gap:9px;margin-top:16px;padding:12px 13px;border-radius:12px;background:var(--fill);font-size:12px;line-height:1.5;color:var(--ink2);cursor:pointer}
+.intro-check input{position:absolute;opacity:0;width:1px;height:1px}
+.intro-check .ick{flex:none;width:18px;height:18px;margin-top:1px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1.5px #CDD8DA;display:grid;place-items:center;color:#fff;font-size:11px;line-height:1}
+.intro-check input:checked + .ick{background:var(--aqua);box-shadow:inset 0 0 0 1.5px var(--aqua)}
+.intro-check input:focus-visible + .ick{outline:2px solid var(--aqua-deep);outline-offset:2px}
+.intro-done{padding:6px 0 2px;text-align:center}
+.intro-done .ok{width:48px;height:48px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:#EAF6F0;color:#5D9A78;font-size:22px;line-height:1}
+.intro-done h4{font-size:18px;font-weight:800;letter-spacing:-.03em}
+.intro-done > p{margin-top:6px;font-size:13px;color:var(--ink2)}
+.intro-bank{margin:14px 0 0;padding:14px 15px;border-radius:14px;background:#FBF6F2;text-align:left;box-shadow:inset 0 0 0 1px #F0E7E1}
+.intro-bank .bank{display:block;font-size:11.5px;font-weight:700;color:#B68774}
+.intro-bank .acc{display:flex;align-items:center;gap:8px;margin-top:3px}
+.intro-bank .acc b{flex:1;min-width:0;font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.intro-bank .copy{flex:none;height:30px;padding:0 11px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px #EADFD8;font-size:11.5px;font-weight:800;color:#C0775F}
+.intro-bank .copy:active{background:#FBF1EC}
+.intro-bank .holder{margin-top:4px;font-size:12px;color:var(--ink2)}
+.intro-done .intro-donenote{margin:12px 0 0;font-size:11.5px;line-height:1.6;color:#8C8F94;text-align:left}
+/* 관리자 — 인트로 주문 */
+.adm-intro-dep{margin-left:3px;font-size:10.5px;font-weight:600;color:#8E9499}
+.adm-intro-ph-btn{margin-top:6px;height:26px;padding:0 10px;border-radius:999px;background:var(--aqua-soft);font-size:11px;font-weight:800;color:var(--aqua-deep)}
+.adm-intro-ph{margin-top:8px}
+.adm-intro-ph img{display:block;width:100%;max-width:240px;border-radius:12px;box-shadow:var(--shadow)}
 .adm-gvtop{display:flex;align-items:baseline;gap:8px;padding:12px 14px;border-radius:15px;background:var(--surface);box-shadow:var(--shadow)}
 .adm-gvtop b{font-size:20px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .adm-gvtop b small{font-size:11px;font-weight:700;color:var(--ink2);margin-left:1px;letter-spacing:0}
@@ -1524,13 +1576,14 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
         <span class="ib-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
       </button>
 
-      <button class="gv-strip" id="gvStrip" data-act="growth" data-src="home" aria-label="돌잔치 성장영상 19,900원 출시 알림 신청">
-        <span class="gv-dot" aria-hidden="true">🎬</span>
+      <button class="gv-strip intro-strip" id="gvStrip" data-act="intro" data-src="home" aria-label="AI 아기 인사 인트로 11,900원 신청하기">
+        <span class="gv-dot" aria-hidden="true">👶</span>
         <span class="gv-tx">
-          <b>돌잔치 성장영상 <em>19,900원</em></b>
-          <span id="gvStripSub">사진 30장으로 만드는 3분 영상 · 출시하면 알려드릴게요</span>
+          <b class="intro-title">AI 아기 인사 인트로</b>
+          <span class="intro-price"><b>11,900원</b><s>29,900원</s><i class="intro-badge">오픈 기념 선착순 10건</i></span>
+          <span class="intro-sub" id="gvStripSub">아기 사진 한 장으로 만드는 10초 인사 영상 · 모바일 초대장·식전 오프닝용</span>
         </span>
-        <span class="gv-go">알림 신청</span>
+        <span class="gv-go">신청하기</span>
       </button>
 
       <div class="list-head">
@@ -30009,97 +30062,203 @@ function bindPlaceCalc(sh, it) {
   }, true);
 }
 
-/* ── 돌잔치 성장영상 19,900원 수요 테스트 — 결제 없음, 출시 알림 신청만 ── */
-const GV_KEY = STORE_KEY + '.growth';
-const growth = { asked: false };
-function gvLoad() { try { growth.asked = localStorage.getItem(GV_KEY) === '1'; } catch (e) {} }
-function renderGrowthStrip() {
-  const el = $('#gvStrip'); if (!el) return;
-  el.classList.toggle('done', growth.asked);
-  const sub = $('#gvStripSub'), go = el.querySelector('.gv-go');
-  if (go) go.textContent = growth.asked ? '신청 완료' : '알림 신청';
-  if (sub) sub.textContent = growth.asked
-    ? '알림 신청을 받아 두었어요 · 출시하면 이 연락처로 먼저 알려드려요'
-    : '사진 30장으로 만드는 3분 영상 · 출시하면 알려드릴게요';
+/* ── AI 아기 인사 인트로 11,900원 (오픈 기념 선착순 10건) — 계좌이체 주문 ── */
+const INTRO_KEY = STORE_KEY + '.intro';
+const INTRO_BANK = { name: '부산은행', num: '112-212-547-8209', holder: '김*경' };
+const intro = { asked: false };
+function introLoad() { try { intro.asked = localStorage.getItem(INTRO_KEY) === '1'; } catch (e) {} }
+function introCardSub() {
+  return intro.asked
+    ? '신청 완료 · 입금 확인 중 · 입금 확인 후 24시간 안에 보내드려요'
+    : '아기 사진 한 장으로 만드는 10초 인사 영상 · 모바일 초대장·식전 오프닝용';
 }
-const GV_TYPES = [
+function renderIntroStrip() {
+  const el = $('#gvStrip'); if (!el) return;
+  el.classList.toggle('done', intro.asked);
+  const sub = $('#gvStripSub'), go = el.querySelector('.gv-go');
+  if (go) go.textContent = intro.asked ? '신청 완료' : '신청하기';
+  if (sub) sub.textContent = introCardSub();
+}
+const INTRO_TYPES = [
   { key: 'kakao', label: '카톡 ID', ph: '예: dodo_mom', err: '카톡 아이디를 2자 이상 적어 주세요' },
-  { key: 'email', label: '이메일', ph: '예: name@email.com', err: '이메일 주소를 다시 확인해 주세요' },
   { key: 'phone', label: '휴대폰', ph: '예: 010-0000-0000', err: '휴대폰 번호를 다시 확인해 주세요' }
 ];
-function gvValid(type, v) {
+function introValid(type, v) {
   v = String(v || '').trim();
-  if (type === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
   if (type === 'phone') return v.replace(/[^0-9]/g, '').length >= 9;
   return v.length >= 2;
 }
-/* 알림 신청 저장 — 실패해도 화면은 그대로 (연락처만 남기고 개인정보는 더 보내지 않음) */
-function gvSend(type, contact, due, source) {
-  return fetch(SB_URL + '/rest/v1/growth_video_leads', {
-    method: 'POST', keepalive: true,
+/* 사진 압축 — 긴 변 1024px 이하 · JPEG 0.82 · 압축 후 1.5MB 넘으면 거절 */
+function introCompressPhoto(file) {
+  return new Promise(resolve => {
+    if (!file) { resolve({ err: 'empty' }); return; }
+    let url = '';
+    try { url = URL.createObjectURL(file); } catch (e) { resolve({ err: 'decode' }); return; }
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        if (!w || !h) throw new Error('empty');
+        const sc = Math.min(1, 1024 / Math.max(w, h));
+        const cw = Math.max(1, Math.round(w * sc)), ch = Math.max(1, Math.round(h * sc));
+        const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+        const g = c.getContext('2d');
+        g.fillStyle = '#fff'; g.fillRect(0, 0, cw, ch);
+        g.drawImage(img, 0, 0, cw, ch);
+        const data = c.toDataURL('image/jpeg', 0.82);
+        const bytes = Math.round((data.length - data.indexOf(',') - 1) * 0.75);
+        if (bytes > 1.5 * 1024 * 1024) { resolve({ err: 'big' }); return; }
+        resolve({ data, bytes, w: cw, h: ch });
+      } catch (e) { resolve({ err: 'decode' }); }
+      finally { try { URL.revokeObjectURL(url); } catch (e) {} }
+    };
+    img.onerror = () => { try { URL.revokeObjectURL(url); } catch (e) {} resolve({ err: 'decode' }); };
+    img.src = url;
+  });
+}
+/* 주문 저장 — 사진이 커서 keepalive 는 쓰지 않는다 (실패해도 화면 유지) */
+function introSend(p) {
+  return fetch(SB_URL + '/rest/v1/intro_orders', {
+    method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       apikey: SB_ANON, Authorization: 'Bearer ' + SB_ANON, Prefer: 'return=minimal'
     },
     body: JSON.stringify({
-      contact_type: type,
-      contact: String(contact).trim().slice(0, 80),
-      due_date: /^\d{4}-\d{2}-\d{2}$/.test(String(due || '')) ? due : null,
-      source: source || 'home',
+      baby_name: String(p.baby_name || '').trim().slice(0, 10),
+      greeting: String(p.greeting || '').trim().slice(0, 60) || null,
+      photo_data: p.photo_data,
+      depositor: String(p.depositor || '').trim().slice(0, 40),
+      contact_type: p.contact_type,
+      contact: String(p.contact || '').trim().slice(0, 80),
+      event_date: /^\d{4}-\d{2}-\d{2}$/.test(String(p.event_date || '')) ? p.event_date : null,
+      source: p.source || 'home',
       channel: jmChannel(),
       visitor_id: jmVisitorId()
     })
   }).then(r => !!r.ok).catch(() => false);
 }
-function openGrowthAsk(source) {
-  /* 수요 클릭 집계 — 관리자 브라우저는 기존 규칙대로 제외 */
-  jmTrackEvent('growth_video_click');
-  let type = 'kakao', busy = false;
-  const kinds = () => GV_TYPES.map(t => `<button type="button" data-gk="${t.key}" aria-pressed="${type === t.key}">${t.label}</button>`).join('');
+function introDoneScreen(s) {
+  const body = s.sh.querySelector('.sheet-body');
+  if (!body) return;
+  body.innerHTML = `<div class="intro-done">
+      <div class="ok" aria-hidden="true">✓</div>
+      <h4>주문 접수 완료!</h4>
+      <p>아래 계좌로 11,900원을 입금해 주세요</p>
+      <div class="intro-bank">
+        <span class="bank">${esc(INTRO_BANK.name)}</span>
+        <div class="acc"><b id="introAccNum">${esc(INTRO_BANK.num)}</b><button type="button" class="copy" data-s="introcopy">계좌 복사</button></div>
+        <div class="holder">예금주 ${esc(INTRO_BANK.holder)}</div>
+      </div>
+      <p class="intro-donenote">입금자명이 신청한 이름과 다르면 확인이 늦어져요 · 입금 확인 후 24시간 안에 영상을 보내드려요</p>
+    </div>`;
+  body.scrollTop = 0;
+  const foot = s.sh.querySelector('.sheet-foot');
+  if (foot) foot.innerHTML = '<button class="btn btn-primary" data-act="close">확인</button>';
+}
+function openIntroAsk(source) {
+  /* 카드 클릭 집계 — 관리자 브라우저는 기존 규칙대로 제외 */
+  jmTrackEvent('intro_click');
+  let type = 'kakao', busy = false, photo = '', photoName = '';
+  const kinds = () => INTRO_TYPES.map(t => `<button type="button" data-ik="${t.key}" aria-pressed="${type === t.key}">${t.label}</button>`).join('');
   const s = openSheet({
-    head: '<h3>돌잔치 성장영상</h3>', label: '돌잔치 성장영상 출시 알림 신청',
-    body: `<p class="gv-price">19,900원<span>사진 30장 · 음악까지 넣은 3분 영상</span></p>
-      <p class="gv-desc">태어나서 돌까지, 흩어진 사진을 시간 순서로 이어 붙인 영상 한 편을 만들고 있어요. 잔치 끝나고 손님들이 돌아간 자리에 혼자 트는 그 영상이에요.</p>
-      <p class="gv-note"><b>지금은 결제가 아니라 출시 알림 신청이에요.</b> 만드는 중이라, 이 가격으로 열리면 연락처 하나로 먼저 알려드립니다. 결제·자동 결제 없습니다.</p>
-      <span class="field-label">연락받을 곳<span class="sub">하나만 남겨 주세요</span></span>
-      <div class="gv-kinds" id="gvKinds">${kinds()}</div>
-      <input class="input" id="gvContact" maxlength="80" placeholder="${esc(GV_TYPES[0].ph)}" aria-label="연락처">
-      <label class="field-label" for="gvDate">돌 예정일<span class="sub">선택 · 지났어도 괜찮아요</span></label>
-      <input class="input" id="gvDate" type="date" aria-label="돌 예정일">
-      <p class="hint">신청은 무료예요. 지금 이 화면에서 결제되는 금액은 없습니다.</p>`,
-    foot: `<button class="btn btn-primary" data-s="gv">출시 알림 신청하기</button>`
+    head: '<h3>AI 아기 인사 인트로</h3>', label: 'AI 아기 인사 인트로 11,900원 신청',
+    body: `<div class="intro-hero">
+        <p class="price">11,900원<s>29,900원</s></p>
+        <p class="intro-cap"><b>오픈 기념 선착순 10건</b> · 종료 후 29,900원</p>
+      </div>
+      <p class="intro-desc"><b>아기 사진 한 장</b>으로 아기가 웃으며 손을 흔들어 인사하는 <b>10초 세로(9:16) 영상 MP4</b>를 만들어 드려요. 모바일 초대장·식전 오프닝용.<br>카톡·문자로 전달 · 입금 확인 후 24시간 내</p>
+      <label class="field-label" for="introBaby">아기 이름 / 호칭<span class="sub">필수 · 10자 이내</span></label>
+      <input class="input" id="introBaby" maxlength="10" placeholder="예: 서아" aria-label="아기 이름 또는 호칭" autocomplete="off">
+      <label class="field-label" for="introGreet">인사 한마디<span class="sub">선택 · 60자 이내</span></label>
+      <input class="input" id="introGreet" maxlength="60" placeholder="예: 서아의 첫돌에 놀러 오세요!" aria-label="인사 한마디" autocomplete="off">
+      <p class="hint" style="margin:6px 0 0">비우면 기본 멘트로 만들어 드려요</p>
+      <span class="field-label">아기 사진 1장<span class="sub">필수</span></span>
+      <div class="intro-photo" id="introPhotoBox">
+        <input type="file" id="introPhoto" accept="image/*" aria-label="아기 사진 1장 올리기">
+        <div class="intro-photo-empty" id="introPhotoEmpty"><b>사진 올리기</b><span>얼굴이 정면으로 잘 보이는 사진이 제일 잘 나와요</span></div>
+        <div class="intro-photo-prev" id="introPhotoPrev" hidden></div>
+      </div>
+      <label class="field-label" for="introDep">입금자명<span class="sub">필수</span></label>
+      <input class="input" id="introDep" maxlength="40" placeholder="실제로 입금하실 때 쓰는 이름" aria-label="입금자명" autocomplete="off">
+      <span class="field-label">연락처<span class="sub">카톡 ID 또는 휴대폰 중 하나 · 필수</span></span>
+      <div class="gv-kinds" id="introKinds">${kinds()}</div>
+      <input class="input" id="introContact" maxlength="80" placeholder="${esc(INTRO_TYPES[0].ph)}" aria-label="연락처" autocomplete="off">
+      <label class="field-label" for="introDate">행사 날짜<span class="sub">선택</span></label>
+      <input class="input" id="introDate" type="date" aria-label="행사 날짜">
+      <label class="intro-check"><input type="checkbox" id="introAgree"><span class="ick" aria-hidden="true">✓</span><span>사진은 영상 제작에만 쓰고, 영상 전달 후 바로 삭제할게요</span></label>`,
+    foot: '<button class="btn btn-primary" data-s="introsend">신청하기 · 11,900원</button>'
   });
-  const kindsEl = s.sh.querySelector('#gvKinds');
+  const kindsEl = s.sh.querySelector('#introKinds');
   if (kindsEl) kindsEl.addEventListener('click', e => {
-    const b = e.target.closest('[data-gk]'); if (!b) return;
-    type = b.dataset.gk;
+    const b = e.target.closest('[data-ik]'); if (!b) return;
+    type = b.dataset.ik;
     kindsEl.innerHTML = kinds();
-    const inp = s.sh.querySelector('#gvContact');
-    const t = GV_TYPES.find(x => x.key === type) || GV_TYPES[0];
+    const inp = s.sh.querySelector('#introContact');
+    const t = INTRO_TYPES.find(x => x.key === type) || INTRO_TYPES[0];
     if (inp) { inp.value = ''; inp.placeholder = t.ph; }
   });
-  const btn = s.sh.querySelector('[data-s="gv"]');
-  btn.addEventListener('click', async () => {
+  const fileInput = s.sh.querySelector('#introPhoto');
+  if (fileInput) fileInput.addEventListener('change', async () => {
+    const f = fileInput.files && fileInput.files[0];
+    if (!f) return;
+    const box = s.sh.querySelector('#introPhotoBox'), prev = s.sh.querySelector('#introPhotoPrev'), empty = s.sh.querySelector('#introPhotoEmpty');
+    const res = await introCompressPhoto(f);
+    if (res.err) {
+      fileInput.value = '';
+      if (res.err === 'decode') toast('JPG·PNG 사진으로 올려 주세요');
+      else if (res.err === 'big') toast('사진 용량이 너무 커요 · 다른 사진으로 올려 주세요');
+      return;
+    }
+    photo = res.data; photoName = f.name || '아기 사진';
+    if (box) box.classList.add('has');
+    if (empty) empty.hidden = true;
+    if (prev) {
+      prev.hidden = false;
+      prev.innerHTML = `<img src="${res.data}" alt="올린 아기 사진"><span class="ptx"><b>${esc(photoName)}</b><span>${Math.max(1, Math.round(res.bytes / 1024))}KB · ${res.w}×${res.h} · 눌러서 바꾸기</span></span><span class="pchg">사진 바꾸기</span>`;
+    }
+  });
+  s.sh.addEventListener('click', async e => {
+    const cp = e.target.closest('[data-s="introcopy"]'); if (!cp) return;
+    let ok = false;
+    try { await navigator.clipboard.writeText(INTRO_BANK.num); ok = true; } catch (err) {}
+    if (!ok) {
+      try {
+        const ta = document.createElement('textarea'); ta.value = INTRO_BANK.num; ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:-100px;opacity:0'; document.body.appendChild(ta); ta.select();
+        ok = document.execCommand('copy'); ta.remove();
+      } catch (err) {}
+    }
+    toast(ok ? '계좌번호를 복사했어요' : '복사가 안 됐어요 · 번호를 길게 눌러 복사해 주세요');
+  });
+  const btn = s.sh.querySelector('[data-s="introsend"]');
+  if (btn) btn.addEventListener('click', async () => {
     if (busy) return;
-    const inp = s.sh.querySelector('#gvContact');
-    const t = GV_TYPES.find(x => x.key === type) || GV_TYPES[0];
-    const v = inp ? inp.value.trim() : '';
-    if (!gvValid(type, v)) { toast(t.err); if (inp) inp.focus(); return; }
+    const q = sel => s.sh.querySelector(sel);
+    const baby = q('#introBaby'), greet = q('#introGreet'), dep = q('#introDep'), contact = q('#introContact'), date = q('#introDate'), agree = q('#introAgree');
+    if (!baby.value.trim()) { toast('아기 이름이나 호칭을 적어 주세요'); baby.focus(); return; }
+    if (!photo) { toast('아기 사진 1장을 올려 주세요'); const box = q('#introPhotoBox'); if (box) box.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+    if (!dep.value.trim()) { toast('입금자명을 적어 주세요'); dep.focus(); return; }
+    if (!introValid(type, contact.value)) { const t = INTRO_TYPES.find(x => x.key === type) || INTRO_TYPES[0]; toast(t.err); contact.focus(); return; }
+    if (!agree.checked) { toast('사진 사용에 동의해 주세요'); agree.focus(); return; }
     busy = true;
     btn.disabled = true; btn.textContent = '보내는 중…';
-    const dateEl = s.sh.querySelector('#gvDate');
-    const ok = await gvSend(type, v, dateEl ? dateEl.value : '', source);
+    const ok = await introSend({
+      baby_name: baby.value, greeting: greet.value, photo_data: photo,
+      depositor: dep.value, contact_type: type, contact: contact.value,
+      event_date: date.value, source: source || 'home'
+    });
     busy = false;
-    if (ok) {
-      closeSheet(true);
-      growth.asked = true;
-      try { localStorage.setItem(GV_KEY, '1'); } catch (e) {}
-      renderGrowthStrip();
-      toast('알림 신청을 받았어요 · 출시하면 먼저 알려드릴게요');
-    } else {
-      btn.disabled = false; btn.textContent = '출시 알림 신청하기';
+    if (!ok) {
+      btn.disabled = false; btn.textContent = '신청하기 · 11,900원';
       toast('신청이 저장되지 않았어요 · 잠시 후 다시 시도해 주세요');
+      return;
     }
+    photo = '';
+    intro.asked = true;
+    try { localStorage.setItem(INTRO_KEY, '1'); } catch (e) {}
+    renderIntroStrip();
+    introDoneScreen(s);
   });
 }
 
@@ -31354,6 +31513,14 @@ async function jmAdminLoadGv() {
     });
   } catch (e) { return null; }
 }
+/* 관리자 — AI 아기 인사 인트로 주문 (클릭·주문, PIN RPC admin_intro_orders) */
+async function jmAdminLoadIntro() {
+  try {
+    return await sbFetch('/rest/v1/rpc/admin_intro_orders', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ p_pin: adminPin })
+    });
+  } catch (e) { return null; }
+}
 
 /* 관리자 — 사장님 직접 수정 내역 */
 async function jmAdminLoadOwnerChg() {
@@ -31508,6 +31675,7 @@ function adminBody(d) {
     ${admOwnerChgHTML()}
     ${adminAnalyticsHTML()}
     ${adminInviteStatsHTML()}
+    ${adminIntroHTML()}
     ${adminGrowthHTML()}
     ${adminLikesHTML()}
     ${adminClicksHTML()}
@@ -31533,6 +31701,7 @@ async function openAdminSheet() {
   adminAnaData = await jmAdminLoadAna();
   adminSubsData = await jmAdminLoadSubs();
   adminGvData = await jmAdminLoadGv();
+  adminIntroData = await jmAdminLoadIntro();
   adminOwChgData = await jmAdminLoadOwnerChg();
   adminInviteStatsData = await jmAdminLoadInviteStats();
   const s = openSheet({
@@ -31557,6 +31726,7 @@ async function openAdminSheet() {
       adminAnaData = await jmAdminLoadAna();
       adminSubsData = await jmAdminLoadSubs();
       adminGvData = await jmAdminLoadGv();
+      adminIntroData = await jmAdminLoadIntro();
       adminOwChgData = await jmAdminLoadOwnerChg();
       adminInviteStatsData = await jmAdminLoadInviteStats();
       const b = s.sh.querySelector('.sheet-body');
@@ -31636,6 +31806,30 @@ async function openAdminSheet() {
       } catch (err) {
         subdel.disabled = false; subdel.textContent = '삭제';
         toast('삭제가 안 됐어요. 잠시 후 다시 시도해 주세요');
+      }
+      return;
+    }
+    const iph = e.target.closest('[data-s="introphoto"]');
+    if (iph) {
+      const id = Number(iph.dataset.id);
+      const box = iph.parentElement ? iph.parentElement.querySelector('.adm-intro-ph') : null;
+      if (!id || !box) return;
+      if (!box.hidden) { box.hidden = true; iph.textContent = '사진 보기'; return; }
+      if (box.querySelector('img')) { box.hidden = false; iph.textContent = '사진 숨기기'; return; }
+      iph.disabled = true; iph.textContent = '불러오는 중…';
+      try {
+        const r = await sbFetch('/rest/v1/rpc/admin_intro_photo', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_pin: adminPin, p_id: id })
+        });
+        const src = r && r.photo_data;
+        if (!src) { iph.disabled = false; iph.textContent = '사진 보기'; toast('사진이 없어요'); return; }
+        box.innerHTML = `<img src="${esc(src)}" alt="주문 ${id} 아기 사진" loading="lazy">`;
+        box.hidden = false;
+        iph.disabled = false; iph.textContent = '사진 숨기기';
+      } catch (err) {
+        iph.disabled = false; iph.textContent = '사진 보기';
+        toast('사진을 불러오지 못했어요 · 잠시 후 다시 시도해 주세요');
       }
       return;
     }
@@ -32374,13 +32568,14 @@ function invEditorHTML(d) {
         <p class="iv-bgm-note">※ 아이폰은 벨소리 모드에서 소리가 들려요</p>
       </div>
 
-      <button type="button" class="gv-inv" data-iv="gv" aria-label="돌잔치 성장영상 19,900원 출시 알림 신청">
-        <span class="gv-dot" aria-hidden="true">🎬</span>
+      <button type="button" class="gv-inv intro-strip${intro.asked ? ' done' : ''}" data-iv="intro" aria-label="AI 아기 인사 인트로 11,900원 신청하기">
+        <span class="gv-dot" aria-hidden="true">👶</span>
         <span class="gv-tx">
-          <b>돌잔치 성장영상 <em>19,900원</em></b>
-          <span>${growth.asked ? '알림 신청 완료 · 출시하면 먼저 알려드려요' : '태어나서 돌까지, 사진 30장으로 3분 영상 · 준비 중'}</span>
+          <b class="intro-title">AI 아기 인사 인트로</b>
+          <span class="intro-price"><b>11,900원</b><s>29,900원</s><i class="intro-badge">오픈 기념 선착순 10건</i></span>
+          <span class="intro-sub">${introCardSub()}</span>
         </span>
-        <span class="gv-go">${growth.asked ? '신청 완료' : '알림 신청'}</span>
+        <span class="gv-go">${intro.asked ? '신청 완료' : '신청하기'}</span>
       </button>
     </div>
     <div class="iv-ed-foot">
@@ -33566,7 +33761,7 @@ function invNewDraft() {
     switch (a) {
       case 'back': invClose(); break;
       case 'close': invClose(); break;
-      case 'gv': openGrowthAsk('invite'); break;
+      case 'intro': openIntroAsk('invite'); break;
       case 'preview': invPreview(); break;
       case 'togglepreview': invPreviewToggle(); break;
       case 'finish': invFinish(); break;
@@ -34293,7 +34488,7 @@ document.addEventListener('click', e => {
       save(); renderSaved(); break;
     }
     case 'invite': openInvite(); break;
-    case 'growth': openGrowthAsk(el.dataset.src || 'home'); break;
+    case 'intro': openIntroAsk(el.dataset.src || 'home'); break;
     case 'partner': openPartnerSheet(); break;
     case 'fixreq': {
       const v = byId(id);
@@ -34346,6 +34541,7 @@ var adminAnaData = null;     /* 관리자 — 유입 경로 · 인기 업체 · 
 var adminInviteStatsData;    /* 관리자 — 초대장 템플릿별 제작·공유 (admin_invite_stats RPC) */
 var adminSubsData = null;    /* 관리자 — 신청 전문(payload) 목록 */
 var adminGvData = null;      /* 관리자 — 성장영상 수요 테스트(클릭·알림 신청) */
+var adminIntroData = null;   /* 관리자 — AI 아기 인사 인트로 주문 (admin_intro_orders RPC) */
 var adminOwChgData = null;   /* 관리자 — 사장님 직접 수정 내역 */
 
 const JM_SESSION_KEY = 'jm_owner_session_v1';
@@ -35835,6 +36031,36 @@ function adminAnalyticsHTML() {
     </div>`;
 }
 
+/* ── 관리자 — AI 아기 인사 인트로 주문 (계좌이체 · PIN RPC admin_intro_orders / admin_intro_photo) ── */
+function adminIntroHTML() {
+  const d = adminIntroData;
+  if (!d) return '<p class="adm-sec">🎬 AI 아기 인사 인트로 주문</p><p class="adm-empty">불러오는 중…</p>';
+  const clicks = Number(d.clicks) || 0, total = Number(d.total) || 0;
+  const rows = Array.isArray(d.orders) ? d.orders : [];
+  const kindLabel = { kakao: '카톡', phone: '휴대폰' };
+  const list = rows.length ? rows.map(v => {
+    const ed = v.event_date ? String(v.event_date).slice(0, 10).replace(/-/g, '.') : '';
+    const meta = [kindLabel[v.contact_type] || v.contact_type, v.contact, ed ? `행사 ${ed}` : '', v.source === 'invite' ? '초대장 화면' : '홈', v.channel || ''].filter(Boolean).join(' · ');
+    return `<div class="adm-gvrow">
+      <div class="who">
+        <b>${esc(v.baby_name)}<span class="adm-intro-dep">입금자 ${esc(v.depositor)}</span></b>
+        <em>${esc(meta)}</em>
+        ${v.greeting ? `<em>“${esc(v.greeting)}”</em>` : ''}
+        ${v.has_photo ? `<button type="button" class="adm-intro-ph-btn" data-s="introphoto" data-id="${Number(v.id)}">사진 보기</button><div class="adm-intro-ph" hidden></div>` : '<em>사진 없음</em>'}
+      </div>
+      <span class="when">${admWhen(v.created_at)}</span>
+    </div>`;
+  }).join('') : '<p class="adm-empty">아직 주문이 없어요. 홈과 초대장 화면의 AI 아기 인사 인트로 카드에서 신청을 받아요.</p>';
+  return `
+    <p class="adm-sec">🎬 AI 아기 인사 인트로 주문</p>
+    <p class="adm-sec-hint">클릭 = 새 카드 누른 횟수 · 주문 = 신청서를 보낸 건수 (계좌이체 · 입금자명으로 대조)</p>
+    <div class="adm-gvtop">
+      <b class="num">${admNum(clicks)}<small>회</small></b><span>클릭 · 오늘 ${admNum(d.today_clicks)}회 · ${admNum(d.click_visitors)}명</span>
+      <b class="num" style="margin-left:auto">${admNum(total)}<small>건</small></b><span>주문 · 오늘 ${admNum(d.today)}건</span>
+    </div>
+    <div class="adm-likebox" style="margin-top:8px">${list}</div>`;
+}
+
 /* ── 관리자 — 성장영상 수요 테스트 (클릭·알림 신청, PIN RPC admin_growth_video) ── */
 function adminGrowthHTML() {
   const d = adminGvData;
@@ -35959,9 +36185,9 @@ load();
 loadPlan();
 gcLoad();
 pcLoad();
-gvLoad();
+introLoad();
 renderHome();
-renderGrowthStrip();
+renderIntroStrip();
 setupGalleryPinch();
 setupGiftCalc();
 renderDock();
