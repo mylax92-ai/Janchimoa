@@ -389,6 +389,33 @@ select.input{appearance:none;-webkit-appearance:none;background-image:url("data:
 /* 관리자 대시보드 */
 .adm-link{display:block;width:100%;margin:26px 0 4px;text-align:center;font-size:11px;color:#C6C9CE;letter-spacing:.02em}
 .adm-link:active{color:var(--ink2)}
+/* ── 법적 문서 메뉴 · 앱 푸터 · 약관 바텀시트 ── */
+.my-legal{margin-top:2px}
+.my-legal button{font-size:14px;color:var(--ink2)}
+.app-foot{margin:24px 2px 10px;padding:18px 6px 6px;border-top:1px solid var(--line);text-align:center;font-size:11px;line-height:1.8;color:#A0A3AA;letter-spacing:-.01em;word-break:keep-all}
+.app-foot .af-brand{font-size:11.5px;font-weight:700;color:var(--ink2);letter-spacing:-.02em}
+.app-foot .af-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 4px;margin-top:5px}
+.app-foot .af-links button{font-size:11.5px;font-weight:600;color:var(--ink2);padding:3px 3px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#D3D6DB}
+.app-foot .af-links span{color:#C6C9CE}
+.app-foot .af-copy{margin-top:5px;color:#A6A9AF}
+.legal-doc{font-size:13px;line-height:1.75;color:var(--ink2);letter-spacing:-.01em;word-break:keep-all}
+.legal-doc .lg-meta{margin:0 0 12px;padding:8px 11px;border-radius:10px;background:var(--fill);font-size:11.5px;font-weight:700;color:var(--ink2)}
+.legal-doc .lg-lead{margin:0 0 14px;font-size:13px;line-height:1.75;color:var(--ink)}
+.legal-doc h4{margin:20px 0 7px;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.legal-doc p{margin:0 0 9px}
+.legal-doc ol,.legal-doc ul{margin:0 0 10px;padding-left:18px}
+.legal-doc li{margin-bottom:5px}
+.legal-doc .lg-item{margin:0 0 7px;padding:10px 12px;border-radius:11px;background:var(--fill)}
+.legal-doc .lg-item b{display:block;font-size:12.5px;font-weight:800;color:var(--ink)}
+.legal-doc .lg-item .lg-tag{display:block;margin-top:1px;font-size:10.5px;font-weight:700;color:var(--aqua-deep)}
+.legal-doc .lg-item p{margin:4px 0 0;font-size:12px;line-height:1.65}
+.legal-doc .lg-sub{margin:8px 0 0;font-size:11.5px;line-height:1.7;color:#8B8F96}
+.legal-doc .lg-end{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;color:#8B8F96}
+.legal-doc .lg-quote{margin:0 0 8px;padding:10px 12px;border-radius:11px;background:var(--fill);font-size:12.5px;line-height:1.65;color:var(--ink)}
+.legal-doc .lg-quote .who{display:block;margin-bottom:3px;font-size:10.5px;font-weight:800;color:var(--aqua-deep);letter-spacing:.01em}
+.legal-doc .lg-contact{margin:6px 0 0;padding:12px 13px;border-radius:12px;background:var(--aqua-soft);font-size:12.5px;line-height:1.7;color:var(--ink)}
+.legal-doc .lg-contact b{display:block;font-size:11px;font-weight:800;color:var(--aqua-deep)}
+.legal-doc .lg-ask{display:inline-flex;align-items:center;justify-content:center;height:34px;margin-top:9px;padding:0 14px;border-radius:999px;background:#fff;color:var(--aqua-deep);font-size:12px;font-weight:800;box-shadow:inset 0 0 0 1px rgba(86,188,195,.4)}
 .adm-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 12px}
 .adm-live{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--aqua-deep)}
 .adm-live i{width:6px;height:6px;border-radius:50%;background:var(--aqua);animation:admPulse 1.8s infinite}
@@ -833,6 +860,19 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .iv-wishli footer b{font-family:var(--iv-serif);font-weight:400;font-size:11.5px;letter-spacing:.02em;color:var(--iv-ink)}
 .iv-wish-empty{padding:26px 10px 4px;font-size:11.5px;line-height:1.9;color:var(--iv-sub)}
 .iv-tiny{margin-top:22px;font-size:9.5px;letter-spacing:.03em;color:var(--iv-sub);opacity:.75}
+/* ── 마음 전하실 곳 (계좌) ── */
+.iv-account{padding:62px 26px 64px;border-top:1px solid var(--iv-line);background:var(--iv-bg);text-align:center}
+.iv-account .iv-eye{margin-bottom:22px}
+.iv-account-ttl{margin:0;font-family:var(--iv-serif);font-size:15px;font-weight:400;letter-spacing:.08em;color:var(--iv-ink)}
+.iv-account-lead{margin:12px 0 0;font-family:var(--iv-serif);font-size:11.5px;line-height:1.9;color:var(--iv-sub)}
+.iv-account.is-empty .iv-account-lead{opacity:.8}
+.iv-acc-list{display:flex;flex-direction:column;gap:10px;margin:26px auto 0;max-width:320px}
+.iv-acc{padding:16px 16px 15px;border:1px solid var(--iv-line);background:var(--iv-soft);text-align:left}
+.iv-acc-label{margin:0 0 8px;font-family:var(--iv-serif);font-size:11px;letter-spacing:.06em;color:var(--iv-accent)}
+.iv-acc-bank{margin:0;font-family:var(--iv-display);font-size:10.5px;letter-spacing:.08em;color:var(--iv-sub)}
+.iv-acc-bank b{display:block;margin-top:4px;font-family:var(--iv-display);font-weight:600;font-size:16px;letter-spacing:.04em;color:var(--iv-ink);font-variant-numeric:lining-nums tabular-nums;word-break:break-all}
+.iv-acc-holder{margin:4px 0 0;font-size:11px;letter-spacing:.02em;color:var(--iv-sub)}
+.iv-acc-copy{margin-top:12px;height:42px;background:transparent}
 /* ── 서버 초대장 로딩 ── */
 .iv-loading{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-height:100vh;padding:40px 28px;text-align:center;background:var(--iv-bg);font-family:var(--iv-serif);font-size:12.5px;line-height:1.95;color:var(--iv-sub)}
 .iv-loading .sp{width:22px;height:22px;border:1.5px solid var(--iv-line);border-top-color:var(--iv-accent);border-radius:50%;animation:ivSpin .9s linear infinite}
@@ -1063,6 +1103,31 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .iv-picked span{display:block;font-size:11px;color:#8C8678;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .iv-picked .x{flex-shrink:0;font-size:11px;font-weight:700;color:#6E6A60;padding:6px}
 .iv-toggler{display:block;margin-top:9px;font-size:11px;font-weight:600;color:#6E6A60;text-align:left;padding:2px 0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#D8D2C2}
+/* 초대장 구성 박스 칩 바 · 스텝 빼기/넣기 */
+.iv-secbar{margin-top:14px}
+.iv-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.iv-chip{display:flex;align-items:center;justify-content:space-between;gap:4px;height:40px;padding:0 10px;border-radius:11px;border:1px dashed #D9D2C2;background:#FBFAF7;font-size:11.5px;font-weight:600;letter-spacing:-.03em;color:#A8A294}
+.iv-chip .iv-chip-k{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iv-chip i{flex:none;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#EFEBE1;font-style:normal;font-size:10px;font-weight:800;line-height:1;color:#8C8678}
+.iv-chip.on{border:1px solid #E2DCCD;background:#fff;color:#2B2925;box-shadow:0 2px 8px -4px rgba(40,34,24,.18)}
+.iv-chip.on i{background:#2B2925;color:#FBF8F1}
+.iv-chip:active{transform:scale(.98)}
+.iv-step-h .iv-secb{align-self:center}
+.iv-secb{flex:none;display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;border:1px solid #DCD6C9;background:#fff;font-size:10.5px;font-weight:700;letter-spacing:-.02em;color:#6E6A60;white-space:nowrap}
+.iv-secb.off{border-style:dashed;color:#8C8678}
+.iv-secb:active{background:#F3F0E7}
+.iv-step.is-off .iv-step-h b{color:#8C8678}
+.iv-sec-off{margin:0;padding:11px 13px;border-radius:10px;background:#F4F1E9;font-size:11.5px;line-height:1.55;color:#9A9486}
+.iv-addacc{display:flex;align-items:center;justify-content:center;width:100%;height:46px;border-radius:12px;border:1px dashed #D3CBB8;background:#FBFAF7;font-size:12px;font-weight:700;letter-spacing:-.02em;color:#6E6A60}
+.iv-addacc:active{background:#F3F0E7}
+.iv-acc-card{padding:13px 13px 14px;border-radius:13px;background:#fff;box-shadow:inset 0 0 0 1px #E9E4D9}
+.iv-acc-card + .iv-acc-card{margin-top:8px}
+.iv-acc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.iv-acc-head b{font-size:11.5px;font-weight:800;letter-spacing:-.01em;color:#3B3833}
+.iv-acc-del{font-size:10.5px;font-weight:700;color:#B08872;padding:4px 2px}
+.iv-acc-card .field-label{margin:9px 0 6px}
+.iv-acc-card .field-label span{color:#B3AC9C;font-weight:500}
+.iv-acc-add-line{margin-top:8px}
 
 /* 효과 */
 .iv-fx{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
@@ -1406,6 +1471,11 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .intro-bank .copy:active{background:#FBF1EC}
 .intro-bank .holder{margin-top:4px;font-size:12px;color:var(--ink2)}
 .intro-done .intro-donenote{margin:12px 0 0;font-size:11.5px;line-height:1.6;color:#8C8F94;text-align:left}
+/* 후기 5,000원 페이백 이벤트 */
+.intro-payback{margin:14px 0 0;padding:12px 13px;border-radius:13px;background:linear-gradient(135deg,#FFF7E8 0%,#FFFBF3 58%,#F3FBFA 100%);text-align:left;box-shadow:inset 0 0 0 1px #F1E1BE}
+.intro-payback b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.02em;color:#7A5312}
+.intro-payback p{margin:4px 0 0;font-size:11.5px;line-height:1.6;color:#7C6A4C;word-break:keep-all}
+.intro-payback-done{margin:12px 0 0;padding:11px 13px;border-radius:12px;background:#FFF8EC;text-align:left;box-shadow:inset 0 0 0 1px #F1E1BE;font-size:11.5px;line-height:1.65;color:#7C6A4C;word-break:keep-all}
 /* 관리자 — 인트로 주문 */
 .adm-intro-dep{margin-left:3px;font-size:10.5px;font-weight:600;color:#8E9499}
 .adm-intro-sex{display:inline-block;margin-left:4px;padding:0 6px;border-radius:999px;font-size:10px;font-weight:800;line-height:17px;vertical-align:1px}
@@ -1630,6 +1700,17 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
       <div id="giftCalc" hidden></div>
 
       <div id="list"></div>
+
+      <footer class="app-foot" aria-label="약관 및 문의">
+        <p class="af-brand">잔치모아 · 부산·경남 가족행사 비교</p>
+        <nav class="af-links" aria-label="약관 및 문의 링크">
+          <button type="button" data-act="legal" data-doc="terms">이용약관</button><span>·</span>
+          <button type="button" data-act="legal" data-doc="privacy">개인정보 처리방침</button><span>·</span>
+          <button type="button" data-act="legal" data-doc="affiliate">제휴·정보 면책 고지</button><span>·</span>
+          <button type="button" data-act="partner">문의하기</button>
+        </nav>
+        <p class="af-copy">© 잔치모아 운영팀</p>
+      </footer>
     </section>
 
     <!-- 지도(5권역) -->
@@ -30261,6 +30342,7 @@ function introDoneScreen(s) {
         <div class="acc"><b id="introAccNum">${esc(INTRO_BANK.num)}</b><button type="button" class="copy" data-s="introcopy">계좌 복사</button></div>
         <div class="holder">예금주 ${esc(INTRO_BANK.holder)}</div>
       </div>
+      <p class="intro-payback-done">🎁 영상 수령 후 맘카페·블로그에 후기를 남기고 연락처로 링크를 보내주시면 입금 계좌로 5,000원을 환급해 드려요.</p>
       <p class="intro-donenote">입금자명이 신청한 이름과 다르면 확인이 늦어져요 · 입금 확인 후 24시간 안에 영상을 보내드려요</p>
     </div>`;
   body.scrollTop = 0;
@@ -30280,6 +30362,10 @@ function openIntroAsk(source) {
         <p class="intro-cap"><b>오픈 기념 할인 ~1/20(수)까지</b> · 이후 29,900원</p>
       </div>
       <p class="intro-desc"><b>아기 사진 한 장</b>으로 아기가 웃으며 손을 흔들어 인사하는 <b>10초 세로(9:16) 영상 MP4</b>를 만들어 드려요. 모바일 초대장·식전 오프닝용.<br>카톡·문자로 전달 · 입금 확인 후 24시간 내</p>
+      <div class="intro-payback">
+        <b>🎁 후기 쓰면 5,000원 페이백</b>
+        <p>영상 받으신 뒤 맘카페·블로그에 후기를 남기시면 5,000원을 돌려드려요 (실체감가 6,900원 · 아기 얼굴 스티커로 가려도 인정!)</p>
+      </div>
       <div class="intro-sample" id="introSample">
         <span class="tag">예시 영상</span>
         <video src="./assets/intro-sample.mp4" poster="./assets/intro-sample-poster.webp" controls playsinline preload="metadata" aria-label="AI 아기 인사 인트로 예시 영상"></video>
@@ -30754,6 +30840,20 @@ function renderMy() {
       <div class="row">정보 기준일 <span class="num">${fmtDate(DATA.meta.verified_date)}</span></div>
       <button class="danger" data-act="clear-data">찜 · 비교 목록 지우기</button>
     </div>
+    <div class="card menu my-legal" aria-label="약관 및 안내">
+      <button type="button" data-act="legal" data-doc="terms">이용약관 ${ic('right', 16)}</button>
+      <button type="button" data-act="legal" data-doc="privacy">개인정보 처리방침 ${ic('right', 16)}</button>
+      <button type="button" data-act="legal" data-doc="affiliate">제휴·정보 면책 고지 ${ic('right', 16)}</button>
+    </div>
+    <footer class="app-foot" aria-label="약관 및 문의">
+      <p class="af-brand">잔치모아 · 부산·경남 가족행사 비교</p>
+      <nav class="af-links" aria-label="약관 및 문의 링크">
+        <span>© 잔치모아 운영팀</span><span>·</span>
+        <button type="button" data-act="legal" data-doc="terms">이용약관</button><span>·</span>
+        <button type="button" data-act="legal" data-doc="privacy">개인정보 처리방침</button><span>·</span>
+        <button type="button" data-act="partner">문의하기</button>
+      </nav>
+    </footer>
     <button class="adm-link" data-act="admin">관리자</button>
   </div>`;
 }
@@ -31172,6 +31272,289 @@ function partnerRef() {
   const r = Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, '0');
   return 'JM' + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + '-' + r;
 }
+/* ── 서비스 이용약관 · 개인정보 처리방침 · 제휴·정보 면책 고지 ──
+   운영자 표기·문의처는 '잔치모아 운영팀' / 앱 내 문의하기(openPartnerSheet)만 씁니다.
+   실명·개인 이메일·전화번호는 넣지 않습니다. */
+const LEGAL_EFFECTIVE = '2026-12-21';
+const LEGAL_DOCS = {
+  terms: {
+    menu: '이용약관',
+    title: '서비스 이용약관',
+    html: `<p class="lg-meta">시행일: 2026-12-21 · 버전 1.0</p>
+      <p class="lg-lead">잔치모아를 이용해 주셔서 고맙습니다. 이 약관은 잔치모아와 이용자가 함께 지킬 약속입니다.</p>
+
+      <h4>제1조 (목적)</h4>
+      <p>이 약관은 잔치모아(이하 "회사")가 제공하는 부산·경남 가족행사 업체 정보 비교 서비스(이하 "서비스")의 이용 조건과 절차, 회사와 이용자의 권리·의무 및 책임을 정하는 것을 목적으로 합니다.</p>
+
+      <h4>제2조 (정의)</h4>
+      <ol>
+        <li>"서비스"란 회사가 janchimoa.vercel.app에서 제공하는 부산·경남 가족행사 업체 정보 검색·비교, 사장님 셀프 입점·정보 수정, 무료 모바일 초대장, 준비 체크리스트·예산 계산, 제휴 상품 소개 등 일체의 기능을 말합니다.</li>
+        <li>"이용자"란 서비스를 이용하는 모든 사람을 말합니다.</li>
+        <li>"사장님"이란 서비스에 자기 업체를 등록하거나 가입 계정으로 업체를 연결한 사람을 말합니다.</li>
+        <li>"업체 정보"란 업체의 상호, 분야, 지역, 연락처, 가격, 소개, 사진, 링크 등 업체가 공개했거나 등록·제보한 정보를 말합니다.</li>
+        <li>"초대장"이란 이용자가 서비스에서 만들어 링크로 공유하는 모바일 초대장을 말합니다.</li>
+      </ol>
+
+      <h4>제3조 (약관의 게시와 변경)</h4>
+      <ol>
+        <li>회사는 이 약관을 서비스 안(마이 탭 등)에 게시합니다.</li>
+        <li>회사는 필요한 경우 약관을 바꿀 수 있으며, 바꾸면 시행일 7일 전부터 서비스에 알립니다. 이용자에게 불리한 변경은 30일 전에 알립니다.</li>
+        <li>변경된 약관에 동의하지 않으면 서비스 이용을 멈출 수 있습니다. 시행일 이후에도 서비스를 계속 이용하면 바뀐 약관에 동의한 것으로 봅니다.</li>
+      </ol>
+
+      <h4>제4조 (사장님 계정)</h4>
+      <ol>
+        <li>계정은 사장님만 만들 수 있으며, 이메일 주소와 비밀번호가 필요합니다. 구경·찜·초대장은 로그인하지 않아도 이용할 수 있습니다.</li>
+        <li>하나의 계정에 연결할 수 있는 업체는 하나입니다. 본인 업체이거나 정당한 권한이 있는 경우에만 연결할 수 있습니다.</li>
+        <li>계정 정보와 비밀번호는 사장님이 직접 관리하며, 다른 사람에게 빌려주거나 양도할 수 없습니다. 계정이 부정하게 쓰인 것을 알게 되면 바로 회사에 알려 주세요.</li>
+        <li>회원 탈퇴와 계정 삭제는 앱 내 문의하기로 요청할 수 있으며, 요청을 받으면 확인 후 처리합니다.</li>
+      </ol>
+
+      <h4>제5조 (서비스의 내용)</h4>
+      <ol>
+        <li>회사는 다음 기능을 제공합니다.
+          <ul>
+            <li>부산·경남 가족행사(돌잔치·백일·고희연·상견례·가족모임) 업체 정보 검색·비교 및 가격 정리</li>
+            <li>사장님의 무료 셀프 입점·정보 수정</li>
+            <li>무료 모바일 초대장 제작·공유 및 덕담(방명록)</li>
+            <li>행사 준비 체크리스트, 예산 계산</li>
+            <li>AI 아기 인사 인트로 제작 대행(유료)</li>
+            <li>쿠팡 파트너스 등 제휴 상품 소개</li>
+          </ul>
+        </li>
+        <li>서비스는 원칙적으로 무료입니다. 유료 기능(AI 아기 인사 인트로 등)은 신청 전에 신청 화면에서 가격·제공 내용·제작 시작 후 수정 및 환불 제한을 미리 안내합니다. 현재 성장영상은 결제가 아니라 '출시 알림 신청'만 받습니다.</li>
+        <li>회사는 서비스의 내용을 바꾸거나 일부를 멈출 수 있으며, 중요한 변경은 사전에 알립니다.</li>
+      </ol>
+
+      <h4>제6조 (업체 정보의 성격과 한계)</h4>
+      <ol>
+        <li>업체 정보는 각 업체가 공개한 자료(공식 홈페이지·네이버 플레이스·인스타그램·블로그 등) 또는 사장님·방문자의 제보를 회사가 정리한 것입니다. 회사는 업체를 직접 운영하거나 대리하지 않습니다.</li>
+        <li>가격, 영업시간, 최소 인원, 주차, 혜택, 메뉴, 진행 방식 등은 업체 사정으로 언제든 바뀔 수 있습니다. 서비스에 표시된 정보 기준일과 출처를 확인하고, <b>예약 전에 반드시 업체에 직접 확인</b>해 주세요.</li>
+        <li><b>예약, 계약, 대금 결제, 취소, 환불 등 실제 거래는 이용자와 업체가 직접 진행합니다.</b> 회사는 예약·결제의 당사자가 아니며, 이용자와 업체 사이의 거래나 분쟁에 대해 책임지지 않습니다. 다만 이용자가 요청하면 회사가 가진 정보 범위 안에서 성실히 협조합니다.</li>
+        <li>가격 계산, 예산 비교, 체크리스트는 참고용 정보이며 실제 견적·조건과 다를 수 있습니다.</li>
+      </ol>
+
+      <h4>제7조 (사장님 입점과 정보 수정)</h4>
+      <ol>
+        <li>사장님은 본인 업체이거나 정당한 권한이 있는 경우에만 업체 정보를 등록·수정할 수 있습니다. 다른 사람의 업체를 허위로 등록하거나 타인의 정보를 도용해서는 안 됩니다.</li>
+        <li>등록하는 정보는 사실이어야 하며, 과장·허위 또는 오해를 부르는 내용이어서는 안 됩니다.</li>
+        <li><b>사진은 본인 소유이거나 권리자에게 사용 허락을 받은 것만 등록해야 합니다.</b> 사진에 사람이 찍혀 있다면 초상권도 확인해야 합니다. 사진·소개·링크의 저작권·초상권 등 권리 문제의 책임은 등록한 사장님에게 있습니다.</li>
+        <li>사장님은 회사가 등록한 업체 정보와 사진을 서비스 운영·홍보(목록·상세·검색 결과·가이드 페이지·공식 SNS 게시 등) 목적으로 사용하는 것에 동의합니다. 사장님은 사진·정보의 게시를 언제든 중단해 달라고 요청할 수 있습니다.</li>
+        <li>회사는 다음에 해당하면 미리 알리지 않고 해당 정보를 수정·비공개·삭제하거나 계정을 제한할 수 있습니다.
+          <ul>
+            <li>허위·과장 정보, 타인 업체 도용, 권리를 침해하는 사진</li>
+            <li>폐업 등으로 더 이상 이용할 수 없는 업체 정보</li>
+            <li>서비스 운영을 방해하거나 다른 이용자에게 피해를 주는 경우</li>
+          </ul>
+        </li>
+        <li>셀프 입점과 정보 수정은 현재 무료입니다. 유료로 바뀌면 사전에 안내합니다.</li>
+        <li>사장님은 언제든지 앱 내 문의하기로 자기 업체 정보의 수정·삭제를 요청할 수 있습니다.</li>
+      </ol>
+
+      <h4>제8조 (이용자의 의무와 금지 행위)</h4>
+      <ol>
+        <li>이용자는 다음 행위를 해서는 안 됩니다.
+          <ul>
+            <li>사전 동의 없이 자동화 프로그램(크롤러·스크래퍼 등)으로 업체 정보를 대량 수집·복제·재배포하거나 상업적으로 이용하는 행위. 다만 검색엔진이 robots.txt와 검색 색인 목적으로 접근하는 것은 예외로 합니다.</li>
+            <li>허위 정보나 타인의 정보를 등록하는 행위</li>
+            <li>다른 업체·사람을 비방하거나 명예를 훼손하는 행위</li>
+            <li>서비스에 장애를 주거나 다른 이용자의 이용을 방해하는 행위</li>
+            <li>다른 사람의 접속 정보를 훔쳐 쓰는 행위</li>
+            <li>법령이나 공공질서에 어긋나는 정보를 올리는 행위</li>
+          </ul>
+        </li>
+        <li>초대장 덕담에 광고·비방·불법 정보를 남기거나 같은 내용을 반복해서 올려서는 안 됩니다.</li>
+      </ol>
+
+      <h4>제9조 (초대장과 덕담)</h4>
+      <ol>
+        <li>초대장에 입력하는 이름, 날짜, 장소, 사진, 문구 등의 내용과 권리는 작성자에게 있습니다. 작성자는 권리를 침해하지 않는 자료만 넣어야 합니다.</li>
+        <li>초대장은 링크를 받은 사람이면 누구나 볼 수 있습니다. 초대장에 넣은 사진·이름은 링크를 가진 사람에게 공개된다는 점을 알고, 주민등록번호·연락처·상세 주소 같은 민감한 정보는 넣지 마세요.</li>
+        <li>덕담은 작성자 이름(닉네임 또는 '익명'), 내용, 시각이 초대장에 함께 표시되며, 링크를 연 사람이면 누구나 볼 수 있습니다.</li>
+        <li>회사는 초대장과 덕담이 법령·약관에 어긋나거나 권리 침해·신고가 있는 경우 숨기거나 삭제할 수 있습니다.</li>
+        <li>초대장·덕담의 삭제는 앱 내 문의하기로 요청할 수 있습니다.</li>
+      </ol>
+
+      <h4>제10조 (지식재산권)</h4>
+      <ol>
+        <li>서비스의 디자인, 편집된 업체 데이터베이스, 가이드 문구, 체크리스트 등 회사가 직접 만든 콘텐츠의 권리는 회사에 있습니다. 이를 무단 복제·배포·판매할 수 없습니다.</li>
+        <li>업체 사진·상호·소개 등 업체가 제공한 콘텐츠의 권리는 각 권리자(업체)에게 있습니다.</li>
+        <li>서비스에는 네이버 지도, OpenStreetMap, 쿠팡 등 외부 서비스의 정보와 링크가 포함될 수 있으며, 해당 콘텐츠의 권리는 각 제공자에게 있습니다.</li>
+      </ol>
+
+      <h4>제11조 (제휴 링크와 대가)</h4>
+      <ol>
+        <li>회사는 쿠팡 파트너스 등 제휴 마케팅 프로그램에 참여하고 있으며, 제휴 링크를 통해 상품이 판매되면 일정액의 수수료를 받을 수 있습니다. 이 수수료는 상품 가격에 영향을 주지 않습니다.</li>
+        <li>제휴 링크로 연결된 상품의 가격, 재고, 배송, 교환·환불은 해당 판매처(쿠팡 등)의 조건에 따릅니다. 회사는 판매의 당사자가 아닙니다.</li>
+        <li>제휴 링크가 있는 화면에는 쿠팡 파트너스 등의 고지 문구를 표시합니다.</li>
+      </ol>
+
+      <h4>제12조 (서비스의 변경·중단)</h4>
+      <ol>
+        <li>회사는 서버 점검, 통신 장애, 천재지변, 그 밖에 불가피한 사유로 서비스를 잠시 멈출 수 있습니다.</li>
+        <li>무료로 제공되는 서비스는 사정에 따라 변경되거나 종료될 수 있으며, 종료 시 미리 알리기 위해 노력합니다.</li>
+      </ol>
+
+      <h4>제13조 (면책)</h4>
+      <ol>
+        <li>회사는 천재지변, 이용자 또는 업체의 귀책 사유, 제3자의 불법 행위 등 회사의 통제를 벗어난 사유로 생긴 손해에 대해 책임지지 않습니다.</li>
+        <li>회사는 업체 정보의 정확성·완전성·최신성을 보장하지 않으며, 업체 정보를 믿고 한 예약·계약·결제로 생긴 손해에 대해 책임지지 않습니다.</li>
+        <li>회사는 이용자가 외부 링크(업체 인스타그램·지도·블로그·쇼핑몰·쿠팡 등)를 통해 이용한 서비스나 상품에 대해 책임지지 않습니다.</li>
+        <li>무료로 제공되는 서비스 이용과 관련해 회사의 고의 또는 중대한 과실이 없는 한 회사는 손해를 배상하지 않습니다.</li>
+      </ol>
+
+      <h4>제14조 (손해배상)</h4>
+      <p>회사 또는 이용자가 이 약관을 어겨 상대방에게 손해를 입히면 그 손해를 배상합니다. 다만 회사의 책임은 고의 또는 중대한 과실이 있는 경우로 한정합니다.</p>
+
+      <h4>제15조 (준거법 및 관할)</h4>
+      <p>이 약관은 대한민국 법에 따라 해석하며, 서비스 이용으로 생긴 분쟁은 민사소송법에 따른 관할 법원에서 해결합니다.</p>
+
+      <p class="lg-end">부칙 · 이 약관은 2026-12-21부터 시행합니다.<br>© 잔치모아 운영팀</p>`
+  },
+  privacy: {
+    menu: '개인정보 처리방침',
+    title: '개인정보 처리방침',
+    html: `<p class="lg-meta">시행일: 2026-12-21 · 버전 1.0</p>
+      <p class="lg-lead">잔치모아는 이용자의 개인정보를 소중히 다루며, 「개인정보 보호법」 등 관련 법령을 따릅니다. 이 방침은 잔치모아가 어떤 정보를 어떤 목적으로 모으고, 얼마나 가지고 있다가, 어떻게 파기하는지 알려드립니다.</p>
+
+      <h4>1. 개인정보의 처리 목적</h4>
+      <p>잔치모아는 다음 목적을 위해서만 개인정보를 처리합니다. 목적이 바뀌면 이 방침을 고쳐 알리고, 필요한 경우 다시 동의를 받습니다.</p>
+      <ol>
+        <li>업체 정보 제공·가격 비교: 사장님이 등록·수정한 업체 정보(상호, 연락처, 사진, 소개, 가격, 링크)를 목록·상세에 게시</li>
+        <li>사장님 계정 관리: 회원 인증, 내 업체 연결, 정보 수정 권한 확인</li>
+        <li>문의·오류 신고 접수 및 답변</li>
+        <li>무료 모바일 초대장 작성·공유 및 초대장 덕담(방명록) 기능 제공</li>
+        <li>AI 아기 인사 인트로 신청 접수, 제작 및 전달</li>
+        <li>성장영상 출시 알림 신청 접수 및 출시 안내</li>
+        <li>서비스 이용 통계 분석, 부정 이용 방지, 서비스 개선</li>
+      </ol>
+
+      <h4>2. 처리하는 개인정보의 항목과 수집 방법</h4>
+      <div class="lg-item"><b>사장님 계정</b><span class="lg-tag">회원가입·로그인 · 필수</span><p>이메일 주소, 비밀번호(암호화 저장), 로그인 유지 토큰</p></div>
+      <div class="lg-item"><b>사장님 입점·정보 수정</b><span class="lg-tag">내 업체 정보 화면</span><p>업체명, 분야, 지역, 연락처(전화번호·인스타그램 아이디·카카오톡 채널 중 입력한 것), 한 줄·상세 소개, 가격 정보, 링크, 사진(최대 20장), 연결된 계정 식별값. 업체명·연락처 등은 게시를 위해 필요합니다.</p></div>
+      <div class="lg-item"><b>문의·오류 신고</b><span class="lg-tag">사장님 직접 수정 · 문의 화면</span><p>업체명, 연락처, 문의·요청 내용, 첨부 사진(최대 20장), (선택) 분야·지역. 업체명·연락처·내용은 필수입니다.</p></div>
+      <div class="lg-item"><b>무료 모바일 초대장</b><span class="lg-tag">초대장 편집 화면</span><p>행사 종류, 아이 이름(또는 표시 이름), 초대장 제목, 날짜·시간, 장소명·주소·지도 좌표, 호스트 표시 이름, 초대 문구, 사진(최대 9장), 배경·음악 설정값. 링크를 받은 사람에게 공개됩니다.</p></div>
+      <div class="lg-item"><b>초대장 덕담(방명록)</b><span class="lg-tag">초대장 덕담 입력</span><p>작성자 표시 이름(미입력 시 '익명'), 덕담 내용, 작성 시각. 내용은 필수입니다.</p></div>
+      <div class="lg-item"><b>AI 아기 인사 인트로 신청</b><span class="lg-tag">AI 아기 인사 인트로 신청 시트 · 필수(선택 항목 제외)</span><p>아기 호칭, 아기 성별, 희망 인삿말(선택), 아기 사진 1장, 입금자명, 연락처(카카오톡 아이디 또는 휴대폰 번호 중 입력한 것), (선택) 행사 날짜, 유입 경로·기기 식별값</p></div>
+      <div class="lg-item"><b>성장영상 출시 알림 신청</b><span class="lg-tag">출시 알림 신청 시트</span><p>카카오톡 아이디·이메일·휴대폰 번호 중 하나(필수), (선택) 돌 예정일</p></div>
+      <div class="lg-item"><b>자동 수집 정보</b><span class="lg-tag">서비스 이용 과정</span><p>기기에 무작위로 생성되는 방문자 식별값, 접속 일시, 유입 경로(이전 페이지 주소·UTM), 페이지·이벤트 기록(업체 조회, 전화·지도·링크 클릭), 브라우저·기기 정보, IP 주소(호스팅 사업자 접속 로그)</p></div>
+      <p class="lg-sub">· 잔치모아는 주민등록번호, 여권번호, 운전면허번호, 신용카드 번호, 정밀 위치 정보를 수집하지 않습니다.<br>
+      · 찜(하트)·비교 목록, 초대장 임시 저장값은 이용자 기기의 브라우저 저장소에만 저장되고 서버로 보내지 않습니다. 다만 로그인한 사장님이 누른 하트는 계정에 저장됩니다.<br>
+      · 만 14세 미만 아동의 개인정보는 법정대리인이 직접 입력하는 경우(예: 부모가 만드는 초대장·인트로 신청)를 제외하고 수집하지 않습니다.</p>
+
+      <h4>3. 개인정보의 처리 및 보유 기간</h4>
+      <div class="lg-item"><b>사장님 계정 정보</b><span class="lg-tag">탈퇴·삭제 요청 시까지</span><p>요청을 받은 날부터 지체 없이 파기</p></div>
+      <div class="lg-item"><b>업체 게시 정보</b><span class="lg-tag">게시 목적 달성 시까지</span><p>상호·연락처·사진·소개 등. 삭제·비공개 요청 시 지체 없이 파기</p></div>
+      <div class="lg-item"><b>문의·오류 신고 기록</b><span class="lg-tag">처리 완료 후 1년</span><p>분쟁 대응 목적</p></div>
+      <div class="lg-item"><b>초대장·덕담</b><span class="lg-tag">삭제 요청 시까지</span><p>요청을 받은 날부터 지체 없이 파기</p></div>
+      <div class="lg-item"><b>AI 아기 인사 인트로 신청 정보</b><span class="lg-tag">영상 전달 완료 후 7일 이내</span><p>아기 사진 및 인트로 제작 자료는 영상 전달 완료 후 7일 이내 파기합니다. 신청·입금 확인 및 전달에 필요한 기록도 목적을 달성하면 지체 없이 파기합니다.</p></div>
+      <div class="lg-item"><b>성장영상 출시 알림 신청 정보</b><span class="lg-tag">안내 완료 또는 철회 시까지</span><p>출시 안내 목적으로만 사용</p></div>
+      <div class="lg-item"><b>자동 수집 통계 정보</b><span class="lg-tag">수집일부터 최대 1년</span><p>이름·전화·이메일과 연결하지 않은 상태</p></div>
+      <p class="lg-sub">법령에 따라 보존해야 하는 정보는 해당 기간 동안 따로 보관합니다. 현재 잔치모아는 자체 결제 기능이 없어 전자상거래법상 거래 기록 보존 대상에 해당하는 정보를 수집하지 않습니다.</p>
+
+      <h4>4. 개인정보의 제3자 제공</h4>
+      <ol>
+        <li>잔치모아는 이용자의 개인정보를 제3자에게 제공하지 않습니다. 다만 법령에 따라 수사기관 등이 적법한 절차로 요구하는 경우에는 그 범위에서 제공할 수 있습니다.</li>
+        <li>이용자가 업체 인스타그램, 네이버 지도, 블로그, 쿠팡 등 <b>외부 링크</b>를 직접 눌러 이동하면 그 서비스의 약관·개인정보처리방침이 적용됩니다. 잔치모아는 이때 개인을 식별하는 정보를 넘기지 않습니다.</li>
+        <li>쿠팡 파트너스 같은 <b>제휴 링크</b>에는 잔치모아가 유입을 구분하기 위한 코드(subid)가 붙어 있어, 제휴사가 유입·구매를 집계하는 데 쓰일 수 있습니다.</li>
+      </ol>
+
+      <h4>5. 개인정보의 처리 위탁 및 국외 이전</h4>
+      <p>잔치모아는 원활한 서비스 운영을 위해 아래 사업자에게 개인정보 처리 업무를 맡기고 있습니다.</p>
+      <div class="lg-item"><b>Supabase, Inc.</b><span class="lg-tag">데이터베이스·인증·사진 저장</span><p>이전 국가: 미국 등 해외 · 이전 방법: 서비스 이용 시 네트워크 전송 · 보유 기간: 위 보유 기간과 같음</p></div>
+      <div class="lg-item"><b>Vercel Inc.</b><span class="lg-tag">웹 호스팅·접속 로그</span><p>이전 국가: 미국 · 이전 방법: 서비스 이용 시 네트워크 전송 · 보유 기간: 위 보유 기간과 같음</p></div>
+      <p class="lg-sub">· 위탁 계약 시 개인정보 보호 관련 사항을 정하고, 위탁 업무 외에는 개인정보를 사용하지 않도록 관리·감독합니다.<br>
+      · 이 밖에 글꼴(jsDelivr, Google Fonts)과 지도(OpenStreetMap·Leaflet) 같은 외부 자원을 불러오는 과정에서 접속 환경 정보(IP 주소 등)가 해당 사업자에게 전달될 수 있습니다.</p>
+
+      <h4>6. 정보주체의 권리·의무 및 행사 방법</h4>
+      <ol>
+        <li>이용자는 언제든지 자신의 개인정보를 열람·정정·삭제하거나 처리 정지를 요청할 수 있습니다.</li>
+        <li>사장님은 로그인 후 '내 업체 정보'에서 업체 정보를 직접 수정할 수 있습니다.</li>
+        <li>초대장·덕담·AI 아기 인사 인트로 신청·사장님 계정의 삭제, 문의·알림 신청 정보의 삭제는 아래 문의처로 알려 주시면 지체 없이 처리합니다.</li>
+        <li>권리 행사는 법정대리인이나 위임받은 사람을 통해서도 하실 수 있습니다. 이 경우 위임장을 요청할 수 있습니다.</li>
+        <li>잘못된 정보의 정정·삭제를 요청하시면, 정정할 때까지 해당 정보를 이용하거나 제공하지 않습니다.</li>
+      </ol>
+
+      <h4>7. 개인정보의 파기 절차 및 방법</h4>
+      <ol>
+        <li>개인정보는 처리 목적이 달성되거나 보유 기간이 지나면 지체 없이 파기합니다. 이용자의 삭제 요청을 받으면 확인을 거쳐 지체 없이 파기합니다.</li>
+        <li>AI 아기 인사 인트로의 아기 사진 및 인트로 제작 자료는 영상 전달 완료 후 7일 이내에 파기합니다.</li>
+        <li>전자적 파일은 복구할 수 없는 방법으로 삭제하고, 종이 문서는 분쇄하거나 소각합니다.</li>
+        <li>다른 법령에 따라 보존해야 하는 정보는 별도로 분리해 보관합니다.</li>
+      </ol>
+
+      <h4>8. 개인정보의 안전성 확보 조치</h4>
+      <ol>
+        <li>비밀번호는 암호화해 저장하고, 관리자 기능은 정해진 계정으로 인증을 거쳐야만 접근할 수 있습니다.</li>
+        <li>개인정보는 데이터베이스 접근 권한을 가진 사람만 볼 수 있으며, 사이트 전체가 HTTPS로 암호화돼 있습니다.</li>
+        <li>관리자 기능의 사용 내역을 기록하고, 개인정보에 접근할 수 있는 권한을 최소한으로 유지합니다.</li>
+      </ol>
+
+      <h4>9. 자동 수집 장치(브라우저 저장소)의 사용</h4>
+      <ol>
+        <li>잔치모아는 쿠키를 사용하지 않습니다. 대신 브라우저 저장소(localStorage·sessionStorage)에 이용자 기기에서 무작위로 만든 방문자 식별값, 찜·비교 목록, 초대장 임시 저장값, 로그인 유지 토큰을 저장합니다.</li>
+        <li>방문 통계는 이 무작위 식별값으로만 세며, 이름·전화번호·이메일과 연결하지 않습니다.</li>
+        <li>이용자는 브라우저 설정에서 사이트 데이터를 삭제하거나 저장을 막을 수 있습니다. 다만 로그인 유지·찜 목록 같은 기능은 이용할 수 없습니다.</li>
+        <li>맞춤형 광고를 위한 행태정보는 수집하지 않습니다.</li>
+      </ol>
+
+      <h4>10. 정보주체의 권익침해 구제 방법</h4>
+      <p>개인정보 침해로 피해를 입은 경우 아래 기관에 상담·조정을 신청할 수 있습니다.</p>
+      <ul>
+        <li>개인정보 분쟁조정위원회: 1833-6972 · www.kopico.go.kr</li>
+        <li>개인정보 침해신고센터: 국번 없이 118 · privacy.kisa.or.kr</li>
+        <li>대검찰청 사이버수사대: 1301 · 경찰청 사이버수사대: 국번 없이 182</li>
+      </ul>
+
+      <h4>11. 개인정보 보호책임자 및 문의처</h4>
+      <div class="lg-contact">
+        <b>개인정보 보호책임자</b>잔치모아 운영팀<br>
+        <b style="margin-top:6px">문의처</b>잔치모아 운영팀 · 앱 내 문의하기
+        <button type="button" class="lg-ask" data-act="partner">문의하기</button>
+      </div>
+      <p class="lg-sub">이용자는 잔치모아의 개인정보 처리에 관한 문의, 불만 처리, 피해 구제 요청을 위 문의처로 하실 수 있습니다.</p>
+
+      <h4>12. 이 방침의 변경</h4>
+      <p>이 방침이 바뀌면 시행 7일 전부터 이 페이지에 알립니다. 중요한 변경은 30일 전에 알립니다.</p>
+      <p class="lg-end">시행일: 2026-12-21<br>© 잔치모아 운영팀</p>`
+  },
+  affiliate: {
+    menu: '제휴·정보 면책 고지',
+    title: '제휴·정보 면책 고지',
+    html: `<p class="lg-meta">시행일: 2026-12-21 · 앱 안 여러 곳에 짧게 붙는 고지 문구 모음</p>
+
+      <h4>1. 제휴 마케팅 고지 (쿠팡 파트너스)</h4>
+      <div class="lg-quote"><span class="who">쿠팡 상품 상세</span>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+      <div class="lg-quote"><span class="who">공통 푸터 · 제휴·면책 고지 문서</span>잔치모아는 쿠팡 파트너스 등 제휴 마케팅 활동의 일환으로, 제휴 링크를 통해 상품이 판매되면 일정액의 수수료를 받을 수 있습니다. 수수료는 상품 가격에 영향을 주지 않습니다.</div>
+      <div class="lg-quote"><span class="who">답례품 탭 안내</span>온라인·쿠팡 답례품은 <b>쿠팡 파트너스 제휴 링크</b>로 연결돼요. 구매하시면 잔치모아가 일정액의 수수료를 받습니다.</div>
+      <p class="lg-sub">· 쿠팡 링크가 있는 상품 상세 하단에 제휴 고지 문구를 표시합니다. 제휴 링크로 연결된 상품의 가격·재고·배송·환불은 쿠팡의 조건을 따르며, 잔치모아는 판매의 당사자가 아닙니다.</p>
+
+      <h4>2. 정보 정확성 · 거래 면책 고지</h4>
+      <div class="lg-quote"><span class="who">앱 푸터 · 상세 하단</span>잔치모아의 업체·가격 정보는 업체가 공개한 자료나 제보를 정리한 것으로, 정보 기준일 이후에 바뀔 수 있어요. 예약·계약·결제는 이용자와 업체가 직접 진행하며 잔치모아는 거래의 당사자가 아니에요. 예약 전에 업체에 직접 확인해 주세요.</div>
+      <div class="lg-quote"><span class="who">사진 · 정보 권리 안내</span>업체 정보·사진은 업체의 공개 자료이고, 권리자의 요청이 있으면 수정하거나 내려요. 내 업체이거나 사진 권리자라면 '업체 등록 · 제휴' 또는 앱 내 문의하기로 알려 주세요.</div>
+
+      <h4>3. 앱 푸터 (공통)</h4>
+      <div class="lg-quote"><span class="who">마이 탭 · 홈 하단 · guide.html 하단</span>
+        잔치모아 · 부산·경남 가족행사 비교<br>
+        이용약관 · 개인정보 처리방침 · 제휴·정보 면책 고지<br>
+        © 잔치모아 운영팀
+      </div>
+
+      <h4>4. AI 아기 인사 인트로 안내</h4>
+      <p>AI 아기 인사 인트로는 보내주신 아기 사진 1장으로 만드는 10초 세로 영상 제작 대행 서비스입니다. 보내주신 사진은 영상 제작에만 쓰며, 후기·샘플로 공개하지 않고 영상 전달 완료 후 7일 이내 파기합니다. AI 영상의 특성상 표정·음성이 원본과 조금 다를 수 있으며, 제작이 시작된 후에는 수정 및 환불이 제한될 수 있습니다. 자세한 내용은 신청 화면의 안내를 확인해 주세요.</p>
+
+      <p class="lg-end">시행일: 2026-12-21<br>© 잔치모아 운영팀</p>`
+  }
+};
+function openLegalSheet(key) {
+  const doc = LEGAL_DOCS[key] || LEGAL_DOCS.terms;
+  openSheet({
+    head: `<h3>${esc(doc.title)}</h3>`, label: doc.title,
+    body: `<div class="legal-doc">${doc.html}</div>`,
+    foot: `<button type="button" class="btn btn-ghost" data-act="partner" style="flex:0 0 110px">문의하기</button><button type="button" class="btn btn-primary" data-act="close">닫기</button>`
+  });
+}
+
 function openPartnerSheet(preset) {
   const MAX_PHOTOS = 20;
   let photos = [], busy = false, photoFail = false, matchedId = '';
@@ -32396,12 +32779,47 @@ const INV_MARK = { dol: '1st', baek: '100', family: '♡' };
 const invMark  = k => INV_MARK[k] || INV_MARK.family;
 const invTrack  = k => INV_MUSIC.find(m => m.key === k) || INV_MUSIC[0];
 
+/* ── 초대장 구성 박스(켜기/끄기) · 마음 전하실 곳(계좌) ── */
+const INV_SECTION_DEFAULT = { letter: true, cal: true, gallery: true, place: true, account: false, wish: true };
+const INV_SECTION_DEFS = [
+  { key: 'letter',  label: '초대의 글' },
+  { key: 'cal',     label: '달력' },
+  { key: 'gallery', label: '사진첩' },
+  { key: 'place',   label: '오시는 길' },
+  { key: 'account', label: '마음 전하실 곳' },
+  { key: 'wish',    label: '덕담' }
+];
+function invNormalizeSections(s) {
+  const out = Object.assign({}, INV_SECTION_DEFAULT);
+  if (s && typeof s === 'object') {
+    Object.keys(out).forEach(k => { if (typeof s[k] === 'boolean') out[k] = s[k]; });
+  }
+  return out;
+}
+function invSections(d) { return invNormalizeSections(d && d.sections); }
+function invSecOn(d, k) { return invSections(d)[k] !== false; }
+/* 편집 중인 계좌(최대 2개 · 빈 칸도 보존) */
+function invAccountsList(list) {
+  if (!Array.isArray(list)) return [];
+  return list.slice(0, 2).map(a => ({
+    label: String((a && (a.label != null ? a.label : a.who)) || '').slice(0, 24),
+    bank: String((a && a.bank) || '').slice(0, 20),
+    num: String((a && (a.num != null ? a.num : a.account)) || '').slice(0, 30),
+    holder: String((a && a.holder) || '').slice(0, 16)
+  }));
+}
+/* 화면·공유에 내보낼 계좌(은행·계좌번호 중 하나라도 적힌 것만) */
+function invAccountsReady(d) {
+  return invAccountsList(d && d.accounts).filter(a => (a.bank || '').trim() || (a.num || '').trim());
+}
+
 function invDefault() {
   return {
     kind: 'dol', name: '', title: '', date: '', time: '12:00',
     venueName: '', venueAddr: '', venueId: '', lat: null, lng: null,
     msg: '', msgTouched: false, host: '', photos: [],
-    style: 'arch', theme: 'hanji', fx: 'petal', music: 'piano', manual: false
+    style: 'arch', theme: 'hanji', fx: 'petal', music: 'piano', manual: false,
+    sections: Object.assign({}, INV_SECTION_DEFAULT), accounts: []
   };
 }
 function invLetter(kind, name) {
@@ -32501,6 +32919,8 @@ function invLoad() {
       d.style = INV_STYLES.some(s => s.key === j.style) ? j.style : 'arch';
       d.fx = INV_FX.some(f => f.key === (INV_FX_ALIAS[j.fx] || j.fx)) ? (INV_FX_ALIAS[j.fx] || j.fx) : 'petal';
       d.music = invTrack(INV_MUSIC_ALIAS[j.music] || j.music).key;
+      d.sections = invNormalizeSections(j.sections || j.sc);
+      d.accounts = invAccountsList(j.accounts || j.ac);
       return d;
     }
   } catch (e) {}
@@ -32606,6 +33026,30 @@ function invPhotoHTML(d) {
   return coverSlot + grid;
 }
 
+function invSecToggleHTML(key, on) {
+  const def = INV_SECTION_DEFS.find(x => x.key === key) || { label: key };
+  return `<button type="button" class="iv-secb${on ? '' : ' off'}" data-iv="togsec" data-v="${key}" aria-pressed="${on}" aria-label="${esc(def.label)} ${on ? '빼기' : '다시 넣기'}">${on ? '빼기' : '다시 넣기'}</button>`;
+}
+function invSecOffHTML(text) {
+  return `<p class="iv-sec-off">빠져 있어요 · ${esc(text || '초대장에 보이지 않아요')}</p>`;
+}
+function invAccountEditorHTML(d) {
+  const saved = invAccountsList(d.accounts);
+  const list = saved.length ? saved : [{ label: '', bank: '', num: '', holder: '' }];
+  const cards = list.map((a, i) => `<div class="iv-acc-card">
+      <div class="iv-acc-head"><b>계좌 ${i + 1}</b>${list.length > 1 ? `<button type="button" class="iv-acc-del" data-iv="delacc" data-i="${i}">이 계좌 빼기</button>` : ''}</div>
+      <label class="field-label" for="ivAccL${i}">표시 이름 <span>· 예: 아빠 · 김지호</span></label>
+      <input class="input" id="ivAccL${i}" data-acc="${i}" data-af="label" maxlength="24" value="${esc(a.label)}" placeholder="예: 아빠 · 김지호" autocomplete="off">
+      <label class="field-label" for="ivAccB${i}">은행</label>
+      <input class="input" id="ivAccB${i}" data-acc="${i}" data-af="bank" maxlength="20" value="${esc(a.bank)}" placeholder="예: 신한은행" autocomplete="off">
+      <label class="field-label" for="ivAccN${i}">계좌번호</label>
+      <input class="input" id="ivAccN${i}" data-acc="${i}" data-af="num" maxlength="30" value="${esc(a.num)}" placeholder="예: 110-123-456789" inputmode="numeric" autocomplete="off">
+      <label class="field-label" for="ivAccH${i}">예금주</label>
+      <input class="input" id="ivAccH${i}" data-acc="${i}" data-af="holder" maxlength="16" value="${esc(a.holder)}" placeholder="예: 김지호" autocomplete="off">
+    </div>`).join('');
+  const add = saved.length < 2 ? `<button type="button" class="iv-toggler iv-acc-add-line" data-iv="addacc">+ 계좌 더 추가하기 (최대 2개)</button>` : '';
+  return cards + add;
+}
 function invEditorHTML(d) {
   const v2 = invIsV2(d.style);
   const styles = INV_STYLES.map(x => `<button type="button" data-iv="style" data-v="${x.key}" aria-pressed="${d.style === x.key}" aria-label="${esc(x.name)} · ${esc(x.desc)}" title="${esc(x.desc)}">
@@ -32635,6 +33079,15 @@ function invEditorHTML(d) {
       ${m.src ? `<button type="button" class="pp" data-iv="pp" data-v="${m.key}">▶ 미리듣기</button>` : `<span class="pp" style="opacity:.4">무음</span>`}
     </div>`).join('');
   const count = (d.photos || []).length;
+  const secs = invSections(d);
+  const secChips = INV_SECTION_DEFS.map(x => {
+    const on = secs[x.key] !== false;
+    return `<button type="button" class="iv-chip${on ? ' on' : ''}" data-iv="togsec" data-v="${x.key}" aria-pressed="${on}" aria-label="${esc(x.label)} ${on ? '빼기' : '넣기'}">
+        <span class="iv-chip-k">${esc(x.label)}</span><i aria-hidden="true">${on ? '✓' : '+'}</i>
+      </button>`;
+  }).join('');
+  let seq = 0;
+  const no = () => String(++seq).padStart(2, '0');
 
   return `<div class="iv-page iv-ed">
     <div class="iv-ed-top">
@@ -32646,14 +33099,20 @@ function invEditorHTML(d) {
       ${cbar}
       <div id="ivMini"${invPreviewOpen ? '' : ' hidden'}>${invMiniHTML(d)}</div>
 
+      <div class="iv-step iv-secbar">
+        <div class="iv-step-h"><i>BOX</i><b>초대장 구성 박스</b><em>필요한 것만 켜고 끄기</em></div>
+        <div class="iv-chips" role="group" aria-label="초대장 구성 박스">${secChips}</div>
+        <p class="iv-ed-note">끈 박스는 초대장에서 빠져요. 나중에 다시 넣을 수 있어요.</p>
+      </div>
+
       <div class="iv-step iv-step-top">
-        <div class="iv-step-h"><i>01</i><b>표지 스타일</b><em>${INV_STYLES.length}가지</em></div>
+        <div class="iv-step-h"><i>${no()}</i><b>표지 스타일</b><em>${INV_STYLES.length}가지</em></div>
         <div class="iv-tpl" role="group" aria-label="표지 스타일">${styles}</div>
         ${v2 ? `<p class="iv-ed-note">색감·화면효과는 템플릿에 고정 · 배경음악은 아래에서 자유롭게</p>` : ''}
       </div>
 
       <div class="iv-step">
-        <div class="iv-step-h"><i>02</i><b>아이 정보</b><em>이름 · 날짜</em></div>
+        <div class="iv-step-h"><i>${no()}</i><b>아이 정보</b><em>이름 · 날짜</em></div>
         <div class="iv-seg" role="group" aria-label="행사 종류">${kinds}</div>
         <label class="field-label" for="ivName" style="margin-top:12px">주인공 이름</label>
         <input class="input" id="ivName" data-field="name" maxlength="16" value="${esc(d.name)}" placeholder="예: 김하율">
@@ -32667,37 +33126,53 @@ function invEditorHTML(d) {
       </div>
 
       ${v2 ? '' : `<div class="iv-step">
-        <div class="iv-step-h"><i>03</i><b>색감</b><em>4가지</em></div>
+        <div class="iv-step-h"><i>${no()}</i><b>색감</b><em>4가지</em></div>
         <div class="iv-pal" role="group" aria-label="색감">${pal}</div>
       </div>`}
 
-      <div class="iv-step">
-        <div class="iv-step-h"><i>${v2 ? '03' : '04'}</i><b>사진</b><span class="iv-count">${count} / ${INV_MAX_PHOTOS}</span></div>
-        ${count === 0 ? `<p class="iv-sample-note">지금은 <b>예시 사진</b>이 보여요 · 내 사진을 올리면 바로 바뀝니다</p>` : ''}
+      <div class="iv-step${secs.gallery ? '' : ' is-off'}">
+        <div class="iv-step-h"><i>${no()}</i><b>사진</b><span class="iv-count">${count} / ${INV_MAX_PHOTOS}</span>${invSecToggleHTML('gallery', secs.gallery)}</div>
+        ${secs.gallery ? `${count === 0 ? `<p class="iv-sample-note">지금은 <b>예시 사진</b>이 보여요 · 내 사진을 올리면 바로 바뀝니다</p>` : ''}
         ${invPhotoHTML(d)}
-        <p class="iv-ed-note">${v2 ? '첫 번째 사진은 대표 사진, 나머지는 사진첩(갤러리)으로 최대 8장까지 들어가요. 사진을 누르면 대표 사진이 돼요.' : '갤러리에서 여러 장을 한 번에 골라도 모두 들어가요. 사진을 누르면 대표 사진이 돼요.'}</p>
+        <p class="iv-ed-note">${v2 ? '첫 번째 사진은 대표 사진, 나머지는 사진첩(갤러리)으로 최대 8장까지 들어가요. 사진을 누르면 대표 사진이 돼요.' : '갤러리에서 여러 장을 한 번에 골라도 모두 들어가요. 사진을 누르면 대표 사진이 돼요.'}</p>` : invSecOffHTML('사진첩 박스가 초대장에서 빠져요 · 대표 사진은 표지에 그대로 남아요')}
       </div>
 
-      <div class="iv-step">
-        <div class="iv-step-h"><i>${v2 ? '04' : '05'}</i><b>장소</b><em>목록에서 고르면 지도까지</em></div>
-        <div id="ivPlaceBox">${invPlaceBoxHTML(d)}</div>
+      <div class="iv-step${secs.place ? '' : ' is-off'}">
+        <div class="iv-step-h"><i>${no()}</i><b>장소</b><em>목록에서 고르면 지도까지</em>${invSecToggleHTML('place', secs.place)}</div>
+        ${secs.place ? `<div id="ivPlaceBox">${invPlaceBoxHTML(d)}</div>` : invSecOffHTML('오시는 길 박스가 초대장에서 빠져요')}
       </div>
 
-      <div class="iv-step">
-        <div class="iv-step-h"><i>${v2 ? '05' : '06'}</i><b>초대의 글</b><em>${d.msgTouched ? '직접 고쳤어요' : '자동으로 넣었어요'}</em></div>
-        <textarea class="input" data-field="msg" maxlength="420" aria-label="초대의 글">${esc(d.msg || invLetter(d.kind, d.name))}</textarea>
+      <div class="iv-step${secs.letter ? '' : ' is-off'}">
+        <div class="iv-step-h"><i>${no()}</i><b>초대의 글</b><em>${d.msgTouched ? '직접 고쳤어요' : '자동으로 넣었어요'}</em>${invSecToggleHTML('letter', secs.letter)}</div>
+        ${secs.letter ? `<textarea class="input" data-field="msg" maxlength="420" aria-label="초대의 글">${esc(d.msg || invLetter(d.kind, d.name))}</textarea>
         <button type="button" class="iv-toggler" data-iv="resetmsg">기본 문구로 되돌리기</button>
         <label class="field-label" for="ivHost" style="margin-top:16px">보내는 사람 <span style="color:#B3AC9C;font-weight:500">· 선택</span></label>
-        <input class="input" id="ivHost" data-field="host" maxlength="30" value="${esc(d.host)}" placeholder="예: 김지호 · 박민지">
+        <input class="input" id="ivHost" data-field="host" maxlength="30" value="${esc(d.host)}" placeholder="예: 김지호 · 박민지">` : invSecOffHTML('초대의 글 박스가 초대장에서 빠져요')}
+      </div>
+
+      <div class="iv-step">
+        <div class="iv-step-h"><i>${no()}</i><b>마음 전하실 곳</b><em>계좌 · 선택</em>${secs.account ? invSecToggleHTML('account', true) : ''}</div>
+        ${secs.account ? `${invAccountEditorHTML(d)}
+        <p class="iv-ed-note">계좌는 최대 2개까지 넣을 수 있어요. 하객 화면에 '계좌번호 복사' 버튼이 함께 나와요.</p>` : `<button type="button" class="iv-addacc" data-iv="togsec" data-v="account">+ 마음 전하실 곳 추가하기 (선택)</button>`}
+      </div>
+
+      <div class="iv-step${secs.wish ? '' : ' is-off'}">
+        <div class="iv-step-h"><i>${no()}</i><b>덕담</b><em>방명록</em>${invSecToggleHTML('wish', secs.wish)}</div>
+        ${secs.wish ? `<p class="iv-ed-note" style="margin-top:0">하객이 축하의 한마디를 남기는 방명록 박스예요. 초대장 아래쪽에 붙어요.</p>` : invSecOffHTML('덕담(방명록) 박스가 초대장에서 빠져요')}
+      </div>
+
+      <div class="iv-step${secs.cal ? '' : ' is-off'}">
+        <div class="iv-step-h"><i>${no()}</i><b>달력</b><em>SAVE THE DATE</em>${invSecToggleHTML('cal', secs.cal)}</div>
+        ${secs.cal ? `<p class="iv-ed-note" style="margin-top:0">날짜를 달력으로 보여 주는 박스예요. 날짜·시간은 02 아이 정보에서 바꿔요.</p>` : invSecOffHTML('달력 박스가 초대장에서 빠져요')}
       </div>
 
       ${v2 ? '' : `<div class="iv-step">
-        <div class="iv-step-h"><i>07</i><b>화면 효과</b></div>
+        <div class="iv-step-h"><i>${no()}</i><b>화면 효과</b></div>
         <div class="iv-fx" role="group" aria-label="화면 효과">${fx}</div>
       </div>`}
 
       <div class="iv-step">
-        <div class="iv-step-h"><i>${v2 ? '06' : '08'}</i><b>배경음악</b><em>저작권 걱정 없는 자체 연주</em></div>
+        <div class="iv-step-h"><i>${no()}</i><b>배경음악</b><em>저작권 걱정 없는 자체 연주</em></div>
         <div class="iv-bgm" role="group" aria-label="배경음악">${bgm}</div>
         <p class="iv-bgm-note">※ 아이폰은 벨소리 모드에서 소리가 들려요</p>
       </div>
@@ -32719,7 +33194,6 @@ function invEditorHTML(d) {
     </div>
   </div>`;
 }
-
 function invRenderEditor(keepScroll) {
   const root = $('#invRoot');
   if (!root || !invDraft) return;
@@ -33077,6 +33551,7 @@ function invV2Seed(d, shared) {
   return {
     v: 2, iso: d.date || '', ts, shared: !!shared,
     real: !!(name || d.date || (d.venueName || '').trim() || host || (d.msg || '').trim()),
+    sections: invSections(d), accounts: invAccountsReady(d),
     text: invV2Text(d), links: invV2Links(d)
   };
 }
@@ -33139,15 +33614,41 @@ function invOpenV2(shared) {
   invSyncAudioUI();
 }
 
+function invAccountHTML(d, shared) {
+  if (!invSecOn(d, 'account')) return '';
+  const list = invAccountsReady(d);
+  if (!list.length) {
+    if (shared) return '';
+    return `<section class="iv-sec iv-account is-empty">
+        <p class="iv-eye iv-rv">WITH LOVE</p>
+        <h2 class="iv-account-ttl iv-rv">마음 전하실 곳</h2>
+        <p class="iv-account-lead iv-rv">계좌를 입력하면 이곳에 표시돼요.</p>
+      </section>`;
+  }
+  const rows = list.map((a, i) => `<article class="iv-acc">
+        ${a.label ? `<p class="iv-acc-label">${esc(a.label)}</p>` : ''}
+        <p class="iv-acc-bank">${esc(a.bank || '계좌')}<b>${esc(a.num || '')}</b></p>
+        ${a.holder ? `<p class="iv-acc-holder">예금주 ${esc(a.holder)}</p>` : ''}
+        ${a.num ? `<button type="button" class="iv-copy iv-acc-copy" data-iv="copyacc" data-i="${i}">${ic('copy', 14)}계좌번호 복사</button>` : ''}
+      </article>`).join('');
+  return `<section class="iv-sec iv-account">
+      <p class="iv-eye iv-rv">WITH LOVE</p>
+      <h2 class="iv-account-ttl iv-rv">마음 전하실 곳</h2>
+      <p class="iv-account-lead iv-rv">참석이 어려우신 분은 보내는 분께<br>직접 마음을 전해 주세요.</p>
+      <div class="iv-acc-list iv-rv">${rows}</div>
+    </section>`;
+}
 function invViewerHTML(d, shared) {
   const hasMusic = d.music !== 'none';
+  const secs = invSections(d);
   return `<div class="iv-page iv-view">
     ${invCoverHTML(d, shared)}
-    ${invLatinHTML(d, shared)}
-    ${invCalHTML(d)}
-    ${invGalleryHTML(d, shared)}
-    ${invPlaceHTML(d)}
-    ${invWishHTML()}
+    ${secs.letter ? invLatinHTML(d, shared) : ''}
+    ${secs.cal ? invCalHTML(d) : ''}
+    ${secs.gallery ? invGalleryHTML(d, shared) : ''}
+    ${secs.place ? invPlaceHTML(d) : ''}
+    ${invAccountHTML(d, shared)}
+    ${secs.wish ? invWishHTML() : ''}
     <footer class="iv-foot">
       <p class="iv-foot-mark">잔치모아</p>
       <p class="iv-foot-txt">Busan Family Events</p>
@@ -33475,7 +33976,8 @@ function invShareUrl(d) {
   const p = {
     v: 2, k: d.kind, n: d.name, dt: d.date, ti: d.time,
     vn: d.venueName, va: d.venueAddr, la: d.lat, ln: d.lng,
-    ms: d.msg, hs: d.host, tt: d.title, st: d.style, th: d.theme, fx: d.fx, mu: d.music
+    ms: d.msg, hs: d.host, tt: d.title, st: d.style, th: d.theme, fx: d.fx, mu: d.music,
+    sc: invSections(d), ac: invAccountsReady(d)
   };
   return location.origin + location.pathname + '#invite=' + invB64(JSON.stringify(p));
 }
@@ -33500,6 +34002,8 @@ function invDecode(hash) {
     d.theme = invTheme(INV_THEME_ALIAS[j.th] || j.th).key;
     d.fx = INV_FX.some(f => f.key === (INV_FX_ALIAS[j.fx] || j.fx)) ? (INV_FX_ALIAS[j.fx] || j.fx) : 'none';
     d.music = invTrack(INV_MUSIC_ALIAS[j.mu] || j.mu).key;
+    d.sections = invNormalizeSections(j.sc || j.sections);
+    d.accounts = invAccountsList(j.ac || j.accounts);
     return d;
   } catch (e) { return null; }
 }
@@ -33543,7 +34047,8 @@ function invPayload(d) {
     venueId: d.venueId || '', lat: d.lat, lng: d.lng,
     msg: (d.msg || '').slice(0, 420), host: (d.host || '').slice(0, 30),
     title: (d.title || '').slice(0, 40),
-    style: d.style, theme: d.theme, fx: d.fx, music: d.music
+    style: d.style, theme: d.theme, fx: d.fx, music: d.music,
+    sections: invSections(d), accounts: invAccountsReady(d)
   };
 }
 function invHash(d) {
@@ -33610,6 +34115,8 @@ function invFromRemote(j) {
   d.theme = invTheme(INV_THEME_ALIAS[j.theme] || j.theme).key;
   d.fx = INV_FX.some(f => f.key === (INV_FX_ALIAS[j.fx] || j.fx)) ? (INV_FX_ALIAS[j.fx] || j.fx) : 'petal';
   d.music = invTrack(INV_MUSIC_ALIAS[j.music] || j.music).key;
+  d.sections = invNormalizeSections(j.sections || j.sc);
+  d.accounts = invAccountsList(j.accounts || j.ac);
   d.photos = Array.isArray(j.photos)
     ? j.photos.filter(p => typeof p === 'string' && /^https?:\/\//.test(p)).slice(0, INV_MAX_PHOTOS)
     : [];
@@ -33989,6 +34496,43 @@ function invNewDraft() {
         invSave();
         invRenderEditor(true);
         break;
+      case 'togsec': {
+        const k = el.dataset.v;
+        if (!Object.prototype.hasOwnProperty.call(INV_SECTION_DEFAULT, k)) break;
+        const next = !invSections(d)[k];
+        d.sections = Object.assign({}, invSections(d), { [k]: next });
+        if (k === 'account' && next && !(d.accounts || []).length) d.accounts = [{ label: '', bank: '', num: '', holder: '' }];
+        invSave();
+        invRenderEditor(true);
+        toast(next ? (k === 'account' ? '마음 전하실 곳 박스를 넣었어요' : '초대장에 넣었어요') : '초대장에서 뻤어요');
+        break;
+      }
+      case 'addacc': {
+        const list = invAccountsList(d.accounts);
+        if (list.length >= 2) break;
+        list.push({ label: '', bank: '', num: '', holder: '' });
+        d.accounts = list;
+        invSave();
+        invRenderEditor(true);
+        break;
+      }
+      case 'delacc': {
+        const i = Number(el.dataset.i);
+        const list = invAccountsList(d.accounts);
+        if (i < 0 || i >= list.length) break;
+        list.splice(i, 1);
+        d.accounts = list;
+        invSave();
+        invRenderEditor(true);
+        break;
+      }
+      case 'copyacc': {
+        const a = invAccountsReady(d)[Number(el.dataset.i)];
+        const txt = a ? (a.num || '').trim() : '';
+        if (!txt) break;
+        toast(await invCopyText(txt) ? '계좌번호를 복사했어요' : '계좌번호를 복사하지 못했어요');
+        break;
+      }
       case 'musicbtn':
         if (invAudio.playing) invPauseAudio();
         else invPlay(d.music);
@@ -34055,6 +34599,15 @@ function invNewDraft() {
     if (el.id === 'ivPlaceQ') {
       invQuery = el.value;
       invPlaceResRender(invQuery);
+      return;
+    }
+    const af = el.dataset.af;
+    if (af != null) {
+      const i = Number(el.dataset.acc) || 0;
+      if (!Array.isArray(invDraft.accounts)) invDraft.accounts = [];
+      if (!invDraft.accounts[i]) invDraft.accounts[i] = { label: '', bank: '', num: '', holder: '' };
+      invDraft.accounts[i][af] = el.value;
+      invSaveSoon();
       return;
     }
     const f = el.dataset.field;
@@ -34624,6 +35177,7 @@ document.addEventListener('click', e => {
     case 'invite': openInvite(); break;
     case 'intro': openIntroAsk(el.dataset.src || 'home'); break;
     case 'partner': openPartnerSheet(); break;
+    case 'legal': openLegalSheet(el.dataset.doc); break;
     case 'fixreq': {
       const v = byId(id);
       /* 사장님은 바로 직접 수정(즉시 반영)으로, 아니면 로그인 안내 → 문의로.
@@ -36335,11 +36889,22 @@ refreshInstallBar();
 jmTrackView();
 if (new URLSearchParams(location.search).get('admin') === '1') setTimeout(() => openAdmin(), 1500);
 
+/* ?legal=privacy|terms|affiliate — guide.html 푸터에서 문서 시트 바로 열기 */
+(function () {
+  const lg = new URLSearchParams(location.search).get('legal');
+  if (!lg || !LEGAL_DOCS[lg]) return;
+  setTimeout(() => {
+    const sp = document.getElementById('splash'); if (sp) hideSplash();
+    closeSheet(true);
+    openLegalSheet(lg);
+  }, 500);
+})();
+
 /* 원격 데이터(찜 수·사장님 입점 업체·로그인) + 첫 진입 안내 팝업 */
 jmBootNew();
 setTimeout(() => {
   const sp = new URLSearchParams(location.search);
-  if (sp.get('invite') || sp.get('admin') === '1') return;
+  if (sp.get('invite') || sp.get('admin') === '1' || sp.get('legal')) return;
   jmShowLaunchPopup();
 }, 1900);
 

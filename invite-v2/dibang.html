@@ -352,14 +352,14 @@ img{display:block;max-width:100%}
       </div>
 
       <main class="sheet">
-        <section class="sec intro">
+        <section class="sec intro" data-v2-sec="letter">
           <p class="eyebrow">INVITATION</p>
           <h2 class="sec-title">초대합니다</h2>
           <p class="greeting" data-html="greetingHtml">하늘처럼 맑은 아기, 하율이가 세상에 온 지 꼭 1년이 되었습니다.<br>작은 손을 꼭 잡아 준 가족과 친구들 덕분에<br>하율이의 첫 한 해가 참 따뜻했습니다.<br>첫 번째 생일 잔치에 소중한 분들을 모시고 싶습니다.</p>
           <p class="parents" data-bind="parentsEol">김서준 · 이지민 올림</p>
         </section>
 
-        <section class="sec when">
+        <section class="sec when" data-v2-sec="cal">
           <p class="eyebrow">WHEN</p>
           <div class="when-grid">
             <div>
@@ -377,7 +377,7 @@ img{display:block;max-width:100%}
           <div class="db-gal" data-v2-gallery-list="grid"></div>
         </section>
 
-        <section class="sec where">
+        <section class="sec where" data-v2-sec="place">
           <p class="eyebrow">WHERE</p>
           <h2 class="sec-title" data-bind="place">오브제 가든 하우스 부산</h2>
           <p class="where-en" data-sample-only>OBJET GARDEN HOUSE · BUSAN</p>
@@ -413,7 +413,7 @@ img{display:block;max-width:100%}
           </ul>
         </section>
 
-        <section class="sec gift">
+        <section class="sec gift" data-v2-sec="account">
           <p class="eyebrow">WITH LOVE</p>
           <h2 class="sec-title">마음 전하실 곳</h2>
           <p class="sec-desc">멀리서도 축복해 주시는 마음을 감사히 받겠습니다.</p>
@@ -422,10 +422,11 @@ img{display:block;max-width:100%}
           </button>
           <div class="gift-panel" id="gift-panel" hidden>
             <p class="v2-note">참석이 어려우신 분은 보내는 분께 직접 마음을 전해 주세요.</p>
+            <div class="v2-accounts" data-v2-accounts hidden></div>
           </div>
         </section>
 
-        <section class="sec rsvp">
+        <section class="sec rsvp" data-v2-sec="wish">
           <p class="eyebrow">RSVP</p>
           <h2 class="sec-title">참석 여부 전달</h2>
           <p class="sec-desc">참석 여부를 알려 주시면 더 따뜻한 자리를 준비하겠습니다.</p>
