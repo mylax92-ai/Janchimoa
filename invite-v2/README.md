@@ -48,3 +48,14 @@
 - 사진을 누르면 `bind.js` 가 넣는 공용 라이트박스(`#v2gLb`, 좌우 이동·스와이프·Esc 닫기)로 크게 봅니다.
 - `window.__V2.shared` 로 공유 링크 여부를 넘깁니다(앱 `#d=` 시드의 `shared`).
 - 참고: 이 변경은 `README.md` 위쪽 "다시 만들기"(`work/_invite_v2_build/`) 스크립트보다 나중에 HTML 에 직접 반영한 것이라, 원본에서 다시 생성하면 사진첩 삽입분은 사라집니다.
+
+## 구성 박스(켜기/끄기) · 마음 전하실 곳(계좌) — 2026-12-21 추가
+
+- 앱 `invV2Seed()` 가 `sections`(letter·cal·gallery·place·account·wish)와 `accounts`(최대 2개: label·bank·num·holder)를 `#d=` 시드와 `postMessage`로 넘깁니다.
+- 각 템플릿에는 섹션마다 `data-v2-sec="…"` 가 붙어 있습니다.
+  - `letter` → 초대 인사(intro / invite-text), `cal` → 일시(when), `place` → 장소(where), `wish` → 참석·방명록(rsvp), `account` → 마음 전하실 곳(gift / account)
+  - `gallery` → 사진첩(`data-v2-gallery`), `bind.js` 가 사진 유무와 함께 숨김/표시를 결정합니다.
+- `sections[key] === false` 인 섹션은 `bind.js` 가 `hidden` 으로 숨깁니다(`[data-v2-sec][hidden]{display:none!important}`).
+- `account` 는 기본값 `false` 입니다. 켜져 있고 계좌가 있으면 각 템플릿의 계좌 패널(`data-v2-accounts`)에 계좌 카드와 `계좌번호 복사` 버튼(`[data-copy-acc]`)을 그립니다. 복사하면 `#v2gToast` 로 `계좌번호를 복사했어요` 안내가 뜹니다.
+  - 미리보기(비공유)에서 `account` 가 켜져 있지만 계좌가 비어 있으면 템플릿의 안내 문구만 보입니다. 공유 링크(`shared`)에서 계좌가 비어 있으면 계좌 섹션 자체를 숨깁니다.
+- 템플릿 파일을 직접 열면(시드·iframe 없음) `bind.js` 가 섹션을 건드리지 않고 기존 샘플 그대로 보여 줍니다.

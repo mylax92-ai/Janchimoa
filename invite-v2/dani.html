@@ -689,7 +689,7 @@ button{cursor:pointer;}
 
     <div class="content">
       <!-- ============ INTRO ============ -->
-      <section class="block intro" id="invite" aria-label="초대 인사">
+      <section class="block intro" id="invite" data-v2-sec="letter" aria-label="초대 인사">
         <p class="mini-tag">Invitation</p>
         <h2 class="greet" data-html="greetHtml">하율이가 <span class="hl">만나요!</span> 하고<br>인사해요</h2>
         <p class="copy" data-html="greetingHtml">
@@ -702,7 +702,7 @@ button{cursor:pointer;}
       </section>
 
       <!-- ============ WHEN ============ -->
-      <section class="block when" aria-labelledby="whenTitle">
+      <section class="block when" data-v2-sec="cal" aria-labelledby="whenTitle">
         <div class="when-head">
           <p class="mini-tag">When · 일시</p>
           <span class="dday-pill-big" id="ddayPill">D-91</span>
@@ -723,7 +723,7 @@ button{cursor:pointer;}
       </section>
 
       <!-- ============ WHERE ============ -->
-      <section class="block where" aria-labelledby="whereTitle">
+      <section class="block where" data-v2-sec="place" aria-labelledby="whereTitle">
         <p class="mini-tag">Where · 장소</p>
         <h3 class="place-name" id="whereTitle" data-bind="place">화이트 모먼트 스튜디오</h3>
         <p class="place-hall" data-sample-only>2층 가든홀</p>
@@ -779,7 +779,7 @@ button{cursor:pointer;}
       </section>
 
       <!-- ============ GIFT ============ -->
-      <section class="block gift" aria-label="마음 전하실 곳">
+      <section class="block gift" data-v2-sec="account" aria-label="마음 전하실 곳">
         <button class="account-toggle" id="accountToggle" type="button" aria-expanded="false" aria-controls="accountPanel">
           <span class="account-head">
             <span class="mini-tag">Gift</span>
@@ -789,11 +789,12 @@ button{cursor:pointer;}
         </button>
         <div class="account-panel" id="accountPanel" hidden>
           <p class="acct-desc">참석이 어려우신 분은 보내는 분께 직접 마음을 전해 주세요.</p>
+          <div class="v2-accounts" data-v2-accounts hidden></div>
         </div>
       </section>
 
       <!-- ============ RSVP + HEART + GUESTBOOK ============ -->
-      <section class="block rsvp" aria-labelledby="rsvpTitle">
+      <section class="block rsvp" data-v2-sec="wish" aria-labelledby="rsvpTitle">
         <p class="mini-tag">RSVP · 참석 여부</p>
         <h2 class="rsvp-title" id="rsvpTitle" data-bind="rsvpTitle">만나요! 알려주세요</h2>
         <p class="rsvp-sub" data-html="rsvpLeadHtml">3월 15일(월)까지 알려주시면<br>하율이가 넉넉히 자리를 준비할게요.</p>

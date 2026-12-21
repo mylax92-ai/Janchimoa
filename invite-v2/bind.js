@@ -20,6 +20,32 @@
   var lbIndex = 0;
   var embedded = false;
   try { embedded = !!(window.parent && window.parent !== window); } catch (e) { embedded = true; }
+  var standalone = !seed && !embedded;   /* 템플릿 파일을 그대로 연 샘플 상태 */
+
+  /* ── 구성 박스(켜기/끄기) · 마음 전하실 곳(계좌) ── */
+  var SEC_DEFAULT = { letter: true, cal: true, gallery: true, place: true, account: false, wish: true };
+  function normalizeSections(s) {
+    var out = {};
+    for (var k in SEC_DEFAULT) out[k] = SEC_DEFAULT[k];
+    if (s && typeof s === 'object') {
+      for (var k2 in SEC_DEFAULT) if (typeof s[k2] === 'boolean') out[k2] = s[k2];
+    }
+    return out;
+  }
+  function cleanAccounts(list) {
+    if (!Array.isArray(list)) return [];
+    return list.slice(0, 2).map(function (a) {
+      a = a || {};
+      return {
+        label: String(a.label != null ? a.label : (a.who || '')).slice(0, 24),
+        bank: String(a.bank || '').slice(0, 20),
+        num: String(a.num != null ? a.num : (a.account || '')).slice(0, 30),
+        holder: String(a.holder || '').slice(0, 16)
+      };
+    }).filter(function (a) { return (a.bank || '').trim() || (a.num || '').trim(); });
+  }
+  var sections = normalizeSections(seed && seed.sections);
+  var accounts = cleanAccounts(seed && seed.accounts);
 
   function $$(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -116,10 +142,11 @@
     var items = galleryItems();
     gallery = items.filter(function (x) { return typeof x === 'string'; });
     galleryPh = items.length - gallery.length;
+    var galleryOn = standalone || sections.gallery !== false;
     $$('[data-v2-gallery]').forEach(function (sec) {
       var list = sec.querySelector('[data-v2-gallery-list]');
       if (!list) return;
-      if (!items.length) {
+      if (!items.length || !galleryOn) {
         sec.hidden = true;
         list.innerHTML = '';
         list.removeAttribute('data-n');
@@ -171,7 +198,21 @@
       '.v2g-lb-nav{position:absolute;top:50%;z-index:2;display:flex;align-items:center;justify-content:center;width:42px;height:42px;margin-top:-21px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:24px;line-height:1;cursor:pointer}',
       '.v2g-lb-nav.prev{left:10px}',
       '.v2g-lb-nav.next{right:10px}',
-      '.v2g-lb-nav[disabled]{opacity:.22;cursor:default}'
+      '.v2g-lb-nav[disabled]{opacity:.22;cursor:default}',
+      /* 구성 박스 · 마음 전하실 곳(계좌) */
+      '[data-v2-sec][hidden]{display:none!important}',
+      '[data-v2-accounts][hidden]{display:none!important}',
+      '.v2-accounts{display:flex;flex-direction:column;gap:8px;margin-top:10px}',
+      '.v2-acc-item{padding:12px 13px;border-radius:12px;border:1px solid var(--line,rgba(0,0,0,.12));background:rgba(255,255,255,.6);text-align:left}',
+      '.v2-acc-label{margin:0 0 5px;font-size:12px;font-weight:700;color:var(--ink)}',
+      '.v2-acc-bank{margin:0;font-size:11px;color:var(--muted,#8a8478);letter-spacing:.02em}',
+      '.v2-acc-num{margin:3px 0 0;font-size:15px;font-weight:700;color:var(--ink);letter-spacing:.02em;font-variant-numeric:tabular-nums;word-break:break-all}',
+      '.v2-acc-holder{margin:3px 0 0;font-size:11px;color:var(--muted,#8a8478)}',
+      '.v2-acc-copy{display:inline-flex;align-items:center;justify-content:center;width:100%;height:38px;margin-top:10px;border-radius:999px;border:1px solid var(--line-strong,var(--line,rgba(0,0,0,.2)));background:transparent;color:var(--ink);font:inherit;font-size:12px;font-weight:700;cursor:pointer}',
+      '.v2-acc-copy:active{opacity:.7}',
+      '.v2-acc-copy.is-copied{background:var(--ink);color:var(--paper,#fff);border-color:var(--ink)}',
+      '#v2gToast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));z-index:2147483600;transform:translate(-50%,10px);max-width:calc(100vw - 40px);padding:10px 16px;border-radius:999px;background:rgba(24,22,20,.88);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:12px;font-weight:600;letter-spacing:-.01em;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center}',
+      '#v2gToast.on{opacity:1;transform:translate(-50%,0)}'
     ].join('');
     document.head.appendChild(st);
   }
@@ -288,14 +329,78 @@
     document.body.removeChild(ta);
     done();
   }
+  /* ── 계좌번호 복사 ── */
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('[data-copy-acc]');
+    if (!btn) return;
+    var text = btn.getAttribute('data-copy') || '';
+    if (!text) return;
+    var done = function () {
+      btn.textContent = '복사됨!';
+      btn.classList.add('is-copied');
+      v2Toast('계좌번호를 복사했어요');
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function () { btn.textContent = '계좌번호 복사'; btn.classList.remove('is-copied'); }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { fallback(text, done); });
+    } else fallback(text, done);
+  });
+
+  /* ── 구성 박스 표시 · 계좌 렌더 ── */
+  function v2Toast(msg) {
+    var el = document.getElementById('v2gToast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'v2gToast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.classList.remove('on'); }, 1800);
+  }
+  function applySections() {
+    if (standalone) return;
+    $$('[data-v2-sec]').forEach(function (el) {
+      var key = el.getAttribute('data-v2-sec');
+      if (key === 'account') return;   /* 계좌는 아래 applyAccounts 에서 */
+      el.hidden = sections[key] === false;
+    });
+    applyAccounts();
+  }
+  function applyAccounts() {
+    var on = sections.account !== false;
+    $$('[data-v2-sec="account"]').forEach(function (sec) {
+      sec.hidden = !on || (!accounts.length && shared);
+    });
+    $$('[data-v2-accounts]').forEach(function (box) {
+      if (!accounts.length) { box.hidden = true; box.innerHTML = ''; return; }
+      box.hidden = false;
+      box.innerHTML = accounts.map(function (a, i) {
+        return '<div class="v2-acc-item">' +
+          (a.label ? '<p class="v2-acc-label">' + esc(a.label) + '</p>' : '') +
+          '<p class="v2-acc-bank">' + esc(a.bank || '계좌') + '</p>' +
+          (a.num ? '<p class="v2-acc-num">' + esc(a.num) + '</p>' : '') +
+          (a.holder ? '<p class="v2-acc-holder">예금주 ' + esc(a.holder) + '</p>' : '') +
+          (a.num ? '<button type="button" class="v2-acc-copy" data-copy-acc="' + i + '" data-copy="' + esc(a.num) + '">계좌번호 복사</button>' : '') +
+          '</div>';
+      }).join('');
+    });
+  }
 
   /* ── 부모 창에서 오는 데이터 ── */
   function receive(m) {
     if (!m) return;
+    if (typeof m.shared === 'boolean') shared = !!m.shared;
+    if (m.sections && typeof m.sections === 'object') sections = normalizeSections(m.sections);
+    if (Array.isArray(m.accounts)) accounts = cleanAccounts(m.accounts);
     if (m.text) applyText(m.text);
     if (typeof m.real === 'boolean') applyReal(m.real);
-    if (typeof m.shared === 'boolean') shared = !!m.shared;
     if (m.links) applyLinks(m.links);
+    applySections();
     if (Array.isArray(m.photos)) applyPhotos(m.photos);
     else renderGallery();
   }
@@ -308,6 +413,7 @@
   function boot() {
     injectStyle();
     if (seed) receive(seed);
+    else if (embedded) applySections();
     if (!embedded) renderGallery();   /* 임베드(미리보기)는 부모 메시지를 받은 뒤 그린다 */
     try {
       if (embedded) {
@@ -325,6 +431,8 @@
     get hasSeed() { return !!seed; },
     get gallery() { return gallery.slice(); },
     get galleryPlaceholders() { return galleryPh; },
+    get sections() { return normalizeSections(sections); },
+    get accounts() { return accounts.slice(); },
     apply: receive,
     photos: applyPhotos,
     lbOpen: lbOpen,

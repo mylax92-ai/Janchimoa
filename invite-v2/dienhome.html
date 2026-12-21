@@ -625,7 +625,7 @@ button{cursor:pointer;}
 
   <div class="wrap">
     <!-- ===== INVITE TEXT ===== -->
-    <section class="invite-text" aria-label="초대 인사">
+    <section class="invite-text" data-v2-sec="letter" aria-label="초대 인사">
       <p class="hand-lead" data-bind="handLead">“하율이가 세상에 온 지 꼬박 365일”</p>
       <svg class="squiggle" viewBox="0 0 180 14" aria-hidden="true" focusable="false">
         <path d="M3 8 C 20 2, 34 12, 52 7 S 84 2, 102 8 S 136 12, 154 6 S 172 4, 177 8" fill="none" stroke="#f39348" stroke-width="3.2" stroke-linecap="round" filter="url(#roughLine)"/>
@@ -643,7 +643,7 @@ button{cursor:pointer;}
       <figcaption data-bind="shotCap">첫 생일의 순간</figcaption>
     </figure>
         <!-- ===== WHEN ===== -->
-    <section class="info-block when" aria-labelledby="whenTitle">
+    <section class="info-block when" data-v2-sec="cal" aria-labelledby="whenTitle">
       <div class="sec-head">
         <span class="sec-kicker">When</span>
         <span class="sec-dot" aria-hidden="true"></span>
@@ -677,7 +677,7 @@ button{cursor:pointer;}
     </section>
 
     <!-- ===== WHERE ===== -->
-    <section class="info-block where" aria-labelledby="whereTitle">
+    <section class="info-block where" data-v2-sec="place" aria-labelledby="whereTitle">
       <div class="sec-head">
         <span class="sec-kicker">Where</span>
         <span class="sec-dot" aria-hidden="true"></span>
@@ -744,7 +744,7 @@ button{cursor:pointer;}
     </section>
 
     <!-- ===== GIFT ===== -->
-    <section class="info-block account" aria-label="마음 전하실 곳">
+    <section class="info-block account" data-v2-sec="account" aria-label="마음 전하실 곳">
       <button class="account-toggle" id="accountToggle" type="button" aria-expanded="false" aria-controls="accountPanel">
         <span class="account-head">
           <span class="sec-kicker">Gift</span>
@@ -755,11 +755,12 @@ button{cursor:pointer;}
       </button>
       <div class="account-panel" id="accountPanel" hidden>
         <p class="acct-desc">참석이 어려우신 분은 보내는 분께 직접 마음을 전해 주세요.</p>
+        <div class="v2-accounts" data-v2-accounts hidden></div>
       </div>
     </section>
 
     <!-- ===== RSVP ===== -->
-    <section class="info-block rsvp" aria-labelledby="rsvpTitle">
+    <section class="info-block rsvp" data-v2-sec="wish" aria-labelledby="rsvpTitle">
       <div class="sec-head">
         <span class="sec-kicker">RSVP</span>
         <span class="sec-dot" aria-hidden="true"></span>
