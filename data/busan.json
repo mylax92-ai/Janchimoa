@@ -1,6 +1,6 @@
 {
   "meta": {
-    "verified_date": "2026-12-21"
+    "verified_date": "2026-12-23"
   },
   "categories": {
     "장소·룸": [
@@ -2769,6 +2769,7 @@
           "images/venues/asti-station-2.webp"
         ],
         "links": {
+          "place": "https://map.naver.com/p/entry/place/1003467609",
           "blog": "https://astihotel.co.kr/grandballroom"
         },
         "blog": [
@@ -2797,7 +2798,10 @@
         "moods": [
           "호텔·모던"
         ],
-        "unit_price": null
+        "unit_price": null,
+        "hours": "연회 사전 예약제 · 21층 구스토 조식 뷔페 07:00~10:00(입장 마감 09:30)",
+        "note": "공식 홈페이지(2026-12-23): 아스티 그랜드볼룸 22층 100~250석(최대 300명) · 소연회장 4층 30석(최대 40명) · 미팅룸 4층 12석(최대 20명) · 다목적 연회장 22층(051-409-8888) · 연회·대관 문의 051-409-8806·051-409-8807, rsvn@astihotel.co.kr · 부산역 5·7번 출구 30m(도보 1분) · 21층 구스토 조식 뷔페 성인 25,000원·어린이 13,000원(2026-02 기준) · 돌잔치·소규모 연회 견적은 상담 문의.",
+        "updated_at": "2026-12-23T01:00:00"
       },
       {
         "id": "wondosim-crown-harbor",
@@ -2870,14 +2874,14 @@
           "family",
           "rent"
         ],
-        "price_min": null,
+        "price_min": 10000,
         "price_unit": "person",
-        "price_status": null,
+        "price_status": "reported",
         "capacity_min": 50,
         "capacity_max": 400,
         "private_room": true,
         "outside_dolsang": true,
-        "parking": "호텔 주차장 (약 240대, 타워식)",
+        "parking": "호텔 주차장 (약 240대, 타워식) · 식사 시 2시간 무료",
         "phone": "051-257-3002",
         "photo": "images/venues/busan-tourist-1.webp",
         "photos": [
@@ -2885,6 +2889,8 @@
           "images/venues/busan-tourist-2.webp"
         ],
         "links": {
+          "place": "https://map.naver.com/p/entry/place/11557724",
+          "homepage": "https://www.busanhotel.kr/",
           "blog": "https://busanhotel.kr/bhfacilities/4"
         },
         "blog": [
@@ -2914,7 +2920,12 @@
         "moods": [
           "호텔·모던"
         ],
-        "unit_price": null
+        "unit_price": null,
+        "price_text": "1인 1만~",
+        "price_note": "공식 홈페이지(busanhotel.kr, 2026-12-23): 1층 로비라운지 뷔페 중식 1인 10,000원(VAT 포함)·조식 1인 15,000원 · 중식 11:30~13:30 · 조식 07:00~09:30 · 2026-01-05 KBS2 생생정보 '한국인의 식판'에 1만원 호텔 뷔페로 방영 · 연회 식대는 별도 문의.",
+        "hours": "로비라운지 뷔페 조식 07:00~09:30 · 중식 11:30~13:30 · 예식·연회 상담 10:00~19:00(월요일 휴무)",
+        "note": "1층 뷔페 400석 · 2층 예식홀 350석 · 식당 문의 051-241-4301 · 네이버 지도 평점 3.8(리뷰 1,105건) · 연회 식대·대관료는 상담 문의.",
+        "updated_at": "2026-12-23T01:00:00"
       },
       {
         "id": "gijang-ananti-village",
@@ -2929,9 +2940,9 @@
           "family",
           "rent"
         ],
-        "price_min": null,
+        "price_min": 77000,
         "price_unit": "person",
-        "price_status": null,
+        "price_status": "reported",
         "capacity_min": 8,
         "capacity_max": 70,
         "private_room": true,
@@ -2944,6 +2955,7 @@
           "images/venues/ananti-village-2.webp"
         ],
         "links": {
+          "place": "https://map.naver.com/p/entry/place/1507999026",
           "blog": "https://ananti.kr/ko/village/VL1101"
         },
         "blog": [
@@ -2973,7 +2985,12 @@
         "moods": [
           "호텔·모던"
         ],
-        "unit_price": null
+        "unit_price": null,
+        "price_text": "1인 7.7만~(조식 뷔페)",
+        "price_note": "공식 홈페이지(ananti.kr, 2026-12-23): 르블랑 뷔페 조식 성인 77,000원·소인(49개월~13세) 45,000원·48개월 이하 무료, 07:30~14:00(마지막 입장 13:00), 230석 · 주류 콜키지 1병 50,000원 · 소규모 돌잔치·생신연 룸: 2024-04 상담 기준 르블랑 PDR2·3(8~12인) 2,800,000원, 아르센홀(50~70인) 17,000,000원 — 최신 견적은 051-662-7050 상담.",
+        "hours": "르블랑 뷔페 조식 07:30~14:00(마지막 입장 13:00) · 돌잔치·생신연·가족모임 문의 051-662-7050",
+        "note": "빌라쥬 드 아난티 르블랑(엘.피.크리스탈 2층) · 아르센홀 최대 150명(웨딩 안내) · 조식 뷔페 2시간 이용 제한 · 가족연(돌잔치·생신연) 별도 문의.",
+        "updated_at": "2026-12-23T01:00:00"
       },
       {
         "id": "namgu-avani-central",
@@ -3108,9 +3125,9 @@
           "family",
           "rent"
         ],
-        "price_min": null,
+        "price_min": 35000,
         "price_unit": "person",
-        "price_status": null,
+        "price_status": "reported",
         "capacity_min": 20,
         "capacity_max": 200,
         "private_room": true,
@@ -3123,6 +3140,7 @@
           "images/venues/commodore-oryukdo-2.webp"
         ],
         "links": {
+          "place": "https://map.naver.com/p/entry/place/1676761957",
           "blog": "https://www.commodore.co.kr/html/04_banquet/03.php"
         },
         "blog": [
@@ -3152,7 +3170,11 @@
           "오션뷰",
           "호텔·모던"
         ],
-        "unit_price": null
+        "unit_price": null,
+        "price_text": "1인 3.5만~",
+        "price_note": "공식 홈페이지 웨딩 안내(2026-12-23): 피로연 뷔페A(1층 상설뷔페 온새미로) 39,000원/1인 · 뷔페B(2층 연회뷔페) 35,000원/1인(음료·주류 별도) · 양식코스 40,000~45,000원. 돌잔치&가족모임 페이지에는 금액 미표기 — 예약 시 견적 문의.",
+        "note": "돌잔치&가족모임 공식 안내: 연회장 대관(15층 오륙도홀 등) 뷔페 30명 이상 또는 양식코스 선택 · 소규모 대관은 1층 온새미로 뷔페·지하1층 고담 한식코스 · 대관 시 무선마이크·빔프로젝터·스크린·현수막·케익 제공, 15층 프라이빗 단독홀, 호텔 내·외부 사진 촬영 가능 · 상차림 연계업체 또는 외부업체 이용 가능(비용 별도) · 오륙도홀 좌석: 연회식 60·세미나 50·극장 100·리셉션 120석 · 예약·문의 051-461-9770.",
+        "updated_at": "2026-12-23T01:00:00"
       },
       {
         "id": "geumjeong-hanjeongsik",
@@ -7787,21 +7809,23 @@
         "purposes": [
           "family"
         ],
-        "price_min": null,
+        "price_min": 11000,
         "price_unit": "person",
-        "price_status": null,
-        "capacity_min": null,
-        "capacity_max": null,
+        "price_status": "reported",
+        "capacity_min": 4,
+        "capacity_max": 20,
         "private_room": null,
         "outside_dolsang": null,
-        "parking": null,
-        "phone": null,
+        "parking": "매장 30m 좌측 동아주차장(유료·최초 30분 1,500원, 추가 30분당 1,500원, 최대 10,000원) · 만차 시 100m 차밭골 공영주차장(유료) · 주차 지원 없음",
+        "phone": "0507-1326-9954",
         "photo": "images/venues/dongnae-oncheonhada-1.webp",
         "photos": [
           "images/venues/dongnae-oncheonhada-1.webp",
           "images/venues/dongnae-oncheonhada-2.webp"
         ],
         "links": {
+          "place": "https://map.naver.com/p/entry/place/1516895829",
+          "reservation": "https://m.booking.naver.com/booking/6/bizes/1131819",
           "instagram": "https://www.instagram.com/oncheonhada"
         },
         "blog": [
@@ -7819,12 +7843,21 @@
           }
         ],
         "tags": {
+          "type": [
+            "한식",
+            "소고기"
+          ],
           "room": [
             "실내"
           ]
         },
         "moods": [],
-        "unit_price": null
+        "unit_price": null,
+        "price_text": "1인 1.1만~",
+        "price_note": "네이버 플레이스 등록 메뉴(2026-12-23): 양지사태 해장국 13,000원 · 양지 얼큰해장국 13,500원 · 아롱사태덮밥 13,000원 · 양지 쌀국수 11,000원 · 장조림 버터수란밥 12,000원 · [신메뉴] 모란시장 들기름 막국수 11,000원 · 어복쟁반 45,000원 · 온수육 35,000원 · 소고기 두루치기 30,000원 · 육회·육사시미 세트 28,000원 · 불스지볶음 18,000원 · 알배추 관자 버터구이 19,000원 · 보리새우 미나리전 14,000원 · 소고기 리소토 9,000원 · 어니언 수란밥 6,500원.",
+        "hours": "월~토 11:00~22:30 (브레이크 15:00~17:00, 라스트오더 21:30) · 일요일 정기휴무",
+        "note": "단체석 4~20명(입식) · 생일·기념일 혜택·키즈메뉴·유아의자·비건 메뉴 · 네이버 예약 가능 · 네이버 플레이스 방문자리뷰 982건(4.98)·블로그리뷰 258건 · 2024-04 개업.",
+        "updated_at": "2026-12-23T01:00:00"
       },
       {
         "id": "junggu-keunjip",
@@ -9428,8 +9461,8 @@
         ],
         "price_unit": "set",
         "private_room": true,
-        "parking": "건물 주차 3대 3시간",
-        "hours": "24시간 운영(예약제)",
+        "parking": "건물 주차 3대 3시간 무료 등록(추가 차량 개별 부담)",
+        "hours": "1부 10:00~14:00 · 2부 16:00~20:00 (4시간 단독 대관) · 평일 연장 시간당 5만원(주말 연장 불가)",
         "phone": "010-9747-7335",
         "photo": "images/venues/venue-someday3-1.webp",
         "photos": [
@@ -9439,6 +9472,7 @@
         ],
         "links": {
           "place": "https://map.naver.com/p/entry/place/2054808037",
+          "homepage": "https://somedayparty.co.kr/3rd",
           "instagram": "https://www.instagram.com/someday_partyroom/"
         },
         "blog": [
@@ -9468,7 +9502,14 @@
           "오션뷰",
           "소규모·프라이빗"
         ],
-        "updated_at": "2026-12-15T01:00:00"
+        "updated_at": "2026-12-23T01:00:00",
+        "price_min": 230000,
+        "price_status": "reported",
+        "price_text": "돌상 패키지 평일 23만~",
+        "price_note": "공식 홈페이지(somedayparty.co.kr/3rd, 2026-12-23): 돌상 패키지 Standard 평일 230,000원·주말 450,000원 / Premium 평일 430,000원·주말 650,000원 / Luxury 평일 630,000원·주말 850,000원 · 10인 세트 정상가 1,040,000원(화이트 돌상 기준 잔여일자 특가 850,000원) · 일반 식사: 프리미엄 3단 한식 정찬 5인 주문 1인 65,000원·6인 이상 1인 59,000원, 박스 케이터링 Classic 440,000원·Premium 550,000원(10~12인) · 카드 결제·세금계산서 발행 시 부가세 10% 추가.",
+        "capacity_min": 6,
+        "capacity_max": 20,
+        "note": "일반 대관 기본 6인·최대 20인(인원 추가 1인당 10,000원) · 포토테이블·포토존 2곳·포스터 세트·돌잡이 포함 · 인스타그램 후기 참여 시 드레스·아기옷·아기한복 무료 대여 · 예약금 입금 시 확정, 이용 30일 전까지 전액 환불 · 대표 010-9747-7335."
       },
       {
         "id": "geumjeong-sikdang3sun",
@@ -11713,6 +11754,183 @@
         "price_note": "공식 블로그·카페에 기본 대여료를 공개하지 않아 가격 문의로 표시(2026-12-17 구성 안내 글에도 금액 미표기). 13종 디자인(라움·가람-플라워·은반·담홍·청아도·연화도·만개화·화접도 등), 대여용 배경 현수막 기본 동봉, 성함/포토 현수막·감사장·DIY 풍선세트·생신 토퍼 추가 옵션. 전국 택배 발송.",
         "note": "가격 비공개 (대표 카페·전화·카톡 상담) · 공식 블로그·카페에 기본 대여료를 공개하지 않아 가격 문의로 표시(2026-12-17 구성 안내 글에도 금액 미표기). 13종 디자인(라움·가람-플라워·은반·담홍·청아도·연화도·만개화·화접도 등), 대여용 배경 현수막 기본 동봉, 성함/포토 현수막·감사장·DIY 풍선세트·생신 토퍼 추가 옵션. 전국 택배 발송.",
         "updated_at": "2026-12-21T08:00:00"
+      },
+      {
+        "id": "dolsang-sohuijae",
+        "lat": 35.2383705,
+        "lng": 129.0156939,
+        "name": "소희재스튜디오",
+        "area": "북부",
+        "district": "북구 화명동",
+        "summary": "화명동 셀프·대여 스튜디오 · 생화 돌상 패키지·소규모 돌잔치 대관 · 돌스냅 촬영",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": 150000,
+        "price_unit": "set",
+        "price_status": "reported",
+        "price_text": "조화파티패키지 15만~",
+        "price_note": "네이버 플레이스 등록 메뉴(2026-12-23): 1인 촬영 이벤트(A·B룸) 25,000원 · A ROOM 35,000원 · B ROOM 35,000원 · 조화파티패키지(브라이덜샤워/백일촬영) 150,000원 · 생화돌상패키지(돌잔치대관)·프리미엄 돌스냅 패키지·달항아리 쁘띠 촬영 등은 가격 미표기(변동).",
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": "우신아파트 상가 주차장(주말 만차 시 도로변 주차)",
+        "hours": "매일 09:00~20:00",
+        "phone": "0507-1444-8053",
+        "photo": "images/venues/dolsang-sohuijae-1.webp",
+        "photos": [
+          "images/venues/dolsang-sohuijae-1.webp",
+          "images/venues/dolsang-sohuijae-2.webp",
+          "images/venues/dolsang-sohuijae-3.webp",
+          "images/venues/dolsang-sohuijae-4.webp"
+        ],
+        "links": {
+          "place": "https://map.naver.com/p/entry/place/2098557731",
+          "reservation": "https://m.booking.naver.com/booking/6/bizes/1551184",
+          "instagram": "https://www.instagram.com/soheejaestudio",
+          "blog": "https://blog.naver.com/alwls1024"
+        },
+        "blog": [
+          {
+            "title": "부산 화명역 셀프촬영, 아기 돌스냅 소희재 스튜디오 셀프 후기",
+            "url": "https://blog.naver.com/haein9516/224459633106"
+          },
+          {
+            "title": "[부산] 부산 소희재스튜디오 돌잔치 후기｜소규모 돌잔치 & 돌스냅",
+            "url": "https://blog.naver.com/my___cloud/224395123082"
+          },
+          {
+            "title": "부산 셀프 웨딩 스튜디오 소희재 | 강아지와 함께한 촬영 후기",
+            "url": "https://blog.naver.com/laie33988/224384652077"
+          }
+        ],
+        "tags": {
+          "type": [
+            "돌잔치 대관",
+            "생화 돌상",
+            "백일상"
+          ],
+          "alias": [
+            "소희재 스튜디오"
+          ]
+        },
+        "unit_price": null,
+        "note": "네이버 플레이스 키워드: 부산소규모돌잔치·부산돌스냅·부산백일촬영·부산렌탈스튜디오 · 블로그 리뷰 46건·방문자리뷰 1건 · A/B룸 프라이빗 촬영, 돌잔치 대관 후기(2026-08-30)·아기 돌스냅 후기(2026-10-31) 확인 · 생화 바닥장식은 별도 견적.",
+        "updated_at": "2026-12-23T01:00:00"
+      },
+      {
+        "id": "dolsang-blossomtable",
+        "lat": 35.2678328,
+        "lng": 129.0845923,
+        "name": "블라썸테이블",
+        "area": "북부",
+        "district": "금정구 남산동",
+        "summary": "금정구 남산동 출장요리·홈파티 케이터링 · 돌잔치·칠순잔치·이바지음식 · 당일 조리 배송",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "price_text": null,
+        "price_note": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "hours": "화~일 10:00~18:00 · 월요일 휴무",
+        "phone": "0507-1366-0063",
+        "photo": "images/venues/dolsang-blossomtable-1.webp",
+        "photos": [
+          "images/venues/dolsang-blossomtable-1.webp",
+          "images/venues/dolsang-blossomtable-2.webp",
+          "images/venues/dolsang-blossomtable-3.webp",
+          "images/venues/dolsang-blossomtable-4.webp"
+        ],
+        "links": {
+          "place": "https://map.naver.com/p/entry/place/1356799132",
+          "homepage": "https://smartstore.naver.com/blossomtable",
+          "instagram": "https://www.instagram.com/blossom.table",
+          "blog": "https://blog.naver.com/honeykitchen97"
+        },
+        "blog": [
+          {
+            "title": "결혼준비 이모저모(2부정장, 2부원피스, 예가연이바지음식)",
+            "url": "https://blog.naver.com/grandmagic_/224523635896"
+          },
+          {
+            "title": "미리 준비해도 맛있는 집들이 음식 15가지, 블라썸테이블 추천 메뉴",
+            "url": "https://blog.naver.com/honeykitchen97/224494515263"
+          },
+          {
+            "title": "특별한 부모님 생신 이벤트 7가지, 매년 똑같은 생신잔치가 고민이라면?",
+            "url": "https://blog.naver.com/honeykitchen97/224494490460"
+          }
+        ],
+        "tags": {
+          "type": [
+            "출장요리·케이터링",
+            "돌잔치 한상",
+            "이바지음식"
+          ]
+        },
+        "unit_price": null,
+        "note": "네이버 플레이스 소개: '프리미엄 케이터링, 홈파티 전문 업체 · 기업행사·스몰웨딩부터 칠순잔치·돌잔치 등 각종 홈파티' · 키워드 돌잔치·칠순잔치·이바지음식·케이터링·핑거푸드 · 100% 예약제·당일 조리 배송 · 블로그 리뷰 112건·방문자리뷰 1건 · 공개 가격표 미확인(상담 문의).",
+        "updated_at": "2026-12-23T01:00:00"
+      },
+      {
+        "id": "dolsang-dolkong",
+        "lat": 35.204648,
+        "lng": 129.0315911,
+        "name": "돌콩이의파티",
+        "area": [
+          "남포·서구·영도",
+          "서면·동래",
+          "해운대·수영",
+          "북부",
+          "서부"
+        ],
+        "district": "북구 만덕동",
+        "summary": "북구 만덕동 출장 돌상·백일상 상차림 · 돌잔치·백일 파티",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "hours": "예약 문의 상시(플레이스 00:00~23:59 표기)",
+        "phone": "0507-1410-8979",
+        "photo": "images/venues/dolsang-dolkong-1.webp",
+        "photos": [
+          "images/venues/dolsang-dolkong-1.webp",
+          "images/venues/dolsang-dolkong-2.webp",
+          "images/venues/dolsang-dolkong-3.webp",
+          "images/venues/dolsang-dolkong-4.webp"
+        ],
+        "links": {
+          "place": "https://map.naver.com/p/entry/place/1106923090",
+          "cafe": "https://m.cafe.naver.com/even486.cafe"
+        },
+        "blog": [],
+        "tags": {
+          "type": [
+            "출장 돌상",
+            "백일상"
+          ]
+        },
+        "unit_price": null,
+        "note": "네이버 플레이스 키워드: 백일상돌상파티북구돌잔치·돌잔치·백일상·돌상 · 방문자리뷰 2건·사진 6장(플레이스) · 네이버 카페 even486 운영 · 공개 가격표 미확인.",
+        "updated_at": "2026-12-23T01:00:00"
       }
     ],
     "스냅·영상": [
@@ -27644,6 +27862,71 @@
         "price_note": "공개 가격 없음. 스레드 안내: 디자인·색상 변경 가능, 문의는 카카오채널 '로미벌룬'. 통신판매업 인허가 2023-03-13, 공개자료 기준일 2026-05-07 정상영업. 돌잔치·학교·기업·행사 풍선장식 포트폴리오.",
         "note": "가격 비공개 (카카오채널 '로미벌룬' 문의) · 공개 가격 없음. 스레드 안내: 디자인·색상 변경 가능, 문의는 카카오채널 '로미벌룬'. 통신판매업 인허가 2023-03-13, 공개자료 기준일 2026-05-07 정상영업. 돌잔치·학교·기업·행사 풍선장식 포트폴리오.",
         "updated_at": "2026-12-21T08:00:00"
+      },
+      {
+        "id": "event-bodaballoon",
+        "lat": 35.2112232,
+        "lng": 129.0134037,
+        "name": "보다벌룬",
+        "area": [
+          "남포·서구·영도",
+          "서면·동래",
+          "해운대·수영",
+          "북부",
+          "서부"
+        ],
+        "district": "북구 덕천동",
+        "summary": "덕천동 풍선·헬륨풍선 전문 · 돌잔치 풍선·레터링헬륨풍선·하트은박풍선 · 방문·출장",
+        "purposes": [
+          "baek",
+          "family"
+        ],
+        "price_min": null,
+        "price_unit": "set",
+        "price_status": null,
+        "capacity_min": null,
+        "capacity_max": null,
+        "private_room": null,
+        "outside_dolsang": null,
+        "parking": null,
+        "hours": "월~토 11:00~19:00 · 일요일 휴무",
+        "phone": "0507-1384-7732",
+        "photo": "images/venues/event-bodaballoon-1.webp",
+        "photos": [
+          "images/venues/event-bodaballoon-1.webp",
+          "images/venues/event-bodaballoon-2.webp",
+          "images/venues/event-bodaballoon-3.webp",
+          "images/venues/event-bodaballoon-4.webp"
+        ],
+        "links": {
+          "place": "https://map.naver.com/p/entry/place/1623663212",
+          "blog": "https://blog.naver.com/boda_balloon",
+          "instagram": "https://www.instagram.com/boda_balloon"
+        },
+        "blog": [
+          {
+            "title": "부산 헬륨풍선 덕천동 화명동 레터링헬륨풍선 행사풍선 생일파티 기념일 프로포즈엔 보다벌룬",
+            "url": "https://blog.naver.com/boda_balloon/224499583967"
+          },
+          {
+            "title": "부산 레터링헬륨풍선 덕천동풍선 화명동풍선 하트은박풍선 보다벌룬",
+            "url": "https://blog.naver.com/boda_balloon/224460274847"
+          },
+          {
+            "title": "부산 양산 헬륨풍선 돌잔치 스냅사진 촬영엔 필수 ! 화명동풍선 덕천동풍선",
+            "url": "https://blog.naver.com/boda_balloon/224412220482"
+          }
+        ],
+        "tags": {
+          "type": [
+            "풍선장식",
+            "레터링풍선",
+            "헬륨풍선"
+          ]
+        },
+        "unit_price": null,
+        "note": "네이버 플레이스 키워드: 부산풍선·부산헬륨풍선·부산돌잔치풍선·부산레터링풍선·부산프로포즈이벤트 · 블로그 리뷰 87건·방문자리뷰 9건 · 블로그 공개 가격: 하트은박헬륨풍선(14인치) 12,000원/개·하트풍선 15,000원/개(2026-10·12) · 방문접수/출장·예약.",
+        "updated_at": "2026-12-23T01:00:00"
       }
     ]
   }
