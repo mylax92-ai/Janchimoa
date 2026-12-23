@@ -2097,6 +2097,34 @@ function regionOf(it) {
   return 'busan';
 }
 const activeRegion = () => (state.region && state.region !== 'busan' && REGION_BY_KEY[state.region]) || null;
+/* 시·도별 하위 권역 — 부산은 AREAS(5권역+경남권+온라인·택배), 서울은 아래 10권역 */
+const SEOUL_AREAS = [
+  { key: '강남·서초',   districts: '강남구 · 서초구', center: [37.4979, 127.0276] },
+  { key: '송파·강동',   districts: '송파구 · 강동구', center: [37.5145, 127.1059] },
+  { key: '종로·중구',   districts: '종로구 · 중구', center: [37.5685, 126.9977] },
+  { key: '마포·서대문', districts: '마포구 · 서대문구', center: [37.5590, 126.9300] },
+  { key: '영등포·여의도', districts: '영등포구', center: [37.5219, 126.9245] },
+  { key: '강서',        districts: '강서구 · 양천구', center: [37.5510, 126.8495] },
+  { key: '노원·도봉',   districts: '노원구 · 도봉구', center: [37.6542, 127.0568] },
+  { key: '동대문·성북', districts: '동대문구 · 성북구', center: [37.5830, 127.0470] },
+  { key: '관악·동작',   districts: '관악구 · 동작구', center: [37.4900, 126.9400] },
+  { key: '중랑·광진',   districts: '중랑구 · 광진구', center: [37.5700, 127.0900] }
+];
+const REGION_AREAS = { seoul: SEOUL_AREAS };
+const REGION_CENTER = { seoul: { center: [37.5450, 126.9950], zoom: 11 } };
+const regionAreas = key => (REGION_AREAS[key] || []).map(a => a.key);
+/* 지금 보고 있는 시·도 기준으로 이 업체가 속하는지 — 부산(기본)은 region 이 따로 붙은 타지역만 거르고 기존 부산 데이터는 그대로 둔다 */
+function inRegion(it, rgKey) {
+  const rg = (rgKey && rgKey !== 'busan' && REGION_BY_KEY[rgKey]) || null;
+  if (rg) return regionOf(it) === rg.key;
+  return !(it.region && it.region !== 'busan');
+}
+/* 지역별 권역 필터 옵션 — 서울처럼 권역 목록이 있는 시·도에서만 옵션을 덮어쓴다 */
+function areaDefFor(def, rg) {
+  if (def.key !== 'area' || !rg || !REGION_AREAS[rg.key]) return def;
+  const opts = regionAreas(rg.key);
+  return { ...def, options: def.options.includes('출장') ? [...opts, '출장'] : opts };
+}
 /* 시·도 + 상세 지역 → 저장용 district / area (입점 폼·사장님 편집·관리자 편집 공용) */
 function sidoDistrict(sidoKey, detail) {
   const d = String(detail || '').trim();
@@ -2147,6 +2175,26 @@ const naverMap  = q => 'https://map.naver.com/p/search/' + encodeURIComponent(q)
 const DATA_URL = 'data/busan.json';
 let DATA = { meta: {}, categories: {} };
 let DATA_READY = false;
+/* 시·도별 추가 데이터 — 기본(부산)은 DATA_URL, 서울 등은 data/{key}.json 을 부팅 때 DATA 로 미리 합쳐 둔다 */
+const REGION_DATA_URLS = { seoul: 'data/seoul.json' };
+const DATA_REGIONS_LOADED = {};
+async function jmLoadRegionData() {
+  for (const [key, url] of Object.entries(REGION_DATA_URLS)) {
+    try {
+      const res = await fetch(url, { cache: 'no-cache' });
+      if (!res.ok) continue;
+      const json = await res.json();
+      if (!json || !json.categories) continue;
+      Object.entries(json.categories).forEach(([cat, list]) => {
+        if (!Array.isArray(list)) return;
+        const cur = DATA.categories[cat] || (DATA.categories[cat] = []);
+        const have = new Set(cur.map(x => String(x.id)));
+        list.forEach(it => { if (!have.has(String(it.id))) cur.push(it); });
+      });
+      DATA_REGIONS_LOADED[key] = true;
+    } catch (e) { /* 데이터가 없는 시·도는 그대로 빈 지역 안내 */ }
+  }
+}
 
 /* =========================================================
    카테고리별 필터 세트
@@ -2372,6 +2420,8 @@ function priceLabel(it) {
   const p = it.price_min;
   if (p == null) return '가격 문의';
   if (it.price_unit === 'person') return `1인 ${man(p)}`;
+  /* package = 1인 식대가 아니라 패키지·총액 기준 가격 */
+  if (it.price_unit === 'package') return `패키지 ${man(p)}~`;
   return p < 10000 ? `${p.toLocaleString('ko-KR')}원~` : `${man(p)}~`;
 }
 function regionText(it) { return it.district || [].concat(it.area || []).join(' · '); }
@@ -2484,14 +2534,17 @@ function filtered(override, opts) {
   const allowed = tabCats().map(c => c.name);
   const rgKey = opts.region != null ? opts.region : state.region;
   const rg = (rgKey && rgKey !== 'busan' && REGION_BY_KEY[rgKey]) || null;
-  const defs = (CATEGORY_FILTERS[catKey()] || []).filter(d => !(d.key === 'area' && (rg || opts.ignoreArea)));
+  /* 권역(area) 필터 — 부산은 기존 7권역, 서울은 REGION_AREAS 의 10권역. 권역 목록이 없는 타지역에서만 뺀다 */
+  const defs = (CATEGORY_FILTERS[catKey()] || [])
+    .map(d => areaDefFor(d, rg))
+    .filter(d => !(d.key === 'area' && (opts.ignoreArea || (rg && !REGION_AREAS[rg.key]))));
   const sel = Object.assign({}, activeFilters(), override || {});
   const tokens = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
   return ALL.filter(it => {
     if (!allowed.includes(it.category)) return false;
     if (!(it.purposes || []).includes(tab.key)) return false;
     if (state.cat && it.category !== state.cat) return false;
-    if (rg && regionOf(it) !== rg.key) return false;
+    if (!inRegion(it, rgKey)) return false;
     if (state.priceOnly && it.price_min == null) return false;
     for (const d of defs) {
       const v = sel[d.key];
@@ -2506,12 +2559,11 @@ function filtered(override, opts) {
 function scopeItems() {
   const tab = TABS[state.tab];
   const allowed = tab.cats ? tab.cats.map(i => CATS[i].name) : CATS.map(c => c.name);
-  const rg = activeRegion();
   return ALL.filter(it => {
     if (!allowed.includes(it.category)) return false;
     if (!(it.purposes || []).includes(tab.key)) return false;
     if (state.cat && it.category !== state.cat) return false;
-    if (rg && regionOf(it) !== rg.key) return false;
+    if (!inRegion(it, state.region)) return false;
     return true;
   });
 }
@@ -2523,7 +2575,9 @@ function countOptions(def, items) {
 /* 칩에 보일 필터 = 데이터가 있는 옵션이 하나라도 있는 필터 */
 function filterDefs() {
   const items = scopeItems();
-  return (CATEGORY_FILTERS[catKey()] || []).map(def => {
+  const rg = activeRegion();
+  return (CATEGORY_FILTERS[catKey()] || []).map(def0 => {
+    const def = areaDefFor(def0, rg);
     const counts = countOptions(def, items);
     return { ...def, counts, valid: def.options.filter(o => counts[o] > 0) };
   }).filter(def => def.valid.length > 0);
@@ -2730,7 +2784,9 @@ function renderColToggle() {
 function regionChipHTML() {
   const rg = activeRegion();
   const v = (state.filters[catKey()] || {}).area || [];
-  const label = rg ? rg.label : v.length === 1 ? v[0] : v.length > 1 ? `지역 ${v.length}` : '지역';
+  const label = rg
+    ? (v.length === 1 ? v[0] : v.length > 1 ? `${rg.label} ${v.length}` : rg.label)
+    : v.length === 1 ? v[0] : v.length > 1 ? `지역 ${v.length}` : '지역';
   const on = !!rg || v.length > 0;
   return `<button class="chip ${on ? 'on' : ''}" data-act="filter" data-key="area" aria-haspopup="dialog">${esc(label)}${ic('down', 14)}</button>`;
 }
@@ -3358,7 +3414,7 @@ function renderList() {
   const title = $('#listTitle');
   if (title) title.textContent = rg ? `${rg.label} · ${state.cat || '전체'}` : (state.cat || '전체');
   /* 타지역 — 홈 틀은 그대로 두고 목록(#list)만 그 지역 업체로 바꾼다. 0곳이면 빈 지역 안내를 보여 준다 */
-  const rgTotal = rg ? ALL.filter(it => regionOf(it) === rg.key).length : 0;
+  const rgTotal = rg ? ALL.filter(it => inRegion(it, rg.key)).length : 0;
   const el = $('#list');
   if (!items.length) {
     if (rg && rgTotal === 0) {
@@ -3409,6 +3465,7 @@ function setRegion(key) {
   if (key !== 'busan') Object.values(state.filters).forEach(f => { if (f) delete f.area; });
   renderChips();
   renderList();
+  renderMapRegion();
   window.scrollTo(0, 0);
 }
 function renderHome() { renderTabs(); renderCats(); renderSortBtn(); renderLayoutToggle(); renderColToggle(); renderChips(); renderList(); renderPlanBanner(); }
@@ -3439,7 +3496,8 @@ function renderMap() {
   else setTimeout(() => { map.invalidateSize(); applyMapFilter(); }, 0);
 }
 function initMap() {
-  map = L.map('map', { zoomControl: false }).setView(MAP_CENTER, 12);
+  const rc0 = (activeRegion() && REGION_CENTER[state.region]) || { center: MAP_CENTER, zoom: 12 };
+  map = L.map('map', { zoomControl: false }).setView(rc0.center, rc0.zoom);
   // 배경지도: CARTO light_all은 API 키가 필요해 키 없는 Esri Light Gray로 교체 (톤 유지)
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
     maxZoom: 19,
@@ -3467,7 +3525,9 @@ function selectPin(id) {
 }
 function renderMapChips() {
   const el = $('#mapChips'); if (!el) return;
-  el.innerHTML = [{ key: '', label: `${APP.region} 전체` }, ...AREAS_ON_MAP.map(a => ({ key: a.key, label: a.key }))].map(a =>
+  const rg = activeRegion();
+  const areas = rg ? (REGION_AREAS[rg.key] || []) : AREAS_ON_MAP;
+  el.innerHTML = [{ key: '', label: `${rg ? rg.label : APP.region} 전체` }, ...areas.map(a => ({ key: a.key, label: a.key }))].map(a =>
     `<button class="chip ${(state.mapArea || '') === a.key ? 'on' : ''}" data-act="maparea" data-key="${esc(a.key)}" aria-pressed="${(state.mapArea || '') === a.key}">${esc(a.label)}</button>`).join('');
 }
 /* 지도 분야 필터 — 큰 카테고리 하나만 골라 핀을 봄 (기본: 장소·룸) */
@@ -3475,6 +3535,7 @@ function mapCatCounts() {
   const c = {}; CATS.forEach(x => { c[x.name] = 0; });
   let total = 0;
   ALL.forEach(it => {
+    if (!inRegion(it, state.region)) return;
     if (it.lat == null || it.lng == null || !(it.category in c)) return;
     c[it.category] += 1; total += 1;
   });
@@ -3488,10 +3549,21 @@ function renderMapCats() {
     `<button class="chip ${(state.mapCat || '') === x.key ? 'on' : ''}" data-act="mapcat" data-key="${esc(x.key)}" aria-pressed="${(state.mapCat || '') === x.key}">${esc(x.label)}<b class="num">${x.n}</b></button>`).join('');
 }
 function mapShown(it) {
-  return !!it && it.lat != null && it.lng != null && (!state.mapCat || it.category === state.mapCat);
+  return !!it && it.lat != null && it.lng != null && inRegion(it, state.region) && (!state.mapCat || it.category === state.mapCat);
+}
+/* 데이터 로드 뒤 새로 들어온 업체(서울 등)의 핀도 지도에 붙인다 */
+function ensureMarkers() {
+  if (!map) return;
+  ALL.forEach(it => {
+    if (it.lat == null || it.lng == null || markers[it.id]) return;
+    const m = L.marker([it.lat, it.lng], { icon: pinIcon(false), title: it.name, alt: it.name, keyboard: true }).addTo(map);
+    m.on('click', () => selectPin(it.id));
+    markers[it.id] = m;
+  });
 }
 function applyMapFilter() {
   if (!map) return;
+  ensureMarkers();
   ALL.forEach(it => {
     const m = markers[it.id]; if (!m) return;
     const on = mapShown(it), has = map.hasLayer(m);
@@ -3516,10 +3588,21 @@ function moveToArea(key) {
   state.mapArea = key || null;
   renderMapChips();
   if (!map) return;
-  const a = AREAS.find(x => x.key === key);
-  const center = a && a.center ? a.center : MAP_CENTER, zoom = a && a.center ? 13 : 12;
+  const rg = activeRegion();
+  const list = rg ? (REGION_AREAS[rg.key] || []) : AREAS;
+  const a = list.find(x => x.key === key);
+  const rc = (rg && REGION_CENTER[rg.key]) || { center: MAP_CENTER, zoom: 12 };
+  const center = a && a.center ? a.center : rc.center, zoom = a && a.center ? 13 : rc.zoom;
   if (map.getZoom() === zoom) map.panTo(center, { animate: true });
   else map.flyTo(center, zoom, { duration: 0.6 });
+}
+/* 시·도가 바뀌면 지도도 그 시·도 권역·중심으로 다시 그린다 */
+function renderMapRegion() {
+  if (!map) return;
+  state.mapArea = null; state.mapSel = null;
+  const rc = (activeRegion() && REGION_CENTER[state.region]) || { center: MAP_CENTER, zoom: 12 };
+  map.setView(rc.center, rc.zoom);
+  renderMapCats(); renderMapChips(); ensureMarkers(); applyMapFilter();
 }
 
 function budget() {
@@ -3860,7 +3943,7 @@ function openDetail(id) {
   /* 전화번호가 아닌 연락처(인스타 아이디 등)는 tel: 링크 없이 글자로만 */
   const phoneCallable = telNo.replace(/[^0-9]/g, '').length >= 7;
   const info = [
-    [venue ? (it.price_unit === 'set' ? '대관·패키지' : '1인 식대') : it.price_note ? '가격' : '시작 가격', `<span class="num">${priceVal}</span>`],
+    [venue ? (it.price_unit === 'set' ? '대관·패키지' : it.price_unit === 'package' ? '패키지 금액' : '1인 식대') : it.price_note ? '가격' : '시작 가격', `<span class="num">${priceVal}</span>`],
     ...(venue || it.capacity_max ? [['인원', `<span class="num">${cap}</span>`]] : []),
     ...(venue || it.private_room != null ? [['단독룸', yn(it.private_room)]] : []),
     ...(venue || it.outside_dolsang != null ? [['외부 돌상', yn(it.outside_dolsang, '반입 가능', '불가')]] : []),
@@ -4051,30 +4134,31 @@ function openRegionSheet() {
   const areaDef = (CATEGORY_FILTERS[catKey()] || []).find(d => d.key === 'area');
   if (!areaDef) return;
   let reg = state.region;
-  let sel = reg === 'busan' ? [...(activeFilters().area || [])] : [];
+  let sel = reg === state.region ? [...(activeFilters().area || [])] : [];
   const rgLabel = key => (REGION_BY_KEY[key] || {}).label || '지역';
+  const hasAreas = key => !!REGION_AREAS[key];
   /* 그 시·도에 있는 업체 수 — 탭·분야만 따진 기본 수(다른 필터·검색과 무관) */
   const regionTotal = key => {
     const tab = TABS[state.tab];
     const allowed = tabCats().map(c => c.name);
-    const rg = (key && key !== 'busan' && REGION_BY_KEY[key]) || null;
     return ALL.filter(it => {
       if (!allowed.includes(it.category)) return false;
       if (!(it.purposes || []).includes(tab.key)) return false;
       if (state.cat && it.category !== state.cat) return false;
-      if (rg && regionOf(it) !== rg.key) return false;
+      if (!inRegion(it, key)) return false;
       return true;
     }).length;
   };
   /* 권역별 업체 수 — 기존 필터 시트와 같은 규칙: 지금 조건에서 권역 필터만 뺀 수 */
-  const areaCounts = () => countOptions(areaDef, filtered({ area: [] }, { region: 'busan', ignoreArea: true }));
+  const areaDefReg = () => areaDefFor(areaDef, REGION_BY_KEY[reg]);
+  const areaCounts = () => countOptions(areaDefReg(), filtered({ area: [] }, { region: reg, ignoreArea: true }));
   const areaShown = () => {
     const c = areaCounts();
-    const list = areaDef.options.filter(o => c[o] > 0);
+    const list = areaDefReg().options.filter(o => c[o] > 0);
     sel.forEach(o => { if (!list.includes(o)) list.push(o); });
     return list.map(o => ({ o, n: c[o] }));
   };
-  const applyItems = () => filtered(reg === 'busan' ? { area: sel } : { area: [] }, { region: reg });
+  const applyItems = () => filtered((reg === 'busan' || hasAreas(reg)) ? { area: sel } : { area: [] }, { region: reg });
   const applyLabel = () => {
     const n = applyItems().length;
     if (n) return `${n}곳 보기`;
@@ -4086,11 +4170,13 @@ function openRegionSheet() {
       <div class="opts">${REGIONS.map(r =>
         `<button type="button" class="opt" data-s="reg" data-v="${r.key}" aria-pressed="${reg === r.key}">${esc(r.label)}</button>`).join('')}</div>
     </div>`;
-    if (reg === 'busan') {
+    if (reg === 'busan' || hasAreas(reg)) {
+      const areaTitle = reg === 'busan' ? '부산 권역' : `${rgLabel(reg)} 권역`;
+      const allLabel = reg === 'busan' ? '부산 전체' : `${rgLabel(reg)} 전체`;
       html += `<div class="rg-sec">
-        <div class="rg-sec-t">부산 권역<span>여러 개 선택 가능</span></div>
+        <div class="rg-sec-t">${esc(areaTitle)}<span>여러 개 선택 가능</span></div>
         <div class="opts">
-          <button type="button" class="opt" data-s="all" aria-pressed="${sel.length === 0}">부산 전체<span class="n num">${regionTotal('busan')}</span></button>
+          <button type="button" class="opt" data-s="all" aria-pressed="${sel.length === 0}">${esc(allLabel)}<span class="n num">${regionTotal(reg)}</span></button>
           ${areaShown().map(({ o, n }) =>
             `<button type="button" class="opt" data-s="opt" data-v="${esc(o)}" aria-pressed="${sel.includes(o)}">${esc(o)}<span class="n num">${n}</span></button>`).join('')}
         </div>
@@ -4117,21 +4203,28 @@ function openRegionSheet() {
   s.sh.addEventListener('click', e => {
     const b = e.target.closest('[data-s]'); if (!b) return;
     const a = b.dataset.s;
-    if (a === 'reg') reg = b.dataset.v;
+    if (a === 'reg') {
+      if (reg !== b.dataset.v) { reg = b.dataset.v; sel = []; }
+    }
     else if (a === 'all') sel = [];
     else if (a === 'opt') { const v = b.dataset.v; sel = sel.includes(v) ? sel.filter(x => x !== v) : [...sel, v]; }
     else if (a === 'clear') { reg = 'busan'; sel = []; }
     else if (a === 'apply') {
+      const prev = state.region;
       state.region = reg;
-      if (reg === 'busan') {
+      if (prev !== reg) {
+        /* 다른 시·도로 옮기면 권역 선택은 비운다 — 부산 권역과 서울 권역이 서로 다르므로 */
+        Object.values(state.filters).forEach(f => { if (f) delete f.area; });
+      }
+      if (reg === 'busan' || hasAreas(reg)) {
         const cur = state.filters[catKey()] || (state.filters[catKey()] = {});
         if (sel.length) cur.area = sel; else delete cur.area;
       } else {
-        /* 권역(area) 필터는 부산 전용 — 타지역으로 옮기면 모든 분야의 권역 선택을 비운다 */
+        /* 권역 목록이 없는 타지역 — 모든 분야의 권역 선택을 비운다 */
         Object.values(state.filters).forEach(f => { if (f) delete f.area; });
       }
       closeSheet();
-      renderChips(); renderList();
+      renderChips(); renderList(); renderMapRegion();
       window.scrollTo(0, 0);
       return;
     }
@@ -9936,6 +10029,7 @@ async function jmLoadData() {
     if (!json || !json.categories) throw new Error('데이터 형식이 올바르지 않아요');
     DATA = json;
     DATA_READY = true;
+    await jmLoadRegionData();   /* 서울 등 시·도별 데이터(data/seoul.json)를 합쳐 둔다 */
   } catch (err) {
     DATA_READY = false;
     console.error('[잔치모아] 업체 데이터를 불러오지 못했어요', err);

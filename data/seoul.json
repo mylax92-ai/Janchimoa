@@ -1,0 +1,1604 @@
+{
+ "meta": {
+  "verified_date": "2026-12-23",
+  "region": "seoul"
+ },
+ "categories": {
+  "장소·룸": [
+   {
+    "id": "seoul-jw-marriott-seoul",
+    "region": "seoul",
+    "name": "JW 메리어트 호텔 서울",
+    "district": "서초구 반포동",
+    "area": "강남·서초",
+    "lat": 37.5038952,
+    "lng": 127.0047519,
+    "summary": "호텔 · 돌잔치 · 25명 이상 · 외부 돌상 가능",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": 25,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": true,
+    "parking": "3시간 무료",
+    "phone": "02-6282-6692",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/11583195"
+    },
+    "blog": [
+     {
+      "title": "포원스냅 | JW 메리어트 호텔 서울 더 마고 그릴 돌스냅 후기 | 아이",
+      "url": "https://blog.naver.com/foronesnap/224488841654"
+     },
+     {
+      "title": "JW 메리어트 호텔 서울 더 마고그릴 돌잔치 돌스냅 화사하게",
+      "url": "https://blog.naver.com/12gongbang/224447990440"
+     },
+     {
+      "title": "JW 메리어트 호텔 서울 더 마고그릴 돌잔치 아이폰스냅 베베에뜨왈",
+      "url": "https://blog.naver.com/etoile_snap/224444987603"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "photo": "images/venues/seoul-jw-marriott-seoul-1.webp",
+    "photos": [
+     "images/venues/seoul-jw-marriott-seoul-1.webp",
+     "images/venues/seoul-jw-marriott-seoul-2.webp",
+     "images/venues/seoul-jw-marriott-seoul-3.webp"
+    ]
+   },
+   {
+    "id": "seoul-jw-dongdaemun",
+    "region": "seoul",
+    "name": "JW 메리어트 동대문 스퀘어 서울",
+    "district": "종로구 종로6가",
+    "area": "종로·중구",
+    "lat": 37.5703168,
+    "lng": 127.0087841,
+    "summary": "호텔 뷔페 · 프라이빗룸 최대 22명 · 16명 식대 보증",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": 170,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "3시간 무료",
+    "phone": "02-2276-3320",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/21202910"
+    },
+    "blog": [
+     {
+      "title": "JW 메리어트 동대문 스퀘어 서울 타볼로24 돌잔치 후기, 가족 행사하",
+      "url": "https://blog.naver.com/powermom1010/224442349943"
+     },
+     {
+      "title": "JW메리어트동대문스퀘어서울 타볼로24 돌잔치 완료한 후기",
+      "url": "https://blog.naver.com/bbogi_zip/224438412181"
+     },
+     {
+      "title": "JW 메리어트 동대문 타볼로 24 돌잔치 진행했어요.",
+      "url": "https://blog.naver.com/gomdalsnap/224508795191"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "photo": "images/venues/seoul-jw-dongdaemun-1.webp",
+    "photos": [
+     "images/venues/seoul-jw-dongdaemun-1.webp",
+     "images/venues/seoul-jw-dongdaemun-2.webp",
+     "images/venues/seoul-jw-dongdaemun-3.webp"
+    ]
+   },
+   {
+    "id": "seoul-yeouido-marriott",
+    "region": "seoul",
+    "name": "여의도 메리어트 호텔",
+    "district": "영등포구 여의도동",
+    "area": "영등포·여의도",
+    "lat": 37.5214532,
+    "lng": 126.9184352,
+    "summary": "호텔 코스 · 8~40명 · 대관료 별도",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 170000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "capacity_min": 8,
+    "capacity_max": 40,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "3시간 무료",
+    "phone": "02-2090-8055",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/12873138"
+    },
+    "blog": [
+     {
+      "title": "여의도 메리어트호텔 돌잔치｜소르베파티 돌상",
+      "url": "https://blog.naver.com/hong_snap/224509139234"
+     },
+     {
+      "title": "[카메라+DVD+아이폰스냅] 여의도 메리어트호텔 돌잔치, 파크카페, 서",
+      "url": "https://blog.naver.com/1st_thatday/224500335804"
+     },
+     {
+      "title": "서울 소규모 돌잔치 장소, 여의도 메리어트 호텔 돌잔치 패키지 가",
+      "url": "https://blog.naver.com/yeoni_best/224478358977"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "note": "네이버 지도에는 메리어트 이그제큐티브 아파트먼트 서울(여의대로 8)로 등록 · 3층 파크카페에서 돌잔치 진행",
+    "photo": "images/venues/seoul-yeouido-marriott-1.webp",
+    "photos": [
+     "images/venues/seoul-yeouido-marriott-1.webp",
+     "images/venues/seoul-yeouido-marriott-2.webp",
+     "images/venues/seoul-yeouido-marriott-3.webp"
+    ]
+   },
+   {
+    "id": "seoul-courtyard-times-square",
+    "region": "seoul",
+    "name": "코트야드 메리어트 서울 타임스퀘어",
+    "district": "영등포구 영등포동4가",
+    "area": "영등포·여의도",
+    "lat": 37.5175718,
+    "lng": 126.9041864,
+    "summary": "호텔 · 10~90명 · 돌상 패키지 포함",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": 10,
+    "capacity_max": 90,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "12시간 무료",
+    "phone": "02-2638-3149",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/13217405"
+    },
+    "blog": [
+     {
+      "title": "[코트야드 메리어트 서울 타임스퀘어] 소규모 돌잔치 하객 솔직 후",
+      "url": "https://blog.naver.com/qhrud0866/224519522305"
+     },
+     {
+      "title": "[서울] 조카가 벌써부터 효도하네..! 코트야드 메리어트에서 돌잔치",
+      "url": "https://blog.naver.com/ddoovlyy/224515800955"
+     },
+     {
+      "title": "영등포 타임스퀘어 메리어트호텔 전문 제휴 돌잔치 돌스냅 이야기.",
+      "url": "https://blog.naver.com/dreamprayer/224474116576"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "photo": "images/venues/seoul-courtyard-times-square-1.webp",
+    "photos": [
+     "images/venues/seoul-courtyard-times-square-1.webp",
+     "images/venues/seoul-courtyard-times-square-2.webp",
+     "images/venues/seoul-courtyard-times-square-3.webp"
+    ]
+   },
+   {
+    "id": "seoul-courtyard-myeongdong",
+    "region": "seoul",
+    "name": "코트야드 메리어트 서울 명동",
+    "district": "중구 남대문로4가",
+    "area": "종로·중구",
+    "lat": 37.5611952,
+    "lng": 126.9768867,
+    "summary": "호텔 코스 · 10~80명 · 제휴 기본 돌상",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 95000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "capacity_min": 10,
+    "capacity_max": 80,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "3시간 무료",
+    "phone": "02-2211-8115",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/37468748"
+    },
+    "blog": [
+     {
+      "title": "[돌잔치서브스냅] 코트야드메리어트 서울 명동, 아이폰서브스냅, #",
+      "url": "https://blog.naver.com/1st_thatday/224519285481"
+     },
+     {
+      "title": "[쌍둥이돌잔치준비] 코트야드 메리어트 서울 명동 돌상 '로맨틱플",
+      "url": "https://blog.naver.com/jjunee_e/224428833772"
+     },
+     {
+      "title": "[쌍둥이돌잔치준비] 코트야드 메리어트 서울 명동 돌잔치 패키지 계",
+      "url": "https://blog.naver.com/jjunee_e/224428794287"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "photo": "images/venues/seoul-courtyard-myeongdong-1.webp",
+    "photos": [
+     "images/venues/seoul-courtyard-myeongdong-1.webp",
+     "images/venues/seoul-courtyard-myeongdong-2.webp",
+     "images/venues/seoul-courtyard-myeongdong-3.webp"
+    ]
+   },
+   {
+    "id": "seoul-courtyard-botanic-park",
+    "region": "seoul",
+    "name": "코트야드 메리어트 서울 보타닉파크",
+    "district": "강서구 마곡동",
+    "area": "강서",
+    "lat": 37.5670655,
+    "lng": 126.8294263,
+    "summary": "호텔 · 10~120명 · 파크뷰",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": 10,
+    "capacity_max": 120,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "4시간 무료",
+    "phone": "02-6949-7300",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1343819055"
+    },
+    "blog": [
+     {
+      "title": "[돌준맘] 돌잔치 준비② 코트야드 메리어트 서울 보타닉파크 돌상｜",
+      "url": "https://blog.naver.com/lazykkumi/224527488550"
+     },
+     {
+      "title": "마곡 메리어트 호텔 돌잔치 | 코트야드 메리어트 서울 보타닉 파크",
+      "url": "https://blog.naver.com/mewe060606/224507866404"
+     },
+     {
+      "title": "생화돌상 추천 ㅣ 코트야드 메리어트 서울 보타닉파크 돌잔치, 출장",
+      "url": "https://blog.naver.com/thejye/224506415897"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "photo": "images/venues/seoul-courtyard-botanic-park-1.webp",
+    "photos": [
+     "images/venues/seoul-courtyard-botanic-park-1.webp",
+     "images/venues/seoul-courtyard-botanic-park-2.webp",
+     "images/venues/seoul-courtyard-botanic-park-3.webp"
+    ]
+   },
+   {
+    "id": "seoul-oakwood-coex",
+    "region": "seoul",
+    "name": "오크우드 프리미어 코엑스 센터",
+    "district": "강남구 삼성동",
+    "area": "강남·서초",
+    "lat": 37.5111636,
+    "lng": 127.058013,
+    "summary": "호텔 단독룸 · 20인 패키지 310만원부터(1인 환산)",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 155000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "capacity_min": 20,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "발렛 무료(가족 차량 1대)",
+    "phone": "02-3466-7205",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/12309433"
+    },
+    "blog": [
+     {
+      "title": "[돌끝맘] 오크우드 프리미어 코엑스센터 오크룸 호텔 돌잔치 파티베",
+      "url": "https://blog.naver.com/kilou321/224464556262"
+     },
+     {
+      "title": "2026 오크우드 프리미어 코엑스 돌잔치 후기 | 20인 패키지 310만 원,",
+      "url": "https://blog.naver.com/nicejin__/224526378177"
+     },
+     {
+      "title": "[코엑스/오크우드] 우리 딸 돌잔치 성공적으로 끝! 나도이제 돌끝맘~",
+      "url": "https://blog.naver.com/yyousoo/224488349489"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "photo": "images/venues/seoul-oakwood-coex-1.webp",
+    "photos": [
+     "images/venues/seoul-oakwood-coex-1.webp",
+     "images/venues/seoul-oakwood-coex-2.webp",
+     "images/venues/seoul-oakwood-coex-3.webp"
+    ]
+   },
+   {
+    "id": "seoul-crescendo-seoul",
+    "region": "seoul",
+    "name": "호텔 크레센도 서울",
+    "district": "강남구 삼성동",
+    "area": "강남·서초",
+    "lat": 37.5108166,
+    "lng": 127.0469875,
+    "summary": "호텔 돌잔치 · 최대 50명",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 137680,
+    "price_unit": "person",
+    "price_status": "reported",
+    "capacity_min": null,
+    "capacity_max": 50,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1370-8800",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1986144087"
+    },
+    "blog": [
+     {
+      "title": "[호텔 크레센도 돌잔치] 호텔 돌잔치| 첫돌 풍선 | 돌잔치풍선 | 삼성",
+      "url": "https://blog.naver.com/milieuinseoul/223973310077"
+     },
+     {
+      "title": "[돌끝맘] 서울 소규모 돌잔치 호텔 크레센도 우아이 페릭스앤코 (1)",
+      "url": "https://blog.naver.com/bloomdaisy_acc/223945100397"
+     },
+     {
+      "title": "[강남 호텔 연회장] 호텔 크레센도 서울 송년회·소그룹 행사 후기 (",
+      "url": "https://blog.naver.com/0102010/224523515729"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔"
+     ],
+     "room": []
+    },
+    "photo": "images/venues/seoul-crescendo-seoul-1.webp",
+    "photos": [
+     "images/venues/seoul-crescendo-seoul-1.webp",
+     "images/venues/seoul-crescendo-seoul-2.webp",
+     "images/venues/seoul-crescendo-seoul-3.webp"
+    ]
+   },
+   {
+    "id": "seoul-grand-intercontinental-parnas",
+    "region": "seoul",
+    "name": "그랜드 인터컨티넨탈 서울 파르나스",
+    "district": "강남구 삼성동",
+    "area": "강남·서초",
+    "lat": 37.5092023,
+    "lng": 127.0611197,
+    "summary": "특급호텔 패키지 · 10인 500만원 수준",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 5000000,
+    "price_unit": "package",
+    "price_status": "reported",
+    "capacity_min": 10,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "02-555-5656",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/11583199"
+    },
+    "blog": [
+     {
+      "title": "그랜드 인터컨티넨탈 서울 파르나스 & 카네이션룸 돌잔치 사회｜공",
+      "url": "https://blog.naver.com/mcldk/224515817206"
+     },
+     {
+      "title": "그랜드 인터컨티넨탈 서울 파르나스 돌잔치 돌스냅 후기 | 어바웃돌",
+      "url": "https://blog.naver.com/thetimephoto/224501746126"
+     },
+     {
+      "title": "그랜드 인터컨티넨탈 서울 파르나스 돌잔치 후기｜카네이션룸 돌잔",
+      "url": "https://blog.naver.com/mcldk/224501191900"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔"
+     ],
+     "room": []
+    },
+    "photo": "images/venues/seoul-grand-intercontinental-parnas-1.webp",
+    "photos": [
+     "images/venues/seoul-grand-intercontinental-parnas-1.webp",
+     "images/venues/seoul-grand-intercontinental-parnas-2.webp",
+     "images/venues/seoul-grand-intercontinental-parnas-3.webp"
+    ]
+   },
+   {
+    "id": "seoul-signiel-bicena",
+    "region": "seoul",
+    "name": "시그니엘 서울 비채나",
+    "district": "송파구 신천동",
+    "area": "송파·강동",
+    "lat": 37.5125507,
+    "lng": 127.1026035,
+    "summary": "호텔 한식 룸 · 점심 최소 300만원",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 3000000,
+    "price_unit": "package",
+    "price_status": "reported",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": true,
+    "parking": null,
+    "phone": "02-3213-1261",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/31076200"
+    },
+    "blog": [
+     {
+      "title": "시그니엘서울 비채나호텔 돌잔치 아이폰스냅 촬영후기",
+      "url": "https://blog.naver.com/yoonseul_photo/224506253788"
+     },
+     {
+      "title": "돌잔치 기록 | 시그니엘 서울 비채나 • 올리빙데코 • 이도케익",
+      "url": "https://blog.naver.com/ryk06/224484667294"
+     },
+     {
+      "title": "시그니엘 서울 비채나 돌잔치 후기 / 비채나 돌잔치 코스요리 / 패밀",
+      "url": "https://blog.naver.com/star_yuka/224461478205"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "photo": "images/venues/seoul-signiel-bicena-1.webp",
+    "photos": [
+     "images/venues/seoul-signiel-bicena-1.webp",
+     "images/venues/seoul-signiel-bicena-2.webp"
+    ]
+   },
+   {
+    "id": "seoul-westin-josun-hongyuan",
+    "region": "seoul",
+    "name": "웨스틴 조선 서울 홍연",
+    "district": "중구 소공동",
+    "area": "종로·중구",
+    "lat": 37.5644686,
+    "lng": 126.9800463,
+    "summary": "호텔 중식 룸 · 최소 170만원",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 1700000,
+    "price_unit": "package",
+    "price_status": "reported",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": true,
+    "parking": null,
+    "phone": "02-317-0494",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/21193546"
+    },
+    "blog": [
+     {
+      "title": "웨스틴 조선 서울 홍연 소규모 돌잔치 아이폰 스냅 후기 (에이스냅",
+      "url": "https://blog.naver.com/gogumafamily100/224525698140"
+     },
+     {
+      "title": "어느새 봄봄이의 첫 돌잔치(웨스틴조선서울 홍연, 세인트지지오티,",
+      "url": "https://blog.naver.com/yooooooz12321/224522603643"
+     },
+     {
+      "title": "웨스틴 조선 서울 홍연 돌스냅 / 돌잔치 정리",
+      "url": "https://blog.naver.com/houeip36/224521779533"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "photo": "images/venues/seoul-westin-josun-hongyuan-1.webp",
+    "photos": [
+     "images/venues/seoul-westin-josun-hongyuan-1.webp"
+    ]
+   },
+   {
+    "id": "seoul-lotte-toh-lim",
+    "region": "seoul",
+    "name": "롯데호텔 서울 도림",
+    "district": "중구 소공동",
+    "area": "종로·중구",
+    "lat": 37.5652853,
+    "lng": 126.9808087,
+    "summary": "호텔 중식 별실 · 최소 200만원",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 2000000,
+    "price_unit": "package",
+    "price_status": "reported",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": true,
+    "parking": null,
+    "phone": "02-317-7101",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/11679760"
+    },
+    "blog": [
+     {
+      "title": "[돌끝빠 레시피] Part 5. 풍선&헬퍼｜롯데호텔서울 도림 돌잔치 버터",
+      "url": "https://blog.naver.com/smallfeetworld/224520866737"
+     },
+     {
+      "title": "[돌끝빠 레시피] Part 4. 헤어메이크업｜롯데호텔서울 도림 돌잔치 헤",
+      "url": "https://blog.naver.com/smallfeetworld/224520774456"
+     },
+     {
+      "title": "[돌끝빠 레시피] Part 3. 돌상｜롯데호텔서울 도림 돌잔치 돌상, 연아",
+      "url": "https://blog.naver.com/smallfeetworld/224519498833"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "photo": "images/venues/seoul-lotte-toh-lim-1.webp",
+    "photos": [
+     "images/venues/seoul-lotte-toh-lim-1.webp",
+     "images/venues/seoul-lotte-toh-lim-2.webp"
+    ]
+   },
+   {
+    "id": "seoul-josun-palace",
+    "region": "seoul",
+    "name": "조선 팰리스",
+    "district": "강남구 역삼동",
+    "area": "강남·서초",
+    "lat": 37.5029272,
+    "lng": 127.0411011,
+    "summary": "호텔 돌잔치 패키지(2025년 안내 기준)",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "02-727-7470",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1384506674"
+    },
+    "blog": [
+     {
+      "title": "조선팰리스 돌잔치｜소르베파티",
+      "url": "https://blog.naver.com/hong_snap/224520866019"
+     },
+     {
+      "title": "조선팰리스 홍연 돌잔치 추천｜강남 호텔 돌스냅, 가족모임부터 환",
+      "url": "https://blog.naver.com/indigorain1/224517784897"
+     },
+     {
+      "title": "서울 강남 조선 팰리스 더 그레이트 홍연 돌잔치 | 베리머치 돌상 ·",
+      "url": "https://blog.naver.com/joymood-/224477752896"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔"
+     ],
+     "room": []
+    },
+    "photo": "images/venues/seoul-josun-palace-1.webp",
+    "photos": [
+     "images/venues/seoul-josun-palace-1.webp",
+     "images/venues/seoul-josun-palace-2.webp",
+     "images/venues/seoul-josun-palace-3.webp"
+    ]
+   },
+   {
+    "id": "seoul-samwon-garden",
+    "region": "seoul",
+    "name": "삼원가든",
+    "district": "강남구 신사동",
+    "area": "강남·서초",
+    "lat": 37.5248889,
+    "lng": 127.0325812,
+    "summary": "한식당 별관·연회장 · 최대 130명",
+    "purposes": [
+     "baek",
+     "family",
+     "rent"
+    ],
+    "price_min": 183090,
+    "price_unit": "person",
+    "price_status": "reported",
+    "capacity_min": null,
+    "capacity_max": 130,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "02-548-3030",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/11718583"
+    },
+    "blog": [
+     {
+      "title": "압구정 삼원가든 돌잔치 돌스냅 아이폰스냅 촬영 후기 | 러브포드림",
+      "url": "https://blog.naver.com/lovefordream_iphone/224497407796"
+     },
+     {
+      "title": "압구정 삼원가든 돌잔치 돌스냅 조은그라피 내돈내산 후기 | 평일",
+      "url": "https://blog.naver.com/eundol0423/224425035430"
+     },
+     {
+      "title": "삼원가든 2살 아이 생일파티 풍선｜당일 제작·배송한 생일풍선 세",
+      "url": "https://blog.naver.com/nangman_to_u/224527264884"
+     }
+    ],
+    "tags": {
+     "type": [
+      "식당"
+     ],
+     "room": []
+    },
+    "photo": "images/venues/seoul-samwon-garden-1.webp",
+    "photos": [
+     "images/venues/seoul-samwon-garden-1.webp",
+     "images/venues/seoul-samwon-garden-2.webp"
+    ]
+   },
+   {
+    "id": "seoul-duckseungjae",
+    "region": "seoul",
+    "name": "덕승재",
+    "district": "마포구 상암동",
+    "area": "마포·서대문",
+    "lat": 37.5770253,
+    "lng": 126.8919,
+    "summary": "한정식 룸 · 돌잔치·상견례·칠순",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "010-9424-0530",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/36369003",
+     "site": "http://www.duckseungjea.com/"
+    },
+    "blog": [
+     {
+      "title": "서울 부모님 환갑 상견례 가족 룸식당 추천 덕승재 상암본점 덕코스",
+      "url": "https://blog.naver.com/ziozio123-/224526756222"
+     },
+     {
+      "title": "마포 상암동 상견례,돌잔치하기 좋은 고급한정식집 추천 덕승재 상",
+      "url": "https://blog.naver.com/where_are_u_/224505955502"
+     },
+     {
+      "title": "마포 상암동 DMC 한정식 맛집 추천 덕승재 상암본점 승코스 후기",
+      "url": "https://blog.naver.com/koreachinaje/224504569187"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "photo": "images/venues/seoul-duckseungjae-1.webp",
+    "photos": [
+     "images/venues/seoul-duckseungjae-1.webp",
+     "images/venues/seoul-duckseungjae-2.webp"
+    ]
+   },
+   {
+    "id": "seoul-masil-nowon",
+    "region": "seoul",
+    "name": "숟가락반상 마실",
+    "district": "노원구 상계동",
+    "area": "노원·도봉",
+    "lat": 37.653466,
+    "lng": 127.0680289,
+    "summary": "노원역 한정식 룸 · 상견례·가족모임",
+    "purposes": [
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "건물 앞 주차",
+    "phone": "02-930-5111",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/37653080"
+    },
+    "blog": [
+     {
+      "title": "노원맛집 숟가락반상 마실, 노원상견례 가족모임 추천 마실정식 후",
+      "url": "https://blog.naver.com/ming_1717/224514163139"
+     },
+     {
+      "title": "노원역맛집 숟가락반상 마실 한식코스 내돈내산 후기",
+      "url": "https://blog.naver.com/halm_mi/224491240838"
+     },
+     {
+      "title": "노원 한정식 맛집 숟가락반상 마실 | 가족모임 상견례 장소로 추천",
+      "url": "https://blog.naver.com/thdus092/224370721516"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "photo": "images/venues/seoul-masil-nowon-1.webp",
+    "photos": [
+     "images/venues/seoul-masil-nowon-1.webp",
+     "images/venues/seoul-masil-nowon-2.webp"
+    ]
+   },
+   {
+    "id": "seoul-beijing-hwagok",
+    "region": "seoul",
+    "name": "베이징",
+    "district": "강서구 화곡동",
+    "area": "강서",
+    "lat": 37.539949,
+    "lng": 126.8349019,
+    "summary": "중식당 단독룸 · 돌잔치",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": true,
+    "parking": null,
+    "phone": "02-2699-7275",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/36250000"
+    },
+    "blog": [
+     {
+      "title": "베이징화곡돌잔치 전통으로 차려낸 출장돌상",
+      "url": "https://blog.naver.com/ssdd1939/224486848488"
+     },
+     {
+      "title": "[화곡돌잔치]화곡 베이징 돌잔치 출장후기~",
+      "url": "https://blog.naver.com/woodtree0101/224476756881"
+     },
+     {
+      "title": "강서구,양천구 백일잔치 식당 베이징 화곡본점 코스 백일상, 백일떡",
+      "url": "https://blog.naver.com/heehee_jiya/224445030649"
+     }
+    ],
+    "tags": {
+     "type": [
+      "중식당"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "photo": "images/venues/seoul-beijing-hwagok-1.webp",
+    "photos": [
+     "images/venues/seoul-beijing-hwagok-1.webp",
+     "images/venues/seoul-beijing-hwagok-2.webp"
+    ]
+   },
+   {
+    "id": "seoul-feihong-samseong",
+    "region": "seoul",
+    "name": "페이홍러우 삼성점",
+    "district": "강남구 삼성동",
+    "area": "강남·서초",
+    "lat": 37.5100009,
+    "lng": 127.0578448,
+    "summary": "중식당 · 돌잔치 상차림 진행 후기",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": true,
+    "parking": null,
+    "phone": "010-3086-8528",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/2028187874"
+    },
+    "blog": [
+     {
+      "title": "삼성역 코엑스 맛집 페이홍러우 삼성점, 베이징덕 맛집 중식당 북경",
+      "url": "https://blog.naver.com/nnilkyway/224481633820"
+     },
+     {
+      "title": "삼성역 맛집 페이홍러우 삼성점 | 19만원 블랙 트러플 북경오리 후기",
+      "url": "https://blog.naver.com/jinijinorojini918/224526695477"
+     },
+     {
+      "title": "삼성동중식 데이트맛집 페이홍러우 삼성점 내돈내산 후기",
+      "url": "https://blog.naver.com/hjijinilix/224494009141"
+     }
+    ],
+    "tags": {
+     "type": [
+      "중식당"
+     ],
+     "room": []
+    },
+    "photo": "images/venues/seoul-feihong-samseong-1.webp",
+    "photos": [
+     "images/venues/seoul-feihong-samseong-1.webp",
+     "images/venues/seoul-feihong-samseong-2.webp"
+    ]
+   },
+   {
+    "id": "seoul-feihong-onegrove",
+    "region": "seoul",
+    "name": "페이홍러우 원그로브점",
+    "district": "강서구 마곡동",
+    "area": "강서",
+    "lat": 37.5615762,
+    "lng": 126.8263538,
+    "summary": "중식당 · 돌잔치 상차림 진행 후기",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": true,
+    "parking": null,
+    "phone": "0507-1321-2877",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/2073290584"
+    },
+    "blog": [
+     {
+      "title": "[마곡 원그로브 맛집] 페이홍러우 원그로브점 - 북경오리 주문 후기",
+      "url": "https://blog.naver.com/shr413/224502238048"
+     },
+     {
+      "title": "마곡 프라이빗 중식당 맛집 페이홍러우 원그로브점",
+      "url": "https://blog.naver.com/halcyon_better/224475235618"
+     },
+     {
+      "title": "[페이홍러우 원그로브점] 마곡 원그로브 중식 맛집, 올데이세트 A 58,",
+      "url": "https://blog.naver.com/yummy_159/224442009040"
+     }
+    ],
+    "tags": {
+     "type": [
+      "중식당"
+     ],
+     "room": []
+    },
+    "photo": "images/venues/seoul-feihong-onegrove-1.webp",
+    "photos": [
+     "images/venues/seoul-feihong-onegrove-1.webp",
+     "images/venues/seoul-feihong-onegrove-2.webp"
+    ]
+   },
+   {
+    "id": "seoul-diningone-cheongnyangni",
+    "region": "seoul",
+    "name": "다이닝원 청량리",
+    "district": "동대문구 용두동",
+    "area": "동대문·성북",
+    "lat": 37.5775105,
+    "lng": 127.0429121,
+    "summary": "식당 룸 · 돌잔치",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": true,
+    "parking": null,
+    "phone": "02-960-5985",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1119334890"
+    },
+    "blog": [
+     {
+      "title": "청량리 다이닝원 돌잔치 솔직 후기｜소규모 가족모임·뷔페 퀄리티",
+      "url": "https://blog.naver.com/ttobok_story/224478274088"
+     },
+     {
+      "title": "다이닝원 청량리점 돌스냅 돌잔치 생신연 가족행사 장소 추천",
+      "url": "https://blog.naver.com/jk1221ea/224470221400"
+     },
+     {
+      "title": "서울 소규모 돌잔치 출장 돌상 | 청량리 다이닝원에서 진행한 기독",
+      "url": "https://blog.naver.com/story_point/224495533245"
+     }
+    ],
+    "tags": {
+     "type": [
+      "식당"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "photo": "images/venues/seoul-diningone-cheongnyangni-1.webp",
+    "photos": [
+     "images/venues/seoul-diningone-cheongnyangni-1.webp",
+     "images/venues/seoul-diningone-cheongnyangni-2.webp"
+    ]
+   }
+  ],
+  "스냅·영상": [
+   {
+    "id": "seoul-sajinbori",
+    "region": "seoul",
+    "name": "강창욱스냅",
+    "district": "강남구 논현동",
+    "area": "강남·서초",
+    "lat": 37.5106992,
+    "lng": 127.0251323,
+    "summary": "돌스냅 · 영상 원본 제공",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 700000,
+    "price_unit": "package",
+    "price_status": "reported",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/13352326",
+     "site": "http://sajinbori.com/2025dolpro"
+    },
+    "blog": [
+     {
+      "title": "[돌잔치] 2. 스냅-강창욱 스냅 후기ㅣ선정이유ㅣ사진 및 영상 후기",
+      "url": "https://blog.naver.com/tjry94/224293906072"
+     },
+     {
+      "title": "웨스틴조선호텔 홍연 자스민룸 돌잔치 후기｜예약 팁·타임라인·안",
+      "url": "https://blog.naver.com/puppyjin12/224519142196"
+     },
+     {
+      "title": "돌잔치 준비: (1) 웨스틴 조선 서울 홍연 돌잔치 예약 성공 및 후기",
+      "url": "https://blog.naver.com/ojhtjd71004/224205530746"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "photo": "images/venues/seoul-sajinbori-1.webp",
+    "photos": [
+     "images/venues/seoul-sajinbori-1.webp"
+    ]
+   },
+   {
+    "id": "seoul-youmeansnap",
+    "region": "seoul",
+    "name": "유민스냅",
+    "district": "영등포구 신길동",
+    "area": "영등포·여의도",
+    "lat": 37.5103195,
+    "lng": 126.9140099,
+    "summary": "돌스냅 · 서울 출장비 없음",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 260000,
+    "price_unit": "package",
+    "price_status": "reported",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "010-7342-1546",
+    "links": {
+     "site": "https://youmeansnap.com/"
+    },
+    "blog": [
+     {
+      "title": "아기 돌잔치 스냅 추천 | 빠듯한 시간에도 완벽했던 '유민스냅' 만족",
+      "url": "https://blog.naver.com/daily_sugar0/224496559173"
+     },
+     {
+      "title": "돌잔치 스냅추천 / 유민스냅",
+      "url": "https://blog.naver.com/jmk2711/224468747945"
+     },
+     {
+      "title": "판교 메리어트 호텔 소규모 돌잔치 스냅사진은 유민스냅 추천",
+      "url": "https://blog.naver.com/4342koy/223887734461"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "note": "공공데이터 상가정보 사업장 주소 서울 영등포구 도신로48길 11-15(신길동) · 서울·경기·인천 출장비 없음 · 리허설+돌잡이+원판 촬영 26만원",
+    "photo": null,
+    "photos": []
+   },
+   {
+    "id": "seoul-helldog-studio",
+    "region": "seoul",
+    "name": "헬독스 스튜디오",
+    "district": "강남구 논현동",
+    "area": "강남·서초",
+    "lat": 37.5094537,
+    "lng": 127.030336,
+    "summary": "스냅 2시간 50만원(부가세·출장비 별도)",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 500000,
+    "price_unit": "package",
+    "price_status": "reported",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1405-9724",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/37876856",
+     "site": "https://helldog-s.com/"
+    },
+    "blog": [
+     {
+      "title": "전문직 프로필 사진 촬영, 강남 헬독스 스튜디오",
+      "url": "https://blog.naver.com/studiohelldogs/223375579358"
+     },
+     {
+      "title": "출장 포토그래퍼 찾고 계시죠? 행사/세미나 사진 촬영 전문 사진작",
+      "url": "https://blog.naver.com/studiohelldogs/223390245960"
+     },
+     {
+      "title": "서울 강남 행사 사진, 야외 출장 기업 이벤트 스케치 촬영 대행 전문",
+      "url": "https://blog.naver.com/studiohelldogs/223390255844"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "photo": "images/venues/seoul-helldog-studio-1.webp",
+    "photos": [
+     "images/venues/seoul-helldog-studio-1.webp"
+    ]
+   },
+   {
+    "id": "seoul-monopole",
+    "region": "seoul",
+    "name": "모노폴 스튜디오 박작가",
+    "district": "관악구 봉천동",
+    "area": "관악·동작",
+    "lat": 37.4825327,
+    "lng": 126.9461321,
+    "summary": "돌스냅·가족연 1인 작가",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "010-3768-2441",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1900270886",
+     "site": "http://monopolestudio.com/gallery"
+    },
+    "blog": [
+     {
+      "title": "봉천동 아기여권사진 l 울고 웃고 움직이는 아기들 어떻게 찍을까? -",
+      "url": "https://blog.naver.com/monopolestudio/224414875832"
+     },
+     {
+      "title": "돌잔치앨범제작 - 관악구 모노폴스튜디오",
+      "url": "https://blog.naver.com/kang02441/223233121047"
+     },
+     {
+      "title": "거울못식당 돌스냅 소규모돌잔치 이벤트-모노폴스튜디오",
+      "url": "https://blog.naver.com/kang02441/221790204419"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "photo": "images/venues/seoul-monopole-1.webp",
+    "photos": [
+     "images/venues/seoul-monopole-1.webp",
+     "images/venues/seoul-monopole-2.webp",
+     "images/venues/seoul-monopole-3.webp"
+    ]
+   }
+  ],
+  "상차림": [
+   {
+    "id": "seoul-dolphinflower",
+    "region": "seoul",
+    "name": "돌핀플라워",
+    "district": "송파구 문정동",
+    "area": "송파·강동",
+    "lat": 37.4835485,
+    "lng": 127.1299754,
+    "summary": "현대·전통·커스텀 돌상",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1349-5248",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1020149661",
+     "site": "https://www.dolphinflower.co.kr/"
+    },
+    "blog": [
+     {
+      "title": "돌끝맘의 소피텔 페메종 돌잔치 후기(돌핀플라워, 쥬시파티, 디올리",
+      "url": "https://blog.naver.com/lhj8327/224445812195"
+     },
+     {
+      "title": "돌잔치기록②돌핀플라워 무지돌상 · 전통 돌상 · 생화 돌상/ 상차",
+      "url": "https://blog.naver.com/editor_whdktj/224374618698"
+     },
+     {
+      "title": "[돌상 Review] 돌핀플라워 돌상으로 돌잔치 마친 후기",
+      "url": "https://blog.naver.com/yoowonii/224120405165"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "note": "공식 홈페이지 주소 서울 송파구 새말로6길 49(문정동) · 네이버 플레이스에는 성남 수정구 복정동으로 등록",
+    "photo": "images/venues/seoul-dolphinflower-1.webp",
+    "photos": [
+     "images/venues/seoul-dolphinflower-1.webp",
+     "images/venues/seoul-dolphinflower-2.webp",
+     "images/venues/seoul-dolphinflower-3.webp"
+    ]
+   },
+   {
+    "id": "seoul-momssok",
+    "region": "seoul",
+    "name": "맘쏙파티",
+    "district": "강남구 개포동",
+    "area": "강남·서초",
+    "lat": 37.4720522,
+    "lng": 127.0508896,
+    "summary": "출장돌상 · 스냅·사회 패키지",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "070-4237-1022",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/37647716",
+     "site": "https://www.momssokparty.com/"
+    },
+    "blog": [
+     {
+      "title": "더 링크 서울호텔 돌잔치후기 맘쏙파티 돌상 맘쏙파티 클래식돌상",
+      "url": "https://blog.naver.com/eunhea217/224471134317"
+     },
+     {
+      "title": "신라스테이 역삼 돌잔치 돌스냅, 맘쏙파티 돌상과 온 가족이 함께한",
+      "url": "https://blog.naver.com/twinlove24/224424540716"
+     },
+     {
+      "title": "[돌준맘] 더링크 돌잔치 돌상업체 맘쏙파티 돌상예약, 탁삼촌 스냅",
+      "url": "https://blog.naver.com/kkung26/224453141235"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "photo": "images/venues/seoul-momssok-1.webp",
+    "photos": [
+     "images/venues/seoul-momssok-1.webp"
+    ]
+   },
+   {
+    "id": "seoul-ifirsttable",
+    "region": "seoul",
+    "name": "아이첫상",
+    "district": "서울·경기일부·인천 출장(사업자 소재지 미확인)",
+    "area": [
+     "강남·서초",
+     "송파·강동",
+     "종로·중구",
+     "마포·서대문",
+     "영등포·여의도",
+     "강서",
+     "노원·도봉",
+     "동대문·성북",
+     "관악·동작",
+     "중랑·광진"
+    ],
+    "lat": null,
+    "lng": null,
+    "summary": "서울·경기일부·인천 출장 돌상",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "010-9867-0708",
+    "links": {
+     "site": "https://ifirsttable.com/"
+    },
+    "blog": [
+     {
+      "title": "[육아] 소규모 돌잔치 리뷰 /돌잔치 한옥스냅 (석파랑/아이첫상/수진",
+      "url": "https://blog.naver.com/parksh9127/224486336247"
+     },
+     {
+      "title": "석파랑 돌잔치[별관 / 아이첫상 /러브스펠스냅]",
+      "url": "https://blog.naver.com/double_yun_yun/224519576975"
+     },
+     {
+      "title": "돌잔치 후기 : 돌상(아이첫상)",
+      "url": "https://blog.naver.com/ciellan/224471014831"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "note": "공식 홈페이지·모멘트리 입점 정보 기준 서울 전역·인천·경기 일부 출장(출장비 없음) · 11년 경력 · 사업자 소재지는 공개 확인 불가",
+    "photo": null,
+    "photos": []
+   },
+   {
+    "id": "seoul-soyathome",
+    "region": "seoul",
+    "name": "소이앳홈",
+    "district": "강서구 등촌동",
+    "area": "강서",
+    "lat": 37.5570638,
+    "lng": 126.86132,
+    "summary": "출장돌상 · 전통·생화",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "010-2882-6661",
+    "links": {
+     "site": "https://www.soyathome.com/"
+    },
+    "blog": [
+     {
+      "title": "여의도메리어트 돌스냅 가든갤러리 돌잔치 (소이앳홈 돌상)",
+      "url": "https://blog.naver.com/mccsnap/224274073875"
+     },
+     {
+      "title": "[돌준맘 ep. 2] 서촌 까델루뽀 돌상 정하기(시시호일/소이앳홈/오블리",
+      "url": "https://blog.naver.com/wjstngus9551/224505483683"
+     },
+     {
+      "title": "소규모 돌잔치 준비하기 :: 여의도 메리어트 파크카페.소르베파티",
+      "url": "https://blog.naver.com/jaenny10/224497050280"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "note": "기업정보(사람인·NICE) 기준 서울 강서구 양천로 564 2층 226호 · 서울·경기 본부(대전·부산 지점)",
+    "photo": null,
+    "photos": []
+   },
+   {
+    "id": "seoul-daybon",
+    "region": "seoul",
+    "name": "데이본 (구 파티본)",
+    "district": "중랑구 면목동",
+    "area": "중랑·광진",
+    "lat": 37.5844272,
+    "lng": 127.0820849,
+    "summary": "호텔 돌잔치 출장 스타일링",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "010-8211-4131",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1126086163",
+     "site": "https://www.daybon.co.kr/"
+    },
+    "blog": [
+     {
+      "title": "석파랑 소규모 돌잔치 데이본돌상 내돈내산 후기",
+      "url": "https://blog.naver.com/judi228/224518829095"
+     },
+     {
+      "title": "더플라자 도원 돌잔치 덕수궁 돌스냅 / 데이본돌상 왕의후예한복 꽃",
+      "url": "https://blog.naver.com/freeartiste/224465694322"
+     },
+     {
+      "title": "한채당 돌잔치 후기 야외 가족사진부터 데이본돌상까지",
+      "url": "https://blog.naver.com/skyblue3636/224461847516"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "note": "공식 홈페이지 기준 서울 중랑구 사가정로37길 68 1층(면목동) · 구 파티본",
+    "photo": "images/venues/seoul-daybon-1.webp",
+    "photos": [
+     "images/venues/seoul-daybon-1.webp",
+     "images/venues/seoul-daybon-2.webp",
+     "images/venues/seoul-daybon-3.webp"
+    ]
+   },
+   {
+    "id": "seoul-malibe",
+    "region": "seoul",
+    "name": "말리베",
+    "district": "영등포구 양평동4가",
+    "area": "영등포·여의도",
+    "lat": 37.534705,
+    "lng": 126.8923282,
+    "summary": "셀프 돌상 대여(한복 포함)",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "02-2606-6686",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1859071059",
+     "site": "https://malibe.net/"
+    },
+    "blog": [
+     {
+      "title": "셀프 아기 백일상 촬영 - 말리베 백일상 대여 만족 후기",
+      "url": "https://blog.naver.com/wltn3324/224417816075"
+     },
+     {
+      "title": "돌상 셀프대여 말리베 후기, 집에서 첫돌 사진 남겨본 돌상차림",
+      "url": "https://blog.naver.com/soe_yona/224414197283"
+     },
+     {
+      "title": "돌상 직접 사지 않고 대여로 돌잔치 준비 말리베 돌상 셀프대여 후",
+      "url": "https://blog.naver.com/rlatnwjd9944/224379572221"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "photo": "images/venues/seoul-malibe-1.webp",
+    "photos": [
+     "images/venues/seoul-malibe-1.webp",
+     "images/venues/seoul-malibe-2.webp",
+     "images/venues/seoul-malibe-3.webp"
+    ]
+   },
+   {
+    "id": "seoul-seoultoy-library",
+    "region": "seoul",
+    "name": "서울장난감도서관",
+    "district": "동작구 대방동",
+    "area": "관악·동작",
+    "lat": 37.5126034,
+    "lng": 126.9272487,
+    "summary": "회원 대상 백일상·돌상 무료대여(연회비 1만원)",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "02-753-0222",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1253196964",
+     "site": "https://seoultoy.or.kr"
+    },
+    "blog": [
+     {
+      "title": "서울장난감도서관 백일상 무료 대여 후기 | 모던 백일상 예약방법,",
+      "url": "https://blog.naver.com/sunlit_ocean/224509847105"
+     },
+     {
+      "title": "생생정보에 소개된 육아비 줄여주는 도서관 서울 장난감도서관!",
+      "url": "https://blog.naver.com/si_yeonholic/224488498212"
+     },
+     {
+      "title": "서울장난감도서관 백일상 대여, 연회비 1만 원으로 돌상까지 된다고",
+      "url": "https://blog.naver.com/ece_note/224474292100"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "note": "서울시 공공 서비스 · 서울 거주 또는 서울 직장인 가정 회원 대상 · 연회비 1만원 · 백일·돌상 대여(5일) · 서울아이백일돌컷 촬영공간 대여 · 월요일·공휴일 휴관",
+    "photo": "images/venues/seoul-seoultoy-library-1.webp",
+    "photos": [
+     "images/venues/seoul-seoultoy-library-1.webp",
+     "images/venues/seoul-seoultoy-library-2.webp",
+     "images/venues/seoul-seoultoy-library-3.webp"
+    ]
+   }
+  ]
+ }
+}
