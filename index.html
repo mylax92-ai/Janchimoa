@@ -1844,33 +1844,19 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
   .iv-ed .iv-cbar-btn{padding:0 8px}
 }
 
-/* 전국 확장 1단계 — 시·도 선택 바닥 · 타지역 무료 등록 안내 */
-.region-bar{display:flex;gap:6px;overflow-x:auto;margin:10px 0 0;padding:2px 2px 4px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
-.region-bar::-webkit-scrollbar{display:none}
-.region-bar .rgn{flex-shrink:0;height:34px;padding:0 14px;border-radius:var(--r-pill);background:var(--surface);box-shadow:var(--shadow);font-size:13px;font-weight:600;color:var(--ink2);white-space:nowrap;letter-spacing:-.02em}
-.region-bar .rgn.on{background:var(--aqua-tab);color:#fff;font-weight:700;box-shadow:0 4px 12px rgba(86,188,195,.28)}
-.rgn-notice{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:14px 15px;border-radius:var(--r-card);background:var(--surface);box-shadow:var(--shadow);border:1px dashed rgba(86,188,195,.6)}
-.rgn-notice .rn-ic{flex-shrink:0;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:var(--aqua-soft);font-size:18px}
-.rgn-notice .rn-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.rgn-notice .rn-tx b{font-size:13.5px;font-weight:700;letter-spacing:-.02em}
-.rgn-notice .rn-tx span{font-size:11.5px;color:var(--ink2);line-height:1.45}
-.rgn-notice .btn{flex:0 0 auto;height:38px;padding:0 13px;font-size:12.5px;border-radius:var(--r-pill)}
+/* 전국 지역 선택 — 홈 '지역' 바텀시트 안에 시·도(전국) + 부산 권역을 함께 고른다 */
 .rgn-empty{border:1px dashed rgba(86,188,195,.6)}
 .rgn-empty .re-ic{display:inline-grid;place-items:center;width:56px;height:56px;margin-bottom:8px;border-radius:50%;background:var(--aqua-soft);font-size:26px}
 .rgn-empty p b{color:var(--ink)}
 .rgn-empty .btn{margin-top:10px;padding:0 18px}
 .rgn-empty .btn + .btn{margin-top:8px}
-#view-home.region-empty .search,
-#view-home.region-empty .seg,
-#view-home.region-empty .sec-title,
-#view-home.region-empty .cats,
-#view-home.region-empty .invite-banner,
-#view-home.region-empty .plan-banner,
-#view-home.region-empty .gv-strip,
-#view-home.region-empty .list-head,
-#view-home.region-empty .filter-row,
-#view-home.region-empty .filter-sub,
-#view-home.region-empty #giftCalc{display:none!important}
+.rg-sec + .rg-sec{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.rg-sec-t{display:flex;align-items:baseline;gap:6px;margin-bottom:10px;font-size:13px;font-weight:700;color:var(--ink2);letter-spacing:-.02em}
+.rg-sec-t span{font-size:12px;font-weight:500;color:#9AA0A6}
+.rg-hint{margin:12px 0 0;font-size:12.5px;line-height:1.45;color:var(--ink2);letter-spacing:-.01em}
+.rg-note{margin:2px 0 0;padding:14px 16px;border-radius:14px;background:var(--fill);font-size:13px;line-height:1.55;color:var(--ink2);letter-spacing:-.015em}
+.rg-note b{color:var(--ink);font-weight:700}
+.rg-note b.num{color:var(--aqua-deep)}
 
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -1932,9 +1918,6 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
         <input id="q" type="search" placeholder="업체명 · 지역 · 키워드 검색" aria-label="업체 검색" autocomplete="off" enterkeyhint="search">
       </div>
 
-      <!-- 전국 확장 1단계 — 시·도 선택 바닥 (기본: 부산) -->
-      <div class="region-bar" id="regionBar" role="group" aria-label="시·도 선택"></div>
-
       <div class="seg" id="tabs" role="tablist" aria-label="행사 목적"></div>
 
       <h2 class="sec-title">분야별 준비하기</h2>
@@ -1993,7 +1976,6 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
       </div>
 
       <div id="giftCalc" hidden></div>
-      <div id="regionNotice" hidden></div>
 
       <div id="list"></div>
 
@@ -2084,9 +2066,10 @@ const ALL_AREAS = AREAS.map(a => a.key);
 const MAP_CENTER = [35.1796, 129.0756];
 
 /* =========================================================
-   전국 확장 1단계 (2026-12-22) — 시·도 선택 바닥 · 기본은 부산
+   전국 확장 (2026-12-22 1단계 · 12-23 지역 필터 통합) — 시·도 선택은 홈 '지역' 바텀시트 안에서
    · 부산 = 지금 화면 그대로(부산 5권역 + 경남권 + 온라인·택배를 모두 노출)
-   · 다른 시·도는 state.region 으로 거르고, 업체가 없거나 적으면 '사장님 무료 등록' 안내를 띄운다
+   · 다른 시·도는 state.region 으로 거르고, 홈 틀은 그대로 둔 채 목록(#list)만 바꾼다
+   · 업체가 없으면 목록 자리에 '사장님 무료 등록' 안내를 띄운다
    · 타지역 데이터를 열 때는 data/{key}.json 을 추가하고 이 목록에 등록하면 된다
    ========================================================= */
 const REGIONS = [
@@ -2493,13 +2476,17 @@ function haystack(it) {
   return [it.name, it.summary, it.category, it.district, ...[].concat(it.area || []),
     ...Object.values(it.tags || {}).flat(), ...moodsOf(it), it.private_room ? '단독룸' : ''].join(' ').toLowerCase();
 }
-function filtered(override) {
+/* opts.region = 그 시·도 기준으로 거르기 (지역 시트에서 고른 시·도 미리보기) · opts.ignoreArea = 권역 필터 무시
+   부산(기본)이면 region 필터를 걸지 않는다 · 타지역일 때는 부산 권역(area) 필터를 쓰지 않는다 */
+function filtered(override, opts) {
+  opts = opts || {};
   const tab = TABS[state.tab];
   const allowed = tabCats().map(c => c.name);
-  const defs = CATEGORY_FILTERS[catKey()] || [];
+  const rgKey = opts.region != null ? opts.region : state.region;
+  const rg = (rgKey && rgKey !== 'busan' && REGION_BY_KEY[rgKey]) || null;
+  const defs = (CATEGORY_FILTERS[catKey()] || []).filter(d => !(d.key === 'area' && (rg || opts.ignoreArea)));
   const sel = Object.assign({}, activeFilters(), override || {});
   const tokens = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const rg = activeRegion();   /* 전국 확장 1단계 — 부산(기본)이면 거르지 않는다 */
   return ALL.filter(it => {
     if (!allowed.includes(it.category)) return false;
     if (!(it.purposes || []).includes(tab.key)) return false;
@@ -2738,6 +2725,15 @@ function renderColToggle() {
   el.setAttribute('aria-pressed', two);
   el.setAttribute('aria-label', two ? '3열 사진첩으로 보기' : '사진을 2열로 확대해서 보기');
 }
+/* 지역 칩 — [지역 v] 바텀시트(시·도 전국 목록 + 부산 권역)를 연다.
+   타지역을 고르면 칩 라벨에 그 시·도 이름이, 부산이면 고른 권역(없으면 '지역')이 보인다 */
+function regionChipHTML() {
+  const rg = activeRegion();
+  const v = (state.filters[catKey()] || {}).area || [];
+  const label = rg ? rg.label : v.length === 1 ? v[0] : v.length > 1 ? `지역 ${v.length}` : '지역';
+  const on = !!rg || v.length > 0;
+  return `<button class="chip ${on ? 'on' : ''}" data-act="filter" data-key="area" aria-haspopup="dialog">${esc(label)}${ic('down', 14)}</button>`;
+}
 function renderChips() {
   const defs = filterDefs();
   const cur = state.filters[catKey()] || {};
@@ -2750,13 +2746,17 @@ function renderChips() {
     else if (kept.length !== (cur[k] || []).length) cur[k] = kept;
   });
   const any = Object.values(cur).some(v => v && v.length);
+  /* 이 분야가 권역 필터를 쓰면(전체·장소·스냅 등) 시·도가 바뀌어 보이는 곳이 0곳이어도 지역 칩은 항상 남긴다 */
+  const hasArea = (CATEGORY_FILTERS[catKey()] || []).some(d => d.key === 'area');
+  const chips = defs.filter(d => d.key !== 'mood' && d.key !== 'area').map(d => {
+    const v = cur[d.key] || [];
+    const label = v.length === 1 ? v[0] : v.length > 1 ? `${d.label} ${v.length}` : d.label;
+    return `<button class="chip ${v.length ? 'on' : ''}" data-act="filter" data-key="${d.key}">${esc(label)}${ic('down', 14)}</button>`;
+  });
   $('#chips').innerHTML =
     (any ? `<button class="chip reset" data-act="reset-filters" aria-label="필터 초기화">${ic('reset', 15)}</button>` : '') +
-    defs.filter(d => d.key !== 'mood').map(d => {
-      const v = cur[d.key] || [];
-      const label = v.length === 1 ? v[0] : v.length > 1 ? `${d.label} ${v.length}` : d.label;
-      return `<button class="chip ${v.length ? 'on' : ''}" data-act="filter" data-key="${d.key}">${esc(label)}${ic('down', 14)}</button>`;
-    }).join('');
+    (hasArea ? regionChipHTML() : '') +
+    chips.join('');
   renderMoods();
 }
 /* 분위기 칩 — 장소·룸 · 스냅·영상에서만, 목록 위에서 한 번에 고르는 줄 */
@@ -3351,19 +3351,14 @@ function renderList() {
     const el0 = $('#list');
     if (el0) el0.innerHTML = `<div class="empty"><p>업체 정보를 불러오지 못했어요.<br>인터넷 연결을 확인한 뒤 다시 시도해 주세요.</p>
       <button class="btn btn-ghost" data-act="reload-data">다시 불러오기</button></div>`;
-    const rn0 = $('#regionNotice'); if (rn0) { rn0.hidden = true; rn0.innerHTML = ''; }
     return;
   }
   const rg = activeRegion();
   /* 분야를 고르지 않은 첫 화면은 '전체' — 분야를 골랐을 때만 그 분야 이름 (타지역은 시·도 이름을 앞에 붙임) */
   const title = $('#listTitle');
   if (title) title.textContent = rg ? `${rg.label} · ${state.cat || '전체'}` : (state.cat || '전체');
+  /* 타지역 — 홈 틀은 그대로 두고 목록(#list)만 그 지역 업체로 바꾼다. 0곳이면 빈 지역 안내를 보여 준다 */
   const rgTotal = rg ? ALL.filter(it => regionOf(it) === rg.key).length : 0;
-  /* 안내 배너의 숫자는 지금 탭·분야에서 보이는 수(scopeItems) — 목록 머리 숫자와 맞춘다 */
-  const rgScope = rg ? scopeItems().length : 0;
-  const homeV = $('#view-home');
-  if (homeV) homeV.classList.toggle('region-empty', !!(rg && rgTotal === 0));
-  renderRegionNotice(rg, rgTotal ? rgScope : 0);
   const el = $('#list');
   if (!items.length) {
     if (rg && rgTotal === 0) {
@@ -3407,32 +3402,16 @@ function setupGalleryPinch() {
   el.addEventListener('touchend', e => { if (e.touches.length < 2) active = false; }, { passive: true });
   el.addEventListener('touchcancel', () => { active = false; }, { passive: true });
 }
-/* 전국 확장 1단계 — 시·도 선택 바닥 · 타지역 무료 등록 안내 */
-function renderRegionBar() {
-  const el = $('#regionBar'); if (!el) return;
-  el.innerHTML = REGIONS.map(r =>
-    `<button type="button" class="rgn ${state.region === r.key ? 'on' : ''}" data-act="region" data-key="${r.key}" aria-pressed="${state.region === r.key}" aria-label="${esc(r.label)} 업체 보기">${esc(r.label)}</button>`).join('');
-}
+/* 전국 지역 전환 — 홈 틀은 그대로 두고 칩·목록만 다시 그린다 (지역 선택은 '지역' 바텀시트에서) */
 function setRegion(key) {
   if (!REGION_BY_KEY[key] || state.region === key) return;
   state.region = key;
-  renderRegionBar();
+  if (key !== 'busan') Object.values(state.filters).forEach(f => { if (f) delete f.area; });
   renderChips();
   renderList();
   window.scrollTo(0, 0);
 }
-/* 업체가 적은 타지역 — '사장님 무료 등록 열려 있음' 안내 + 업체 등록 · 제휴 바로가기 */
-function renderRegionNotice(rg, rgTotal) {
-  const el = $('#regionNotice'); if (!el) return;
-  if (!rg || !rgTotal) { el.hidden = true; el.innerHTML = ''; return; }
-  el.hidden = false;
-  el.innerHTML = `<div class="rgn-notice">
-    <span class="rn-ic" aria-hidden="true">🏪</span>
-    <span class="rn-tx"><b>${esc(rg.label)} 지역은 지금 ${rgTotal}곳이에요</b><span>사장님 무료 등록 열려 있음 · 우리 업체를 지금 올려 보세요</span></span>
-    <button type="button" class="btn btn-primary" data-act="partner" data-region="${rg.key}">업체 등록 · 제휴</button>
-  </div>`;
-}
-function renderHome() { renderRegionBar(); renderTabs(); renderCats(); renderSortBtn(); renderLayoutToggle(); renderColToggle(); renderChips(); renderList(); renderPlanBanner(); }
+function renderHome() { renderTabs(); renderCats(); renderSortBtn(); renderLayoutToggle(); renderColToggle(); renderChips(); renderList(); renderPlanBanner(); }
 
 /* =========================================================
    지도(5권역) · 찜/예산 · 마이
@@ -4066,8 +4045,104 @@ function safeUrl(v) {
   try { const u = new URL(v); return /^https?:$/.test(u.protocol) && u.hostname.includes('.') ? u.href : ''; } catch (e) { return ''; }
 }
 
+/* 지역 바텀시트 — 전국 시·도 목록 + (부산일 때) 부산 전체 · 권역을 한 화면에서 고른다.
+   홈 틀은 그대로 두고, 적용하면 목록(#list)만 그 지역 업체로 바뀐다 (0곳이면 빈 지역 안내). */
+function openRegionSheet() {
+  const areaDef = (CATEGORY_FILTERS[catKey()] || []).find(d => d.key === 'area');
+  if (!areaDef) return;
+  let reg = state.region;
+  let sel = reg === 'busan' ? [...(activeFilters().area || [])] : [];
+  const rgLabel = key => (REGION_BY_KEY[key] || {}).label || '지역';
+  /* 그 시·도에 있는 업체 수 — 탭·분야만 따진 기본 수(다른 필터·검색과 무관) */
+  const regionTotal = key => {
+    const tab = TABS[state.tab];
+    const allowed = tabCats().map(c => c.name);
+    const rg = (key && key !== 'busan' && REGION_BY_KEY[key]) || null;
+    return ALL.filter(it => {
+      if (!allowed.includes(it.category)) return false;
+      if (!(it.purposes || []).includes(tab.key)) return false;
+      if (state.cat && it.category !== state.cat) return false;
+      if (rg && regionOf(it) !== rg.key) return false;
+      return true;
+    }).length;
+  };
+  /* 권역별 업체 수 — 기존 필터 시트와 같은 규칙: 지금 조건에서 권역 필터만 뺀 수 */
+  const areaCounts = () => countOptions(areaDef, filtered({ area: [] }, { region: 'busan', ignoreArea: true }));
+  const areaShown = () => {
+    const c = areaCounts();
+    const list = areaDef.options.filter(o => c[o] > 0);
+    sel.forEach(o => { if (!list.includes(o)) list.push(o); });
+    return list.map(o => ({ o, n: c[o] }));
+  };
+  const applyItems = () => filtered(reg === 'busan' ? { area: sel } : { area: [] }, { region: reg });
+  const applyLabel = () => {
+    const n = applyItems().length;
+    if (n) return `${n}곳 보기`;
+    return reg === 'busan' ? '조건에 맞는 곳 없음' : `${rgLabel(reg)} 보기`;
+  };
+  const bodyHTML = () => {
+    let html = `<div class="rg-sec">
+      <div class="rg-sec-t">시·도<span>전국</span></div>
+      <div class="opts">${REGIONS.map(r =>
+        `<button type="button" class="opt" data-s="reg" data-v="${r.key}" aria-pressed="${reg === r.key}">${esc(r.label)}</button>`).join('')}</div>
+    </div>`;
+    if (reg === 'busan') {
+      html += `<div class="rg-sec">
+        <div class="rg-sec-t">부산 권역<span>여러 개 선택 가능</span></div>
+        <div class="opts">
+          <button type="button" class="opt" data-s="all" aria-pressed="${sel.length === 0}">부산 전체<span class="n num">${regionTotal('busan')}</span></button>
+          ${areaShown().map(({ o, n }) =>
+            `<button type="button" class="opt" data-s="opt" data-v="${esc(o)}" aria-pressed="${sel.includes(o)}">${esc(o)}<span class="n num">${n}</span></button>`).join('')}
+        </div>
+        <p class="rg-hint">여러 개를 고를 수 있어요 · 숫자는 지금 조건에 맞는 업체 수예요</p>
+      </div>`;
+    } else {
+      const total = regionTotal(reg);
+      html += total
+        ? `<p class="rg-note"><b>${esc(rgLabel(reg))}</b> 지역 업체 <b class="num">${total}</b>곳을 보고 있어요.</p>`
+        : `<p class="rg-note"><b>${esc(rgLabel(reg))}</b> 지역은 아직 등록된 업체가 없어요.<br>적용하면 홈 틀은 그대로 두고 목록 자리에 무료 업체 등록 안내가 보여요.</p>`;
+    }
+    return html;
+  };
+  const s = openSheet({
+    head: '<h3>지역</h3>',
+    label: '지역 선택',
+    body: bodyHTML(),
+    foot: `<button class="btn btn-ghost" data-s="clear" style="flex:0 0 112px">초기화</button><button class="btn btn-primary num" data-s="apply">${applyLabel()}</button>`
+  });
+  const sync = () => {
+    s.sh.querySelector('.sheet-body').innerHTML = bodyHTML();
+    s.sh.querySelector('[data-s="apply"]').textContent = applyLabel();
+  };
+  s.sh.addEventListener('click', e => {
+    const b = e.target.closest('[data-s]'); if (!b) return;
+    const a = b.dataset.s;
+    if (a === 'reg') reg = b.dataset.v;
+    else if (a === 'all') sel = [];
+    else if (a === 'opt') { const v = b.dataset.v; sel = sel.includes(v) ? sel.filter(x => x !== v) : [...sel, v]; }
+    else if (a === 'clear') { reg = 'busan'; sel = []; }
+    else if (a === 'apply') {
+      state.region = reg;
+      if (reg === 'busan') {
+        const cur = state.filters[catKey()] || (state.filters[catKey()] = {});
+        if (sel.length) cur.area = sel; else delete cur.area;
+      } else {
+        /* 권역(area) 필터는 부산 전용 — 타지역으로 옮기면 모든 분야의 권역 선택을 비운다 */
+        Object.values(state.filters).forEach(f => { if (f) delete f.area; });
+      }
+      closeSheet();
+      renderChips(); renderList();
+      window.scrollTo(0, 0);
+      return;
+    }
+    sync();
+  });
+}
+
 /* 필터 다중선택 시트 — 실제 데이터가 있는 옵션만 보여요 */
 function openFilterSheet(key) {
+  /* '지역' 칩은 전국 시·도 + 부산 권역을 함께 고르는 별도 시트로 */
+  if (key === 'area' && (CATEGORY_FILTERS[catKey()] || []).some(d => d.key === 'area')) { openRegionSheet(); return; }
   const def = filterDefs().find(d => d.key === key); if (!def) return;
   let sel = [...(activeFilters()[key] || [])];
   const counts = () => countOptions(def, filtered({ [key]: [] }));
