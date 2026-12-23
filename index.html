@@ -2110,20 +2110,64 @@ const SEOUL_AREAS = [
   { key: '관악·동작',   districts: '관악구 · 동작구', center: [37.4900, 126.9400] },
   { key: '중랑·광진',   districts: '중랑구 · 광진구', center: [37.5700, 127.0900] }
 ];
-const REGION_AREAS = { seoul: SEOUL_AREAS };
-const REGION_CENTER = { seoul: { center: [37.5450, 126.9950], zoom: 11 } };
+/* 경기 7권역 · 인천 5권역 · 대구 6권역 (2026-12-23 전국 확장) */
+const GYEONGGI_AREAS = [
+  { key: '수원·용인',        districts: '수원시 · 용인시', center: [37.2750, 127.0400] },
+  { key: '성남·분당',        districts: '성남시 · 하남시', center: [37.3825, 127.1189] },
+  { key: '안양·군포·과천',   districts: '안양시 · 군포시 · 과천시 · 의왕시', center: [37.3925, 126.9568] },
+  { key: '평택·화성·오산',   districts: '평택시 · 화성시 · 오산시', center: [37.1200, 127.0800] },
+  { key: '고양·파주·김포',   districts: '고양시 · 파주시 · 김포시', center: [37.6584, 126.7700] },
+  { key: '부천·광명·시흥',   districts: '부천시 · 광명시 · 시흥시 · 안산시', center: [37.5035, 126.7831] },
+  { key: '남양주·구리·의정부', districts: '남양주시 · 구리시 · 의정부시', center: [37.6360, 127.2165] }
+];
+const INCHEON_AREAS = [
+  { key: '송도·연수',       districts: '연수구', center: [37.3895, 126.6450] },
+  { key: '청라·서해·검단',  districts: '서해구 · 검단구', center: [37.5400, 126.6650] },
+  { key: '부평·계양',       districts: '부평구 · 계양구', center: [37.5070, 126.7210] },
+  { key: '남동·미추홀',     districts: '남동구 · 미추홀구', center: [37.4480, 126.7010] },
+  { key: '제물포·영종',     districts: '제물포구 · 영종구', center: [37.4720, 126.6250] }
+];
+const DAEGU_AREAS = [
+  { key: '수성',        districts: '수성구', center: [35.8420, 128.6300] },
+  { key: '중구·동성로', districts: '중구', center: [35.8695, 128.5960] },
+  { key: '달서·달성',   districts: '달서구 · 달성군', center: [35.8290, 128.5320] },
+  { key: '서구·북구',   districts: '서구 · 북구', center: [35.8800, 128.5700] },
+  { key: '동구',        districts: '동구', center: [35.8860, 128.6350] },
+  { key: '남구·앞산',   districts: '남구', center: [35.8380, 128.5700] }
+];
+const REGION_AREAS = { seoul: SEOUL_AREAS, gyeonggi: GYEONGGI_AREAS, incheon: INCHEON_AREAS, daegu: DAEGU_AREAS };
+const REGION_CENTER = {
+  seoul:    { center: [37.5450, 126.9950], zoom: 11 },
+  gyeonggi: { center: [37.3500, 127.0500], zoom: 9 },
+  incheon:  { center: [37.4563, 126.7052], zoom: 10 },
+  daegu:    { center: [35.8714, 128.6014], zoom: 10 }
+};
 const regionAreas = key => (REGION_AREAS[key] || []).map(a => a.key);
-/* 지금 보고 있는 시·도 기준으로 이 업체가 속하는지 — 부산(기본)은 region 이 따로 붙은 타지역만 거르고 기존 부산 데이터는 그대로 둔다 */
+/* 지금 보고 있는 시·도 기준으로 이 업체가 속하는지 — 부산(기본)은 region 이 따로 붙은 타지역만 거르고 기존 부산 데이터는 그대로 둔다.
+   여러 시·도에 걸친 출장 업체는 regions 배열(예: ['seoul','incheon'])에 지역 키를 모두 담아 어느 지역에서도 보이게 한다 */
 function inRegion(it, rgKey) {
   const rg = (rgKey && rgKey !== 'busan' && REGION_BY_KEY[rgKey]) || null;
-  if (rg) return regionOf(it) === rg.key;
+  if (rg) return Array.isArray(it.regions) ? it.regions.indexOf(rg.key) >= 0 : regionOf(it) === rg.key;
   return !(it.region && it.region !== 'busan');
 }
-/* 지역별 권역 필터 옵션 — 서울처럼 권역 목록이 있는 시·도에서만 옵션을 덮어쓴다 */
+/* 그 시·도 화면에서 이 업체가 어느 권역에 보이는지 — 자기 권역이 없으면(다른 지역 기반 출장 업체 등) '출장'으로 묶는다 */
+function areaKeysFor(it, rgKey) {
+  const opts = regionAreas(rgKey);
+  const raw = [].concat(it.area || []).filter(Boolean);
+  const hit = raw.filter(a => opts.indexOf(a) >= 0);
+  return hit.length ? hit : ['출장'];
+}
+/* 지역별 권역 필터 옵션 — 권역 목록이 있는 시·도에서만 옵션을 덮어쓴다 (권역 목록 + 출장) */
 function areaDefFor(def, rg) {
   if (def.key !== 'area' || !rg || !REGION_AREAS[rg.key]) return def;
   const opts = regionAreas(rg.key);
-  return { ...def, options: def.options.includes('출장') ? [...opts, '출장'] : opts };
+  const base = def.get || (it => [].concat(it.area || []));
+  const get = it => {
+    const raw = base(it) || [];
+    const hit = raw.filter(a => opts.indexOf(a) >= 0);
+    return hit.length ? hit : ['출장'];
+  };
+  return { ...def, options: [...opts, '출장'], get };
 }
 /* 시·도 + 상세 지역 → 저장용 district / area (입점 폼·사장님 편집·관리자 편집 공용) */
 function sidoDistrict(sidoKey, detail) {
@@ -2176,8 +2220,12 @@ const DATA_URL = 'data/busan.json';
 let DATA = { meta: {}, categories: {} };
 let DATA_READY = false;
 /* 시·도별 추가 데이터 — 기본(부산)은 DATA_URL, 서울 등은 data/{key}.json 을 부팅 때 DATA 로 미리 합쳐 둔다 */
-const REGION_DATA_URLS = { seoul: 'data/seoul.json' };
+const REGION_DATA_URLS = { seoul: 'data/seoul.json', gyeonggi: 'data/gyeonggi.json', incheon: 'data/incheon.json', daegu: 'data/daegu.json' };
 const DATA_REGIONS_LOADED = {};
+const jmNormName = s => String(s || '').toLowerCase().replace(/\s+/g, '').replace(/[()\[\]·]/g, '');
+/* 시·도 데이터를 합칠 때 같은 업체(같은 id 또는 같은 이름+분야)는 새 항목을 만들지 않고
+   기존 항목의 regions 배열에 그 지역 키를 더한다 — 서울·경기·인천·대구에 겹치는 출장 업체가
+   어느 지역 화면에서도 빠지지 않고 한 번만 보이게 한다 */
 async function jmLoadRegionData() {
   for (const [key, url] of Object.entries(REGION_DATA_URLS)) {
     try {
@@ -2188,8 +2236,25 @@ async function jmLoadRegionData() {
       Object.entries(json.categories).forEach(([cat, list]) => {
         if (!Array.isArray(list)) return;
         const cur = DATA.categories[cat] || (DATA.categories[cat] = []);
-        const have = new Set(cur.map(x => String(x.id)));
-        list.forEach(it => { if (!have.has(String(it.id))) cur.push(it); });
+        list.forEach(it => {
+          const nm = jmNormName(it.name);
+          const hit = cur.find(x => String(x.id) === String(it.id)) ||
+                      cur.find(x => x.category === it.category && jmNormName(x.name) === nm);
+          if (hit) {
+            if (!Array.isArray(hit.regions)) hit.regions = [regionOf(hit)];
+            if (hit.regions.indexOf(key) < 0) hit.regions.push(key);
+            ['lat', 'lng', 'phone', 'district', 'summary', 'area'].forEach(f => {
+              if ((hit[f] == null || hit[f] === '') && it[f] != null && it[f] !== '') hit[f] = it[f];
+            });
+            if ((!hit.photos || !hit.photos.length) && Array.isArray(it.photos) && it.photos.length) {
+              hit.photos = it.photos; if (!hit.photo) hit.photo = it.photo || it.photos[0];
+            }
+            if ((!hit.blog || !hit.blog.length) && Array.isArray(it.blog) && it.blog.length) hit.blog = it.blog;
+            if ((!hit.links || !Object.keys(hit.links).length) && it.links && Object.keys(it.links).length) hit.links = it.links;
+            return;
+          }
+          cur.push(it);
+        });
       });
       DATA_REGIONS_LOADED[key] = true;
     } catch (e) { /* 데이터가 없는 시·도는 그대로 빈 지역 안내 */ }
@@ -3531,12 +3596,19 @@ function renderMapChips() {
     `<button class="chip ${(state.mapArea || '') === a.key ? 'on' : ''}" data-act="maparea" data-key="${esc(a.key)}" aria-pressed="${(state.mapArea || '') === a.key}">${esc(a.label)}</button>`).join('');
 }
 /* 지도 분야 필터 — 큰 카테고리 하나만 골라 핀을 봄 (기본: 장소·룸) */
+/* 지도에 핀을 꽂을 수 있는 업체인지 — 분야 필터(state.mapCat)와 무관하게 센다 */
+function mapPinBase(it) {
+  if (!it || it.lat == null || it.lng == null || !inRegion(it, state.region)) return false;
+  /* 다른 지역에 핀이 꽂힌 출장 업체(예: 서울 기반 스냅)는 이 지역 지도에 찍지 않는다 */
+  if (state.region !== 'busan' && regionOf(it) !== state.region) return false;
+  return true;
+}
 function mapCatCounts() {
   const c = {}; CATS.forEach(x => { c[x.name] = 0; });
   let total = 0;
   ALL.forEach(it => {
-    if (!inRegion(it, state.region)) return;
-    if (it.lat == null || it.lng == null || !(it.category in c)) return;
+    if (!mapPinBase(it)) return;
+    if (!(it.category in c)) return;
     c[it.category] += 1; total += 1;
   });
   return { c, total };
@@ -3549,7 +3621,7 @@ function renderMapCats() {
     `<button class="chip ${(state.mapCat || '') === x.key ? 'on' : ''}" data-act="mapcat" data-key="${esc(x.key)}" aria-pressed="${(state.mapCat || '') === x.key}">${esc(x.label)}<b class="num">${x.n}</b></button>`).join('');
 }
 function mapShown(it) {
-  return !!it && it.lat != null && it.lng != null && inRegion(it, state.region) && (!state.mapCat || it.category === state.mapCat);
+  return mapPinBase(it) && (!state.mapCat || it.category === state.mapCat);
 }
 /* 데이터 로드 뒤 새로 들어온 업체(서울 등)의 핀도 지도에 붙인다 */
 function ensureMarkers() {
