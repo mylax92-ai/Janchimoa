@@ -1,0 +1,709 @@
+{
+ "meta": {
+  "verified_date": "2026-12-25",
+  "region": "gangwon"
+ },
+ "categories": {
+  "장소·룸": [
+   {
+    "id": "gangwon-theclassic",
+    "region": "gangwon",
+    "name": "더클래식",
+    "district": "춘천시 동내면",
+    "area": "춘천",
+    "lat": 37.854179,
+    "lng": 127.75099,
+    "summary": "춘천 돌잔치 전문 뷔페 · 96~180석 홀",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 43000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "1인 4.3만~",
+    "capacity_min": 30,
+    "capacity_max": 180,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1443-1900",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/13320593",
+     "kakaomap": "http://place.map.kakao.com/1271421917"
+    },
+    "blog": [
+     {
+      "title": "춘천 더클래식 돌스냅, 기념사진 밖에 있는 하객들의 축하도 남겨요",
+      "url": "https://blog.naver.com/lucidphotography/224473334086"
+     },
+     {
+      "title": "춘천 더클래식 돌잔치 계약 후기",
+      "url": "https://blog.naver.com/jieun8258/224492934480"
+     },
+     {
+      "title": "춘천 더클래식 돌스냅, 늦가을 야외사진은 얼마나 준비하면 좋을까",
+      "url": "https://blog.naver.com/lucidphotography/224473311542"
+     }
+    ],
+    "tags": {
+     "type": [
+      "뷔페"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "호텔·모던"
+    ],
+    "photo": "images/venues/gangwon-theclassic-1.webp",
+    "photos": [
+     "images/venues/gangwon-theclassic-1.webp",
+     "images/venues/gangwon-theclassic-2.webp"
+    ],
+    "note": "식대 성인 43,000원·소인 21,000원·미취학 11,000원(2025-12 기준) · 돌상+스냅 패키지 700,000원 · 예약금 200,000원 · 보증 주말 30명/평일 40명 · 로즈마리·아이리스·로즈&바이홀 96~180석",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "gangwon-chuncheon-sejong-hotel",
+    "region": "gangwon",
+    "name": "춘천세종호텔",
+    "district": "춘천시 봉의동",
+    "area": "춘천",
+    "lat": 37.8866782,
+    "lng": 127.7314795,
+    "summary": "춘천 호텔 연회장 · 12~250석 돌잔치",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 47000,
+    "price_unit": "person",
+    "price_status": "verified",
+    "price_text": "1인 4.7만~",
+    "capacity_min": 12,
+    "capacity_max": 250,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "033-252-1191",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/11583215",
+     "kakaomap": "http://place.map.kakao.com/21312309",
+     "site": "https://www.chunchonsejong.co.kr/mobile/kor/kor_fac03.do"
+    },
+    "blog": [
+     {
+      "title": "춘천 세종호텔 돌잔치｜춘파티와 라라킴스냅이 함께한 시호의 첫 ....",
+      "url": "https://blog.naver.com/lalakimstudio/224518242396"
+     },
+     {
+      "title": "춘천세종호텔 돌잔치ㅣ 춘파티 × 라라킴스냅이 함께시호의 첫돌을 ....",
+      "url": "https://blog.naver.com/lalakimstudio/224518249028"
+     },
+     {
+      "title": "춘천 돌잔치 | 춘천세종호텔 생화돌상",
+      "url": "https://blog.naver.com/bon_b_official/224508761982"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "호텔·모던"
+    ],
+    "photo": "images/venues/gangwon-chuncheon-sejong-hotel-1.webp",
+    "photos": [
+     "images/venues/gangwon-chuncheon-sejong-hotel-1.webp",
+     "images/venues/gangwon-chuncheon-sejong-hotel-2.webp",
+     "images/venues/gangwon-chuncheon-sejong-hotel-3.webp"
+    ],
+    "note": "뷔페 47,000원·57,000원 · 한정식 50,000원·65,000원 · 양정식 40,000~65,000원 · 세종정식 90,000~100,000원 (공식 홈페이지) · 다이아몬드·사파이어·세종홀·소양홀·오크룸·개나리·금잔디 12~250석",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "gangwon-theclassic-n",
+    "region": "gangwon",
+    "name": "더클래식N",
+    "district": "원주시 단계동",
+    "area": "원주",
+    "lat": 37.3468556,
+    "lng": 127.9269047,
+    "summary": "원주 돌잔치·파티공간 · 베고니아홀·로즈마리홀",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": 50,
+    "capacity_max": 150,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1342-1910",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1379486036",
+     "kakaomap": "http://place.map.kakao.com/1769540532"
+    },
+    "blog": [
+     {
+      "title": "원주 더클래식N 돌잔치 계약후기",
+      "url": "https://blog.naver.com/ksso_j/224526795514"
+     },
+     {
+      "title": "[원주 더클래식N 계약후기] 첫돌을 앞두고 돌잔치 준비 시작!",
+      "url": "https://blog.naver.com/rlfthdbs123/224521613077"
+     },
+     {
+      "title": "원주 더클래식N 돌잔치 행사에 다녀온 날",
+      "url": "https://blog.naver.com/honeyapplelog/224488267663"
+     }
+    ],
+    "tags": {
+     "type": [
+      "파티룸"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "호텔·모던"
+    ],
+    "photo": "images/venues/gangwon-theclassic-n-1.webp",
+    "photos": [
+     "images/venues/gangwon-theclassic-n-1.webp",
+     "images/venues/gangwon-theclassic-n-2.webp"
+    ],
+    "note": "베고니아홀·로즈마리홀 · 보증 50명~최대 150명 · 원주 돌잔치 장소 후기 12건 1인 식대 중앙값 60,000원(얼라노트) · 업체 금액 확인 필요",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "gangwon-interburgo-wonju",
+    "region": "gangwon",
+    "name": "호텔인터불고 원주",
+    "district": "원주시 반곡동",
+    "area": "원주",
+    "lat": 37.3324907,
+    "lng": 127.974457,
+    "summary": "원주 호텔 9층 이베리아 레스토랑 · 개별룸 코스 돌잔치",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 73000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "1인 7.3만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "033-769-8114",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/13208621",
+     "kakaomap": "http://place.map.kakao.com/14095763",
+     "site": "https://ibwonju.com/"
+    },
+    "blog": [
+     {
+      "title": "같은 사람과 결혼식만 세 번! 호텔 인터불고 원주 사파이어홀 솔직 ....",
+      "url": "https://blog.naver.com/mrshanny/224509306017"
+     },
+     {
+      "title": "4성급 호텔을 이가격에? 호텔인터불고 원주 후기",
+      "url": "https://blog.naver.com/hhyeon2_0/224493701160"
+     },
+     {
+      "title": "원주 호텔 추천｜호텔 인터불고 원주 스탠다드 더블룸 숙박 솔직후....",
+      "url": "https://blog.naver.com/hayleydailyzip/224473190747"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "호텔·모던"
+    ],
+    "photo": "images/venues/gangwon-interburgo-wonju-1.webp",
+    "photos": [
+     "images/venues/gangwon-interburgo-wonju-1.webp",
+     "images/venues/gangwon-interburgo-wonju-2.webp",
+     "images/venues/gangwon-interburgo-wonju-3.webp"
+    ],
+    "note": "코스 1인 약 73,000원, 대관료 없음(2026-09 후기, 총 19명) · 룸 이용 시 1인 10만원 내외 · 9층 이베리아 레스토랑 개별 룸(목련룸 등)",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "gangwon-saintjohns-hotel",
+    "region": "gangwon",
+    "name": "세인트존스호텔",
+    "district": "강릉시 강문동",
+    "area": "강릉",
+    "lat": 37.7912822,
+    "lng": 128.9209164,
+    "summary": "강릉 강문동 호텔 · 오션뷰 돌잔치",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": 60,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "033-660-9000",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1675156043",
+     "kakaomap": "http://place.map.kakao.com/1613530490",
+     "site": "https://new.stjohns.co.kr/"
+    },
+    "blog": [
+     {
+      "title": "강릉웨딩본식스냅_세인트존스호텔",
+      "url": "https://blog.naver.com/inter4571/224520442303"
+     },
+     {
+      "title": "강릉돌잔치 강릉돌상 세인트존스호텔 돌상 후기, 오션뷰 공간 직접 ....",
+      "url": "https://blog.naver.com/1219v/224248820868"
+     },
+     {
+      "title": "강릉 세인트존스 호텔 뷔페 주말 디너 어땠냐면요..",
+      "url": "https://blog.naver.com/mamapgu/224106698578"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔"
+     ],
+     "room": []
+    },
+    "moods": [
+     "호텔·모던",
+     "오션뷰"
+    ],
+    "photo": "images/venues/gangwon-saintjohns-hotel-1.webp",
+    "photos": [
+     "images/venues/gangwon-saintjohns-hotel-1.webp",
+     "images/venues/gangwon-saintjohns-hotel-2.webp",
+     "images/venues/gangwon-saintjohns-hotel-3.webp"
+    ],
+    "note": "돌잔치·웨딩 가능(최대 60명) · 포토존·발렛·성장영상 상영 · 오션뷰 공간 · 식대·대관료 확인 필요",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "gangwon-shilla-monogram",
+    "region": "gangwon",
+    "name": "신라모노그램 강릉",
+    "district": "강릉시 송정동",
+    "area": "강릉",
+    "lat": 37.785631,
+    "lng": 128.92822,
+    "summary": "강릉 5성급 호텔 다이닝M · 전용룸 돌잔치",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": 6,
+    "capacity_max": 126,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "02-2230-0707",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1110187587",
+     "kakaomap": "http://place.map.kakao.com/2083962134",
+     "site": "https://www.shillamonogram.com/kgnsm/index.do?lang=ko"
+    },
+    "blog": [
+     {
+      "title": "아기랑 어디가지 | 12개월 아기와 첫 강릉 여행, 신라모노그램 강릉 1....",
+      "url": "https://blog.naver.com/hhhhhhhhhhm/224516391272"
+     },
+     {
+      "title": "춘천 소규모 돌잔치 신라모노그램 강릉 생화돌상 돌잔치",
+      "url": "https://blog.naver.com/bon_b_official/224429239947"
+     },
+     {
+      "title": "[여행] 돌잔치 대신 돌여행 @신라모노그램 강릉 day 2 : 테라로사 조식....",
+      "url": "https://blog.naver.com/chobom-/224381087638"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "호텔·모던",
+     "오션뷰"
+    ],
+    "photo": "images/venues/gangwon-shilla-monogram-1.webp",
+    "photos": [
+     "images/venues/gangwon-shilla-monogram-1.webp",
+     "images/venues/gangwon-shilla-monogram-2.webp",
+     "images/venues/gangwon-shilla-monogram-3.webp"
+    ],
+    "note": "다이닝M 돌잔치(최대 126명, 전용 룸 약 6명~) · 룸 대관·중식 · 식대·대관료 확인 필요",
+    "updated_at": "2026-12-25T00:30:00"
+   }
+  ],
+  "스냅·영상": [
+   {
+    "id": "gangwon-sajakga-film",
+    "region": "gangwon",
+    "name": "사작가필름",
+    "district": "춘천시 동내면",
+    "area": "춘천",
+    "lat": 37.842453,
+    "lng": 127.7563996,
+    "summary": "춘천·원주 돌스냅·웨딩스냅·아이폰스냅",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/2017462087"
+    },
+    "blog": [
+     {
+      "title": "홍보 콘텐츠 촬영 현장, 사작가필름 | 뷰티 스튜디오",
+      "url": "https://blog.naver.com/gwsqr/224512552698"
+     },
+     {
+      "title": "사진으로 만나는 제품 촬영 현장 ㅣ 사작가필름",
+      "url": "https://blog.naver.com/gwsqr/224441139182"
+     },
+     {
+      "title": "[메모리바이필름 후기] 원주 웨딩 본식사진은 사작가필름 강력추천....",
+      "url": "https://blog.naver.com/gaonarttherapy/224435620041"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "moods": [
+     "야외·출장스냅"
+    ],
+    "photo": "images/venues/gangwon-sajakga-film-1.webp",
+    "photos": [
+     "images/venues/gangwon-sajakga-film-1.webp",
+     "images/venues/gangwon-sajakga-film-2.webp"
+    ],
+    "note": "춘천·원주 돌스냅·웨딩스냅·아이폰스냅 · 2025-12-28 춘천 와우레스토랑 돌잔치 촬영 후기 · 얼라노트 후기 7건 · 원주·춘천 스냅 후기 10건 중앙값 525,000원(얼라노트) · 업체 금액 확인 필요",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "gangwon-ahyeonjae",
+    "region": "gangwon",
+    "name": "아현재",
+    "district": "원주시 귀래면",
+    "area": "원주",
+    "lat": 37.2226821,
+    "lng": 127.8933883,
+    "summary": "원주 독채 한옥 스튜디오 · 올인원 돌잔치(10~19명)",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 1225000,
+    "price_unit": "package",
+    "price_status": "reported",
+    "price_text": "패키지 122.5만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1313-2419",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1989859643",
+     "kakaomap": "http://place.map.kakao.com/1388643777"
+    },
+    "blog": [
+     {
+      "title": "원주 한옥 돌촬영 아현재, 오래 간직하고 싶은 돌사진",
+      "url": "https://blog.naver.com/moood_archive/224517769761"
+     },
+     {
+      "title": "원주 돌사진 아현재에서 촬영",
+      "url": "https://blog.naver.com/kbaaaooo/224488878145"
+     },
+     {
+      "title": "원주 아현재 돌스냅 촬영 후기·프리미엄 가격과 준비물",
+      "url": "https://blog.naver.com/as12q2/224482733399"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "moods": [
+     "한옥·전통"
+    ],
+    "photo": "images/venues/gangwon-ahyeonjae-1.webp",
+    "photos": [
+     "images/venues/gangwon-ahyeonjae-1.webp"
+    ],
+    "note": "약 1,225,000원 (돌잔치·한옥스튜디오 후기 64건 중앙값, 얼라노트) · 독채 한옥 스튜디오 · 한 타임 한 팀 단독 이용 · 올인원 돌잔치(한복·메이크업·소규모 식사) · 보증 10명~최대 19명",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "gangwon-anny-studio",
+    "region": "gangwon",
+    "name": "애니스튜디오 강릉점",
+    "district": "강릉시 포남동",
+    "area": "강릉",
+    "lat": 37.7698808,
+    "lng": 128.9087346,
+    "summary": "강릉 아기·만삭·가족사진 전문 스튜디오",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "033-653-1724",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1093600017",
+     "kakaomap": "http://place.map.kakao.com/1583622064",
+     "site": "http://annystudio.co.kr/gangneung"
+    },
+    "blog": [
+     {
+      "title": "[육아기록] \"애니스튜디오 강릉점\" : 100일 아기 촬영 후기",
+      "url": "https://blog.naver.com/00j_jin/224477353262"
+     },
+     {
+      "title": "평생에 한번뿐인 아기 돌촬영 애니스튜디오 강릉점에서 사진촬영",
+      "url": "https://blog.naver.com/kyh2353/224477305791"
+     },
+     {
+      "title": "두찌의 돌 촬영 후기 in 애니스튜디오 강릉점",
+      "url": "https://blog.naver.com/ysjrfam/224417302889"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "moods": [
+     "인물·스튜디오"
+    ],
+    "photo": "images/venues/gangwon-anny-studio-1.webp",
+    "photos": [
+     "images/venues/gangwon-anny-studio-1.webp",
+     "images/venues/gangwon-anny-studio-2.webp",
+     "images/venues/gangwon-anny-studio-3.webp"
+    ],
+    "note": "강릉 아기·만삭·가족사진 전문 스튜디오 · 월·화 휴무 · 10:00~18:30 · 얼라노트 후기 13건 · 금액 확인 필요",
+    "updated_at": "2026-12-25T00:30:00"
+   }
+  ],
+  "상차림": [
+   {
+    "id": "gangwon-bongbi",
+    "region": "gangwon",
+    "name": "봉비",
+    "district": "춘천시 석사동",
+    "area": "춘천",
+    "lat": 37.8478793,
+    "lng": 127.7537907,
+    "summary": "춘천 생화 돌상·스몰웨딩 생화 장식 플라워 스튜디오",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 600000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "돌상 60만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1317-6617",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1800791430",
+     "kakaomap": "http://place.map.kakao.com/513346016"
+    },
+    "blog": [
+     {
+      "title": "와우레스토랑 돌잔치｜봉비 생화돌상과 라라킴스냅이 함께한 품격",
+      "url": "https://blog.naver.com/lalakimstudio/224527175747"
+     },
+     {
+      "title": "[돌잔치 기록 #12] 춘천 봉비 돌상 후기 | 커스텀 돌상과 고요 포토테",
+      "url": "https://blog.naver.com/wish_of_life/224511071227"
+     },
+     {
+      "title": "[돌끝맘] 춘천 돌잔치 | 봉비(Bon.b) 돌상업체 대만족 후기",
+      "url": "https://blog.naver.com/melodygasall/224464109619"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상"
+     ]
+    },
+    "photo": "images/venues/gangwon-bongbi-1.webp",
+    "photos": [
+     "images/venues/gangwon-bongbi-1.webp",
+     "images/venues/gangwon-bongbi-2.webp",
+     "images/venues/gangwon-bongbi-3.webp"
+    ],
+    "note": "약 600,000원 (돌상 후기 19건 중앙값, 얼라노트) · 55만원 후기 포함 · 춘천 생화 돌상·스몰웨딩 생화 장식 · 본식 부케·행사 플라워",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "gangwon-petit-laboom",
+    "region": "gangwon",
+    "name": "쁘띠라붐",
+    "district": "원주시 단구동",
+    "area": "원주",
+    "lat": 37.3174586,
+    "lng": 127.9699688,
+    "summary": "원주·여주 돌상·회갑·칠순·팔순 상차림",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 790000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "돌상 79만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1691596657"
+    },
+    "blog": [
+     {
+      "title": "원주 돌잔치 풍선｜메리골드·쁘띠라붐·오페라웨딩홀 세팅 후기",
+      "url": "https://blog.naver.com/ninistore_/224458285553"
+     },
+     {
+      "title": "원주 아기 돌잔치 성문안 피오레토 쁘띠라붐",
+      "url": "https://blog.naver.com/potatoking0309/224395320410"
+     },
+     {
+      "title": "원주 소규모 돌잔치 돌상 쁘띠라붐 그린화이트 남아 정장 컨셉 내돈....",
+      "url": "https://blog.naver.com/lynn255/224248987210"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상",
+      "칠순상"
+     ]
+    },
+    "photo": "images/venues/gangwon-petit-laboom-1.webp",
+    "photos": [
+     "images/venues/gangwon-petit-laboom-1.webp",
+     "images/venues/gangwon-petit-laboom-2.webp",
+     "images/venues/gangwon-petit-laboom-3.webp"
+    ],
+    "note": "약 790,000원 (돌상 후기 13건 중앙값, 얼라노트) · 원주·여주 돌상·회갑·칠순·팔순 상차림 전문",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "gangwon-dahong-yeonji",
+    "region": "gangwon",
+    "name": "다홍치마 & 연지돌상",
+    "district": "강릉시 옥천동",
+    "area": "강릉",
+    "lat": 37.7588274,
+    "lng": 128.9016721,
+    "summary": "강릉 전통 돌상·백일상 출장 · 아기·혼주 한복 대여",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 550000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "돌상 55만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1352-5445",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/31256976",
+     "kakaomap": "http://place.map.kakao.com/1637309871",
+     "blog": "https://blog.naver.com/572haru"
+    },
+    "blog": [
+     {
+      "title": "강릉 동해 혼주한복ㅣ다홍치마&연지돌상 양가 부모님과 함께 혼주 ....",
+      "url": "https://blog.naver.com/doyo_bloom/224409086178"
+     },
+     {
+      "title": "결혼준비:) 본식 한복 양가 혼주 한복 대여 다홍치마&연지돌상",
+      "url": "https://blog.naver.com/2615841/224406061394"
+     },
+     {
+      "title": "홈마리나 속초 | 속초 돌잔치 장소 및 행사장 공간 소개",
+      "url": "https://blog.naver.com/enigmaphoto/224528388926"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상",
+      "백일상"
+     ]
+    },
+    "photo": "images/venues/gangwon-dahong-yeonji-1.webp",
+    "photos": [
+     "images/venues/gangwon-dahong-yeonji-1.webp",
+     "images/venues/gangwon-dahong-yeonji-2.webp",
+     "images/venues/gangwon-dahong-yeonji-3.webp"
+    ],
+    "note": "약 550,000원 (연지돌상 후기 8건 중앙값, 얼라노트) · 강릉 전통 돌상·백일상 출장 · 아기·혼주 한복 대여 · 강릉 주요 호텔·식당 출장",
+    "updated_at": "2026-12-25T00:30:00"
+   }
+  ]
+ }
+}

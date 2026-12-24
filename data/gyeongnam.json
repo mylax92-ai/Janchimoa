@@ -1,0 +1,640 @@
+{
+ "meta": {
+  "verified_date": "2026-12-25",
+  "region": "gyeongnam"
+ },
+ "categories": {
+  "장소·룸": [
+   {
+    "id": "gyeongnam-venue-bluepin",
+    "region": "gyeongnam",
+    "name": "그랜드 머큐어 앰배서더 창원 블루핀",
+    "district": "창원시 성산구 대원동",
+    "area": "창원",
+    "lat": 35.2392874,
+    "lng": 128.6552942,
+    "summary": "창원 호텔 뷔페 블루핀 · 소규모 프라이빗룸 돌잔치",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 63000,
+    "price_unit": "person",
+    "price_status": "verified",
+    "price_text": "1인 6.3만~",
+    "capacity_min": 8,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": false,
+    "parking": null,
+    "phone": "055-600-0803",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/35408080",
+     "kakaomap": "http://place.map.kakao.com/890127362"
+    },
+    "blog": [
+     {
+      "title": "창원돌스냅 | 그랜드 머큐어 앰배서더 창원 블루핀 돌스냅, 기억에 ....",
+      "url": "https://blog.naver.com/jeabasnap/224514438955"
+     },
+     {
+      "title": "창원 돌스냅｜창원 그랜드 머큐어 앰배서더 창원 블루핀 돌스냅, 사....",
+      "url": "https://blog.naver.com/imkuro/224504042159"
+     },
+     {
+      "title": "[창원]<그랜드 머큐어 앰배서더 창원 블루핀> 주말 디너 후기ㅣ호텔 ....",
+      "url": "https://blog.naver.com/dudtod1216/224523092997"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "호텔·모던"
+    ],
+    "photo": "images/venues/gyeongnam-venue-bluepin-1.webp",
+    "photos": [
+     "images/venues/gyeongnam-venue-bluepin-1.webp",
+     "images/venues/gyeongnam-venue-bluepin-2.webp"
+    ],
+    "note": "블루핀 뷔페 성인 평일 중식 63,000원·주말 중식/석식 94,000원(2026 다이닝코드 안내) · 돌잔치 후기 기준 1인 식대 중앙값 7.5만원(그랜드머큐어 창원 23건)·2023년 계약 후기 성인 83,000원·제휴 돌상(라온데코) 22만원 · 프라이빗룸 4개(라벤더 12명~, 메이플 10명~, 라일락 8명~, 큐오레룸) · 외부 돌상 반입 불가",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "gyeongnam-venue-hillsky",
+    "region": "gyeongnam",
+    "name": "힐스카이 웨딩&컨벤션",
+    "district": "창원시 마산회원구 봉암동",
+    "area": "창원",
+    "lat": 35.219349,
+    "lng": 128.6014118,
+    "summary": "창원 마산 웨딩컨벤션 · 8층 50인룸 등 룸 돌잔치",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 47000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "1인 4.7만~",
+    "capacity_min": null,
+    "capacity_max": 50,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1361-9500",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1318637090",
+     "kakaomap": "http://place.map.kakao.com/2103613388"
+    },
+    "blog": [
+     {
+      "title": "[마산 힐스카이웨딩&컨벤션] 조카 돌잔치 대작전 이용 후기",
+      "url": "https://blog.naver.com/coolkii/224325768622"
+     },
+     {
+      "title": "돌잔치 - 홀 계약/시식[힐스카이웨딩&컨벤션]",
+      "url": "https://blog.naver.com/racoon-63/224519959165"
+     },
+     {
+      "title": "창원 결혼준비 본식스냅: 힐스카이웨딩&컨벤션 연계 핸즈스냅 후기 ....",
+      "url": "https://blog.naver.com/mg_5_18/224517940685"
+     }
+    ],
+    "tags": {
+     "type": [
+      "뷔페"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeongnam-venue-hillsky-1.webp",
+    "photos": [
+     "images/venues/gyeongnam-venue-hillsky-1.webp",
+     "images/venues/gyeongnam-venue-hillsky-2.webp",
+     "images/venues/gyeongnam-venue-hillsky-3.webp"
+    ],
+    "note": "돌잔치 후기 기준 1인 식대 중앙값 4.7만원 (후기 18건 중 금액 명시 2건) · 8층 50인룸·릿지룸 등 룸 돌잔치 · 식사 맛있음 2/9",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "gyeongnam-venue-riviera",
+    "region": "gyeongnam",
+    "name": "리베라컨벤션",
+    "district": "창원시 성산구 상남동",
+    "area": "창원",
+    "lat": 35.2231354,
+    "lng": 128.6805109,
+    "summary": "창원 상남동 컨벤션 · 지오룸·안나룸 룸 돌잔치",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 47000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "1인 4.7만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "055-282-2600",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/20975447",
+     "kakaomap": "http://place.map.kakao.com/15284773",
+     "site": "http://www.rivieraconvention.com/"
+    },
+    "blog": [
+     {
+      "title": "창원 리베라컨벤션 돌잔치풍선 리에르벌룬 후기",
+      "url": "https://blog.naver.com/wndms607/224521281679"
+     },
+     {
+      "title": "[필마이스냅] 창원 리베라컨벤션 아르덴하우스 아이폰스냅 촬영 후....",
+      "url": "https://blog.naver.com/feelmysnap/224521226993"
+     },
+     {
+      "title": "창원돌스냅 리베라컨벤션에서 함께한 공주님 돌잔치",
+      "url": "https://blog.naver.com/thomas_snap/224520232845"
+     }
+    ],
+    "tags": {
+     "type": [
+      "뷔페"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeongnam-venue-riviera-1.webp",
+    "photos": [
+     "images/venues/gyeongnam-venue-riviera-1.webp",
+     "images/venues/gyeongnam-venue-riviera-2.webp",
+     "images/venues/gyeongnam-venue-riviera-3.webp"
+    ],
+    "note": "돌잔치 후기 기준 1인 식대 중앙값 4.7만원 (후기 14건 중 금액 명시 2건) · 지오룸·안나룸·베니아홀 등 룸 돌잔치 · 패키지에 전문 사회자 포함 사례 · 식사 맛있음 3/8",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "gyeongnam-venue-cecothegrade",
+    "region": "gyeongnam",
+    "name": "세코 더 그레이드",
+    "district": "창원시 성산구 대원동",
+    "area": "창원",
+    "lat": 35.2382008,
+    "lng": 128.6571599,
+    "summary": "창원컨벤션센터 1층 프리미엄 뷔페 · 단독룸 돌잔치",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 78000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "1인 7.8만~",
+    "capacity_min": 10,
+    "capacity_max": 100,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "055-212-1122",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1232423553",
+     "kakaomap": "http://place.map.kakao.com/1943905654",
+     "site": "https://www.cecothegrade.com/"
+    },
+    "blog": [
+     {
+      "title": "창원 세코 더그레이드 / 소규모 돌잔치 / 고급 돌상대여 / 예쁜 돌상 ....",
+      "url": "https://blog.naver.com/fleurcon/224522692594"
+     },
+     {
+      "title": "창원 돌스냅｜세코 더 그레이드에서 만난 사랑스러운 쌍둥이 돌잔....",
+      "url": "https://blog.naver.com/hoytv/224529103898"
+     },
+     {
+      "title": "창원 세코더그레이드 소규모 돌잔치 창원 고급 돌상대여 소개 및 후....",
+      "url": "https://blog.naver.com/fleurcon/224522600987"
+     }
+    ],
+    "tags": {
+     "type": [
+      "뷔페"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeongnam-venue-cecothegrade-1.webp",
+    "photos": [
+     "images/venues/gyeongnam-venue-cecothegrade-1.webp",
+     "images/venues/gyeongnam-venue-cecothegrade-2.webp"
+    ],
+    "note": "돌잔치 후기 기준 1인 식대 중앙값 8.9만원 (후기 30건) · 2024-10 방문 후기 성인 78,000원·소인 40,000원·유아 21,000원 · 단독룸(10명 원형테이블룸, 100명 단독룸)",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "gyeongnam-venue-lafesta",
+    "region": "gyeongnam",
+    "name": "라페스타뷔페",
+    "district": "김해시 내동",
+    "area": "김해",
+    "lat": 35.2421848,
+    "lng": 128.8685659,
+    "summary": "김해 뷔페 · 제우스룸·아폴로룸 돌잔치",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": 16,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "055-320-9882",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1313680752",
+     "kakaomap": "http://place.map.kakao.com/25077824"
+    },
+    "blog": [
+     {
+      "title": "김해 라페스타뷔페 돌잔치후기 (큐피트+비너스홀)",
+      "url": "https://blog.naver.com/jangdayeong49/224480267148"
+     },
+     {
+      "title": "w 11. 김해 웨딩홀 메르시앙 라페스타 뷔페 시식 후기",
+      "url": "https://blog.naver.com/nanumping_/224451505835"
+     },
+     {
+      "title": "[2026.09.18] 김해 메르시앙웨딩홀 라페스타뷔페 돌잔치후기",
+      "url": "https://blog.naver.com/nailbysol/224412295462"
+     }
+    ],
+    "tags": {
+     "type": [
+      "뷔페"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeongnam-venue-lafesta-1.webp",
+    "photos": [
+     "images/venues/gyeongnam-venue-lafesta-1.webp",
+     "images/venues/gyeongnam-venue-lafesta-2.webp"
+    ],
+    "note": "홀 2개(제우스룸 60명~, 아폴로룸 소규모) · 최소 보증 16명 · 돌잔치·웨딩·칠순·팔순 · 식사 맛있음 4/5 · 식대·대관료 확인 필요",
+    "updated_at": "2026-12-25T00:30:00"
+   }
+  ],
+  "스냅·영상": [
+   {
+    "id": "gyeongnam-snap-baileysu-changwon",
+    "region": "gyeongnam",
+    "name": "베일리수 창원점",
+    "district": "창원시 성산구 내동",
+    "area": "창원",
+    "lat": 35.2172931,
+    "lng": 128.66901,
+    "summary": "창원 아기사진 스튜디오 · 돌 촬영·한옥 세트",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 490000,
+    "price_unit": "package",
+    "price_status": "reported",
+    "price_text": "스냅 49만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1390-4779",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1877208959",
+     "kakaomap": "http://place.map.kakao.com/19359587"
+    },
+    "blog": [
+     {
+      "title": "베일리수 창원점 100일 사진촬영 후기",
+      "url": "https://blog.naver.com/sooong2eeeee/224491489569"
+     },
+     {
+      "title": "[성장앨범] 베일리수 창원점 100일 촬영 후기",
+      "url": "https://blog.naver.com/sosohan_spring/224483284202"
+     },
+     {
+      "title": "[베일리수 창원점] 쌍둥이 돌 촬영 후기",
+      "url": "https://blog.naver.com/haluna/224090066479"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "moods": [
+     "인물·스튜디오",
+     "한옥·전통"
+    ],
+    "photo": "images/venues/gyeongnam-snap-baileysu-changwon-1.webp",
+    "photos": [
+     "images/venues/gyeongnam-snap-baileysu-changwon-1.webp",
+     "images/venues/gyeongnam-snap-baileysu-changwon-2.webp",
+     "images/venues/gyeongnam-snap-baileysu-changwon-3.webp"
+    ],
+    "note": "돌잔치 스냅 비용 중앙값 49만원 (창원점 후기 48건 기준) · 단독컨셉 앨범형 49만원(2023 계약 후기) · 한옥 세트·가족컷 · 컨셉 다양 14/47 · 아이 잘 달램 12/47",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "gyeongnam-snap-neonatt",
+    "region": "gyeongnam",
+    "name": "너가나에게왔을때",
+    "district": "창원시 의창구 명서동",
+    "area": "창원",
+    "lat": 35.2484873,
+    "lng": 128.6462193,
+    "summary": "창원 아기사진 스튜디오 · 돌·백일 촬영",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 293000,
+    "price_unit": "package",
+    "price_status": "reported",
+    "price_text": "스냅 29.3만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1344-0418",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1156827348",
+     "kakaomap": "http://place.map.kakao.com/1603127030"
+    },
+    "blog": [
+     {
+      "title": "창원 돌사진 촬영 후기｜너가 나에게 왔을 때",
+      "url": "https://blog.naver.com/une016/224520441470"
+     },
+     {
+      "title": "너가나에게왔을때 백일사진후기",
+      "url": "https://blog.naver.com/bella4350/224445925034"
+     },
+     {
+      "title": "돌촬영 스튜디오 후기 (창원 너가나에게왔을때 스튜디오)",
+      "url": "https://blog.naver.com/qhrud206019/224506966341"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "moods": [
+     "인물·스튜디오"
+    ],
+    "photo": "images/venues/gyeongnam-snap-neonatt-1.webp",
+    "photos": [
+     "images/venues/gyeongnam-snap-neonatt-1.webp"
+    ],
+    "note": "돌잔치 스냅 비용 중앙값 29.3만원 (후기 47건 기준) · 아이 잘 달램 15/45 · 컨셉 다양 8/45 · 보정 빠름 4/45",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "gyeongnam-snap-babypastel-changwon",
+    "region": "gyeongnam",
+    "name": "베이비파스텔 창원점",
+    "district": "창원시 성산구 성주동",
+    "area": "창원",
+    "lat": 35.1983408,
+    "lng": 128.7113939,
+    "summary": "창원 아기사진 스튜디오 · 백일·돌 촬영",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "055-275-4657",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/11717082",
+     "kakaomap": "http://place.map.kakao.com/1542928612",
+     "site": "https://babypastel.com/branches/changwon"
+    },
+    "blog": [
+     {
+      "title": "베이비파스텔 창원점 백일촬영 후기",
+      "url": "https://blog.naver.com/leegih1101/224462330722"
+     },
+     {
+      "title": "베이비파스텔 창원점 50일 촬영후기",
+      "url": "https://blog.naver.com/hsungseun486/224401588388"
+     },
+     {
+      "title": "[돌사진 촬영] 베이비 파스텔 창원점 후기",
+      "url": "https://blog.naver.com/choidb95/224340149282"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "moods": [
+     "인물·스튜디오"
+    ],
+    "photo": "images/venues/gyeongnam-snap-babypastel-changwon-1.webp",
+    "photos": [
+     "images/venues/gyeongnam-snap-babypastel-changwon-1.webp",
+     "images/venues/gyeongnam-snap-babypastel-changwon-2.webp",
+     "images/venues/gyeongnam-snap-babypastel-changwon-3.webp"
+    ],
+    "note": "응대 친절 12/46 · 아이 잘 달램 8/46 · 컨셉 다양 8/46 · 결과물 만족 5/46 · 공개 후기에 금액 미기재",
+    "updated_at": "2026-12-25T00:30:00"
+   }
+  ],
+  "상차림": [
+   {
+    "id": "gyeongnam-dolsang-ilovetable",
+    "region": "gyeongnam",
+    "name": "아이러브테이블",
+    "district": "창원시 의창구 사림동",
+    "area": "창원",
+    "lat": 35.2405924,
+    "lng": 128.6845407,
+    "summary": "창원 출장 돌상·백일상 대여·셋팅",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 300000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "돌상 30만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1140578045"
+    },
+    "blog": [
+     {
+      "title": "마산 상하이 717 돌잔치 C룸에서 리보니화이트 리뷰~!",
+      "url": "https://blog.naver.com/iluvstudio/224501271369"
+     },
+     {
+      "title": "창원 아이러브스튜디오 돌촬영 후기 / 달항아리(꽃, 과일) , 백월컨....",
+      "url": "https://blog.naver.com/juhw1355/224495097522"
+     },
+     {
+      "title": "창원 만다린 돌잔치 고급스러운 룸에서의 라벤더 리뉴얼 아치 리뷰~....",
+      "url": "https://blog.naver.com/iluvstudio/224485992663"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상"
+     ]
+    },
+    "photo": "images/venues/gyeongnam-dolsang-ilovetable-1.webp",
+    "photos": [
+     "images/venues/gyeongnam-dolsang-ilovetable-1.webp"
+    ],
+    "note": "출장 돌상 비용 중앙값 30만원 (후기 31건 기준) · 디자인 예쁨 14/30 · 응대 친절 6/30 · 세팅·진행 5/30 · 돌잡이 용품 4/30",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "gyeongnam-dolsang-happytree",
+    "region": "gyeongnam",
+    "name": "행복나무돌상",
+    "district": "김해시 외동",
+    "area": "김해",
+    "lat": 35.2324875,
+    "lng": 128.8568794,
+    "summary": "김해 출장 전통 돌상 · 돌잡이·사회 진행",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1615643632",
+     "kakaomap": "http://place.map.kakao.com/1322987716"
+    },
+    "blog": [
+     {
+      "title": "김해 산정 행복나무돌상 주촌장유진영율하밀양창원부산 혼주 돌잔....",
+      "url": "https://blog.naver.com/hjjk2/224358345303"
+     },
+     {
+      "title": "시그니엘 마키노차야 해운대점 돌잔치스냅 행복나무 돌상과 문작가....",
+      "url": "https://blog.naver.com/mooncrash/224528588142"
+     },
+     {
+      "title": "육아ㅣ돌잔치준비) 산정 & 행복나무돌상 & 소다스냅 : 소규모돌잔치....",
+      "url": "https://blog.naver.com/wmmstudio/224502570430"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상"
+     ]
+    },
+    "photo": "images/venues/gyeongnam-dolsang-happytree-1.webp",
+    "photos": [
+     "images/venues/gyeongnam-dolsang-happytree-1.webp"
+    ],
+    "note": "전통 돌상 · 30인 미만 사회 진행 · 남은 돌떡 소분 포장 · 공개 후기에 금액 미기재",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "gyeongnam-dolsang-branche-gimhae",
+    "region": "gyeongnam",
+    "name": "브랑쉐 김해점",
+    "district": "김해시 대청동",
+    "area": "김해",
+    "lat": 35.1855301,
+    "lng": 128.7886775,
+    "summary": "김해 출장 돌상·생화 상차림",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 270000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "돌상 27만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1329-1048",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1816675574",
+     "kakaomap": "http://place.map.kakao.com/1127771385"
+    },
+    "blog": [
+     {
+      "title": "소규모 돌잔치 준비 2탄 | 에스키스 제휴 업체 예약 후기(그대예쁜날",
+      "url": "https://blog.naver.com/tmddl1231/224502599909"
+     },
+     {
+      "title": "김해 소규모 돌잔치 1탄 | 장유 에스키스 계약 후기 및 식대·대관 비",
+      "url": "https://blog.naver.com/tmddl1231/224500523902"
+     },
+     {
+      "title": "김해 돌스냅 에스키스 돌잔치 제휴업체 추천이유",
+      "url": "https://blog.naver.com/hoysuck2/224318919437"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상"
+     ]
+    },
+    "photo": "images/venues/gyeongnam-dolsang-branche-gimhae-1.webp",
+    "photos": [
+     "images/venues/gyeongnam-dolsang-branche-gimhae-1.webp",
+     "images/venues/gyeongnam-dolsang-branche-gimhae-2.webp",
+     "images/venues/gyeongnam-dolsang-branche-gimhae-3.webp"
+    ],
+    "note": "출장 돌상 27만원 (김해점 후기 2건 기준) · 본점 브랑쉐 중앙값 31만원(후기 6건) · 돌잡이 용품·진행 포함 · 기본 구성에도 충분 후기",
+    "updated_at": "2026-12-25T00:30:00"
+   }
+  ]
+ }
+}

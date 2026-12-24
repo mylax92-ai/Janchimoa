@@ -8706,7 +8706,8 @@
         ],
         "links": {
           "kakaomap": "http://place.map.kakao.com/24544843",
-          "blog": "https://www.gotheparty.com"
+          "blog": "https://www.gotheparty.com",
+          "place": "https://map.naver.com/p/entry/place/34052472"
         },
         "blog": [
           {

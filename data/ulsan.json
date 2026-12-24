@@ -1,0 +1,712 @@
+{
+ "meta": {
+  "verified_date": "2026-12-25",
+  "region": "ulsan"
+ },
+ "categories": {
+  "장소·룸": [
+   {
+    "id": "ulsan-venue-lotte-hotel",
+    "region": "ulsan",
+    "name": "롯데호텔 울산",
+    "district": "남구 삼산동",
+    "area": "남구",
+    "lat": 35.5386019,
+    "lng": 129.3380942,
+    "summary": "호텔 뷔페 페닌슐라·일식 봄경 별실 · 돌잔치",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 45000,
+    "price_unit": "person",
+    "price_status": "verified",
+    "price_text": "1인 4.5만~",
+    "capacity_min": 4,
+    "capacity_max": 100,
+    "private_room": true,
+    "outside_dolsang": true,
+    "parking": "호텔 주차",
+    "phone": "052-960-1000",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/12829459",
+     "kakaomap": "http://place.map.kakao.com/8352252",
+     "site": "https://www.lottehotel.com/ulsan-hotel/ko"
+    },
+    "blog": [
+     {
+      "title": "[롯데호텔 울산 봄경] 울산 점심 코스 상견례, 돌잔치 행사 일식 코....",
+      "url": "https://blog.naver.com/kjy8467/224484267050"
+     },
+     {
+      "title": "돌잔치 준비 #1 | 롯데호텔 울산 페닌슐라 울산 소규모 가족 돌잔치 ....",
+      "url": "https://blog.naver.com/jwygm7272/224436209628"
+     },
+     {
+      "title": "[여행] 롯데 호텔 울산",
+      "url": "https://blog.naver.com/sun0314s/224524928402"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "호텔·모던"
+    ],
+    "photo": "images/venues/ulsan-venue-lotte-hotel-1.webp",
+    "photos": [
+     "images/venues/ulsan-venue-lotte-hotel-1.webp",
+     "images/venues/ulsan-venue-lotte-hotel-2.webp",
+     "images/venues/ulsan-venue-lotte-hotel-3.webp"
+    ],
+    "note": "페닌슐라 뷔페 성인 주중 점심 45,000원·주말/공휴일 99,000원(2026-11-09 공식, 봉사료·세금 포함) / 봄경 점심 코스 50,000~130,000원·저녁 78,000~254,000원 · 돌잔치 후기 기준 1인 식대 중앙값 9.8만원·총액 중앙값 148.3만원(34건) · 1층 뷔페 페닌슐라 별실 8~48인 7개 · 24층 일식당 봄경 별실 4~18인 · 3층 샤롯데룸 60~100인 · 외부 돌상 반입비 5만원 사례",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "ulsan-venue-tanibay",
+    "region": "ulsan",
+    "name": "타니베이호텔",
+    "district": "동구 일산동",
+    "area": "동구·울주",
+    "lat": 35.4929663,
+    "lng": 129.4308198,
+    "summary": "울산 동구 호텔 · 파도 뷔페 독립룸 돌잔치",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": 30,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": false,
+    "parking": null,
+    "phone": "0507-1360-8007",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1138078737",
+     "kakaomap": "http://place.map.kakao.com/412355771",
+     "blog": "https://blog.naver.com/tanibayhotel"
+    },
+    "blog": [
+     {
+      "title": "울산 타니베이호텔 뷔페 파도 주말 디너 후기(사진 많음)",
+      "url": "https://blog.naver.com/lys920501/224522207433"
+     },
+     {
+      "title": "[사회자임팀장 울산결혼식] 울산 동구 타니베이 호텔 웨딩",
+      "url": "https://blog.naver.com/ljk2223/224489119011"
+     },
+     {
+      "title": "울산 돌스냅 타니베이호텔 돌잔치 (파도 뷔페) - 드메종스냅",
+      "url": "https://blog.naver.com/sodol83/224430089713"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "호텔·모던"
+    ],
+    "photo": "images/venues/ulsan-venue-tanibay-1.webp",
+    "photos": [
+     "images/venues/ulsan-venue-tanibay-1.webp",
+     "images/venues/ulsan-venue-tanibay-2.webp",
+     "images/venues/ulsan-venue-tanibay-3.webp"
+    ],
+    "note": "PADO 뷔페 레스토랑 내 독립룸 3개(피리홀 30~54명, 해금홀 60명~, 호텔3 40명~) · 주말 디너 타임 위주 돌잔치 · 외부 돌상 반입 불가(호텔 플라워샵만 가능) · 식대·대관료는 확인 필요",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "ulsan-venue-glow-bukgu",
+    "region": "ulsan",
+    "name": "글로우웨딩 북구점",
+    "district": "북구 신천동",
+    "area": "북구",
+    "lat": 35.6349816,
+    "lng": 129.3557742,
+    "summary": "울산 북구 돌잔치 전문 예식장 · 단독홀 뷔페",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 37000,
+    "price_unit": "person",
+    "price_status": "verified",
+    "price_text": "1인 3.7만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1338-4398",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1144658766",
+     "kakaomap": "http://place.map.kakao.com/813496853"
+    },
+    "blog": [
+     {
+      "title": "울산 돌잔치 - ‘글로우웨딩 북구점’ 상담&계약부터 준비단계 까지....",
+      "url": "https://blog.naver.com/mamme00/224202836840"
+     },
+     {
+      "title": "Meaningful moments : 울산 글로우웨딩 북구점 돌잔치 / 울산돌잔치아이폰....",
+      "url": "https://blog.naver.com/mnmn_moments/224192889375"
+     },
+     {
+      "title": "울산 돌잔치 글로우 웨딩 북구점 후기, 돌잔치 스냅 촬영, 울산 스냅....",
+      "url": "https://blog.naver.com/u5288/224044451860"
+     }
+    ],
+    "tags": {
+     "type": [
+      "뷔페"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/ulsan-venue-glow-bukgu-1.webp",
+    "photos": [
+     "images/venues/ulsan-venue-glow-bukgu-1.webp",
+     "images/venues/ulsan-venue-glow-bukgu-2.webp",
+     "images/venues/ulsan-venue-glow-bukgu-3.webp"
+    ],
+    "note": "메인뷔페(더파티) 30인 이상 1인 47,500원 · 세미뷔페 10~20인 1인 37,000원 (네이버 플레이스 가격표) · 지불보증 인원 없음 · 헤어메이크업 연계 이벤트",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "ulsan-venue-glow-namgu",
+    "region": "ulsan",
+    "name": "글로우웨딩 남구점",
+    "district": "남구 달동",
+    "area": "남구",
+    "lat": 35.5421743,
+    "lng": 129.3297064,
+    "summary": "울산 남구 돌잔치 전문 예식장 · 단독홀 뷔페",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 37000,
+    "price_unit": "person",
+    "price_status": "verified",
+    "price_text": "1인 3.7만~",
+    "capacity_min": 20,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1480-5703",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/13295921",
+     "kakaomap": "http://place.map.kakao.com/1183067350"
+    },
+    "blog": [
+     {
+      "title": "울산 글로우웨딩 남구점 돌잔치 상담 후기",
+      "url": "https://blog.naver.com/kkjjjee/224190484859"
+     },
+     {
+      "title": "Meaningful moments : 울산 글로우웨딩 남구점 돌잔치 / 울산돌잔치아이폰....",
+      "url": "https://blog.naver.com/mnmn_moments/224167560488"
+     },
+     {
+      "title": "울산 소규모 돌잔치 '글로우웨딩 남구점' 상담 후기 (당일계약/비밀....",
+      "url": "https://blog.naver.com/yyyoooonn/223900845091"
+     }
+    ],
+    "tags": {
+     "type": [
+      "뷔페"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/ulsan-venue-glow-namgu-1.webp",
+    "photos": [
+     "images/venues/ulsan-venue-glow-namgu-1.webp",
+     "images/venues/ulsan-venue-glow-namgu-2.webp",
+     "images/venues/ulsan-venue-glow-namgu-3.webp"
+    ],
+    "note": "메인뷔페(더파티) 30인 이상 1인 47,500원 · 세미뷔페 10~20인 1인 37,000원 (네이버 플레이스 가격표) · 지불보증 없음 · 단독홀·단독시간대 · 주차 편함 후기",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "ulsan-venue-butler",
+    "region": "ulsan",
+    "name": "버틀러",
+    "district": "남구 무거동",
+    "area": "남구",
+    "lat": 35.5518766,
+    "lng": 129.2651424,
+    "summary": "울산 무거동 단독룸 대관·케이터링 · 소규모 돌잔치",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 50000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "1인 5만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1348-0684",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1597644797",
+     "kakaomap": "http://place.map.kakao.com/1607376780"
+    },
+    "blog": [
+     {
+      "title": "울산 소규모돌잔치 버틀러~",
+      "url": "https://blog.naver.com/kjsj0830/224524693820"
+     },
+     {
+      "title": "울산 소규모돌잔치~버틀러~!!",
+      "url": "https://blog.naver.com/kjsj0830/224524160402"
+     },
+     {
+      "title": "울산 소규모 돌잔치 내돈내산 강추 후기_버틀러/그레이스스냅/에트....",
+      "url": "https://blog.naver.com/wldnjsdl1110/224496327545"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗",
+     "야외·가든"
+    ],
+    "photo": "images/venues/ulsan-venue-butler-1.webp",
+    "photos": [
+     "images/venues/ulsan-venue-butler-1.webp",
+     "images/venues/ulsan-venue-butler-2.webp"
+    ],
+    "note": "돌잔치 후기 기준 1인 식대 중앙값 5만원 (후기 8건 기준, 금액 미기재 후기 다수) · 2층 홀·3층 루프탑 단독룸 대관 및 케이터링 · 돌잔치·칠순·팔순 · 식사 맛있음 6/8",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "ulsan-venue-dodongsanbang",
+    "region": "ulsan",
+    "name": "도동산방",
+    "district": "울주군 상북면",
+    "area": "동구·울주",
+    "lat": 35.6040224,
+    "lng": 129.096465,
+    "summary": "울주 한옥 한정식 · 별채 룸 돌잔치",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 55000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "1인 5.5만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "052-254-7076",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/12867896",
+     "kakaomap": "http://place.map.kakao.com/7835669"
+    },
+    "blog": [
+     {
+      "title": "울산 도동산방 상견례 후기: 방자한정식 가격·룸·분위기 정리",
+      "url": "https://blog.naver.com/rhdeocz/224525543430"
+     },
+     {
+      "title": "울산 돌스냅 | 도동산방 돌잔치 스냅 후기",
+      "url": "https://blog.naver.com/paulownia_snap/224516777498"
+     },
+     {
+      "title": "울산 도동산방 돌잔치 후기",
+      "url": "https://blog.naver.com/apffhd16/224502733553"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "한옥·전통"
+    ],
+    "photo": "images/venues/ulsan-venue-dodongsanbang-1.webp",
+    "photos": [
+     "images/venues/ulsan-venue-dodongsanbang-1.webp",
+     "images/venues/ulsan-venue-dodongsanbang-2.webp"
+    ],
+    "note": "돌잔치 후기 기준 1인 식대 중앙값 5.5만원(5.5만~7.7만원) · 총액 중앙값 69만원(49.5만~108.2만원) · 한옥 별채 룸 · 블루리본 2026",
+    "updated_at": "2026-12-25T00:30:00"
+   }
+  ],
+  "스냅·영상": [
+   {
+    "id": "ulsan-snap-chanran",
+    "region": "ulsan",
+    "name": "찬란한시절",
+    "district": "중구 약사동",
+    "area": "중구",
+    "lat": 35.5790785,
+    "lng": 129.3378579,
+    "summary": "울산 아기사진 전문 스튜디오 · 돌사진·성장앨범",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 460000,
+    "price_unit": "package",
+    "price_status": "reported",
+    "price_text": "스냅 46만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1386-4448",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1574614264",
+     "kakaomap": "http://place.map.kakao.com/26504806",
+     "site": "http://www.chanranhandays.com/",
+     "blog": "https://blog.naver.com/beetlesnap"
+    },
+    "blog": [
+     {
+      "title": "울산 아기 돌사진 달항아리 찬란한시절 내돈내산 찐 리뷰",
+      "url": "https://blog.naver.com/skymiracle1/224469707271"
+     },
+     {
+      "title": "울산 아기돌촬영 스튜디오 사진관 ’찬란한 시절‘ 내돈내산 후기",
+      "url": "https://blog.naver.com/wogus116812/224345187166"
+     },
+     {
+      "title": "(울산 아기 돌사진 스튜디오)사진찍는풍뎅씨&찬란한시절 돌사진 촬....",
+      "url": "https://blog.naver.com/quemaravilla/224202467943"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "moods": [
+     "인물·스튜디오"
+    ],
+    "photo": "images/venues/ulsan-snap-chanran-1.webp",
+    "photos": [
+     "images/venues/ulsan-snap-chanran-1.webp",
+     "images/venues/ulsan-snap-chanran-2.webp",
+     "images/venues/ulsan-snap-chanran-3.webp"
+    ],
+    "note": "돌잔치 스냅 비용 중앙값 46만원 (후기 33건 기준) · 사진찍는풍뎅씨&찬란한시절 아기사진전문 · 컨셉 다양 6/33 · 아이 잘 달램 8/33",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "ulsan-snap-jaydenbrown",
+    "region": "ulsan",
+    "name": "제이든브라운",
+    "district": "중구 태화동",
+    "area": "중구",
+    "lat": 35.5533167,
+    "lng": 129.2925259,
+    "summary": "울산 스튜디오·출장 돌스냅 · 도동산방 연계 촬영",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 430000,
+    "price_unit": "package",
+    "price_status": "reported",
+    "price_text": "스냅 43만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1411-1369",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/13420090"
+    },
+    "blog": [
+     {
+      "title": "W22.직계가족식 준비 (도동산방, 제이든브라운)",
+      "url": "https://blog.naver.com/daily_bi/224474367635"
+     },
+     {
+      "title": "울산 돌잔치 한옥 도동산방 제이든 브라운 촬영 후기 (가온한복, 바....",
+      "url": "https://blog.naver.com/kojun0528/224469694560"
+     },
+     {
+      "title": "울산 소규모 돌잔치 도동산방 가온한복 제이든브라운스냅 돌잔치 ....",
+      "url": "https://blog.naver.com/heydaseul/224252383444"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "moods": [
+     "인물·스튜디오",
+     "야외·출장스냅"
+    ],
+    "photo": "images/venues/ulsan-snap-jaydenbrown-1.webp",
+    "photos": [
+     "images/venues/ulsan-snap-jaydenbrown-1.webp",
+     "images/venues/ulsan-snap-jaydenbrown-2.webp",
+     "images/venues/ulsan-snap-jaydenbrown-3.webp"
+    ],
+    "note": "돌잔치 스냅 43만원 (예약금 5만+잔금 38만, 앨범 1·액자 2 포함 후기 / 스냅 비용 중앙값 43만원, 후기 15건)",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "ulsan-snap-babypastel",
+    "region": "ulsan",
+    "name": "베이비파스텔 울산점",
+    "district": "중구 성안동",
+    "area": "중구",
+    "lat": 35.5798086,
+    "lng": 129.3194312,
+    "summary": "울산 아기사진 스튜디오 · 성장앨범 돌 촬영 3컨셉",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "052-242-1042",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1772377376",
+     "kakaomap": "http://place.map.kakao.com/1241999764"
+    },
+    "blog": [
+     {
+      "title": "울산 스튜디오 50일 촬영 후기 베이비파스텔 울산점 (북구 공공산후....",
+      "url": "https://blog.naver.com/ekgml9596/224526994122"
+     },
+     {
+      "title": "50일무료촬영 /베이비파스텔 울산점 내돈내산계약까지",
+      "url": "https://blog.naver.com/s2697070/224513519635"
+     },
+     {
+      "title": "울산 무료만삭촬영 베이비파스텔울산점 후기(계약X)",
+      "url": "https://blog.naver.com/girl4012/224465370330"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "moods": [
+     "인물·스튜디오"
+    ],
+    "photo": "images/venues/ulsan-snap-babypastel-1.webp",
+    "photos": [
+     "images/venues/ulsan-snap-babypastel-1.webp"
+    ],
+    "note": "성장앨범 돌 촬영(3컨셉)·헬퍼 케어 · 컨셉 다양 16/34 · 주차 편함 5/34 · 공개 후기에 금액 미기재",
+    "updated_at": "2026-12-25T00:30:00"
+   }
+  ],
+  "상차림": [
+   {
+    "id": "ulsan-dolsang-anna",
+    "region": "ulsan",
+    "name": "안나의홈파티",
+    "district": "남구 무거동",
+    "area": "남구",
+    "lat": 35.5483358,
+    "lng": 129.282884,
+    "summary": "울산 출장 돌상·백일상 세팅·진행 대행",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 350000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "돌상 35만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1412-2434",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1354435336",
+     "kakaomap": "http://place.map.kakao.com/495987594",
+     "site": "http://www.annahomeparty.com/"
+    },
+    "blog": [
+     {
+      "title": "울산 소규모돌잔치 중구 함양집 안나의홈파티 왕추천",
+      "url": "https://blog.naver.com/sheee86/224374030559"
+     },
+     {
+      "title": "울산 소규모 돌잔치추천 롯데호텔 페닌슐라 그리고 안나의홈파티 ....",
+      "url": "https://blog.naver.com/aboutlove03/224370977875"
+     },
+     {
+      "title": "[사회자임팀장 울산돌잔치] 롯데시티호텔 울산에서 안나의홈파티 ....",
+      "url": "https://blog.naver.com/ljk2223/224329958448"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상"
+     ]
+    },
+    "photo": "images/venues/ulsan-dolsang-anna-1.webp",
+    "photos": [
+     "images/venues/ulsan-dolsang-anna-1.webp",
+     "images/venues/ulsan-dolsang-anna-2.webp",
+     "images/venues/ulsan-dolsang-anna-3.webp"
+    ],
+    "note": "출장 돌상 35만원 (아기 드레스 8만원 별도, 후기 19건 중 금액 명시 2건 중앙값 35만원) · 병풍 추가 10만원 사례 · 세팅·진행 대행 12/19 · 돌잡이 용품 7/19 · 호텔 연계 반입비 무료 사례",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "ulsan-dolsang-gountable",
+    "region": "ulsan",
+    "name": "고운테이블",
+    "district": "중구 약사동",
+    "area": "중구",
+    "lat": 35.5794257,
+    "lng": 129.3369195,
+    "summary": "울산 출장 돌상·백일상 · 프라이빗 스튜디오 대관·의상 대여",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 350000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "돌상 35만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "010-5904-7050",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1908453214",
+     "kakaomap": "http://place.map.kakao.com/1852096781",
+     "instagram": "https://www.instagram.com/goun_table/"
+    },
+    "blog": [
+     {
+      "title": "울산 롯데호텔 페닌슐라 돌잔치 후기(고운테이블, 마이하르딘, 혜윰....",
+      "url": "https://blog.naver.com/hkhh8727/224431491670"
+     },
+     {
+      "title": "[앙지스냅]부산돌스냅|울산돌스냅|고운테이블 돌스냅|이쁜돌상에 ....",
+      "url": "https://blog.naver.com/angzeesnap/224424013474"
+     },
+     {
+      "title": "[내돈내산] 울산 돌잔치 고운테이블&울산 롯데호텔 페닌슐라, 지오....",
+      "url": "https://blog.naver.com/eun__nl/224086346167"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상",
+      "백일상"
+     ]
+    },
+    "photo": "images/venues/ulsan-dolsang-gountable-1.webp",
+    "photos": [
+     "images/venues/ulsan-dolsang-gountable-1.webp",
+     "images/venues/ulsan-dolsang-gountable-2.webp",
+     "images/venues/ulsan-dolsang-gountable-3.webp"
+    ],
+    "note": "출장 돌상 비용 중앙값 44만원 (후기 15건 중 금액 명시 2건) · 정가 35만원에서 장소 연계 3만원 할인 32만원 사례, 아기 드레스 8만원 별도 · 디자인 예쁨 8/14 · 백일상·돌상·생신상 출장 및 스튜디오 대관·의상 대여",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "ulsan-dolsang-bloomj",
+    "region": "ulsan",
+    "name": "블룸제이",
+    "district": "북구 호계동",
+    "area": "북구",
+    "lat": 35.6243772,
+    "lng": 129.3557574,
+    "summary": "울산 북구 출장 돌상·칠순상 · 풍선 파티 데코",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1344-2557",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1923781471",
+     "kakaomap": "http://place.map.kakao.com/404734322"
+    },
+    "blog": [
+     {
+      "title": "쌍둥이 첫 생일 7) 울산보람컨벤션 돌잔치 블룸제이 돌상 및 전체적....",
+      "url": "https://blog.naver.com/tjdal0427/224191783139"
+     },
+     {
+      "title": "울산 풍선 파티전문업체 블룸제이 타니베이호텔에서 돌잔치",
+      "url": "https://blog.naver.com/godwkddk/223345149280"
+     },
+     {
+      "title": "울산 칠순상 대여 추천, 북구 블룸제이(Bloom J) 내돈내산 후기! 헬륨 ....",
+      "url": "https://blog.naver.com/myselful/224352381960"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상",
+      "칠순상"
+     ]
+    },
+    "photo": "images/venues/ulsan-dolsang-bloomj-1.webp",
+    "photos": [
+     "images/venues/ulsan-dolsang-bloomj-1.webp",
+     "images/venues/ulsan-dolsang-bloomj-2.webp",
+     "images/venues/ulsan-dolsang-bloomj-3.webp"
+    ],
+    "note": "색감·디자인 선택지 다양 · 문의 응대 친절 · 풍선 파티전문 · 공개 후기에 금액 미기재",
+    "updated_at": "2026-12-25T00:30:00"
+   }
+  ]
+ }
+}
