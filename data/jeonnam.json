@@ -1,0 +1,587 @@
+{
+ "meta": {
+  "verified_date": "2026-12-25",
+  "region": "jeonnam"
+ },
+ "categories": {
+  "장소·룸": [
+   {
+    "id": "jeonnam-chanming-factory",
+    "region": "jeonnam",
+    "name": "챠밍팩토리돌잔치전문뷔페",
+    "district": "무안군 삼향읍",
+    "area": "목포·무안",
+    "lat": 34.8102683,
+    "lng": 126.4655124,
+    "summary": "목포·남악 돌잔치 전문 뷔페 · 돌상·드레스",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1346-3335",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1928285984",
+     "kakaomap": "http://place.map.kakao.com/26904658",
+     "blog": "https://blog.naver.com/charmingfactory"
+    },
+    "blog": [
+     {
+      "title": "딸랑구 첫생일, 돌잔치 챠밍팩토리 후기",
+      "url": "https://blog.naver.com/ahah1301/224473687499"
+     },
+     {
+      "title": "하은이 첫돌 챠밍팩토리 돌잔치 이용후기",
+      "url": "https://blog.naver.com/db_yoeon/224508468675"
+     },
+     {
+      "title": "[내돈내산]아기돌잔치 전문뷔페 챠밍팩토리 돌잔치 후기^^",
+      "url": "https://blog.naver.com/hoonyong1105/224385059708"
+     }
+    ],
+    "tags": {
+     "type": [
+      "뷔페"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/jeonnam-chanming-factory-1.webp",
+    "photos": [
+     "images/venues/jeonnam-chanming-factory-1.webp"
+    ],
+    "note": "돌잔치 전문 뷔페 후기 다수 · 돌상·의상 피팅 · 유아시설·주차",
+    "updated_at": "2026-12-25T03:10:00"
+   },
+   {
+    "id": "jeonnam-sonocam-mare",
+    "region": "jeonnam",
+    "name": "소노캄여수 마레첼로",
+    "district": "여수시 수정동",
+    "area": "여수",
+    "lat": 34.7422252,
+    "lng": 127.7544416,
+    "summary": "여수 소노캄 호텔 26층 스카이라운지 · 소규모 돌잔치",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "061-660-5860",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1332294620",
+     "kakaomap": "http://place.map.kakao.com/725253957"
+    },
+    "blog": [
+     {
+      "title": "여수 소노캄 마레첼로 돌잔치 후기｜소규모 가족 돌잔치 솔직 후기",
+      "url": "https://blog.naver.com/hayo_archiving/224427535448"
+     },
+     {
+      "title": "여수 소규모 돌잔치 소노캄 마레첼로 돌잔치의 모든것",
+      "url": "https://blog.naver.com/dakchyeomalfoy/224417305780"
+     },
+     {
+      "title": "소노캄여수 마레첼로 소규모 돌잔치후기",
+      "url": "https://blog.naver.com/joo6251/223772211593"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "호텔·모던",
+     "오션뷰"
+    ],
+    "photo": "images/venues/jeonnam-sonocam-mare-2.webp",
+    "photos": [
+     "images/venues/jeonnam-sonocam-mare-2.webp"
+    ],
+    "note": "26층 스카이라운지 마레첼로 · 소규모 돌잔치 후기 · 주차",
+    "updated_at": "2026-12-25T03:10:00"
+   },
+   {
+    "id": "jeonnam-kkotip-hanjeongsik",
+    "region": "jeonnam",
+    "name": "꽃잎한정식 연회장",
+    "district": "순천시 가곡동",
+    "area": "순천·광양",
+    "lat": 34.9866681,
+    "lng": 127.4866412,
+    "summary": "순천 가곡동 룸 한정식 연회장 · 돌잔치·상견례",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1532733403",
+     "kakaomap": "http://place.map.kakao.com/458055685"
+    },
+    "blog": [
+     {
+      "title": "순천 가곡동 룸 한정식 '꽃잎 한정식' 후기 | 돌잔치·상견례·가족모임",
+      "url": "https://blog.naver.com/cozy_daylight/224511751359"
+     },
+     {
+      "title": "순천 꽃잎한정식 칠순잔치 후기｜가족끼리 함께한 칠순 생신연",
+      "url": "https://blog.naver.com/skyboongss/224410674889"
+     },
+     {
+      "title": "순천 상견례 장소 꽃잎한정식 가곡동 소규모 모임 맛집 추천",
+      "url": "https://blog.naver.com/llsarull/224426364958"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/jeonnam-kkotip-hanjeongsik-1.webp",
+    "photos": [
+     "images/venues/jeonnam-kkotip-hanjeongsik-1.webp",
+     "images/venues/jeonnam-kkotip-hanjeongsik-2.webp"
+    ],
+    "note": "3층 연회장 · 돌잔치·칠순·상견례 후기 · 주차",
+    "updated_at": "2026-12-25T03:10:00"
+   },
+   {
+    "id": "jeonnam-teddum",
+    "region": "jeonnam",
+    "name": "특별한날 디딤",
+    "district": "목포시 죽동",
+    "area": "목포·무안",
+    "lat": 34.7910039,
+    "lng": 126.3839333,
+    "summary": "목포 프라이빗 돌잔치·파티 공간",
+    "purposes": [
+     "baek",
+     "family",
+     "rent"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1486-9288",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1368352771",
+     "kakaomap": "http://place.map.kakao.com/1949933030",
+     "blog": "https://blog.naver.com/dmstjs48"
+    },
+    "blog": [
+     {
+      "title": "[목포 돌잔치] 프라이빗하고 감동적이었던 '특별한 날 디딤' 3층 단....",
+      "url": "https://blog.naver.com/560075/224479169153"
+     },
+     {
+      "title": "특별한 날 디딤 돌잔치 상담 후기",
+      "url": "https://blog.naver.com/csg7147/224467575644"
+     },
+     {
+      "title": "목포 소규모 돌잔치 '특별한 날 디딤' 행사 진행 후기",
+      "url": "https://blog.naver.com/eunny-/224445100600"
+     }
+    ],
+    "tags": {
+     "type": [
+      "파티룸"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/jeonnam-teddum-1.webp",
+    "photos": [
+     "images/venues/jeonnam-teddum-1.webp",
+     "images/venues/jeonnam-teddum-2.webp",
+     "images/venues/jeonnam-teddum-3.webp"
+    ],
+    "note": "3~4층 단독 프라이빗 · 돌잔치 상담·진행 후기 · 유아시설·주차",
+    "updated_at": "2026-12-25T03:10:00"
+   },
+   {
+    "id": "jeonnam-bomnal",
+    "region": "jeonnam",
+    "name": "봄날",
+    "district": "순천시 덕월동",
+    "area": "순천·광양",
+    "lat": 34.9245047,
+    "lng": 127.4872483,
+    "summary": "순천 소규모·단독홀 돌잔치 웨딩홀 · 한정식",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 49000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "1인 4.9만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "061-745-0071",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1579292784",
+     "kakaomap": "http://place.map.kakao.com/799492048"
+    },
+    "blog": [
+     {
+      "title": "순천 한정식 맛집 봄날, 상견례 돌잔치 장소로도 좋은 B코스 후기",
+      "url": "https://blog.naver.com/njj6905/224459681815"
+     },
+     {
+      "title": "[순천 봄날 돌잔치] 꽃분홍파티,메이온 스냅 소규모 돌잔치 후기",
+      "url": "https://blog.naver.com/som_so_mi/224418591854"
+     },
+     {
+      "title": "[순천 웨딩홀] 봄날, 소규모&단독홀&한정식 상차림&친절한 곳&환갑&....",
+      "url": "https://blog.naver.com/somsuda29/224417955373"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/jeonnam-bomnal-1.webp",
+    "photos": [
+     "images/venues/jeonnam-bomnal-1.webp",
+     "images/venues/jeonnam-bomnal-2.webp",
+     "images/venues/jeonnam-bomnal-3.webp"
+    ],
+    "note": "B코스 49,000원·69,000원 후기 · 단독홀·한정식 상차림 · 주차",
+    "updated_at": "2026-12-25T03:10:00"
+   }
+  ],
+  "스냅·영상": [
+   {
+    "id": "jeonnam-sayday-studio",
+    "region": "jeonnam",
+    "name": "세이데이 스튜디오",
+    "district": "여수시 웅천동",
+    "area": "여수",
+    "lat": 34.7418303,
+    "lng": 127.6814379,
+    "summary": "여수 웅천 자연광 아기·돌 스튜디오",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1416-7934",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1227046409"
+    },
+    "blog": [
+     {
+      "title": "[여수] 아기백일상.돌촬영 세이데이스튜디오",
+      "url": "https://blog.naver.com/skdms0414/224207256100"
+     },
+     {
+      "title": "여수돌상스튜디오 추천｜자연광 예쁜 여수웅천동 세이데이스튜디....",
+      "url": "https://blog.naver.com/apflwldms78/224209150239"
+     },
+     {
+      "title": "여수_셀프스튜디오 100일 기념촬영 세이데이",
+      "url": "https://blog.naver.com/thddl6142/223973069524"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "moods": [
+     "감성·자연광",
+     "인물·스튜디오"
+    ],
+    "photo": "images/venues/jeonnam-sayday-studio-1.webp",
+    "photos": [
+     "images/venues/jeonnam-sayday-studio-1.webp",
+     "images/venues/jeonnam-sayday-studio-2.webp",
+     "images/venues/jeonnam-sayday-studio-3.webp"
+    ],
+    "note": "자연광 아기 백일·돌 촬영 후기 · 주차",
+    "updated_at": "2026-12-25T03:10:00"
+   },
+   {
+    "id": "jeonnam-luxe-babyparty",
+    "region": "jeonnam",
+    "name": "럭스베이비파티",
+    "district": "순천시 연향동",
+    "area": "순천·광양",
+    "lat": 34.9334966,
+    "lng": 127.5137504,
+    "summary": "순천·여수 아기 백일·돌 사진 스튜디오",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1343-5272",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1594945240",
+     "kakaomap": "http://place.map.kakao.com/1814615340",
+     "blog": "https://blog.naver.com/luxe_party"
+    },
+    "blog": [
+     {
+      "title": "둘째 100일 사진 촬영 후기 / 순천럭스베이비파티 / 순천여수 100일 사....",
+      "url": "https://blog.naver.com/jhg411/224528480007"
+     },
+     {
+      "title": "순천 백일 사진 럭스 베이비 파티 순천 아기사진 돌잔치 촬영 추천 ....",
+      "url": "https://blog.naver.com/luckysobi/224438759604"
+     },
+     {
+      "title": "순천 아기 백일사진 촬영, 럭스베이비파티 내돈내산 후기",
+      "url": "https://blog.naver.com/yhj30793079/224309604392"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "moods": [
+     "인물·스튜디오"
+    ],
+    "photo": "images/venues/jeonnam-luxe-babyparty-1.webp",
+    "photos": [
+     "images/venues/jeonnam-luxe-babyparty-1.webp",
+     "images/venues/jeonnam-luxe-babyparty-2.webp",
+     "images/venues/jeonnam-luxe-babyparty-3.webp"
+    ],
+    "note": "백일·돌잔치 촬영 후기 · 주차",
+    "updated_at": "2026-12-25T03:10:00"
+   },
+   {
+    "id": "jeonnam-ttatteut-studio",
+    "region": "jeonnam",
+    "name": "스튜디오 따뜻",
+    "district": "여수시 둔덕동",
+    "area": "여수",
+    "lat": 34.7851879,
+    "lng": 127.6982396,
+    "summary": "여수 아기사진·야외 돌스냅 스튜디오",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1338-7264",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1797233030",
+     "kakaomap": "http://place.map.kakao.com/2027760607"
+    },
+    "blog": [
+     {
+      "title": "[내돈내산] 여수 야외 돌 스냅 메밀꽃밭 촬영 | 스튜디오 따뜻",
+      "url": "https://blog.naver.com/kimryewook/224429151994"
+     },
+     {
+      "title": "여수 돌사진 스튜디오 | 스튜디오 따뜻 | 달항아리 촬영 후기",
+      "url": "https://blog.naver.com/nini_wxy/224349488421"
+     },
+     {
+      "title": "여수 : 아기 사진 전문 '스튜디오 따뜻' │ 100일 촬영 후기 │ 내돈내....",
+      "url": "https://blog.naver.com/sleepingseo/224398920810"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "moods": [
+     "감성·자연광",
+     "야외·출장스냅"
+    ],
+    "photo": "images/venues/jeonnam-ttatteut-studio-1.webp",
+    "photos": [
+     "images/venues/jeonnam-ttatteut-studio-1.webp",
+     "images/venues/jeonnam-ttatteut-studio-2.webp",
+     "images/venues/jeonnam-ttatteut-studio-3.webp"
+    ],
+    "note": "야외 돌스냅·달항아리·100일 촬영 후기 · 주차",
+    "updated_at": "2026-12-25T03:10:00"
+   }
+  ],
+  "상차림": [
+   {
+    "id": "jeonnam-momoen",
+    "region": "jeonnam",
+    "name": "모모엔",
+    "district": "목포시 용당동",
+    "area": "목포·무안",
+    "lat": 34.8087543,
+    "lng": 126.3961814,
+    "summary": "목포 백일·돌 촬영 스튜디오 · 돌상·한복 대여",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1384-8244",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/2065457133",
+     "kakaomap": "http://place.map.kakao.com/30957145"
+    },
+    "blog": [
+     {
+      "title": "모모엔 목포점 의상 안내｜백일·돌 촬영을 위한 의상 컬렉션",
+      "url": "https://blog.naver.com/momoen_table_poster/224451392709"
+     },
+     {
+      "title": "모모엔 목포점 쇼룸 안내｜백일상·돌상 포토존, 아기의 특별한 하....",
+      "url": "https://blog.naver.com/momoen_table_poster/224451228027"
+     },
+     {
+      "title": "[백일/돌 한복 대여] 모모엔 자체 제작 한복 대여 안내",
+      "url": "https://blog.naver.com/momoen_table_poster/224427646169"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상",
+      "백일상"
+     ]
+    },
+    "photo": "images/venues/jeonnam-momoen-1.webp",
+    "photos": [
+     "images/venues/jeonnam-momoen-1.webp",
+     "images/venues/jeonnam-momoen-2.webp",
+     "images/venues/jeonnam-momoen-3.webp"
+    ],
+    "note": "백일상·돌상 포토존·한복 대여 · 의상 컬렉션 후기",
+    "updated_at": "2026-12-25T03:10:00"
+   },
+   {
+    "id": "jeonnam-ondam",
+    "region": "jeonnam",
+    "name": "온담",
+    "district": "광양시 중동",
+    "area": "순천·광양",
+    "lat": 34.9460432,
+    "lng": 127.6857033,
+    "summary": "여수·순천·광양 백일상·돌상 대여",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1423-9510",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/2025884524"
+    },
+    "blog": [
+     {
+      "title": "[내(남편)돈내산] 직접배송받은 여순광 지역업체 \"온담\" 백일상 대여....",
+      "url": "https://blog.naver.com/chae-m/224442471160"
+     },
+     {
+      "title": "아뜰리에 온담 여수·순천·광양 백일/돌상 대여｜그리엘 백일상 소....",
+      "url": "https://blog.naver.com/bowbowyulmoo/224419156135"
+     },
+     {
+      "title": "아뜰리에 온담 여수·순천·광양 백일상 대여｜블룸 백일상 소개",
+      "url": "https://blog.naver.com/bowbowyulmoo/224418002650"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상",
+      "백일상"
+     ]
+    },
+    "photo": "images/venues/jeonnam-ondam-1.webp",
+    "photos": [
+     "images/venues/jeonnam-ondam-1.webp",
+     "images/venues/jeonnam-ondam-2.webp",
+     "images/venues/jeonnam-ondam-3.webp"
+    ],
+    "note": "여순광 지역 백일·돌상 대여·배송 후기",
+    "updated_at": "2026-12-25T03:10:00"
+   }
+  ]
+ }
+}

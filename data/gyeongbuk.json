@@ -1,0 +1,694 @@
+{
+ "meta": {
+  "verified_date": "2026-12-25",
+  "region": "gyeongbuk"
+ },
+ "categories": {
+  "장소·룸": [
+   {
+    "id": "gyeongbuk-hotel-yeongildae",
+    "region": "gyeongbuk",
+    "name": "호텔영일대 벨라셰나 본점",
+    "district": "포항시 남구 대잠동",
+    "area": "포항",
+    "lat": 36.0147509,
+    "lng": 129.3345864,
+    "summary": "포항 영일대 호텔 · 돌잔치 연회(벨라셰나·진진)",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "054-280-8920",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1686405247",
+     "kakaomap": "http://place.map.kakao.com/605919973"
+    },
+    "blog": [
+     {
+      "title": "포항 돌잔치 장소 추천 호텔영일대 진진 예약 상담 및 계약 후기",
+      "url": "https://blog.naver.com/like__flower/224467297465"
+     },
+     {
+      "title": "포항돌스냅 영일대호텔 돌잔치 촬영했어요",
+      "url": "https://blog.naver.com/ofyoufamily/224331499694"
+     },
+     {
+      "title": "포항 호텔 영일대 벨라셰나 레스토랑 돌스냅 생일잔치 하기 좋은 식당",
+      "url": "https://blog.naver.com/osolgil_k/224528292188"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "호텔·모던",
+     "오션뷰"
+    ],
+    "photo": "images/venues/gyeongbuk-hotel-yeongildae-1.webp",
+    "photos": [
+     "images/venues/gyeongbuk-hotel-yeongildae-1.webp",
+     "images/venues/gyeongbuk-hotel-yeongildae-2.webp"
+    ],
+    "note": "호텔영일대 진진 중식·벨라셰나 양식 돌잔치 후기 · 주차",
+    "updated_at": "2026-12-25T03:10:00"
+   },
+   {
+    "id": "gyeongbuk-andamiro",
+    "region": "gyeongbuk",
+    "name": "안다미로",
+    "district": "포항시 북구 장성동",
+    "area": "포항",
+    "lat": 36.0832338,
+    "lng": 129.3908584,
+    "summary": "포항 한정식 · 소규모 돌잔치 패키지·상견례",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1379-4101",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/35441721",
+     "kakaomap": "http://place.map.kakao.com/25548392"
+    },
+    "blog": [
+     {
+      "title": "포항 돌잔치 패키지 추천｜안다미로 가족 돌잔치 한복 헤어메이크....",
+      "url": "https://blog.naver.com/redcarpet_make-up/224523922207"
+     },
+     {
+      "title": "포항 상견례 한정식 안다미로 정갈하다",
+      "url": "https://blog.naver.com/lemonmint07/224504901149"
+     },
+     {
+      "title": "포항 룸식당 한정식 안다미로 가족 소규모 돌잔치 후기(사또상 코스....",
+      "url": "https://blog.naver.com/d911112/224477540858"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeongbuk-andamiro-1.webp",
+    "photos": [
+     "images/venues/gyeongbuk-andamiro-1.webp",
+     "images/venues/gyeongbuk-andamiro-2.webp"
+    ],
+    "note": "돌잔치 패키지(한복·헤어메이크업 연계) 후기 · 사또상 코스 · 주차",
+    "updated_at": "2026-12-25T03:10:00"
+   },
+   {
+    "id": "gyeongbuk-luciel",
+    "region": "gyeongbuk",
+    "name": "돌잔치 루시엘르",
+    "district": "구미시 옥계동",
+    "area": "구미",
+    "lat": 36.1378065,
+    "lng": 128.4225199,
+    "summary": "구미 소규모 돌잔치 전문 · 루시 홀 코스",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1340-6837",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1356317776",
+     "kakaomap": "http://place.map.kakao.com/1207765304"
+    },
+    "blog": [
+     {
+      "title": "구미 소규모 돌잔치 루시엘르 계약 후기",
+      "url": "https://blog.naver.com/sbm04186/224465836604"
+     },
+     {
+      "title": "구미 돌잔치 루시엘르 루시 홀 계약 후기",
+      "url": "https://blog.naver.com/tlstjsal9931/224454139015"
+     },
+     {
+      "title": "구미 신상 소규모 돌잔치 루시엘르 후기 (코스요리, 돌상 솔직 리뷰)",
+      "url": "https://blog.naver.com/poo3ooq/224430264865"
+     }
+    ],
+    "tags": {
+     "type": [
+      "파티룸"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeongbuk-luciel-1.webp",
+    "photos": [
+     "images/venues/gyeongbuk-luciel-1.webp",
+     "images/venues/gyeongbuk-luciel-2.webp"
+    ],
+    "note": "루시 홀 계약 후기 다수 · 코스요리·돌상 · 주차",
+    "updated_at": "2026-12-25T03:10:00"
+   },
+   {
+    "id": "gyeongbuk-gungwon",
+    "region": "gyeongbuk",
+    "name": "궁원",
+    "district": "구미시 원평동",
+    "area": "구미",
+    "lat": 36.1251275,
+    "lng": 128.3310593,
+    "summary": "구미 금오산 한정식 · 돌잔치·상견례",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1497-9904",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/15408425",
+     "kakaomap": "http://place.map.kakao.com/21466620"
+    },
+    "blog": [
+     {
+      "title": "구미 궁원 돌잔치 | 궁원은실 | 초록빛 싱그러움 가득",
+      "url": "https://blog.naver.com/partychanhi/224463822169"
+     },
+     {
+      "title": "구미 한정식 맛집 궁원 상견례 장소 금오산 가족모임",
+      "url": "https://blog.naver.com/486kj/224449456741"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeongbuk-gungwon-1.webp",
+    "photos": [
+     "images/venues/gyeongbuk-gungwon-1.webp"
+    ],
+    "note": "궁원은실 등 돌잔치 후기 · 주차",
+    "updated_at": "2026-12-25T03:10:00"
+   },
+   {
+    "id": "gyeongbuk-yoseokgung",
+    "region": "gyeongbuk",
+    "name": "요석궁1779",
+    "district": "경주시 교동",
+    "area": "경주",
+    "lat": 35.8303304,
+    "lng": 129.2167331,
+    "summary": "경주 한옥 한정식 · 소규모 돌잔치·상견례",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 82000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "1인 8.2만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1390-3408",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1505892139",
+     "kakaomap": "http://place.map.kakao.com/8014452"
+    },
+    "blog": [
+     {
+      "title": "경주돌상 요석궁1779 돌잔치 멋스러운 소규모돌잔치 장소로 추천!!",
+      "url": "https://blog.naver.com/jejeparty/224212262596"
+     },
+     {
+      "title": "경주 최부자집 요석궁1779 자미 코스 ｜한옥에서 즐기는 품격 있는 ....",
+      "url": "https://blog.naver.com/howpc2001/224182102071"
+     },
+     {
+      "title": "경주 한식 파인다이닝 :: 양갓집 규수 빙의되는 요석궁1779",
+      "url": "https://blog.naver.com/citrustic/224000478637"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "한옥·전통"
+    ],
+    "photo": "images/venues/gyeongbuk-yoseokgung-1.webp",
+    "photos": [
+     "images/venues/gyeongbuk-yoseokgung-1.webp",
+     "images/venues/gyeongbuk-yoseokgung-2.webp"
+    ],
+    "note": "경주 최부자집 한옥 · 돌잔치 후기 · 천미 코스 82,000원 · 주차",
+    "updated_at": "2026-12-25T03:10:00"
+   },
+   {
+    "id": "gyeongbuk-sanjuk-hanjeongsik",
+    "region": "gyeongbuk",
+    "name": "산죽한정식",
+    "district": "경주시 마동",
+    "area": "경주",
+    "lat": 35.7836629,
+    "lng": 129.3101988,
+    "summary": "경주 불국사 근처 한정식 · 야외 돌잔치",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "054-773-5666",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1581743949",
+     "kakaomap": "http://place.map.kakao.com/1302879341"
+    },
+    "blog": [
+     {
+      "title": "산죽한정식 출장돌상·칠순상 스팟별 세팅 3가지",
+      "url": "https://blog.naver.com/aldo8474/224528176148"
+     },
+     {
+      "title": "경주 산죽한정식 돌잔치 파티더타임 돌상대여 추천드려요",
+      "url": "https://blog.naver.com/cuuk88/224510444446"
+     },
+     {
+      "title": "경주소규모돌잔치/산죽 한정식 야외 돌잔치/날씨요정 이현이의 첫....",
+      "url": "https://blog.naver.com/bytheruming/224439816803"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ],
+     "room": [
+      "단독",
+      "야외"
+     ]
+    },
+    "moods": [
+     "한옥·전통",
+     "야외·가든"
+    ],
+    "photo": "images/venues/gyeongbuk-sanjuk-hanjeongsik-1.webp",
+    "photos": [
+     "images/venues/gyeongbuk-sanjuk-hanjeongsik-1.webp",
+     "images/venues/gyeongbuk-sanjuk-hanjeongsik-2.webp"
+    ],
+    "note": "야외 돌잔치·출장 돌상 후기 · 주차",
+    "updated_at": "2026-12-25T03:10:00"
+   }
+  ],
+  "스냅·영상": [
+   {
+    "id": "gyeongbuk-manar-studio",
+    "region": "gyeongbuk",
+    "name": "마나르 스튜디오",
+    "district": "포항시 남구 대도동",
+    "area": "포항",
+    "lat": 36.0110823,
+    "lng": 129.3622806,
+    "summary": "포항 돌잔치 스냅 스튜디오",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1413-6425",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/34666323",
+     "kakaomap": "http://place.map.kakao.com/1397405183"
+    },
+    "blog": [
+     {
+      "title": "포항 돌잔치 스냅 청솔밭(포마레)웨딩 마나르 스튜디오 사진",
+      "url": "https://blog.naver.com/fnek1775/224162248951"
+     },
+     {
+      "title": "포항 마나르 스튜디오 티파니 포마레 웨딩 돌잔치 연계 돌 스냅 내 ....",
+      "url": "https://blog.naver.com/kkyung066/224064846179"
+     },
+     {
+      "title": "[포항 마나르 스튜디오]포항 돌스냅 추천_너무너무 친절하시고 아기....",
+      "url": "https://blog.naver.com/dkffkels44/224033535265"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "moods": [
+     "인물·스튜디오"
+    ],
+    "photo": "images/venues/gyeongbuk-manar-studio-1.webp",
+    "photos": [
+     "images/venues/gyeongbuk-manar-studio-1.webp",
+     "images/venues/gyeongbuk-manar-studio-2.webp",
+     "images/venues/gyeongbuk-manar-studio-3.webp"
+    ],
+    "note": "포항 돌스냅·웨딩 연계 촬영 후기 · 주차",
+    "updated_at": "2026-12-25T03:10:00"
+   },
+   {
+    "id": "gyeongbuk-seolhwawon-gyeongju",
+    "region": "gyeongbuk",
+    "name": "설화원한옥스튜디오 경주점",
+    "district": "경주시 탑동",
+    "area": "경주",
+    "lat": 35.8153828,
+    "lng": 129.2191262,
+    "summary": "경주 한옥 스튜디오 · 돌스냅·소규모 돌잔치",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1382-4559",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1852395129",
+     "kakaomap": "http://place.map.kakao.com/673864822",
+     "blog": "https://blog.naver.com/seolhwawon_gj"
+    },
+    "blog": [
+     {
+      "title": "설화원 한옥 스튜디오 경주점 돌스냅과 소규모 돌잔치 후기",
+      "url": "https://blog.naver.com/goforit_k/224396765118"
+     },
+     {
+      "title": "설화원한옥스튜디오 경주점 돌 촬영",
+      "url": "https://blog.naver.com/b_nayoon/224492590983"
+     },
+     {
+      "title": "경주 설화원 돌 스냅촬영 후기",
+      "url": "https://blog.naver.com/kk920312/224528410860"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "moods": [
+     "한옥·전통"
+    ],
+    "photo": "images/venues/gyeongbuk-seolhwawon-gyeongju-1.webp",
+    "photos": [
+     "images/venues/gyeongbuk-seolhwawon-gyeongju-1.webp",
+     "images/venues/gyeongbuk-seolhwawon-gyeongju-2.webp"
+    ],
+    "note": "한옥 돌스냅·소규모 돌잔치 후기 · 주차",
+    "updated_at": "2026-12-25T03:10:00"
+   },
+   {
+    "id": "gyeongbuk-arangheon",
+    "region": "gyeongbuk",
+    "name": "아랑헌 한옥스튜디오",
+    "district": "구미시 산동읍",
+    "area": "구미",
+    "lat": 36.174612,
+    "lng": 128.4520704,
+    "summary": "구미 한옥 스튜디오 · 아기 돌촬영·돌스냅",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1339265260",
+     "kakaomap": "http://place.map.kakao.com/2118866952",
+     "blog": "https://blog.naver.com/hanok_arangheon"
+    },
+    "blog": [
+     {
+      "title": "아기 돌촬영 후기 | 아랑헌 한옥 스튜디오, 실내부터 야외촬영까지",
+      "url": "https://blog.naver.com/vcd15/224525313441"
+     },
+     {
+      "title": "구미 아기 돌사진 아랑헌 한옥스튜디오 스페셜2 후기",
+      "url": "https://blog.naver.com/j_heejeong/224438539632"
+     },
+     {
+      "title": "구미 아랑헌 한옥스튜디오 돌스냅 내돈내산찐후기",
+      "url": "https://blog.naver.com/hoogiyamyam/224424917905"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "moods": [
+     "한옥·전통",
+     "인물·스튜디오"
+    ],
+    "photo": "images/venues/gyeongbuk-arangheon-3.webp",
+    "photos": [
+     "images/venues/gyeongbuk-arangheon-3.webp",
+     "images/venues/gyeongbuk-arangheon-1.webp"
+    ],
+    "note": "실내·야외 한옥 돌촬영 후기 · 주차",
+    "updated_at": "2026-12-25T03:10:00"
+   }
+  ],
+  "상차림": [
+   {
+    "id": "gyeongbuk-bebeblossom",
+    "region": "gyeongbuk",
+    "name": "베베블러썸",
+    "district": "포항시 북구 장성동",
+    "area": "포항",
+    "lat": 36.0790189,
+    "lng": 129.3825044,
+    "summary": "포항 출장 돌상 대여·세팅",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1305-8350",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1513108118",
+     "kakaomap": "http://place.map.kakao.com/2020182239",
+     "blog": "https://blog.naver.com/kik8350"
+    },
+    "blog": [
+     {
+      "title": "[돌준비 ep3] 포항 소규모 돌잔치 돌상업체 끌레르베베ㅣ베베블러썸 ....",
+      "url": "https://blog.naver.com/panghome-/224474132202"
+     },
+     {
+      "title": "돌준맘ㅣep4 포항 돌상 : 베베블러썸",
+      "url": "https://blog.naver.com/cunee_/224370395181"
+     },
+     {
+      "title": "포항돌잔치 준비 돌상은 처음이시죠? 베베블러썸",
+      "url": "https://blog.naver.com/rnsfkd1208/223935399758"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상"
+     ]
+    },
+    "photo": "images/venues/gyeongbuk-bebeblossom-1.webp",
+    "photos": [
+     "images/venues/gyeongbuk-bebeblossom-1.webp",
+     "images/venues/gyeongbuk-bebeblossom-2.webp",
+     "images/venues/gyeongbuk-bebeblossom-3.webp"
+    ],
+    "note": "포항 돌상 대여·세팅 후기 · 방문 접수·출장",
+    "updated_at": "2026-12-25T03:10:00"
+   },
+   {
+    "id": "gyeongbuk-table-byeolha",
+    "region": "gyeongbuk",
+    "name": "테이블별하",
+    "district": "구미시 산동읍",
+    "area": "구미",
+    "lat": 36.1596018,
+    "lng": 128.4277769,
+    "summary": "구미 셀프 백일·돌 상차림 대여 스튜디오",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1351-3534",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1565347262",
+     "kakaomap": "http://place.map.kakao.com/388912092"
+    },
+    "blog": [
+     {
+      "title": "구미 백일상 셀프스튜디오 추천 산동 테이블별하 입새달 내돈내산 ....",
+      "url": "https://blog.naver.com/o0ollv/224528679152"
+     },
+     {
+      "title": "구미 셀프 백일촬영 후기｜테이블별하 백일상 대여·고이담아떡방 ....",
+      "url": "https://blog.naver.com/angel9013/224486813213"
+     },
+     {
+      "title": "율‘s 100th day | 테이블별하 백일상 후기",
+      "url": "https://blog.naver.com/ghi8913/224467674245"
+     }
+    ],
+    "tags": {
+     "type": [
+      "백일상",
+      "출장 돌상"
+     ]
+    },
+    "photo": "images/venues/gyeongbuk-table-byeolha-1.webp",
+    "photos": [
+     "images/venues/gyeongbuk-table-byeolha-1.webp",
+     "images/venues/gyeongbuk-table-byeolha-2.webp",
+     "images/venues/gyeongbuk-table-byeolha-3.webp"
+    ],
+    "note": "백일상 대여·셀프 백일촬영 후기 · 주차",
+    "updated_at": "2026-12-25T03:10:00"
+   },
+   {
+    "id": "gyeongbuk-iu-event",
+    "region": "gyeongbuk",
+    "name": "아이유이벤트",
+    "district": "경주시 황성동",
+    "area": "경주",
+    "lat": 35.8621479,
+    "lng": 129.2196802,
+    "summary": "경주 출장 돌상·풍선 이벤트 · 야외 돌잔치",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1268544913",
+     "blog": "https://blog.naver.com/saint0024"
+    },
+    "blog": [
+     {
+      "title": "경주 산죽한정식에서 야외 돌잔치 했어요 feat. 아이유이벤트, 하담",
+      "url": "https://blog.naver.com/thelma-louise/223287451657"
+     },
+     {
+      "title": "경주돌잔치 20인 미만, 돌잡이 사회 진행 안내 | 아이유이벤트",
+      "url": "https://blog.naver.com/aldo8474/224528175443"
+     },
+     {
+      "title": "경주 야외돌잔치 소규모 돌상 한복 헤어메이크업 풍선 비용",
+      "url": "https://blog.naver.com/bodornim22/224046319412"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상"
+     ]
+    },
+    "photo": "images/venues/gyeongbuk-iu-event-1.webp",
+    "photos": [
+     "images/venues/gyeongbuk-iu-event-1.webp",
+     "images/venues/gyeongbuk-iu-event-3.webp",
+     "images/venues/gyeongbuk-iu-event-2.webp"
+    ],
+    "note": "산죽한정식 야외 돌잔치·라한호텔 돌잔치 세팅 후기 · 20인 미만 사회 진행",
+    "updated_at": "2026-12-25T03:10:00"
+   }
+  ]
+ }
+}
