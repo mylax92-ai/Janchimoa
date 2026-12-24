@@ -2117,7 +2117,7 @@ function regionOf(it) {
   return 'busan';
 }
 const activeRegion = () => (state.region && state.region !== 'busan' && REGION_BY_KEY[state.region]) || null;
-/* 시·도별 하위 권역 — 부산은 AREAS(5권역+경남권+온라인·택배), 서울은 아래 10권역 */
+/* 시·도별 하위 권역 — 부산은 AREAS(5권역+경남권+온라인·택배), 서울은 아래 13권역 */
 const SEOUL_AREAS = [
   { key: '강남·서초',   districts: '강남구 · 서초구', center: [37.4979, 127.0276] },
   { key: '송파·강동',   districts: '송파구 · 강동구', center: [37.5145, 127.1059] },
@@ -2128,17 +2128,21 @@ const SEOUL_AREAS = [
   { key: '노원·도봉',   districts: '노원구 · 도봉구', center: [37.6542, 127.0568] },
   { key: '동대문·성북', districts: '동대문구 · 성북구', center: [37.5830, 127.0470] },
   { key: '관악·동작',   districts: '관악구 · 동작구', center: [37.4900, 126.9400] },
-  { key: '중랑·광진',   districts: '중랑구 · 광진구', center: [37.5700, 127.0900] }
+  { key: '중랑·광진',   districts: '중랑구 · 광진구', center: [37.5700, 127.0900] },
+  { key: '용산·성동',   districts: '용산구 · 성동구', center: [37.5400, 127.0150] },
+  { key: '은평·강북',   districts: '은평구 · 강북구', center: [37.6300, 126.9500] },
+  { key: '구로·금천',   districts: '구로구 · 금천구', center: [37.4800, 126.8700] }
 ];
-/* 경기 7권역 · 인천 5권역 · 대구 6권역 (2026-12-23 전국 확장) */
+/* 경기 8권역 · 인천 5권역 · 대구 6권역 (2026-12-23 전국 확장 · 2026-12-25 서울 13·경기 8권역) */
 const GYEONGGI_AREAS = [
   { key: '수원·용인',        districts: '수원시 · 용인시', center: [37.2750, 127.0400] },
-  { key: '성남·분당',        districts: '성남시 · 하남시', center: [37.3825, 127.1189] },
+  { key: '성남·분당',        districts: '성남시', center: [37.3825, 127.1189] },
   { key: '안양·군포·과천',   districts: '안양시 · 군포시 · 과천시 · 의왕시', center: [37.3925, 126.9568] },
   { key: '평택·화성·오산',   districts: '평택시 · 화성시 · 오산시', center: [37.1200, 127.0800] },
   { key: '고양·파주·김포',   districts: '고양시 · 파주시 · 김포시', center: [37.6584, 126.7700] },
   { key: '부천·광명·시흥',   districts: '부천시 · 광명시 · 시흥시 · 안산시', center: [37.5035, 126.7831] },
-  { key: '남양주·구리·의정부', districts: '남양주시 · 구리시 · 의정부시', center: [37.6360, 127.2165] }
+  { key: '남양주·구리·의정부', districts: '남양주시 · 구리시 · 의정부시', center: [37.6360, 127.2165] },
+  { key: '하남·광주',        districts: '하남시 · 광주시', center: [37.4800, 127.2300] }
 ];
 const INCHEON_AREAS = [
   { key: '송도·연수',       districts: '연수구', center: [37.3895, 126.6450] },
@@ -2703,7 +2707,7 @@ function filtered(override, opts) {
   const allowed = tabCats().map(c => c.name);
   const rgKey = opts.region != null ? opts.region : state.region;
   const rg = (rgKey && rgKey !== 'busan' && REGION_BY_KEY[rgKey]) || null;
-  /* 권역(area) 필터 — 부산은 기존 7권역, 서울은 REGION_AREAS 의 10권역. 권역 목록이 없는 타지역에서만 뺀다 */
+  /* 권역(area) 필터 — 부산은 기존 7권역, 서울은 REGION_AREAS 의 13권역(경기 8권역). 권역 목록이 없는 타지역에서만 뺀다 */
   const defs = (CATEGORY_FILTERS[catKey()] || [])
     .map(d => areaDefFor(d, rg))
     .filter(d => !(d.key === 'area' && (opts.ignoreArea || (rg && !REGION_AREAS[rg.key]))));
@@ -3887,7 +3891,7 @@ function renderMy() {
       ${JM_SESSION && JM_LINK ? `<button data-act="owner-photo">장소 태그 사진 올리기 ${ic('camera', 16)}</button>` : ''}
       <button data-act="partner">업체 등록 · 제휴 ${ic('right', 16)}</button>
       <button data-act="share-app">🔗 잔치모아 앱 공유하기 ${ic('share', 16)}</button>
-      <a class="row" href="guide.html">전국 가족행사 준비 가이드 <span>업체 798곳 · 가격 정리</span>${ic('right', 16)}</a>
+      <a class="row" href="guide.html">전국 가족행사 준비 가이드 <span>업체 1,162곳 · 가격 정리</span>${ic('right', 16)}</a>
       <div class="row">정보 기준일 <span class="num">${fmtDate(DATA.meta.verified_date)}</span></div>
       <button class="danger" data-act="clear-data">찜 · 비교 목록 지우기</button>
     </div>

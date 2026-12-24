@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-23",
+  "verified_date": "2026-12-25",
   "region": "daegu"
  },
  "categories": {
@@ -1215,6 +1215,345 @@
     "photos": [
      "images/venues/daegu-cheongnayeon-1.webp"
     ]
+   },
+   {
+    "id": "daegu-deobwipe-aet-inteobulgo",
+    "region": "daegu",
+    "name": "더뷔페 앳 인터불고",
+    "district": "수성구 만촌동",
+    "area": "수성",
+    "lat": 35.8741837,
+    "lng": 128.6600932,
+    "summary": "뷔페 · 수성구 만촌동 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "발렛파킹",
+    "phone": "1544-3111",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/31949443",
+     "kakaomap": "http://place.map.kakao.com/183831186"
+    },
+    "blog": [
+     {
+      "title": "더뷔페 앳 인터불고 돌잔치 후기 (wiht.파티찬테이블)",
+      "url": "https://blog.naver.com/rkdbs1015/224527873089"
+     },
+     {
+      "title": "대구 더 뷔페 앳 인터불고 돌잔치 • 만촌 인터불고 • 대구 아이폰....",
+      "url": "https://blog.naver.com/sweettpea/224527872412"
+     },
+     {
+      "title": "in더뷔페앳인터불고 with그린포레스트",
+      "url": "https://blog.naver.com/dudal553781/224524904313"
+     }
+    ],
+    "tags": {
+     "type": [
+      "뷔페"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/daegu-deobwipe-aet-inteobulgo-1.webp",
+    "photos": [
+     "images/venues/daegu-deobwipe-aet-inteobulgo-1.webp",
+     "images/venues/daegu-deobwipe-aet-inteobulgo-2.webp",
+     "images/venues/daegu-deobwipe-aet-inteobulgo-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 3,512 · 블로그 리뷰 2,931 · 단체 이용 가능·남/녀 화장실 구분·예약·대기공간·유아의자·유아시설 (놀이방)",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "daegu-hanjeongsik-geummaru",
+    "region": "daegu",
+    "name": "한정식 금마루",
+    "district": "동구 신암동",
+    "area": "동구",
+    "lat": 35.8879,
+    "lng": 128.6402755,
+    "summary": "한정식 · 동구 신암동 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1424-0089",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/13134157"
+    },
+    "blog": [
+     {
+      "title": "대구 동구 맛집 한정식 금마루 상견례 칠순 돌 생일 잔치하기 좋은 ....",
+      "url": "https://blog.naver.com/gaiver1/224414517356"
+     },
+     {
+      "title": "대구 동구 한식 맛집 프라이빗 한 아양교 옆 룸식당 한정식 금마루",
+      "url": "https://blog.naver.com/qhxhdtk/224357649183"
+     },
+     {
+      "title": "[대구 상견례/가족모임 추천 장소] 한정식 금마루(+코스추천, 이유)",
+      "url": "https://blog.naver.com/tjdrhkd723/224398186587"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/daegu-hanjeongsik-geummaru-1.webp",
+    "photos": [
+     "images/venues/daegu-hanjeongsik-geummaru-1.webp",
+     "images/venues/daegu-hanjeongsik-geummaru-2.webp",
+     "images/venues/daegu-hanjeongsik-geummaru-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 403 · 블로그 리뷰 260 · 단체 이용 가능·예약·무선 인터넷·남/녀 화장실 구분·유아의자·대기공간",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "daegu-nokyawon-daeguchilgok3jigujeom",
+    "region": "daegu",
+    "name": "녹야원 대구칠곡3지구점",
+    "district": "북구 구암동",
+    "area": "서구·북구",
+    "lat": 35.9431653,
+    "lng": 128.5645732,
+    "summary": "한정식 · 북구 구암동 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1429-6686",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/626000262",
+     "kakaomap": "http://place.map.kakao.com/21116886"
+    },
+    "blog": [
+     {
+      "title": "대구 한정식 맛집 \"녹야원 대구칠곡3지구점\"",
+      "url": "https://blog.naver.com/belief052/224447702874"
+     },
+     {
+      "title": "[대구칠곡3지구맛집] 대구 칠곡 맛집 건강한 한정식 먹고 왔어요! 녹....",
+      "url": "https://blog.naver.com/angel3hhh/224277060677"
+     },
+     {
+      "title": "친정엄마도 반하신 대구 칠곡 맛집 녹야원 건강한 보이된장이 일품....",
+      "url": "https://blog.naver.com/mini881002/224234926010"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/daegu-nokyawon-daeguchilgok3jigujeom-1.webp",
+    "photos": [
+     "images/venues/daegu-nokyawon-daeguchilgok3jigujeom-1.webp",
+     "images/venues/daegu-nokyawon-daeguchilgok3jigujeom-2.webp",
+     "images/venues/daegu-nokyawon-daeguchilgok3jigujeom-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 5,301 · 블로그 리뷰 2,358 · 예약·단체 이용 가능·무선 인터넷·포장·남/녀 화장실 구분·방문접수/출장",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "daegu-deulmekkot-hanjeongsik-duryu-bonjeom",
+    "region": "daegu",
+    "name": "들메꽃 한정식 두류 본점",
+    "district": "달서구 두류동",
+    "area": "달서·달성",
+    "lat": 35.8598656,
+    "lng": 128.5658278,
+    "summary": "한정식 · 달서구 두류동 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1340-5432",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/16298434"
+    },
+    "blog": [
+     {
+      "title": "대구 달서구맛집 들메꽃 한정식 두류 본점, 건강밥상 행복식 코스 ....",
+      "url": "https://blog.naver.com/6198684/224519530882"
+     },
+     {
+      "title": "대구 달서구 한정식 맛집 추천 들메꽃 한정식 두류본점",
+      "url": "https://blog.naver.com/jeuss60/224506380690"
+     },
+     {
+      "title": "대구 달서구맛집 들메꽃 한정식 두류본점 엄마와 데이트",
+      "url": "https://blog.naver.com/nolbu_agassi/224500312514"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/daegu-deulmekkot-hanjeongsik-duryu-bonjeom-1.webp",
+    "photos": [
+     "images/venues/daegu-deulmekkot-hanjeongsik-duryu-bonjeom-1.webp",
+     "images/venues/daegu-deulmekkot-hanjeongsik-duryu-bonjeom-2.webp",
+     "images/venues/daegu-deulmekkot-hanjeongsik-duryu-bonjeom-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 1,795 · 블로그 리뷰 300 · 단체 이용 가능·예약·무선 인터넷·포장·남/녀 화장실 구분·대기공간",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "daegu-yongjibong-hanjeongsik",
+    "region": "daegu",
+    "name": "용지봉 한정식",
+    "district": "수성구 상동",
+    "area": "수성",
+    "lat": 35.8305915,
+    "lng": 128.6162478,
+    "summary": "한정식 · 수성구 상동 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "발렛파킹",
+    "phone": "0507-1322-8558",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/12012643",
+     "kakaomap": "http://place.map.kakao.com/17077392"
+    },
+    "blog": [
+     {
+      "title": "[대구 수성구 한정식]용지봉한정식/ 들안길 룸식당, 한식대첩4 최종 ....",
+      "url": "https://blog.naver.com/mom_itsmetable/224529840654"
+     },
+     {
+      "title": "대구 들안길 맛집 수성구 한정식 룸식당 용지봉 한정식",
+      "url": "https://blog.naver.com/shhm11/224473186424"
+     },
+     {
+      "title": "대구 수성구 용지봉 한정식 반가 한정식 솔직 후기",
+      "url": "https://blog.naver.com/smallstepup/224449429629"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/daegu-yongjibong-hanjeongsik-1.webp",
+    "photos": [
+     "images/venues/daegu-yongjibong-hanjeongsik-1.webp",
+     "images/venues/daegu-yongjibong-hanjeongsik-2.webp"
+    ],
+    "note": "네이버 방문자 리뷰 1,417 · 블로그 리뷰 1,646 · 예약·단체 이용 가능·남/녀 화장실 구분·무선 인터넷·포장·유아의자",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "daegu-inteobulgo-ekseuko-rageurana",
+    "region": "daegu",
+    "name": "인터불고 엑스코 라그라나",
+    "district": "북구 산격동",
+    "area": "서구·북구",
+    "lat": 35.9069709,
+    "lng": 128.6111858,
+    "summary": "뷔페 · 북구 산격동 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "053-380-0210",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/21029444",
+     "kakaomap": "http://place.map.kakao.com/1069419374"
+    },
+    "blog": [
+     {
+      "title": "[대구돌스냅 인터불고엑스코 라그라나 소규모 돌잔치] 조이풀데이 ....",
+      "url": "https://blog.naver.com/joyfulday0510/224498963599"
+     },
+     {
+      "title": "[ 대구돌잔치 ] 호텔 인터불고엑스코 라그라나 돌잔치 파티아르누보",
+      "url": "https://blog.naver.com/hyein7221/224477185673"
+     },
+     {
+      "title": "대구 돌잔치 인터불고 엑스코 라그라나 돌촬영 후기",
+      "url": "https://blog.naver.com/yeon__photo/224472824605"
+     }
+    ],
+    "tags": {
+     "type": [
+      "뷔페"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/daegu-inteobulgo-ekseuko-rageurana-1.webp",
+    "photos": [
+     "images/venues/daegu-inteobulgo-ekseuko-rageurana-1.webp",
+     "images/venues/daegu-inteobulgo-ekseuko-rageurana-2.webp",
+     "images/venues/daegu-inteobulgo-ekseuko-rageurana-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 1,141 · 블로그 리뷰 573 · 단체 이용 가능·예약·무선 인터넷·남/녀 화장실 구분·유아의자·주차",
+    "updated_at": "2026-12-25T03:50:00"
    }
   ],
   "스냅·영상": [
@@ -1345,6 +1684,112 @@
     },
     "photo": null,
     "photos": []
+   },
+   {
+    "id": "daegu-snap-reumangseutyudio",
+    "region": "daegu",
+    "name": "르망스튜디오",
+    "district": "서구 내당동",
+    "area": "서구·북구",
+    "lat": 35.8632884,
+    "lng": 128.5706994,
+    "summary": "아기사진·돌스냅 스튜디오 · 서구 내당동",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1452-2807",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1586613946"
+    },
+    "blog": [
+     {
+      "title": "르망 스튜디오 돌 촬영 후기!!!",
+      "url": "https://blog.naver.com/kgr0704/224369723273"
+     },
+     {
+      "title": "[대구돌사진/대구달항아리] 르망스튜디오",
+      "url": "https://blog.naver.com/lss20800/224380317038"
+     },
+     {
+      "title": "대구 한복 만삭사진 주차 및 위치 정보, 르망스튜디오",
+      "url": "https://blog.naver.com/haeri_c/224380557121"
+     }
+    ],
+    "tags": {
+     "type": []
+    },
+    "moods": [
+     "인물·스튜디오"
+    ],
+    "photo": "images/venues/daegu-snap-reumangseutyudio-1.webp",
+    "photos": [
+     "images/venues/daegu-snap-reumangseutyudio-1.webp",
+     "images/venues/daegu-snap-reumangseutyudio-2.webp",
+     "images/venues/daegu-snap-reumangseutyudio-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 73 · 블로그 리뷰 41 · 무선 인터넷·예약",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "daegu-snap-seutyudio-ttuaemua",
+    "region": "daegu",
+    "name": "스튜디오 뚜아에무아",
+    "district": "달성군 가창면",
+    "area": "달서·달성",
+    "lat": 35.779548,
+    "lng": 128.6559183,
+    "summary": "아기사진·돌스냅 스튜디오 · 달성군 가창면",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1373551059"
+    },
+    "blog": [
+     {
+      "title": "대구 돌사진 돌스냅 돌잔치촬영 스튜디오 뚜아에무아",
+      "url": "https://blog.naver.com/r-hayoung/224453068588"
+     },
+     {
+      "title": "대구 가족사진전문 스튜디오 뚜아에무아",
+      "url": "https://blog.naver.com/r-hayoung/224449066288"
+     },
+     {
+      "title": "대구 가성비 최고의 돌스냅, 돌상 촬영 스튜디오 뚜아에무아",
+      "url": "https://blog.naver.com/r-hayoung/224097437116"
+     }
+    ],
+    "tags": {
+     "type": []
+    },
+    "moods": [
+     "인물·스튜디오"
+    ],
+    "photo": "images/venues/daegu-snap-seutyudio-ttuaemua-1.webp",
+    "photos": [
+     "images/venues/daegu-snap-seutyudio-ttuaemua-1.webp",
+     "images/venues/daegu-snap-seutyudio-ttuaemua-2.webp",
+     "images/venues/daegu-snap-seutyudio-ttuaemua-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 31 · 블로그 리뷰 19 · 예약·유아의자·무선 인터넷·주차·반려동물 동반",
+    "updated_at": "2026-12-25T03:50:00"
    }
   ],
   "상차림": [
@@ -1491,6 +1936,155 @@
     "photos": [
      "images/venues/daegu-laradolsang-1.webp"
     ]
+   },
+   {
+    "id": "daegu-dolsang-gapbudolsang",
+    "region": "daegu",
+    "name": "갑부돌상",
+    "district": "달서구 유천동",
+    "area": "달서·달성",
+    "lat": 35.8187299,
+    "lng": 128.5105503,
+    "summary": "출장 돌상·백일상 상차림 · 달서구 유천동",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1423-9633",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/38654271"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "출장 돌상"
+     ]
+    },
+    "moods": [],
+    "photo": "images/venues/daegu-dolsang-gapbudolsang-1.webp",
+    "photos": [
+     "images/venues/daegu-dolsang-gapbudolsang-1.webp",
+     "images/venues/daegu-dolsang-gapbudolsang-2.webp",
+     "images/venues/daegu-dolsang-gapbudolsang-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 4",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "daegu-dolsang-eldeobanteibeul",
+    "region": "daegu",
+    "name": "엘더반테이블",
+    "district": "달성군 다사읍",
+    "area": "달서·달성",
+    "lat": 35.8653692,
+    "lng": 128.4650374,
+    "summary": "출장 돌상·백일상 상차림 · 달성군 다사읍",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1326-6909",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1668070641"
+    },
+    "blog": [
+     {
+      "title": "우주의 백일 촬영. 대구 백일사진 엘더반테이블.",
+      "url": "https://blog.naver.com/el_the_ban_/224510854536"
+     },
+     {
+      "title": "대구 엘더반테이블 스튜디오 백일촬영",
+      "url": "https://blog.naver.com/mandu_pi_/224506408343"
+     },
+     {
+      "title": "대구 백일상 대여 스튜디오 \"엘더반테이블\"",
+      "url": "https://blog.naver.com/iamweesing/224442519560"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상"
+     ]
+    },
+    "moods": [],
+    "photo": "images/venues/daegu-dolsang-eldeobanteibeul-1.webp",
+    "photos": [
+     "images/venues/daegu-dolsang-eldeobanteibeul-1.webp",
+     "images/venues/daegu-dolsang-eldeobanteibeul-2.webp",
+     "images/venues/daegu-dolsang-eldeobanteibeul-3.webp"
+    ],
+    "note": "블로그 리뷰 167 · 예약·방문접수/출장",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "daegu-dolsang-bitnaneunnal-baekil-chilsun-sangcharim",
+    "region": "daegu",
+    "name": "빛나는날 백일.칠순 상차림",
+    "district": "달성군 다사읍",
+    "area": "달서·달성",
+    "lat": 35.868973,
+    "lng": 128.4963816,
+    "summary": "출장 돌상·백일상 상차림 · 달성군 다사읍",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1549271320"
+    },
+    "blog": [
+     {
+      "title": "어머니 생신 떡케이크[핑크계열]",
+      "url": "https://blog.naver.com/bob2926/224507109226"
+     },
+     {
+      "title": "대구 남구 떡공방 미록 | 백일·돌 상차림 떡 안내",
+      "url": "https://blog.naver.com/mirok_/224478350310"
+     },
+     {
+      "title": "대구 백일떡부터 칠순·팔순떡까지｜소중한 날을 위한 상차림 떡",
+      "url": "https://blog.naver.com/ilmjh8400/224438178977"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상"
+     ]
+    },
+    "moods": [],
+    "photo": "images/venues/daegu-dolsang-bitnaneunnal-baekil-chilsun-sangcharim-1.webp",
+    "photos": [
+     "images/venues/daegu-dolsang-bitnaneunnal-baekil-chilsun-sangcharim-1.webp",
+     "images/venues/daegu-dolsang-bitnaneunnal-baekil-chilsun-sangcharim-2.webp",
+     "images/venues/daegu-dolsang-bitnaneunnal-baekil-chilsun-sangcharim-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 1 · 블로그 리뷰 19 · 예약",
+    "updated_at": "2026-12-25T03:50:00"
    }
   ],
   "의상·한복": [
@@ -1548,6 +2142,282 @@
      "images/venues/daegu-banhada-hanbok-2.webp",
      "images/venues/daegu-banhada-hanbok-3.webp"
     ]
+   },
+   {
+    "id": "daegu-hanbok-deodol",
+    "region": "daegu",
+    "name": "더돌",
+    "district": "중구 대봉동",
+    "area": "중구·동성로",
+    "lat": 35.8577759,
+    "lng": 128.6055896,
+    "summary": "한복 대여·맞춤 · 중구 대봉동",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1460-7589",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1216885248",
+     "kakaomap": "http://place.map.kakao.com/1606772790"
+    },
+    "blog": [
+     {
+      "title": "대구 아현정 돌잔치 더돌 돌상 포토존 평일 저녁 돌잔치 돌상 한복 ....",
+      "url": "https://blog.naver.com/leehyosim3/224487355873"
+     },
+     {
+      "title": "대구 아현정 돌잔치 이음채홀, 더돌 화이트퓨어조화 돌상 후기",
+      "url": "https://blog.naver.com/cutysya/224287968216"
+     },
+     {
+      "title": "돌잔치 EP4. 깔끔한 돌상 업체 추천, 대구 라메종수와레 돌잔치 더돌 ....",
+      "url": "https://blog.naver.com/ggomx/224231867892"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "moods": [],
+    "photo": "images/venues/daegu-hanbok-deodol-1.webp",
+    "photos": [
+     "images/venues/daegu-hanbok-deodol-1.webp",
+     "images/venues/daegu-hanbok-deodol-2.webp",
+     "images/venues/daegu-hanbok-deodol-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 7 · 블로그 리뷰 9",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "daegu-hanbok-jeniseudolbok",
+    "region": "daegu",
+    "name": "제니스돌복",
+    "district": "수성구 범어동",
+    "area": "수성",
+    "lat": 35.8593749,
+    "lng": 128.6290747,
+    "summary": "한복 대여·맞춤 · 수성구 범어동",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "053-751-5955",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/35228731"
+    },
+    "blog": [
+     {
+      "title": "대구 돌잔치 준비 2-1. 제니스돌복 & 헤어메이크업",
+      "url": "https://blog.naver.com/glisten_yeoni/224430258921"
+     },
+     {
+      "title": "대구 돌잔치 준비 2. 제니스 돌복 & 헤어 메이크업 예약",
+      "url": "https://blog.naver.com/glisten_yeoni/224396872885"
+     },
+     {
+      "title": "[돌잔치 준비2]대구 제니스 뷔페 수성점 제니스 돌복 피팅 후기/내돈....",
+      "url": "https://blog.naver.com/dbswl5706/224231957977"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "moods": [],
+    "photo": "images/venues/daegu-hanbok-jeniseudolbok-1.webp",
+    "photos": [
+     "images/venues/daegu-hanbok-jeniseudolbok-1.webp",
+     "images/venues/daegu-hanbok-jeniseudolbok-2.webp",
+     "images/venues/daegu-hanbok-jeniseudolbok-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 2 · 블로그 리뷰 14 · 예약·남/녀 화장실 구분·주차",
+    "updated_at": "2026-12-25T03:50:00"
+   }
+  ],
+  "헤메": [
+   {
+    "id": "daegu-heme-beulringbyuti",
+    "region": "daegu",
+    "name": "블링뷰티",
+    "district": "달서구 신당동",
+    "area": "달서·달성",
+    "lat": 35.8551223,
+    "lng": 128.4925044,
+    "summary": "메이크업·헤어 · 달서구 신당동",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1340-9823",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1507499166",
+     "kakaomap": "http://place.map.kakao.com/968510395"
+    },
+    "blog": [
+     {
+      "title": "대구 달서구 돌잔치 헤어 메이크업 블링뷰티 로우번까지 완벽했어....",
+      "url": "https://blog.naver.com/freesia_2021/224418058723"
+     },
+     {
+      "title": "달랏 네일샵 블링뷰티룸 추천, 2만8천원에 젤제거 손발 젤네일 받은 ....",
+      "url": "https://blog.naver.com/minging222/224487034165"
+     }
+    ],
+    "tags": {
+     "type": [
+      "메이크업"
+     ]
+    },
+    "moods": [],
+    "photo": "images/venues/daegu-heme-beulringbyuti-1.webp",
+    "photos": [
+     "images/venues/daegu-heme-beulringbyuti-1.webp",
+     "images/venues/daegu-heme-beulringbyuti-2.webp",
+     "images/venues/daegu-heme-beulringbyuti-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 253 · 블로그 리뷰 143 · 예약·방문접수/출장·무선 인터넷·대기공간·주차·반려동물 동반",
+    "updated_at": "2026-12-25T03:50:00"
+   }
+  ],
+  "케이크·꽃": [
+   {
+    "id": "daegu-cake-rupinapeulrawo-daegususeongjeom",
+    "region": "daegu",
+    "name": "루피나플라워 대구수성점",
+    "district": "수성구 황금동",
+    "area": "수성",
+    "lat": 35.8378809,
+    "lng": 128.6300606,
+    "summary": "플라워 · 수성구 황금동",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1440-3435",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1927915254",
+     "kakaomap": "http://place.map.kakao.com/647897098"
+    },
+    "blog": [
+     {
+      "title": "웨딩스냅 부케- 루피나플라워 대구수성점",
+      "url": "https://blog.naver.com/tlstnwls741/224066855123"
+     },
+     {
+      "title": "대구 수성구 꽃집 루피나 플라워 졸업식 꽃다발 연주회 기념일 가성....",
+      "url": "https://blog.naver.com/korean_ddok_ssam/224521311938"
+     },
+     {
+      "title": "대구 웨딩부케, 루피나플라워",
+      "url": "https://blog.naver.com/jhkimje0419/224426228512"
+     }
+    ],
+    "tags": {
+     "type": [
+      "플라워"
+     ]
+    },
+    "moods": [],
+    "photo": "images/venues/daegu-cake-rupinapeulrawo-daegususeongjeom-1.webp",
+    "photos": [
+     "images/venues/daegu-cake-rupinapeulrawo-daegususeongjeom-1.webp",
+     "images/venues/daegu-cake-rupinapeulrawo-daegususeongjeom-2.webp",
+     "images/venues/daegu-cake-rupinapeulrawo-daegususeongjeom-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 283 · 블로그 리뷰 262 · 단체 이용 가능·포장·배달·방문접수/출장·예약·무선 인터넷",
+    "updated_at": "2026-12-25T03:50:00"
+   }
+  ],
+  "답례품": [
+   {
+    "id": "daegu-gift-bikbaiteukuki",
+    "region": "daegu",
+    "name": "빅바이트쿠키",
+    "district": "달서구 감삼동",
+    "area": "달서·달성",
+    "lat": 35.8496808,
+    "lng": 128.5464524,
+    "summary": "돌잔치 답례품 · 달서구 감삼동",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1438-1391",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1969891290",
+     "kakaomap": "http://place.map.kakao.com/889341158"
+    },
+    "blog": [
+     {
+      "title": "[대구/카페] 답례품, 디저트, 버터떡 맛집 빅바이트쿠키 방문 후기",
+      "url": "https://blog.naver.com/dkwl0612/224398544939"
+     },
+     {
+      "title": "대구 수제쿠키 맛집 빅바이트쿠키, 결혼 답례품으로 알게 된 곳",
+      "url": "https://blog.naver.com/house_check/224315814939"
+     },
+     {
+      "title": "대구 감삼동 쿠키맛집 빅바이트쿠키 어린이날선물 유치원답례품 추....",
+      "url": "https://blog.naver.com/lllll1025/224274104980"
+     }
+    ],
+    "tags": {
+     "type": [
+      "답례품"
+     ]
+    },
+    "moods": [],
+    "photo": "images/venues/daegu-gift-bikbaiteukuki-1.webp",
+    "photos": [
+     "images/venues/daegu-gift-bikbaiteukuki-1.webp",
+     "images/venues/daegu-gift-bikbaiteukuki-2.webp",
+     "images/venues/daegu-gift-bikbaiteukuki-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 134 · 블로그 리뷰 47 · 포장·예약·주차",
+    "updated_at": "2026-12-25T03:50:00"
    }
   ]
  }

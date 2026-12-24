@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-23",
+  "verified_date": "2026-12-25",
   "region": "gyeonggi"
  },
  "categories": {
@@ -854,7 +854,7 @@
     "region": "gyeonggi",
     "name": "한채당",
     "district": "하남시 미사동",
-    "area": "성남·분당",
+    "area": "하남·광주",
     "lat": 37.5706351,
     "lng": 127.2016396,
     "summary": "하남 미사 한옥 한정식 · 돌잔치·구순잔치",
@@ -1520,6 +1520,3163 @@
      "images/venues/gyeonggi-yehyangjae-uijeongbu-1.webp",
      "images/venues/gyeonggi-yehyangjae-uijeongbu-2.webp"
     ]
+   },
+   {
+    "id": "gyeonggi-thepartyhouse-terrace",
+    "region": "gyeonggi",
+    "name": "더파티하우스 디테라스",
+    "district": "성남시 분당구 삼평동",
+    "area": "성남·분당",
+    "lat": 37.4036874,
+    "lng": 127.1090545,
+    "summary": "판교 파티하우스 · 소규모 돌잔치",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "0507-1334-6700",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/2009991732",
+     "kakaomap": "https://place.map.kakao.com/1350997913",
+     "site": "https://www.더파티하우스디테라스.com/"
+    },
+    "blog": [
+     {
+      "title": "급하게 준비한 돌잔치 더파티하우스 디테라스 계약 후기",
+      "url": "https://blog.naver.com/dororong_0210/224516925293"
+     },
+     {
+      "title": "[분당 돌잔치 장소] 판교 더파티하우스 디테라스 돌잔치 예약(가격,....",
+      "url": "https://blog.naver.com/iamo_oyoung/224510291947"
+     },
+     {
+      "title": "돌준맘#1 판교 더파티하우스 디테라스(소개 5만원 할인+1만원 상품권....",
+      "url": "https://blog.naver.com/jamgong210/224500143207"
+     }
+    ],
+    "tags": {
+     "type": [
+      "뷔페"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-thepartyhouse-terrace-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-thepartyhouse-terrace-1.webp",
+     "images/venues/gyeonggi-thepartyhouse-terrace-2.webp",
+     "images/venues/gyeonggi-thepartyhouse-terrace-3.webp"
+    ],
+    "updated_at": "2026-12-25T04:00:00",
+    "note": "네이버 방문자 리뷰 51 · 블로그 리뷰 137 · 단체 이용 가능·예약·무선 인터넷·남/녀 화장실 구분·유아의자·대기공간"
+   },
+   {
+    "id": "gyeonggi-sobevenue",
+    "region": "gyeonggi",
+    "name": "소베뉴",
+    "district": "성남시 분당구 백현동",
+    "area": "성남·분당",
+    "lat": 37.3826197,
+    "lng": 127.0924145,
+    "summary": "판교 소규모 돌잔치 공간",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 80000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "80,000원~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "0507-1457-3770",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1454427979",
+     "kakaomap": "https://place.map.kakao.com/258020049"
+    },
+    "blog": [
+     {
+      "title": "[판교 돌잔치] 소베뉴 돌잔치, 아연당 돌잔치, 돌상(그리너리돌상)",
+      "url": "https://blog.naver.com/greenery_dolsang/224527471734"
+     },
+     {
+      "title": "[판교돌잔치] 소베뉴 아연당 돌잔치, 돌상 (그리너리돌상)",
+      "url": "https://blog.naver.com/greenery_dolsang/224434580464"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한식"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-sobevenue-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-sobevenue-1.webp",
+     "images/venues/gyeonggi-sobevenue-2.webp",
+     "images/venues/gyeonggi-sobevenue-3.webp"
+    ],
+    "note": "네이버 플레이스 메뉴 기준 — 성인 식사 80,000원",
+    "updated_at": "2026-12-25T04:00:00"
+   },
+   {
+    "id": "gyeonggi-tablekkiri",
+    "region": "gyeonggi",
+    "name": "테이블끼리",
+    "district": "성남시 분당구 백현동",
+    "area": "성남·분당",
+    "lat": 37.3837225,
+    "lng": 127.1119859,
+    "summary": "판교 프라이빗 다이닝 · 돌잔치·모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "070-4117-8048",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/37018410"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "양식"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-tablekkiri-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-tablekkiri-1.webp",
+     "images/venues/gyeonggi-tablekkiri-2.webp",
+     "images/venues/gyeonggi-tablekkiri-3.webp"
+    ],
+    "updated_at": "2026-12-25T04:00:00"
+   },
+   {
+    "id": "gyeonggi-belladorium",
+    "region": "gyeonggi",
+    "name": "벨라드리움",
+    "district": "성남시 분당구 삼평동",
+    "area": "성남·분당",
+    "lat": 37.3971304,
+    "lng": 127.110001,
+    "summary": "판교 돌잔치 뷔페",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 40000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "40,000원~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "031-8016-8078",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/34635574"
+    },
+    "blog": [
+     {
+      "title": "[판교소규모돌잔치 벨라드리움] 판교벨라드리움 돌스냅 돌잔치 (연....",
+      "url": "https://blog.naver.com/khy48654/222176794837"
+     },
+     {
+      "title": "분당 판교 벨라드리움 돌스냅후기 / 라비나스냅",
+      "url": "https://blog.naver.com/lavinasnap/222060026658"
+     },
+     {
+      "title": "판교 벨라드리움 돌스냅 / 라비나스냅",
+      "url": "https://blog.naver.com/lavinasnap/222006115269"
+     }
+    ],
+    "tags": {
+     "type": [
+      "뷔페"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-belladorium-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-belladorium-1.webp",
+     "images/venues/gyeonggi-belladorium-2.webp",
+     "images/venues/gyeonggi-belladorium-3.webp"
+    ],
+    "note": "네이버 플레이스 메뉴 기준 — 뷔페 40,000원",
+    "updated_at": "2026-12-25T04:00:00"
+   },
+   {
+    "id": "gyeonggi-thekara",
+    "region": "gyeonggi",
+    "name": "더카라",
+    "district": "성남시 분당구 서현동",
+    "area": "성남·분당",
+    "lat": 37.3865326,
+    "lng": 127.1210159,
+    "summary": "분당 호텔 뷔페 · 돌잔치",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 63000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "63,000원~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "031-724-0822",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1048597622",
+     "kakaomap": "https://place.map.kakao.com/1319575131"
+    },
+    "blog": [
+     {
+      "title": "분당 더카라 소규모 돌잔치 / 감성 돌스냅 촬영/ 루이비스베베/로이....",
+      "url": "https://blog.naver.com/sgt9541/224527142976"
+     },
+     {
+      "title": "분당돌잔치 스카이파크센트럴호텔 더카라 돌스냅 촬영 후기",
+      "url": "https://blog.naver.com/sysy1110/224509105862"
+     },
+     {
+      "title": "스카이파크 센트럴 판교 돌스냅, 형제와 함께한 더카라 돌잔치",
+      "url": "https://blog.naver.com/whitercn/224481587176"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔",
+      "뷔페"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "moods": [
+     "호텔·모던"
+    ],
+    "photo": "images/venues/gyeonggi-thekara-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-thekara-1.webp",
+     "images/venues/gyeonggi-thekara-2.webp",
+     "images/venues/gyeonggi-thekara-3.webp"
+    ],
+    "note": "네이버 플레이스 메뉴 기준 — 평일 점심(성인) 63,000원",
+    "updated_at": "2026-12-25T04:00:00"
+   },
+   {
+    "id": "gyeonggi-doubletree-pangyo",
+    "region": "gyeonggi",
+    "name": "더블트리 바이 힐튼 서울 판교 데메테르",
+    "district": "성남시 분당구 정자동",
+    "area": "성남·분당",
+    "lat": 37.3804106,
+    "lng": 127.1040897,
+    "summary": "호텔 · 돌잔치·상견례·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 130000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "130,000원~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "031-678-5599",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1475210661",
+     "kakaomap": "https://place.map.kakao.com/1698904517",
+     "site": "https://www.hilton.com/en/hotels/selsedi-doubletree-seoul-pangyo/?SEO_id=GMB-APAC-DI-SELSEDI"
+    },
+    "blog": [
+     {
+      "title": "더블트리 바이 힐튼 서울 판교 데메테르 주말 방문 후기｜아이와 함....",
+      "url": "https://blog.naver.com/minseomom90/224469648301"
+     },
+     {
+      "title": "분당판교뷔페맛집 더블트리 바이 힐튼 서울 판교 데메테르, 평일 런....",
+      "url": "https://blog.naver.com/handyending/224457522945"
+     },
+     {
+      "title": "직계가족끼리진행한 더블트리 바이 힐튼 서울판교 데메테르 돌잔치....",
+      "url": "https://blog.naver.com/khy48654/224441045530"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔",
+      "뷔페"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "moods": [
+     "호텔·모던"
+    ],
+    "photo": "images/venues/gyeonggi-doubletree-pangyo-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-doubletree-pangyo-1.webp",
+     "images/venues/gyeonggi-doubletree-pangyo-2.webp",
+     "images/venues/gyeonggi-doubletree-pangyo-3.webp"
+    ],
+    "note": "네이버 플레이스 메뉴 기준 — 런치 뷔페 (주중) 130,000원",
+    "updated_at": "2026-12-25T04:00:00"
+   },
+   {
+    "id": "gyeonggi-diningone-bundang",
+    "region": "gyeonggi",
+    "name": "다이닝원 분당점",
+    "district": "성남시 분당구 야탑동",
+    "area": "성남·분당",
+    "lat": 37.4107737,
+    "lng": 127.129193,
+    "summary": "뷔페 · 돌잔치·상견례·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 25900,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "25,900원~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "0507-1375-6274",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1932196982",
+     "kakaomap": "https://place.map.kakao.com/692959304"
+    },
+    "blog": [
+     {
+      "title": "일요일 일상 포토덤프 | 야탑 다이닝원 분당점 뷔페 먹부림 + 놀이방....",
+      "url": "https://blog.naver.com/win8677/224526376348"
+     },
+     {
+      "title": "다이닝원 분당점 방문 후기",
+      "url": "https://blog.naver.com/presently-/224525672392"
+     },
+     {
+      "title": "야탑 다이닝원 분당점 저녁 후기 아이랑 외식, 이유식 데우기와 작....",
+      "url": "https://blog.naver.com/oyoguri/224524591358"
+     }
+    ],
+    "tags": {
+     "type": [
+      "뷔페"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-diningone-bundang-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-diningone-bundang-1.webp",
+     "images/venues/gyeonggi-diningone-bundang-2.webp",
+     "images/venues/gyeonggi-diningone-bundang-3.webp"
+    ],
+    "note": "네이버 플레이스 메뉴 기준 — 평일런치 25,900원",
+    "updated_at": "2026-12-25T04:00:00"
+   },
+   {
+    "id": "gyeonggi-geogung-gwanggyo",
+    "region": "gyeonggi",
+    "name": "거궁 광교점",
+    "district": "수원시 영통구 이의동",
+    "area": "수원·용인",
+    "lat": 37.2870278,
+    "lng": 127.0577371,
+    "summary": "한정식 · 돌잔치·상견례·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 20000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "20,000원~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "031-215-4007",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1776461504",
+     "kakaomap": "https://place.map.kakao.com/1690811805",
+     "site": "http://www.geogung.com/"
+    },
+    "blog": [
+     {
+      "title": "[상견례 준비] 수원 거궁 광교점 엘포트몰 I 상견례 룸식당 한정식 (....",
+      "url": "https://blog.naver.com/eejddl_/224506048716"
+     },
+     {
+      "title": "광교 엘포트몰 한정식 맛집 거궁 광교점 내돈내산 후기",
+      "url": "https://blog.naver.com/tgqmffhrm/224466683148"
+     },
+     {
+      "title": "광교 엘포트몰 맛집 거궁 광교점｜돌잔치·상견례·가족모임 한정식....",
+      "url": "https://blog.naver.com/wifi-traveller/224447073709"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-geogung-gwanggyo-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-geogung-gwanggyo-1.webp",
+     "images/venues/gyeonggi-geogung-gwanggyo-2.webp",
+     "images/venues/gyeonggi-geogung-gwanggyo-3.webp"
+    ],
+    "note": "네이버 플레이스 메뉴 기준 — 거한상 20,000원",
+    "updated_at": "2026-12-25T04:00:00"
+   },
+   {
+    "id": "gyeonggi-haenggungjeongchan",
+    "region": "gyeonggi",
+    "name": "행궁정찬",
+    "district": "수원시 영통구 하동",
+    "area": "수원·용인",
+    "lat": 37.2858287,
+    "lng": 127.0594469,
+    "summary": "한정식 · 돌잔치·상견례·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 23000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "23,000원~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "031-303-6915",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1546882334",
+     "kakaomap": "https://place.map.kakao.com/1200119330",
+     "site": "https://redtable.global/ko/food/419594"
+    },
+    "blog": [
+     {
+      "title": "광교 행궁정찬 돌잔치 애민룸 돌상패키지",
+      "url": "https://blog.naver.com/wow_1year/224526504946"
+     },
+     {
+      "title": "광교 행궁정찬 돌잔치, 리본베일 핑크 돌상 후기 | 빛나온돌상",
+      "url": "https://blog.naver.com/binnaon_party/224519204246"
+     },
+     {
+      "title": "칠순 모임 한정식집, 뭐 특별하겠나 했는데... | 광교 행궁정찬 메뉴....",
+      "url": "https://blog.naver.com/babo4202/224518477778"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-haenggungjeongchan-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-haenggungjeongchan-1.webp",
+     "images/venues/gyeonggi-haenggungjeongchan-2.webp",
+     "images/venues/gyeonggi-haenggungjeongchan-3.webp"
+    ],
+    "note": "네이버 플레이스 메뉴 기준 — 간장꼬막정식 23,000원",
+    "updated_at": "2026-12-25T04:00:00"
+   },
+   {
+    "id": "gyeonggi-lavueforet-partygarden",
+    "region": "gyeonggi",
+    "name": "라뷔포레 파티가든",
+    "district": "수원시 팔달구 인계동",
+    "area": "수원·용인",
+    "lat": 37.2587452,
+    "lng": 127.0336373,
+    "summary": "뷔페 · 돌잔치·상견례·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "0507-1452-8803",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/2066776819",
+     "kakaomap": "https://place.map.kakao.com/1397534731"
+    },
+    "blog": [
+     {
+      "title": "[수원 돌잔치] 수원 라뷔포레 파티가든 돌잔치 뷔페 시식 후기 <수원....",
+      "url": "https://blog.naver.com/dorayeahmong/224443241516"
+     },
+     {
+      "title": "수원 라뷔포레 뷔페 후기 | 지하 1층 연회장 음식·스테이크·디저트....",
+      "url": "https://blog.naver.com/detour_moments/224503325542"
+     },
+     {
+      "title": "수원 호텔 라뷔포레(구 리츠호텔) 빌라드샬롯 결혼식 하객 후기, 주....",
+      "url": "https://blog.naver.com/sh_y0403/224499574922"
+     }
+    ],
+    "tags": {
+     "type": [
+      "뷔페"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "moods": [
+     "야외·가든"
+    ],
+    "photo": "images/venues/gyeonggi-lavueforet-partygarden-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-lavueforet-partygarden-1.webp",
+     "images/venues/gyeonggi-lavueforet-partygarden-2.webp",
+     "images/venues/gyeonggi-lavueforet-partygarden-3.webp"
+    ],
+    "updated_at": "2026-12-25T04:00:00"
+   },
+   {
+    "id": "gyeonggi-onthetop-partyroom",
+    "region": "gyeonggi",
+    "name": "온더탑 파티룸&사진관",
+    "district": "수원시 영통구 하동",
+    "area": "수원·용인",
+    "lat": 37.2872398,
+    "lng": 127.059998,
+    "summary": "광교 파티룸&사진관 · 소규모 돌잔치",
+    "purposes": [
+     "baek",
+     "family",
+     "rent"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "0507-1356-8209",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1653118958",
+     "kakaomap": "https://place.map.kakao.com/1451842411",
+     "site": "https://onthetop.kr/"
+    },
+    "blog": [
+     {
+      "title": "돌준맘 기록 ①｜100만원대로 준비하는 소규모 돌잔치, 일주일 벼락....",
+      "url": "https://blog.naver.com/yhpzip/224452655995"
+     },
+     {
+      "title": "[거니네 이야기] 내돈내산 수원/화성/봉담 광교 돌잔치 공간대여 후....",
+      "url": "https://blog.naver.com/suwon1002/224390905418"
+     },
+     {
+      "title": "광교 백일잔치 장소대여 추천! 스튜디오 온더탑 파티룸 솔직 후기(....",
+      "url": "https://blog.naver.com/qdd6497/224350467676"
+     }
+    ],
+    "tags": {
+     "type": [
+      "파티룸"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-onthetop-partyroom-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-onthetop-partyroom-1.webp",
+     "images/venues/gyeonggi-onthetop-partyroom-2.webp",
+     "images/venues/gyeonggi-onthetop-partyroom-3.webp"
+    ],
+    "updated_at": "2026-12-25T04:00:00"
+   },
+   {
+    "id": "gyeonggi-partyhouse-mungkeul",
+    "region": "gyeonggi",
+    "name": "파티하우스 뭉클",
+    "district": "수원시 영통구 이의동",
+    "area": "수원·용인",
+    "lat": 37.3006527,
+    "lng": 127.0461301,
+    "summary": "광교 파티하우스 · 소규모 돌잔치",
+    "purposes": [
+     "baek",
+     "family",
+     "rent"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "031-212-0118",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1876501023",
+     "kakaomap": "https://place.map.kakao.com/854710041"
+    },
+    "blog": [
+     {
+      "title": "광교 파티하우스 뭉클 소규모 돌잔치｜사랑하는 조카의 첫 번째 생....",
+      "url": "https://blog.naver.com/dodozsr/224492878308"
+     },
+     {
+      "title": "[돌준맘 2탄/내돈내산] 수원 소규모 돌잔치 파티하우스 뭉클 답사 및....",
+      "url": "https://blog.naver.com/phi5022/224501266771"
+     },
+     {
+      "title": "[돌잔치 계약 후기] 광교 파티하우스 뭉클 계약 완료!",
+      "url": "https://blog.naver.com/ramdam01/224454356452"
+     }
+    ],
+    "tags": {
+     "type": [
+      "파티룸",
+      "출장 돌상"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-partyhouse-mungkeul-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-partyhouse-mungkeul-1.webp",
+     "images/venues/gyeonggi-partyhouse-mungkeul-2.webp",
+     "images/venues/gyeonggi-partyhouse-mungkeul-3.webp"
+    ],
+    "updated_at": "2026-12-25T04:00:00",
+    "note": "네이버 방문자 리뷰 127 · 블로그 리뷰 222 · 예약·주차·단체 이용 가능·남/녀 화장실 구분"
+   },
+   {
+    "id": "gyeonggi-fourpoints-suwon-theeatery",
+    "region": "gyeonggi",
+    "name": "더 이터리 포포인츠 바이 쉐라톤 수원",
+    "district": "수원시 팔달구 인계동",
+    "area": "수원·용인",
+    "lat": 37.2621261,
+    "lng": 127.0355607,
+    "summary": "호텔 · 돌잔치·상견례·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 59000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "59,000원~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "031-784-9344",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1017668670",
+     "kakaomap": "https://place.map.kakao.com/102290829",
+     "site": "https://www.marriott.com/ko/dining/restaurant-bar/selfo-four-points-suwon/6838661-.mi"
+    },
+    "blog": [
+     {
+      "title": "더이터리 포포인츠 바이 쉐라톤 수원",
+      "url": "https://blog.naver.com/newsunni/224395156954"
+     },
+     {
+      "title": "뷔페. 더이터리 포포인츠 바이 쉐라톤 수원",
+      "url": "https://blog.naver.com/for_savvy_grandma/224524695745"
+     },
+     {
+      "title": "[호텔조식] 더 이터리 포포인츠 바이 쉐라톤 수원",
+      "url": "https://blog.naver.com/83unicorn/224466667169"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔",
+      "뷔페"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "moods": [
+     "호텔·모던"
+    ],
+    "photo": "images/venues/gyeonggi-fourpoints-suwon-theeatery-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-fourpoints-suwon-theeatery-1.webp",
+     "images/venues/gyeonggi-fourpoints-suwon-theeatery-2.webp",
+     "images/venues/gyeonggi-fourpoints-suwon-theeatery-3.webp"
+    ],
+    "note": "네이버 플레이스 메뉴 기준 — 주중 런치 & 일요일 디너 뷔페 59,000~89,000원",
+    "updated_at": "2026-12-25T04:00:00"
+   },
+   {
+    "id": "gyeonggi-hwadam-giheung",
+    "region": "gyeonggi",
+    "name": "화담",
+    "district": "용인시 기흥구 고매동",
+    "area": "수원·용인",
+    "lat": 37.2254826,
+    "lng": 127.1095246,
+    "summary": "한정식 · 돌잔치·상견례·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 38000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "38,000원~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "0507-1327-1777",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1017075314",
+     "kakaomap": "https://place.map.kakao.com/27219501",
+     "site": "https://naver.me/5du4Q8Jm"
+    },
+    "blog": [
+     {
+      "title": "용인 기흥 코리아CC 한정식 맛집 ‘화담’ 후기",
+      "url": "https://blog.naver.com/kcy6794/224524428924"
+     },
+     {
+      "title": "기흥맛집 화담 코리아CC맛집 골드CC맛집 용인 한정식 점심 후기(메뉴....",
+      "url": "https://blog.naver.com/hyuny2226/224524077742"
+     },
+     {
+      "title": "기흥맛집 화담｜코리아CC·골드CC 맛집 용인코스요리 돌잔치",
+      "url": "https://blog.naver.com/ilovelira/224486433418"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-hwadam-giheung-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-hwadam-giheung-1.webp",
+     "images/venues/gyeonggi-hwadam-giheung-2.webp",
+     "images/venues/gyeonggi-hwadam-giheung-3.webp"
+    ],
+    "note": "네이버 플레이스 메뉴 기준 — 소담 한정식(평일런치) 38,000원",
+    "updated_at": "2026-12-25T04:00:00"
+   },
+   {
+    "id": "gyeonggi-house-of-fourclock",
+    "region": "gyeonggi",
+    "name": "하우스오브포어클락",
+    "district": "용인시 수지구 신봉동",
+    "area": "수원·용인",
+    "lat": 37.3320044,
+    "lng": 127.0515595,
+    "summary": "수지 공간대여·셀프스튜디오 · 돌·백일 촬영",
+    "purposes": [
+     "baek",
+     "family",
+     "rent"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "0507-1360-7884",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1913790896",
+     "kakaomap": "https://place.map.kakao.com/1565121440"
+    },
+    "blog": [
+     {
+      "title": "용인 아기크리스마스촬영 수지셀프스튜디오 하우스오브포어클락",
+      "url": "https://blog.naver.com/archive_muah/224498955749"
+     },
+     {
+      "title": "크리스마스요정을 만나고온 뷰티로와~~~공간대여 용인포어클락^^",
+      "url": "https://blog.naver.com/kuemyoung/224509078512"
+     },
+     {
+      "title": "전통 백일촬영·돌촬영 추천, 아이의 첫 복을 담은 전통 공간 '홍운'",
+      "url": "https://blog.naver.com/fouroclockspace/224345278167"
+     }
+    ],
+    "tags": {
+     "type": [
+      "파티룸"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-house-of-fourclock-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-house-of-fourclock-1.webp",
+     "images/venues/gyeonggi-house-of-fourclock-2.webp",
+     "images/venues/gyeonggi-house-of-fourclock-3.webp"
+    ],
+    "updated_at": "2026-12-25T04:00:00"
+   },
+   {
+    "id": "gyeonggi-kateparty",
+    "region": "gyeonggi",
+    "name": "케이트파티",
+    "district": "용인시 수지구 상현동",
+    "area": "수원·용인",
+    "lat": 37.3008635,
+    "lng": 127.071323,
+    "summary": "기흥 돌상·파티 플래닝",
+    "purposes": [
+     "baek",
+     "family",
+     "rent"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "0507-1403-9461",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/33996732",
+     "kakaomap": "https://place.map.kakao.com/26412081"
+    },
+    "blog": [
+     {
+      "title": "용인 오월식당 돌스냅 / 쌍둥이 후기 ( 엘리정스냅 / 케이트파티 )",
+      "url": "https://blog.naver.com/c202412/224512531417"
+     },
+     {
+      "title": "오월식당 돌잔치 후기(로이스타일 / 케이트 파티)",
+      "url": "https://blog.naver.com/iwayiway/224496978860"
+     },
+     {
+      "title": "용인 오월식당 돌잔치 후기｜케이트파티 돌상 & 로이스타일 돌스냅....",
+      "url": "https://blog.naver.com/nodoubt79_/224493642677"
+     }
+    ],
+    "tags": {
+     "type": [
+      "파티룸",
+      "출장 돌상"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-kateparty-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-kateparty-1.webp",
+     "images/venues/gyeonggi-kateparty-2.webp",
+     "images/venues/gyeonggi-kateparty-3.webp"
+    ],
+    "updated_at": "2026-12-25T04:00:00",
+    "note": "네이버 방문자 리뷰 5 · 블로그 리뷰 127 · 예약·포장·배달·방문접수/출장·남/녀 화장실 구분·유아의자"
+   },
+   {
+    "id": "gyeonggi-sujigarden",
+    "region": "gyeonggi",
+    "name": "수지의 정원",
+    "district": "용인시 수지구 성복동",
+    "area": "수원·용인",
+    "lat": 37.3227088,
+    "lng": 127.0456143,
+    "summary": "수지 돌잔치·가족행사 파티 공간",
+    "purposes": [
+     "baek",
+     "family",
+     "rent"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "0507-1473-6686",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/2092199352",
+     "kakaomap": "https://place.map.kakao.com/1382447115"
+    },
+    "blog": [
+     {
+      "title": "[동탄/용인/수원] 돌잔치 장소 '수지의 정원' 분위기 기록기",
+      "url": "https://blog.naver.com/parknr45/224529623709"
+     },
+     {
+      "title": "수원 광교 동탄 돌잔치 투어 없이 비대면 예약한 수지의정원, 궁금....",
+      "url": "https://blog.naver.com/ensool__/224523063491"
+     },
+     {
+      "title": "[용인돌잔치] 다들 추천하시던 용인 수지의정원, 직접 가보니 왜 인....",
+      "url": "https://blog.naver.com/chdl1031/224521935733"
+     }
+    ],
+    "tags": {
+     "type": [
+      "파티룸"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "moods": [
+     "야외·가든",
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-sujigarden-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-sujigarden-1.webp",
+     "images/venues/gyeonggi-sujigarden-2.webp",
+     "images/venues/gyeonggi-sujigarden-3.webp"
+    ],
+    "updated_at": "2026-12-25T04:00:00"
+   },
+   {
+    "id": "gyeonggi-woojeongga-dongtan-station",
+    "region": "gyeonggi",
+    "name": "우정가 동탄역본점",
+    "district": "화성시 동탄구 오산동",
+    "area": "평택·화성·오산",
+    "lat": 37.1973592,
+    "lng": 127.0982637,
+    "summary": "한식 · 돌잔치·상견례·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "0507-1315-7965",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1596227713",
+     "kakaomap": "https://place.map.kakao.com/609416650",
+     "site": "http://www.naver.com/"
+    },
+    "blog": [
+     {
+      "title": "동탄역고기집 :: 우정가 동탄역본점 구워주고 대화하기 좋아요!",
+      "url": "https://blog.naver.com/minjidrive/223831119483"
+     },
+     {
+      "title": "동탄소고기 우정가 동탄역본점",
+      "url": "https://blog.naver.com/koreabsm1/223719303434"
+     },
+     {
+      "title": "동탄역 맛집 직접 구워주어 더 맛있는 우정가 동탄역본점 다녀왔어....",
+      "url": "https://blog.naver.com/joo1world/223323604205"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한식"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-woojeongga-dongtan-station-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-woojeongga-dongtan-station-1.webp",
+     "images/venues/gyeonggi-woojeongga-dongtan-station-2.webp",
+     "images/venues/gyeonggi-woojeongga-dongtan-station-3.webp"
+    ],
+    "updated_at": "2026-12-25T04:00:00"
+   },
+   {
+    "id": "gyeonggi-sapporo-dongtan",
+    "region": "gyeonggi",
+    "name": "삿뽀로 동탄점",
+    "district": "화성시 동탄구 능동",
+    "area": "평택·화성·오산",
+    "lat": 37.1987153,
+    "lng": 127.0575776,
+    "summary": "일식당 · 돌잔치·상견례·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 58000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "58,000원~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "031-8003-5651",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/32407333",
+     "kakaomap": "https://place.map.kakao.com/19452309"
+    },
+    "blog": [
+     {
+      "title": "삿뽀로 동탄점ㅣ환갑잔치 돌잔치 상견례 청모 주차넓은 한정식 생....",
+      "url": "https://blog.naver.com/bestjunna/224487182554"
+     },
+     {
+      "title": "동탄 상견례 동탄 가족모임 삿뽀로 동탄점 후유 런치코스 내돈내산 ....",
+      "url": "https://blog.naver.com/jolly_6/224422498638"
+     },
+     {
+      "title": "[동탄 맛집, 삿뽀로 동탄점]맛과 품격이 있는 일식 코스요리, 2027년....",
+      "url": "https://blog.naver.com/kockcock/224511690290"
+     }
+    ],
+    "tags": {
+     "type": [
+      "일식당"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-sapporo-dongtan-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-sapporo-dongtan-1.webp",
+     "images/venues/gyeonggi-sapporo-dongtan-2.webp",
+     "images/venues/gyeonggi-sapporo-dongtan-3.webp"
+    ],
+    "note": "네이버 플레이스 메뉴 기준 — 겨울 제철코스 (런치) 58,000원",
+    "updated_at": "2026-12-25T04:00:00"
+   },
+   {
+    "id": "gyeonggi-hwadamjeong-dongtan",
+    "region": "gyeonggi",
+    "name": "화담정 동탄점",
+    "district": "화성시 동탄구 오산동",
+    "area": "평택·화성·오산",
+    "lat": 37.1967544,
+    "lng": 127.0964465,
+    "summary": "한식 · 돌잔치·상견례·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 59000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "59,000원~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "0507-1325-7958",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1551555657",
+     "kakaomap": "https://place.map.kakao.com/366413239",
+     "site": "https://blog.naver.com/davidoff4259"
+    },
+    "blog": [
+     {
+      "title": "동탄역 점심 맛집 화담정 동탄점에서 점심 A세트 먹고 데이트하고 ....",
+      "url": "https://blog.naver.com/bbangna5554/224057114063"
+     },
+     {
+      "title": "동탄 롯데백화점 맛집 근처 화담정 동탄점 점심코스요리 고기집",
+      "url": "https://blog.naver.com/eun1197/223993247200"
+     },
+     {
+      "title": "동탄 상견례 코스요리 정갈한 한식 한우 맛집 화담정 동탄점",
+      "url": "https://blog.naver.com/woops32/223959072453"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한식"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-hwadamjeong-dongtan-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-hwadamjeong-dongtan-1.webp",
+     "images/venues/gyeonggi-hwadamjeong-dongtan-2.webp",
+     "images/venues/gyeonggi-hwadamjeong-dongtan-3.webp"
+    ],
+    "note": "네이버 플레이스 메뉴 기준 — 평일 점심특선 A세트코스 1인기준 59,000원",
+    "updated_at": "2026-12-25T04:00:00"
+   },
+   {
+    "id": "gyeonggi-fulli-hanjeongsik",
+    "region": "gyeonggi",
+    "name": "풀리한정식",
+    "district": "화성시 동탄구 반송동",
+    "area": "평택·화성·오산",
+    "lat": 37.2076826,
+    "lng": 127.0653435,
+    "summary": "한정식 · 돌잔치·상견례·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "031-314-1004",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/36420655",
+     "kakaomap": "https://place.map.kakao.com/22836629"
+    },
+    "blog": [
+     {
+      "title": "동탄풀리한정식돌잔치,풀리한정식돌상,단아돌상",
+      "url": "https://blog.naver.com/yka0523/224377785613"
+     },
+     {
+      "title": "동탄 풀리 한정식 가족모임 상견례 풀코스 한정식 추천",
+      "url": "https://blog.naver.com/yummystalker/224226833606"
+     },
+     {
+      "title": "동탄 소규모 돌잔치 및 동탄 상견례 한정식코스 '풀리한정식' (주차 ....",
+      "url": "https://blog.naver.com/kongsomme/224202688336"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-fulli-hanjeongsik-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-fulli-hanjeongsik-1.webp",
+     "images/venues/gyeonggi-fulli-hanjeongsik-2.webp",
+     "images/venues/gyeonggi-fulli-hanjeongsik-3.webp"
+    ],
+    "updated_at": "2026-12-25T04:00:00",
+    "note": "네이버 방문자 리뷰 613 · 블로그 리뷰 400 · 단체 이용 가능·예약·무선 인터넷·남/녀 화장실 구분·유아의자·주차"
+   },
+   {
+    "id": "gyeonggi-maregino-ilsan",
+    "region": "gyeonggi",
+    "name": "마레지노 일산 킨텍스점",
+    "district": "고양시 일산동구 장항동",
+    "area": "고양·파주·김포",
+    "lat": 37.6598073,
+    "lng": 126.7575709,
+    "summary": "일산 킨텍스 뷔페·단독대관 · 돌잔치·가족연",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "0507-1363-8712",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1191796028",
+     "kakaomap": "https://place.map.kakao.com/1211175764"
+    },
+    "blog": [
+     {
+      "title": "[겨울웨딩] 겨울의장면들/ 일산 스몰웨딩/웨딩스튜디오/일산 돌잔치",
+      "url": "https://blog.naver.com/maylilystudio/224528669637"
+     },
+     {
+      "title": "일산 마레지노/공간장식/일산돌잔치/스몰웨딩장소/파주돌잔치/파주....",
+      "url": "https://blog.naver.com/maylilystudio/224519002962"
+     },
+     {
+      "title": "고양·일산 돌잔치 비용 얼마나 들까? 뷔페 룸 8명 74만 원, 소노캄 11....",
+      "url": "https://blog.naver.com/jesuslovecyh/224518587408"
+     }
+    ],
+    "tags": {
+     "type": [
+      "뷔페"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-maregino-ilsan-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-maregino-ilsan-1.webp",
+     "images/venues/gyeonggi-maregino-ilsan-2.webp",
+     "images/venues/gyeonggi-maregino-ilsan-3.webp"
+    ],
+    "updated_at": "2026-12-25T04:00:00"
+   },
+   {
+    "id": "gyeonggi-doubleyou-festa-ilsan",
+    "region": "gyeonggi",
+    "name": "더블유페스타 일산점",
+    "district": "고양시 일산서구 탄현동",
+    "area": "고양·파주·김포",
+    "lat": 37.6942371,
+    "lng": 126.7635967,
+    "summary": "일산 돌잔치 전문 뷔페",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "0507-1391-1286",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1326158659",
+     "kakaomap": "https://place.map.kakao.com/1491938807",
+     "site": "https://cafe.naver.com/f-e/cafes/31017449/menus/0?t=1741237657676"
+    },
+    "blog": [
+     {
+      "title": "돌잔치준비 돌끝맘의 돌잔치솔직후기 더블유페스타 일산점 메이크....",
+      "url": "https://blog.naver.com/jsese/224524290984"
+     },
+     {
+      "title": "[돌잔치 준비#1] 더블유페스타 일산점 돌잔치 계약 후기",
+      "url": "https://blog.naver.com/spring_428/224520796623"
+     },
+     {
+      "title": "돌잔치 답사 솔직 후기[더블유페스타 일산점]_할인 정보 추가",
+      "url": "https://blog.naver.com/ping_009/224517963242"
+     }
+    ],
+    "tags": {
+     "type": [
+      "뷔페"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-doubleyou-festa-ilsan-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-doubleyou-festa-ilsan-1.webp",
+     "images/venues/gyeonggi-doubleyou-festa-ilsan-2.webp",
+     "images/venues/gyeonggi-doubleyou-festa-ilsan-3.webp"
+    ],
+    "updated_at": "2026-12-25T04:00:00"
+   },
+   {
+    "id": "gyeonggi-ludaetted",
+    "region": "gyeonggi",
+    "name": "루다에뜰",
+    "district": "파주시 동패동",
+    "area": "고양·파주·김포",
+    "lat": 37.7052057,
+    "lng": 126.7122606,
+    "summary": "파주 카페·뷔페 · 돌잔치·가족모임 단독대관",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "0507-1381-6475",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/2035131814",
+     "kakaomap": "https://place.map.kakao.com/1385145987"
+    },
+    "blog": [
+     {
+      "title": "파주 돌잔치 루다에뜰｜셋째 아이의 특별한 하루",
+      "url": "https://blog.naver.com/ayrmal/224497413505"
+     },
+     {
+      "title": "[경기 파주/카페] 루다에뜰 | 분위기에 반해 돌잔치까지 고민 중인 ....",
+      "url": "https://blog.naver.com/dojii-/224474884022"
+     },
+     {
+      "title": "[오트하우스] 파주 돌잔치 아이폰스냅 루다에뜰 카페 대관",
+      "url": "https://blog.naver.com/otenoa/224463854100"
+     }
+    ],
+    "tags": {
+     "type": [
+      "뷔페"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "moods": [
+     "야외·가든",
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-ludaetted-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-ludaetted-1.webp",
+     "images/venues/gyeonggi-ludaetted-2.webp",
+     "images/venues/gyeonggi-ludaetted-3.webp"
+    ],
+    "updated_at": "2026-12-25T04:00:00"
+   },
+   {
+    "id": "gyeonggi-mamaelkitchen",
+    "region": "gyeonggi",
+    "name": "마마엘키친",
+    "district": "파주시 와동동",
+    "area": "고양·파주·김포",
+    "lat": 37.7355805,
+    "lng": 126.7561934,
+    "summary": "파주 소규모 돌잔치 뷔페·케이터링",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "0507-1343-0542",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1364639102",
+     "kakaomap": "https://place.map.kakao.com/860420278",
+     "site": "https://map.naver.com/v5/entry/place/1364639102?lng=126.7562216&lat=37.7355852&placePath=%2Fhome&searchType=place"
+    },
+    "blog": [
+     {
+      "title": "첫 아이 소규모 가족 돌잔치 후기, 파주 마마엘키친, 제이슨사진관 ....",
+      "url": "https://blog.naver.com/frogaegul/224500521378"
+     },
+     {
+      "title": "아기 돌잔치 준비1. 돌잔치 장소 찾기/답사/계약, 파주 마마엘키친 ....",
+      "url": "https://blog.naver.com/frogaegul/224464589068"
+     },
+     {
+      "title": "[파주 돌잔치&백일잔치] 마마엘키친 단독 대관으로 프라이빗하게 즐....",
+      "url": "https://blog.naver.com/luli2303/224308506633"
+     }
+    ],
+    "tags": {
+     "type": [
+      "뷔페"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-mamaelkitchen-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-mamaelkitchen-1.webp",
+     "images/venues/gyeonggi-mamaelkitchen-2.webp",
+     "images/venues/gyeonggi-mamaelkitchen-3.webp"
+    ],
+    "updated_at": "2026-12-25T04:00:00"
+   },
+   {
+    "id": "gyeonggi-hongseongwon-ilsan",
+    "region": "gyeonggi",
+    "name": "홍성원",
+    "district": "고양시 일산동구 백석동",
+    "area": "고양·파주·김포",
+    "lat": 37.6500983,
+    "lng": 126.7930372,
+    "summary": "중식당 · 돌잔치·상견례·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 26000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "26,000원~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "0507-1446-5548",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1916614154",
+     "kakaomap": "https://place.map.kakao.com/18647632",
+     "site": "https://m.place.naver.com/restaurant/1916614154"
+    },
+    "blog": [
+     {
+      "title": "[일산 백석동 맛집] 홍성원 일산점, 가족외식하기 좋은 전통 중국집",
+      "url": "https://blog.naver.com/tomato_996/224529294464"
+     },
+     {
+      "title": "일산 백석 중식 맛집 홍성원",
+      "url": "https://blog.naver.com/marronpatate/224504019046"
+     },
+     {
+      "title": "일산 대표 중식당 맛집, 홍성원 런치코스A",
+      "url": "https://blog.naver.com/soheee666/224464641631"
+     }
+    ],
+    "tags": {
+     "type": [
+      "중식당"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-hongseongwon-ilsan-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-hongseongwon-ilsan-1.webp",
+     "images/venues/gyeonggi-hongseongwon-ilsan-2.webp",
+     "images/venues/gyeonggi-hongseongwon-ilsan-3.webp"
+    ],
+    "note": "네이버 플레이스 메뉴 기준 — 런치코스A 26,000원",
+    "updated_at": "2026-12-25T04:00:00"
+   },
+   {
+    "id": "gyeonggi-igyosu-hanjeongsik",
+    "region": "gyeonggi",
+    "name": "이교수 한정식",
+    "district": "수원시 팔달구 인계동",
+    "area": "수원·용인",
+    "lat": 37.2723727,
+    "lng": 127.0354868,
+    "summary": "한정식 · 수원시 팔달구 인계동 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1318-5556",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/37799358",
+     "kakaomap": "http://place.map.kakao.com/331242061"
+    },
+    "blog": [
+     {
+      "title": "수원 한정식 맛집 \"이교수한정식\" 돌잔치, 상견례 추천",
+      "url": "https://blog.naver.com/324rpfhddl/224523932339"
+     },
+     {
+      "title": "수원 한정식 맛집, 이교수 한정식 | 상견례·칠순·돌잔치 추천! 룸식....",
+      "url": "https://blog.naver.com/skyunng/224511419805"
+     },
+     {
+      "title": "수원 한정식 맛집 이교수한정식 프라이빗하게 즐기는 가족모임",
+      "url": "https://blog.naver.com/pjy-0211/224503942854"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-igyosu-hanjeongsik-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-igyosu-hanjeongsik-1.webp",
+     "images/venues/gyeonggi-igyosu-hanjeongsik-2.webp"
+    ],
+    "note": "네이버 방문자 리뷰 1,417 · 블로그 리뷰 3,000 · 예약·단체 이용 가능·남/녀 화장실 구분·배달·포장·주차",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-dumare-hanjeongsik",
+    "region": "gyeonggi",
+    "name": "두마레 한정식",
+    "district": "성남시 분당구 구미동",
+    "area": "성남·분당",
+    "lat": 37.344117,
+    "lng": 127.1277189,
+    "summary": "한정식 · 성남시 분당구 구미동 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "발렛파킹",
+    "phone": "031-718-0011",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/36859687",
+     "kakaomap": "http://place.map.kakao.com/11386131"
+    },
+    "blog": [
+     {
+      "title": "분당 한정식 두마레 한정식 관광객 식당",
+      "url": "https://blog.naver.com/seansyhan/224526542550"
+     },
+     {
+      "title": "분당 한정식 맛집, 가족모임하기 좋은 구미동 식당 두마레 한정식",
+      "url": "https://blog.naver.com/joararee/224523664931"
+     },
+     {
+      "title": "분당 두마레 한정식 조이라이프돌상 직계 돌잔치 후기",
+      "url": "https://blog.naver.com/eheii/224479044433"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-dumare-hanjeongsik-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-dumare-hanjeongsik-1.webp",
+     "images/venues/gyeonggi-dumare-hanjeongsik-2.webp",
+     "images/venues/gyeonggi-dumare-hanjeongsik-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 874 · 블로그 리뷰 832 · 단체 이용 가능·예약·남/녀 화장실 구분·유아의자·포장·배달",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-gomikkotsirae-hanjeongsik-oponeungpyeongbo",
+    "region": "gyeonggi",
+    "name": "고미꽃시래 한정식 오포능평본점",
+    "district": "광주시 능평동",
+    "area": "하남·광주",
+    "lat": 37.3456568,
+    "lng": 127.1812074,
+    "summary": "한정식 · 광주시 능평동 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1436-6969",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/37168809",
+     "kakaomap": "http://place.map.kakao.com/27109904"
+    },
+    "blog": [
+     {
+      "title": "(내돈내산) 경기광주 오포 맛집 고미꽃시래 한정식 오포능평본점 찐....",
+      "url": "https://blog.naver.com/pillows_won/224519108468"
+     },
+     {
+      "title": "경기광주 고미꽃시래 한정식 오포능평본점 솔직후기",
+      "url": "https://blog.naver.com/baolan2/224506360627"
+     },
+     {
+      "title": "고미꽃시래 한정식 오포능평본점",
+      "url": "https://blog.naver.com/duanziling821/224463789955"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-gomikkotsirae-hanjeongsik-oponeungpyeongbo-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-gomikkotsirae-hanjeongsik-oponeungpyeongbo-1.webp",
+     "images/venues/gyeonggi-gomikkotsirae-hanjeongsik-oponeungpyeongbo-2.webp",
+     "images/venues/gyeonggi-gomikkotsirae-hanjeongsik-oponeungpyeongbo-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 4,533 · 블로그 리뷰 4,755 · 포장·남/녀 화장실 구분·단체 이용 가능·무선 인터넷·예약·대기공간",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-peurimieom-dubu-onyudam",
+    "region": "gyeonggi",
+    "name": "프리미엄 두부 온유담",
+    "district": "화성시 병점구 능동",
+    "area": "평택·화성·오산",
+    "lat": 37.212019,
+    "lng": 127.055912,
+    "summary": "한정식 · 화성시 병점구 능동 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1363-9033",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1927934921",
+     "kakaomap": "http://place.map.kakao.com/1600049049"
+    },
+    "blog": [
+     {
+      "title": "[프리미엄 두부 온유담] 두부요리 가득한 한상차림",
+      "url": "https://blog.naver.com/cosmos-uju/224505864826"
+     },
+     {
+      "title": "동탄 한정식 맛집 프리미엄 두부 온유담｜국산콩 100% 수제두부 한상....",
+      "url": "https://blog.naver.com/todaydaddy/224505587539"
+     },
+     {
+      "title": "동탄 두부 한정식 줄서는 맛집 [프리미엄 두부 온유담]",
+      "url": "https://blog.naver.com/jungvly00/224488098754"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-peurimieom-dubu-onyudam-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-peurimieom-dubu-onyudam-1.webp",
+     "images/venues/gyeonggi-peurimieom-dubu-onyudam-2.webp",
+     "images/venues/gyeonggi-peurimieom-dubu-onyudam-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 12,795 · 블로그 리뷰 948 · 단체 이용 가능·포장·예약·무선 인터넷·남/녀 화장실 구분·유아의자",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-koteuyadeu-merieoteu-suwon-suwonkichin",
+    "region": "gyeonggi",
+    "name": "코트야드 메리어트 수원 수원키친",
+    "district": "수원시 영통구 하동",
+    "area": "수원·용인",
+    "lat": 37.2847217,
+    "lng": 127.0574955,
+    "summary": "뷔페 · 수원시 영통구 하동 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1343-6440",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1146359136",
+     "kakaomap": "http://place.map.kakao.com/1728637815"
+    },
+    "blog": [
+     {
+      "title": "코트야드 메리어트 수원 수원키친 돌잔치 스냅 | 흰 드레스 입은 아....",
+      "url": "https://blog.naver.com/bkstory81/224502008892"
+     },
+     {
+      "title": "광교 코트야드 메리어트 수원 수원키친 돌잔치 파티에르 출장돌상....",
+      "url": "https://blog.naver.com/partiere_/224422783109"
+     },
+     {
+      "title": "[광교/수원 뷔페] 코트야드 메리어트 수원 수원키친｜부서 송년회, ....",
+      "url": "https://blog.naver.com/makeworldhappy/224518889195"
+     }
+    ],
+    "tags": {
+     "type": [
+      "뷔페"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-koteuyadeu-merieoteu-suwon-suwonkichin-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-koteuyadeu-merieoteu-suwon-suwonkichin-1.webp",
+     "images/venues/gyeonggi-koteuyadeu-merieoteu-suwon-suwonkichin-2.webp",
+     "images/venues/gyeonggi-koteuyadeu-merieoteu-suwon-suwonkichin-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 1,465 · 블로그 리뷰 576 · 단체 이용 가능·주차·예약·무선 인터넷·남/녀 화장실 구분·장애인 편의시설",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-haneulseon-hanjeongsik",
+    "region": "gyeonggi",
+    "name": "하늘선 한정식",
+    "district": "성남시 분당구 구미동",
+    "area": "성남·분당",
+    "lat": 37.3395815,
+    "lng": 127.1223308,
+    "summary": "한정식 · 성남시 분당구 구미동 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "발렛파킹",
+    "phone": "031-786-1718",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/12065800",
+     "kakaomap": "http://place.map.kakao.com/8625533"
+    },
+    "blog": [
+     {
+      "title": "분당미금 하늘선 한정식 돌잔치 케이트파티 돌상출장 만족스럽게",
+      "url": "https://blog.naver.com/nodoubt79_/224081563098"
+     },
+     {
+      "title": "성남시 분당 구미동 하늘선 한정식 에서 소규모돌잔치 했어요(라움....",
+      "url": "https://blog.naver.com/birthday-1/224067075141"
+     },
+     {
+      "title": "[성남 한정식 맛집] 하늘선 한정식 | 정갈한 한상, 가족모임에 딱 좋....",
+      "url": "https://blog.naver.com/ggam614/224059613756"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-haneulseon-hanjeongsik-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-haneulseon-hanjeongsik-1.webp",
+     "images/venues/gyeonggi-haneulseon-hanjeongsik-2.webp",
+     "images/venues/gyeonggi-haneulseon-hanjeongsik-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 458 · 블로그 리뷰 466 · 단체 이용 가능·무선 인터넷·남/녀 화장실 구분·유아의자·대기공간·포장",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-haenuri-bundangjeom",
+    "region": "gyeonggi",
+    "name": "해누리 분당점",
+    "district": "성남시 분당구 금곡동",
+    "area": "성남·분당",
+    "lat": 37.3605192,
+    "lng": 127.1011275,
+    "summary": "한정식 · 성남시 분당구 금곡동 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1392-3162",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1806769764",
+     "kakaomap": "http://place.map.kakao.com/443965423"
+    },
+    "blog": [
+     {
+      "title": "해누리 분당점 한정식 대접 받는 느낌, 대형 주차장, 아이스크림 후....",
+      "url": "https://blog.naver.com/jajaja106/224368686910"
+     },
+     {
+      "title": "분당 가족외식 추천, 정갈한 한정식 맛집 해누리 분당점 방문 후기",
+      "url": "https://blog.naver.com/travelwe_go/224329109564"
+     },
+     {
+      "title": "분당 간장게장 맛집 해누리정식이 맛있는 해누리 분당점",
+      "url": "https://blog.naver.com/kdc7534/224225606085"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-haenuri-bundangjeom-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-haenuri-bundangjeom-1.webp",
+     "images/venues/gyeonggi-haenuri-bundangjeom-2.webp",
+     "images/venues/gyeonggi-haenuri-bundangjeom-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 2,533 · 블로그 리뷰 1,881 · 예약·무선 인터넷·남/녀 화장실 구분·유아의자·대기공간·단체 이용 가능",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-nobotel-aembaeseodeo-suwon",
+    "region": "gyeonggi",
+    "name": "노보텔 앰배서더 수원",
+    "district": "수원시 팔달구 매산로1가",
+    "area": "수원·용인",
+    "lat": 37.268392,
+    "lng": 126.9991161,
+    "summary": "호텔 · 수원시 팔달구 매산로1가 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "031-547-6600",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/36091544",
+     "kakaomap": "http://place.map.kakao.com/27473233"
+    },
+    "blog": [
+     {
+      "title": "노보텔 앰배서더 수원 돌잔치 로이스타일 돌스냅 후기",
+      "url": "https://blog.naver.com/bokddung1222/224520850653"
+     },
+     {
+      "title": "돌잔치 준비 part1. 노보텔 앰배서더 수원 더 스퀘어 소규모 돌잔치",
+      "url": "https://blog.naver.com/mkim161/224509882224"
+     },
+     {
+      "title": "수원역 연말 모임 추천 노보텔 앰배서더 수원 1층 더 스퀘어 주말 런....",
+      "url": "https://blog.naver.com/hee_loggg/224505834620"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔"
+     ]
+    },
+    "moods": [
+     "호텔·모던"
+    ],
+    "photo": "images/venues/gyeonggi-nobotel-aembaeseodeo-suwon-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-nobotel-aembaeseodeo-suwon-1.webp",
+     "images/venues/gyeonggi-nobotel-aembaeseodeo-suwon-2.webp",
+     "images/venues/gyeonggi-nobotel-aembaeseodeo-suwon-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 676 · 블로그 리뷰 2,128 · 예약·무선 인터넷·대기공간·남/녀 화장실 구분·주차",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-reseuteuhotel",
+    "region": "gyeonggi",
+    "name": "레스트호텔",
+    "district": "김포시 장기동",
+    "area": "고양·파주·김포",
+    "lat": 37.6399295,
+    "lng": 126.6850994,
+    "summary": "호텔 · 김포시 장기동 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1459-3534",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/989238228",
+     "kakaomap": "http://place.map.kakao.com/1398830717"
+    },
+    "blog": [
+     {
+      "title": "김포 레스트호텔 l 6만 원대에 조식 2인, 밤엔 라면까지?",
+      "url": "https://blog.naver.com/liketen43/224528048149"
+     },
+     {
+      "title": "김포 장기동 레스트호텔 후기｜전 객실 온천수 나오는 욕실에서 힐....",
+      "url": "https://blog.naver.com/qkd25/224522166851"
+     },
+     {
+      "title": "김포공항호텔 추천 김포 레스트호텔, 킨텍스호텔부터 김포호텔뷔페....",
+      "url": "https://blog.naver.com/leave_yebbi/224522182993"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔"
+     ]
+    },
+    "moods": [
+     "호텔·모던"
+    ],
+    "photo": "images/venues/gyeonggi-reseuteuhotel-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-reseuteuhotel-1.webp",
+     "images/venues/gyeonggi-reseuteuhotel-2.webp",
+     "images/venues/gyeonggi-reseuteuhotel-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 549 · 블로그 리뷰 712 · 주차",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-chodaehanjeongsik",
+    "region": "gyeonggi",
+    "name": "초대한정식",
+    "district": "남양주시 수석동",
+    "area": "남양주·구리·의정부",
+    "lat": 37.5855983,
+    "lng": 127.1715759,
+    "summary": "한정식 · 남양주시 수석동 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1388-7318",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/12056876",
+     "kakaomap": "http://place.map.kakao.com/205323430"
+    },
+    "blog": [
+     {
+      "title": "서울근교 한강뷰 남양주 [초대한정식] 4인 14만원 코스 먹고 온 후기_....",
+      "url": "https://blog.naver.com/healthtips203/224525624733"
+     },
+     {
+      "title": "[내돈내산] 한강뷰와 함께 하는 맛집 <남양주 초대한정식> 친구상차....",
+      "url": "https://blog.naver.com/sun990_940/224525588365"
+     },
+     {
+      "title": "[남양주 맛집] 초대한정식 내돈내산 후기｜35,000원 친구상차림 솔직 ....",
+      "url": "https://blog.naver.com/dailysmomo/224520221187"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-chodaehanjeongsik-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-chodaehanjeongsik-1.webp",
+     "images/venues/gyeonggi-chodaehanjeongsik-2.webp",
+     "images/venues/gyeonggi-chodaehanjeongsik-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 4,087 · 블로그 리뷰 1,537 · 단체 이용 가능·주차·포장·남/녀 화장실 구분·예약",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-simhaksan-mikkodam-pajujeom",
+    "region": "gyeonggi",
+    "name": "심학산 미꼬담 파주점",
+    "district": "파주시 서패동",
+    "area": "고양·파주·김포",
+    "lat": 37.7125605,
+    "lng": 126.6917553,
+    "summary": "한정식 · 파주시 서패동 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1328-1460",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1221648472",
+     "kakaomap": "http://place.map.kakao.com/1615536749"
+    },
+    "blog": [
+     {
+      "title": "파주 심학산 맛집 가족모임 하기 좋은 한식집 심학산 미꼬담 파주점....",
+      "url": "https://blog.naver.com/three_dailylife/224209889492"
+     },
+     {
+      "title": "파주 한정식 심학산 미꼬담 파주점 예약",
+      "url": "https://blog.naver.com/ssunmi31/224159226015"
+     },
+     {
+      "title": "심학산 뷰가 보이는 한정식 집에서 든든하게 파주운정 한식집",
+      "url": "https://blog.naver.com/khn8328/223897714572"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-simhaksan-mikkodam-pajujeom-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-simhaksan-mikkodam-pajujeom-1.webp",
+     "images/venues/gyeonggi-simhaksan-mikkodam-pajujeom-2.webp",
+     "images/venues/gyeonggi-simhaksan-mikkodam-pajujeom-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 3,083 · 블로그 리뷰 826 · 주차",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-yeondamchae",
+    "region": "gyeonggi",
+    "name": "연담채",
+    "district": "화성시 동탄구 반송동",
+    "area": "평택·화성·오산",
+    "lat": 37.1948912,
+    "lng": 127.0820274,
+    "summary": "한정식 · 화성시 동탄구 반송동 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "031-613-0889",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/2062615294",
+     "kakaomap": "http://place.map.kakao.com/1526230326"
+    },
+    "blog": [
+     {
+      "title": "[동탄 맛집] 연담채 | 2만 원대 최고급 신상 한정식! 30년 명장 한우불....",
+      "url": "https://blog.naver.com/ppoddotv/224452844777"
+     },
+     {
+      "title": "동탄 노작공원 맛집 연담채 한정식 한식당 모임 부모님 상견례",
+      "url": "https://blog.naver.com/ssworld2022/224368167154"
+     },
+     {
+      "title": "[동탄 한식집]동탄 돌잔치, 동탄 환갑잔치 많이하는 한식당, 연담채 ....",
+      "url": "https://blog.naver.com/ye-rang-rang/224344391754"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-yeondamchae-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-yeondamchae-1.webp",
+     "images/venues/gyeonggi-yeondamchae-2.webp"
+    ],
+    "note": "네이버 방문자 리뷰 1,048 · 블로그 리뷰 208 · 단체 이용 가능·남/녀 화장실 구분·유아의자·예약·무선 인터넷·간편결제",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-naetteurak-hanjeongsik",
+    "region": "gyeonggi",
+    "name": "내뜨락 한정식",
+    "district": "성남시 분당구 서현동",
+    "area": "성남·분당",
+    "lat": 37.3854297,
+    "lng": 127.1293962,
+    "summary": "한정식 · 성남시 분당구 서현동 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "발렛파킹",
+    "phone": "031-701-7747",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/20662391",
+     "kakaomap": "http://place.map.kakao.com/8224588"
+    },
+    "blog": [
+     {
+      "title": "동탄 수지 판교 분당 한정식\"산뜨락\" 돌잔치 돌상패키지 안내입니다....",
+      "url": "https://blog.naver.com/janggu010/223986998866"
+     },
+     {
+      "title": "동탄신도시 한정식 돌잔치는 어디가 좋을까?고민고민하지마~\"산뜨....",
+      "url": "https://blog.naver.com/janggu010/223920921732"
+     },
+     {
+      "title": "수원돌스냅 1인작가-라마다호텔 쉐푸스뷔페 돌잔치",
+      "url": "https://blog.naver.com/swafrica/220427684625"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-naetteurak-hanjeongsik-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-naetteurak-hanjeongsik-1.webp",
+     "images/venues/gyeonggi-naetteurak-hanjeongsik-2.webp",
+     "images/venues/gyeonggi-naetteurak-hanjeongsik-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 351 · 블로그 리뷰 361 · 단체 이용 가능·주차·발렛파킹·포장·무선 인터넷·남/녀 화장실 구분",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-haeuri-suwongwanggyojeom",
+    "region": "gyeonggi",
+    "name": "해우리 수원광교점",
+    "district": "수원시 영통구 하동",
+    "area": "수원·용인",
+    "lat": 37.2887359,
+    "lng": 127.0612502,
+    "summary": "한정식 · 수원시 영통구 하동 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "031-215-4997",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1701731506",
+     "kakaomap": "http://place.map.kakao.com/2027904455"
+    },
+    "blog": [
+     {
+      "title": "광교룸식당 추천 해우리 수원광교점 해우리특정식 솔직 후기",
+      "url": "https://blog.naver.com/ej5262/223817654686"
+     },
+     {
+      "title": "광교한정식 맛집 남도의 맛 해우리 수원광교점",
+      "url": "https://blog.naver.com/mui_choi/223816654374"
+     },
+     {
+      "title": "광교한정식 단독룸에서 맛있는 해초요리 해우리 수원광교점",
+      "url": "https://blog.naver.com/marvelous81/223812290213"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-haeuri-suwongwanggyojeom-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-haeuri-suwongwanggyojeom-1.webp",
+     "images/venues/gyeonggi-haeuri-suwongwanggyojeom-2.webp"
+    ],
+    "note": "네이버 방문자 리뷰 673 · 블로그 리뷰 250 · 단체 이용 가능·예약·남/녀 화장실 구분·주차",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-damwonhanjeongsik",
+    "region": "gyeonggi",
+    "name": "담원한정식",
+    "district": "시흥시 산현동",
+    "area": "부천·광명·시흥",
+    "lat": 37.3795854,
+    "lng": 126.8392369,
+    "summary": "한정식 · 시흥시 산현동 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "031-439-2020",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/19861956",
+     "kakaomap": "http://place.map.kakao.com/7814195"
+    },
+    "blog": [
+     {
+      "title": "광명 담원한정식 맛집 산수연 팔순잔치 생신상차림 전문 업체 추천 ....",
+      "url": "https://blog.naver.com/tableatelier/224505107718"
+     },
+     {
+      "title": "광명 담원한정식 돌잔치 후기 시흥·구로·안양 소규모 직계 첫돌 출....",
+      "url": "https://blog.naver.com/hyeji6536/224484989291"
+     },
+     {
+      "title": "시흥 물왕저수지 맛집 [담원한정식] 부모님과 내돈내산 강정식 후기....",
+      "url": "https://blog.naver.com/bopteacher/224478573770"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-damwonhanjeongsik-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-damwonhanjeongsik-1.webp",
+     "images/venues/gyeonggi-damwonhanjeongsik-2.webp",
+     "images/venues/gyeonggi-damwonhanjeongsik-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 1,862 · 블로그 리뷰 495 · 단체 이용 가능·남/녀 화장실 구분·예약·주차",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-seogung",
+    "region": "gyeonggi",
+    "name": "서궁",
+    "district": "고양시 덕양구 토당동",
+    "area": "고양·파주·김포",
+    "lat": 37.6233668,
+    "lng": 126.8095613,
+    "summary": "한정식 · 고양시 덕양구 토당동 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "031-971-8800",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/13008010",
+     "kakaomap": "http://place.map.kakao.com/10029984"
+    },
+    "blog": [
+     {
+      "title": "일산 한정식ㅣ상견례 ㅣ서 궁ㅣ예예 커플",
+      "url": "https://blog.naver.com/yeyedays22/224458186857"
+     },
+     {
+      "title": "쉐라톤팔래스호텔돌잔치 서궁돌스냅",
+      "url": "https://blog.naver.com/alleyadams/221968132849"
+     },
+     {
+      "title": "팔래스호텔 서궁 돌잔치 돌스냅",
+      "url": "https://blog.naver.com/jane7981/221322522626"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-seogung-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-seogung-1.webp",
+     "images/venues/gyeonggi-seogung-2.webp",
+     "images/venues/gyeonggi-seogung-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 640 · 블로그 리뷰 1,328 · 예약·단체 이용 가능·남/녀 화장실 구분·무선 인터넷·유아의자·주차",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-rakhuian-ilsanjeom",
+    "region": "gyeonggi",
+    "name": "락희안 일산점",
+    "district": "고양시 일산동구 장항동",
+    "area": "고양·파주·김포",
+    "lat": 37.6541295,
+    "lng": 126.7757354,
+    "summary": "중식당 · 고양시 일산동구 장항동 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1381-7814",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1650502618",
+     "kakaomap": "http://place.map.kakao.com/692803582"
+    },
+    "blog": [
+     {
+      "title": "락희안 일산점 일산 고급 가족모임 중식당 추천 마두역 맛집",
+      "url": "https://blog.naver.com/yujinkim317/224320891129"
+     },
+     {
+      "title": "일산 상견례 가족외식 모임하기 좋은 정발산 맛집 락희안 일산점",
+      "url": "https://blog.naver.com/kyoung8932/223719034338"
+     },
+     {
+      "title": "일산 중식맛집 락희안 일산점 | 화교 3대가 운영하는 일산 차병원 점....",
+      "url": "https://blog.naver.com/parkhj50004/224522588619"
+     }
+    ],
+    "tags": {
+     "type": [
+      "중식당"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-rakhuian-ilsanjeom-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-rakhuian-ilsanjeom-1.webp",
+     "images/venues/gyeonggi-rakhuian-ilsanjeom-2.webp"
+    ],
+    "note": "네이버 방문자 리뷰 3,542 · 블로그 리뷰 2,348 · 단체 이용 가능·예약·무선 인터넷·포장·남/녀 화장실 구분·유아의자",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-haibo-sujijeom",
+    "region": "gyeonggi",
+    "name": "하이보 수지점",
+    "district": "용인시 수지구 성복동",
+    "area": "수원·용인",
+    "lat": 37.3235505,
+    "lng": 127.0598818,
+    "summary": "중식당 · 용인시 수지구 성복동 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "031-264-9966",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1212498088",
+     "kakaomap": "http://place.map.kakao.com/1426860190"
+    },
+    "blog": [
+     {
+      "title": "성복동 중식당 하이보 수지점, 가족외식으로 다녀왔어요",
+      "url": "https://blog.naver.com/itsmesso/224164212391"
+     },
+     {
+      "title": "용인수지모임 하이보 수지점, 가족 외식 단체모임에 딱! 룸 완비된 ....",
+      "url": "https://blog.naver.com/aran_danmi/223890051560"
+     },
+     {
+      "title": "하이보 수지점 : 수지룸식당 가성비 좋은 코스요리 성복동 맛집",
+      "url": "https://blog.naver.com/ebbeni1028/223779706633"
+     }
+    ],
+    "tags": {
+     "type": [
+      "중식당"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-haibo-sujijeom-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-haibo-sujijeom-1.webp",
+     "images/venues/gyeonggi-haibo-sujijeom-2.webp",
+     "images/venues/gyeonggi-haibo-sujijeom-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 918 · 블로그 리뷰 410 · 단체 이용 가능·예약·남/녀 화장실 구분·무선 인터넷·포장·간편결제",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-mimubijungsik",
+    "region": "gyeonggi",
+    "name": "미무비중식",
+    "district": "고양시 일산동구 정발산동",
+    "area": "고양·파주·김포",
+    "lat": 37.6700081,
+    "lng": 126.7864897,
+    "summary": "중식당 · 고양시 일산동구 정발산동 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1343-8880",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1145448705",
+     "kakaomap": "http://place.map.kakao.com/542847396"
+    },
+    "blog": [
+     {
+      "title": "일산 중식 맛집 미무비중식 망고크림새우 & 삼선짬뽕 솔직후기",
+      "url": "https://blog.naver.com/sasssss2/223979720763"
+     },
+     {
+      "title": "일산 미무비중식 – 깐풍중새우부터 삼선짬뽕까지, 완벽한 중식 한....",
+      "url": "https://blog.naver.com/goodfood656/223951434235"
+     },
+     {
+      "title": "분위기 맛집! 일산 미무비중식 ｜ 탕수육부터 짬뽕까지 완벽했던 중....",
+      "url": "https://blog.naver.com/matdorii1/223945752239"
+     }
+    ],
+    "tags": {
+     "type": [
+      "중식당"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-mimubijungsik-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-mimubijungsik-1.webp",
+     "images/venues/gyeonggi-mimubijungsik-2.webp",
+     "images/venues/gyeonggi-mimubijungsik-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 1,997 · 블로그 리뷰 93 · 단체 이용 가능·예약·무선 인터넷·유아의자·대기공간·남/녀 화장실 구분",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-onchosim",
+    "region": "gyeonggi",
+    "name": "온초심",
+    "district": "수원시 권선구 곡반정동",
+    "area": "수원·용인",
+    "lat": 37.2371614,
+    "lng": 127.0309462,
+    "summary": "한정식 · 수원시 권선구 곡반정동 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1302-6527",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/2020541173",
+     "kakaomap": "http://place.map.kakao.com/386035515"
+    },
+    "blog": [
+     {
+      "title": "경기 수원시 온초심 돌잔치 돌 스냅 돌상 장소 사진 구경하세요.",
+      "url": "https://blog.naver.com/swr21/224528966234"
+     },
+     {
+      "title": "온초심 | 수원 연말 회식 한정식 코스요리",
+      "url": "https://blog.naver.com/won-young-/224486475875"
+     },
+     {
+      "title": "수원 가족모임 한정식 전문점 온초심",
+      "url": "https://blog.naver.com/intel2080/224466026100"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gyeonggi-onchosim-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-onchosim-1.webp",
+     "images/venues/gyeonggi-onchosim-2.webp",
+     "images/venues/gyeonggi-onchosim-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 181 · 블로그 리뷰 54 · 단체 이용 가능·무선 인터넷·남/녀 화장실 구분·포장·예약·반려동물 동반",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-partiel-house-anyang",
+    "region": "gyeonggi",
+    "name": "파티엘하우스",
+    "district": "안양시 동안구 관양동",
+    "area": "안양·군포·과천",
+    "lat": 37.3925116,
+    "lng": 126.9569366,
+    "summary": "뷔페 · 안양시 동안구 관양동 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family",
+     "rent"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "0507-1323-9585",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/38278688",
+     "blog": "https://blog.naver.com/4789585"
+    },
+    "blog": [
+     {
+      "title": "평촌 파티엘하우스 돌잔치 답사 후기",
+      "url": "https://blog.naver.com/sujini3133/224521496906"
+     },
+     {
+      "title": "평촌 파티엘하우스 돌상 조화꽃장식, 3가지 테마로 완성한 파티룸",
+      "url": "https://blog.naver.com/zohwaplusplanterior/224515830524"
+     },
+     {
+      "title": "[안양돌잔치] 평촌 파티엘하우스 답사 후기",
+      "url": "https://blog.naver.com/karaselen/224510080427"
+     }
+    ],
+    "tags": {
+     "type": [
+      "뷔페"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "photo": "images/venues/gyeonggi-partiel-house-anyang-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-partiel-house-anyang-1.webp",
+     "images/venues/gyeonggi-partiel-house-anyang-2.webp",
+     "images/venues/gyeonggi-partiel-house-anyang-3.webp"
+    ],
+    "note": "가격 올인원 패키지 75만원(부가세 별도: 돌상·사회자·파티플래너·성장영상·등신대·전동차·전광판 포함) · 홀 대관료 없음 · 보증 30명~최대 160명 · 운영 확인 2026-12-25 네이버 플레이스(뷔페) 운영 확인. 안양 평촌아크로타워 39층, 돌잔치 전문 홀 5개(씨엘로·마르·플로르·루즈루나 등). 스프링클 후기 338건, 2026-02 계약 후기 확인. 출처: https://sprinkle.co.kr/venues/4862",
+    "updated_at": "2026-12-25T06:00:00",
+    "moods": [
+     "소규모·프라이빗"
+    ]
+   },
+   {
+    "id": "gyeonggi-florence-uijeongbu",
+    "region": "gyeonggi",
+    "name": "플로렌스파티하우스 의정부점",
+    "district": "의정부시 금오동",
+    "area": "남양주·구리·의정부",
+    "lat": 37.7511666,
+    "lng": 127.0692595,
+    "summary": "이벤트,파티 · 의정부시 금오동 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family",
+     "rent"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "0507-1351-2114",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/20667212",
+     "blog": "https://blog.naver.com/fph21140"
+    },
+    "blog": [
+     {
+      "title": "돌준맘,돌끝맘추천 플로렌스파티하우스 의정부점 후기✨",
+      "url": "https://blog.naver.com/good3450/224500469130"
+     },
+     {
+      "title": "민락돌잔치 양주돌잔치 어디가 좋을까? 플로렌스 의정부점 답사후....",
+      "url": "https://blog.naver.com/kkong0229/224529174677"
+     },
+     {
+      "title": "남양주돌잔치 추천｜2027년 돌잔치 준비, 플로렌스 미사강변점!!",
+      "url": "https://blog.naver.com/fbfb93/224529118913"
+     }
+    ],
+    "tags": {
+     "type": [
+      "파티룸"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "photo": "images/venues/gyeonggi-florence-uijeongbu-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-florence-uijeongbu-1.webp",
+     "images/venues/gyeonggi-florence-uijeongbu-2.webp",
+     "images/venues/gyeonggi-florence-uijeongbu-3.webp"
+    ],
+    "note": "가격 확인 필요 (홀별 뷔페·패키지 견적 문의) · 운영 확인 2026-12-25 네이버 플레이스(이벤트·파티) 운영 확인. 2011-10 개업, 홀 3개(카라·코스모스·튤립, 각 30~100명). 공식 fph.co.kr 매장 안내·스프링클 후기 2건. 출처: https://www.fph.co.kr/store/S5332456",
+    "updated_at": "2026-12-25T06:00:00",
+    "moods": [
+     "소규모·프라이빗"
+    ]
+   },
+   {
+    "id": "gyeonggi-surachaewoom-geobukseom",
+    "region": "gyeonggi",
+    "name": "수라채움 거북섬점",
+    "district": "시흥시 정왕동",
+    "area": "부천·광명·시흥",
+    "lat": 37.3247856,
+    "lng": 126.6764659,
+    "summary": "한정식 · 시흥시 정왕동 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "0507-1326-3322",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1159852496"
+    },
+    "blog": [
+     {
+      "title": "어른들이 더 좋아하시는 시흥 한정식 수라채움 거북섬점",
+      "url": "https://blog.naver.com/inapapa_of/224514273197"
+     },
+     {
+      "title": "시흥 최고의 한정식 수라채움 거북섬점 돌잔치",
+      "url": "https://blog.naver.com/jbm8875/224492479634"
+     },
+     {
+      "title": "시흥 최고의 한정식 수라채움 거북섬점 돌잔치 상차림",
+      "url": "https://blog.naver.com/jbm8875/224476772302"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "photo": "images/venues/gyeonggi-surachaewoom-geobukseom-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-surachaewoom-geobukseom-1.webp",
+     "images/venues/gyeonggi-surachaewoom-geobukseom-2.webp",
+     "images/venues/gyeonggi-surachaewoom-geobukseom-3.webp"
+    ],
+    "note": "가격 확인 필요 (한상차림 메뉴 25,000원대, 돌잔치 룸·단독 상담) · 운영 확인 2026-12-25 네이버 플레이스(한정식) 운영 확인. 시흥 거북섬 메가스퀘어 3층, 400평·해양뷰·단체룸 운영, 돌잔치·상견례 장소로 이용(2025-10 방문 후기). 얼라노트 돌잔치 장소 후기 1건(2026-11-22). 출처: https://eollanote.com/place/%EC%9E%A5%EC%86%8C/%EC%88%98%EB%9D%BC%EC%B1%84%EC%9B%80%EA%B1%B0%EB%B6%81%EC%84%AC%EC%A0%90",
+    "updated_at": "2026-12-25T06:00:00",
+    "moods": [
+     "오션뷰",
+     "소규모·프라이빗"
+    ]
+   },
+   {
+    "id": "gyeonggi-firstclass-ansan",
+    "region": "gyeonggi",
+    "name": "더퍼스트클래스 (안산)",
+    "district": "안산시 단원구 고잔동",
+    "area": "부천·광명·시흥",
+    "lat": 37.3179221,
+    "lng": 126.8356137,
+    "summary": "뷔페 · 안산시 단원구 고잔동 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "0507-1437-9333",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/31329189"
+    },
+    "blog": [
+     {
+      "title": "사거리인터넷ㅣ송년의밤, \"더퍼스트클래스 안산\" 연말모임",
+      "url": "https://blog.naver.com/4phone_/224521485741"
+     },
+     {
+      "title": "[카메라+DVD+아이폰스냅] 안산 더퍼스트클래스, 안산 돌잔치 장소, #....",
+      "url": "https://blog.naver.com/1st_thatday/224516292519"
+     },
+     {
+      "title": "안산 더퍼스트클래스 돌잔치 계약후기",
+      "url": "https://blog.naver.com/se-ryy/224514306832"
+     }
+    ],
+    "tags": {
+     "type": [
+      "뷔페"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "photo": "images/venues/gyeonggi-firstclass-ansan-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-firstclass-ansan-1.webp",
+     "images/venues/gyeonggi-firstclass-ansan-2.webp",
+     "images/venues/gyeonggi-firstclass-ansan-3.webp"
+    ],
+    "note": "가격 확인 필요 (뷔페·돌상 패키지 견적 문의) · 운영 확인 2026-12-25 네이버 플레이스(뷔페) 운영 확인. 안산 고잔동 신양복합빌딩 12층, '더퍼스트클래스 안산 - 안산 돌잔치' 공식 홈페이지에서 120가지 뷔페·이유식·돌상 패키지 안내. 출처: https://thefirstclass.imweb.me/",
+    "updated_at": "2026-12-25T06:00:00",
+    "moods": [
+     "소규모·프라이빗"
+    ]
+   },
+   {
+    "id": "gyeonggi-valleyae-partyhouse",
+    "region": "gyeonggi",
+    "name": "밸리애파티하우스",
+    "district": "남양주시 별내동",
+    "area": "남양주·구리·의정부",
+    "lat": 37.6729917,
+    "lng": 127.1325167,
+    "summary": "장소대여 · 남양주시 별내동 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family",
+     "rent"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "0507-1420-9196",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1745542315",
+     "blog": "https://blog.naver.com/pkh7266"
+    },
+    "blog": [
+     {
+      "title": "별내 파티룸 밸리애 파티하우스 방문 후기, 가족모임·생일파티 장....",
+      "url": "https://blog.naver.com/dadaleum777/224429704859"
+     },
+     {
+      "title": "남양주 별내 밸리애파티하우스 칠순 팔순 구순 잔치 출장스냅, 10월....",
+      "url": "https://blog.naver.com/f12studio/224422121164"
+     },
+     {
+      "title": "경기 남양주 밸리애파티하우스 돌잔치 돌스냅 스냅 사진 사진 구경....",
+      "url": "https://blog.naver.com/swr21/224194386349"
+     }
+    ],
+    "tags": {
+     "type": [
+      "파티룸"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "photo": "images/venues/gyeonggi-valleyae-partyhouse-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-valleyae-partyhouse-1.webp",
+     "images/venues/gyeonggi-valleyae-partyhouse-2.webp",
+     "images/venues/gyeonggi-valleyae-partyhouse-3.webp"
+    ],
+    "note": "가격 데이타임(11~16시) 149,000원 · 나잇타임(18~23시) 199,000원 · 5시간 단독 대관, 기본 8인·초과 1인당 10,000원, 청소 보증금 50,000원 (스페이스클라우드) · 운영 확인 2026-12-25 네이버 플레이스(장소대여) 운영 확인. 남양주 별내, 약 40평 1팀 단독 대관·최대 40명·주차 10대. 스프링클 등록, 스페이스클라우드 예약 페이지 확인. 출처: https://www.spacecloud.kr/space/66930",
+    "updated_at": "2026-12-25T06:00:00",
+    "moods": [
+     "소규모·프라이빗"
+    ]
+   },
+   {
+    "id": "gyeonggi-geogung-hanam",
+    "region": "gyeonggi",
+    "name": "거궁 하남점",
+    "district": "하남시 망월동",
+    "area": "하남·광주",
+    "lat": 37.5635547,
+    "lng": 127.1996908,
+    "summary": "한정식 · 하남시 망월동 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "031-796-8123",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1469586789"
+    },
+    "blog": [
+     {
+      "title": "하남 맛집 군더기없는 연말모임 거궁 하남점",
+      "url": "https://blog.naver.com/pmy22222/224529867194"
+     },
+     {
+      "title": "하남 맛집 푸짐하게 내어주셨던 거궁 하남점",
+      "url": "https://blog.naver.com/dahea3455/224511537832"
+     },
+     {
+      "title": "따스한 연말모임 하남 맛집 거궁 하남점",
+      "url": "https://blog.naver.com/mint6221/224500072439"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "photo": "images/venues/gyeonggi-geogung-hanam-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-geogung-hanam-1.webp",
+     "images/venues/gyeonggi-geogung-hanam-2.webp"
+    ],
+    "note": "가격 1인 3만원대~(후기) · 17명 식사 총 61.2만원 사례(얼라노트) · 룸 대관료 없음 · 운영 확인 2026-12-25 네이버 플레이스(한정식) 운영 확인. 하남 미사대로 라파르코 4층, 프라이빗 단독룸·미사경정공원 뷰, 돌잔치 아기의자·식기 구비. 얼라노트 돌잔치 장소 후기 5건(2026-08), 2026-08 백일잔치 후기 확인. 출처: https://eollanote.com/place/%EC%9E%A5%EC%86%8C/%EA%B1%B0%EA%B6%81%ED%95%98%EB%82%A8%EC%A0%90",
+    "updated_at": "2026-12-25T06:00:00",
+    "moods": [
+     "소규모·프라이빗"
+    ]
+   },
+   {
+    "id": "gyeonggi-angelsday-gimpo",
+    "region": "gyeonggi",
+    "name": "엔젤스데이",
+    "district": "김포시 장기동",
+    "area": "고양·파주·김포",
+    "lat": 37.6440452,
+    "lng": 126.6682054,
+    "summary": "이벤트,파티 · 김포시 장기동 · 돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family",
+     "rent"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "0507-1420-4012",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/35244061",
+     "blog": "https://blog.naver.com/hjkh75"
+    },
+    "blog": [
+     {
+      "title": "김포돌잔치 엔젤스데이 뷔페 후기",
+      "url": "https://blog.naver.com/bysaem/224524151927"
+     },
+     {
+      "title": "김포 엔젤스데이 뷔페 시식 후기, 돌잔치 스몰웨딩 칠순잔치 장소 ....",
+      "url": "https://blog.naver.com/twinkle_cw/224518153164"
+     },
+     {
+      "title": "장기역 바로 앞 엔젤스데이 다녀왔어요, 잔치 음식 제대로인 김포 ....",
+      "url": "https://blog.naver.com/jamongdaily/224519423103"
+     }
+    ],
+    "tags": {
+     "type": [
+      "파티룸"
+     ],
+     "room": [
+      "단독",
+      "실내"
+     ]
+    },
+    "photo": "images/venues/gyeonggi-angelsday-gimpo-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-angelsday-gimpo-1.webp",
+     "images/venues/gyeonggi-angelsday-gimpo-2.webp",
+     "images/venues/gyeonggi-angelsday-gimpo-3.webp"
+    ],
+    "note": "가격 확인 필요 (벨리타홀 30~40명 뷔페 패키지 상담) · 운영 확인 2026-12-25 네이버 플레이스(이벤트·파티) 운영 확인. 김포 장기역 앞 신한프라자 12층, 돌잔치·스몰웨딩·가족행사(공식 angelsdaywedding.com). 스프링클 후기 323건, 2024-06 방문 후기 확인. 출처: https://www.angelsdaywedding.com/hall-information/",
+    "updated_at": "2026-12-25T06:00:00",
+    "moods": [
+     "소규모·프라이빗"
+    ]
    }
   ],
   "스냅·영상": [
@@ -1765,6 +4922,825 @@
     "moods": [
      "한옥·전통"
     ]
+   },
+   {
+    "id": "gyeonggi-laelphoto-snap",
+    "region": "gyeonggi",
+    "name": "라엘포토 돌스냅",
+    "district": "성남시 분당구 대장동",
+    "area": "성남·분당",
+    "lat": 37.3639617,
+    "lng": 127.0702688,
+    "summary": "출장 돌스냅 · 돌잔치·돌사진",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "031-712-7672",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1989022562"
+    },
+    "blog": [
+     {
+      "title": "용산 드래곤시티 돌스냅 보보에 스튜디오 라엘포토 비교 예약 후기",
+      "url": "https://blog.naver.com/starry_song/224520724653"
+     },
+     {
+      "title": "예약부터 결과물까지 완벽했던 1인 작가 '라엘포토' 후기",
+      "url": "https://blog.naver.com/dltnwl0502/224498410827"
+     },
+     {
+      "title": "낙선재 돌스냅 후기｜쌍둥이 돌사진 라엘포토 촬영 후기",
+      "url": "https://blog.naver.com/onetwo251010/224493864374"
+     }
+    ],
+    "tags": {},
+    "moods": [
+     "야외·출장스냅",
+     "인물·스튜디오"
+    ],
+    "photo": "images/venues/gyeonggi-laelphoto-snap-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-laelphoto-snap-1.webp",
+     "images/venues/gyeonggi-laelphoto-snap-2.webp",
+     "images/venues/gyeonggi-laelphoto-snap-3.webp"
+    ],
+    "updated_at": "2026-12-25T04:00:00"
+   },
+   {
+    "id": "gyeonggi-deoumi-je-hanokstudio",
+    "region": "gyeonggi",
+    "name": "더우미제 한옥스튜디오",
+    "district": "용인시 기흥구 지곡동",
+    "area": "수원·용인",
+    "lat": 37.2559362,
+    "lng": 127.1247001,
+    "summary": "용인 기흥 한옥 스튜디오 · 돌사진",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "0507-1409-2068",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1454601680",
+     "kakaomap": "https://place.map.kakao.com/1470534321",
+     "site": "http://thewoomije.co.kr/"
+    },
+    "blog": [
+     {
+      "title": "아기 첫 생일 기념! 더우미제 한옥스튜디오 돌사진 촬영 후기 (ft. 소....",
+      "url": "https://blog.naver.com/2bboongirl/224510501435"
+     },
+     {
+      "title": "아기 돌촬영 | 용인 더우미제 한옥 스튜디오 | 내돈내산 후기 | 돌준....",
+      "url": "https://blog.naver.com/danchoo_is/224439043877"
+     },
+     {
+      "title": "용인 더우미제 한옥스튜디오 돌스냅 예약 한복피팅",
+      "url": "https://blog.naver.com/bittttt_na/224394548169"
+     }
+    ],
+    "tags": {},
+    "moods": [
+     "한옥·전통"
+    ],
+    "photo": "images/venues/gyeonggi-deoumi-je-hanokstudio-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-deoumi-je-hanokstudio-1.webp",
+     "images/venues/gyeonggi-deoumi-je-hanokstudio-2.webp"
+    ],
+    "updated_at": "2026-12-25T04:00:00"
+   },
+   {
+    "id": "gyeonggi-snap-hanokseutyudio-yuchae",
+    "region": "gyeonggi",
+    "name": "한옥스튜디오 유채",
+    "district": "수원시 장안구 영화동",
+    "area": "수원·용인",
+    "lat": 37.2896404,
+    "lng": 127.0042916,
+    "summary": "아기사진·돌스냅 스튜디오 · 수원시 장안구 영화동",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1478-8904",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1874361666",
+     "kakaomap": "http://place.map.kakao.com/962002559"
+    },
+    "blog": [
+     {
+      "title": "한옥스튜디오 유채 사진찍어본 후기",
+      "url": "https://blog.naver.com/tnwl7887/224420054159"
+     },
+     {
+      "title": "수원 돌사진 추천 한옥스튜디오 유채 돌사진 촬영후기 돌잔치 촬영 ....",
+      "url": "https://blog.naver.com/alsrud86310/224418172060"
+     },
+     {
+      "title": "수원돌사진 추천 ‘수원 한옥스튜디오 유채 돌스냅&돌사진’ 에서 ....",
+      "url": "https://blog.naver.com/xodn5444/224412739350"
+     }
+    ],
+    "tags": {
+     "type": []
+    },
+    "moods": [
+     "인물·스튜디오",
+     "한옥·전통"
+    ],
+    "photo": "images/venues/gyeonggi-snap-hanokseutyudio-yuchae-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-snap-hanokseutyudio-yuchae-1.webp",
+     "images/venues/gyeonggi-snap-hanokseutyudio-yuchae-2.webp",
+     "images/venues/gyeonggi-snap-hanokseutyudio-yuchae-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 110 · 블로그 리뷰 439 · 예약·남/녀 화장실 구분·무선 인터넷·주차",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-snap-sisoseutyudio",
+    "region": "gyeonggi",
+    "name": "시소스튜디오",
+    "district": "안양시 동안구 관양동",
+    "area": "안양·군포·과천",
+    "lat": 37.4050205,
+    "lng": 126.967118,
+    "summary": "아기사진·돌스냅 스튜디오 · 안양시 동안구 관양동",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1354-3788",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1356735949",
+     "kakaomap": "http://place.map.kakao.com/1544762363"
+    },
+    "blog": [
+     {
+      "title": "수원 토탈샵 가우디웨딩 시소스튜디오 웨딩촬영 셀렉 후기",
+      "url": "https://blog.naver.com/bbbangchin/224526400654"
+     },
+     {
+      "title": "수원 토탈샵 가우디웨딩 시소스튜디오 배경 2.배경지",
+      "url": "https://blog.naver.com/bbbangchin/224511409507"
+     },
+     {
+      "title": "수원 토탈샵 가우디웨딩 시소스튜디오 배경 1. 꽃문",
+      "url": "https://blog.naver.com/bbbangchin/224507083400"
+     }
+    ],
+    "tags": {
+     "type": []
+    },
+    "moods": [
+     "인물·스튜디오"
+    ],
+    "photo": "images/venues/gyeonggi-snap-sisoseutyudio-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-snap-sisoseutyudio-1.webp",
+     "images/venues/gyeonggi-snap-sisoseutyudio-2.webp",
+     "images/venues/gyeonggi-snap-sisoseutyudio-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 27 · 블로그 리뷰 37 · 주차·예약·무선 인터넷·반려동물 동반",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-snap-miminesajingwan",
+    "region": "gyeonggi",
+    "name": "미미네사진관",
+    "district": "의정부시 민락동",
+    "area": "남양주·구리·의정부",
+    "lat": 37.7452078,
+    "lng": 127.0969904,
+    "summary": "아기사진·돌스냅 스튜디오 · 의정부시 민락동",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1326-5784",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1038899612",
+     "kakaomap": "http://place.map.kakao.com/1402752493"
+    },
+    "blog": [
+     {
+      "title": "한옥스냅 의정부 미미네사진관 돌스냅 하모니 가족사진 내돈내산 ....",
+      "url": "https://blog.naver.com/ut9307244/224281191859"
+     },
+     {
+      "title": "의정부 미미네사진관 돌사진 후기 2편｜실내&실외 촬영, 매장 컨디....",
+      "url": "https://blog.naver.com/wowjd3818/224183719737"
+     },
+     {
+      "title": "미미네 사진관 l 야외 한복 돌 스냅 후기(내돈내산)",
+      "url": "https://blog.naver.com/kimdami0917/224490009653"
+     }
+    ],
+    "tags": {
+     "type": []
+    },
+    "moods": [
+     "인물·스튜디오"
+    ],
+    "photo": "images/venues/gyeonggi-snap-miminesajingwan-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-snap-miminesajingwan-1.webp",
+     "images/venues/gyeonggi-snap-miminesajingwan-2.webp",
+     "images/venues/gyeonggi-snap-miminesajingwan-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 29 · 블로그 리뷰 246 · 예약·무선 인터넷·유아의자·남/녀 화장실 구분·대기공간·주차",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-snap-baiyueosaideu",
+    "region": "gyeonggi",
+    "name": "바이유어사이드",
+    "district": "수원시 권선구 구운동",
+    "area": "수원·용인",
+    "lat": 37.2747492,
+    "lng": 126.9703147,
+    "summary": "아기사진·돌스냅 스튜디오 · 수원시 권선구 구운동",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1359-9439",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1582327520",
+     "kakaomap": "http://place.map.kakao.com/1141412936"
+    },
+    "blog": [
+     {
+      "title": "수원 바이유어사이드 백일사진 후기",
+      "url": "https://blog.naver.com/mang0420/224510959013"
+     },
+     {
+      "title": "아기 100일 사진 스튜디오 | 수원 바이유어사이드 백일 촬영 후기",
+      "url": "https://blog.naver.com/stella_670/224391987382"
+     },
+     {
+      "title": "수원 호매실 바이유어사이드 돌잔치 상담/계약 후기(당일 계약혜택,....",
+      "url": "https://blog.naver.com/ijnuel/224387788353"
+     }
+    ],
+    "tags": {
+     "type": []
+    },
+    "moods": [
+     "인물·스튜디오"
+    ],
+    "photo": "images/venues/gyeonggi-snap-baiyueosaideu-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-snap-baiyueosaideu-1.webp",
+     "images/venues/gyeonggi-snap-baiyueosaideu-2.webp",
+     "images/venues/gyeonggi-snap-baiyueosaideu-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 102 · 블로그 리뷰 58 · 배달·방문접수/출장·예약·무선 인터넷·주차",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-snap-misoheon-hanokseutyudio",
+    "region": "gyeonggi",
+    "name": "미소헌 한옥스튜디오",
+    "district": "화성시 만세구 팔탄면",
+    "area": "평택·화성·오산",
+    "lat": 37.1526088,
+    "lng": 126.862959,
+    "summary": "아기사진·돌스냅 스튜디오 · 화성시 만세구 팔탄면",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1760332675"
+    },
+    "blog": [
+     {
+      "title": "(내돈내산)한옥돌스냅 미소헌 한옥스튜디오 돌사진 촬영 후기",
+      "url": "https://blog.naver.com/godpit/224505541338"
+     },
+     {
+      "title": "(내돈내산)미소헌 한옥스튜디오 화성본점 돌 촬영 후기",
+      "url": "https://blog.naver.com/sosohan_y2/224504490567"
+     },
+     {
+      "title": "(첫돌 기록) 한옥스튜디오 미소헌에서 가족사진과 돌잔치까지, 만족....",
+      "url": "https://blog.naver.com/dlguswn1234/224528118425"
+     }
+    ],
+    "tags": {
+     "type": []
+    },
+    "moods": [
+     "인물·스튜디오",
+     "한옥·전통"
+    ],
+    "photo": "images/venues/gyeonggi-snap-misoheon-hanokseutyudio-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-snap-misoheon-hanokseutyudio-1.webp",
+     "images/venues/gyeonggi-snap-misoheon-hanokseutyudio-2.webp",
+     "images/venues/gyeonggi-snap-misoheon-hanokseutyudio-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 8 · 블로그 리뷰 83 · 무선 인터넷·남/녀 화장실 구분·예약·유아의자·대기공간·주차",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-snap-jeongusajingwan",
+    "region": "gyeonggi",
+    "name": "정우사진관",
+    "district": "수원시 장안구 송죽동",
+    "area": "수원·용인",
+    "lat": 37.3014704,
+    "lng": 127.0082539,
+    "summary": "아기사진·돌스냅 스튜디오 · 수원시 장안구 송죽동",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "031-253-4789",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/36984039"
+    },
+    "blog": [],
+    "tags": {
+     "type": []
+    },
+    "moods": [
+     "인물·스튜디오"
+    ],
+    "photo": "images/venues/gyeonggi-snap-jeongusajingwan-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-snap-jeongusajingwan-1.webp"
+    ],
+    "note": "네이버 방문자 리뷰 13 · 블로그 리뷰 2",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-snap-rusianseunaep",
+    "region": "gyeonggi",
+    "name": "루시안스냅",
+    "district": "수원시 권선구 입북동",
+    "area": "수원·용인",
+    "lat": 37.2967503,
+    "lng": 126.9600703,
+    "summary": "아기사진·돌스냅 스튜디오 · 수원시 권선구 입북동",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1414-2621",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/2080392187"
+    },
+    "blog": [
+     {
+      "title": "소규모 한옥 돌잔치 후기 : 하남 수막새 루시안 스냅 한복남 한복",
+      "url": "https://blog.naver.com/smallness21/224290701804"
+     },
+     {
+      "title": "[돌잔치] 2025 판교 루나드 블랑 후기/루시안스냅",
+      "url": "https://blog.naver.com/babyharu-/223766602373"
+     },
+     {
+      "title": "63빌딩 백리향 돌잔치 : 루시안 스냅, 원파티 돌상, 키즈런웨이 돌복 ....",
+      "url": "https://blog.naver.com/ttioney-/223974988666"
+     }
+    ],
+    "tags": {
+     "type": []
+    },
+    "moods": [
+     "인물·스튜디오"
+    ],
+    "photo": "images/venues/gyeonggi-snap-rusianseunaep-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-snap-rusianseunaep-1.webp",
+     "images/venues/gyeonggi-snap-rusianseunaep-2.webp",
+     "images/venues/gyeonggi-snap-rusianseunaep-3.webp"
+    ],
+    "note": "블로그 리뷰 1 · 예약·방문접수/출장",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-snap-berieseuteuseunaep",
+    "region": "gyeonggi",
+    "name": "베리에스트스냅",
+    "district": "광주시 신현동",
+    "area": "하남·광주",
+    "lat": 37.3722614,
+    "lng": 127.1601445,
+    "summary": "아기사진·돌스냅 스튜디오 · 광주시 신현동",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1492-0576",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1129297557"
+    },
+    "blog": [
+     {
+      "title": "베리에스트 스냅/ 워커힐 명월관 돌잔치/ 무이한복",
+      "url": "https://blog.naver.com/edelime/224465821706"
+     },
+     {
+      "title": "낙선재 돌잔치 필승조합(3)_베리에스트 스냅",
+      "url": "https://blog.naver.com/aquaaaaaa/224263147356"
+     },
+     {
+      "title": "드디어 돌잔치 1탄⏐남한산성 낙선재⏐베리에스트 스냅",
+      "url": "https://blog.naver.com/archivesimu/224161648768"
+     }
+    ],
+    "tags": {
+     "type": []
+    },
+    "moods": [
+     "인물·스튜디오"
+    ],
+    "photo": "images/venues/gyeonggi-snap-berieseuteuseunaep-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-snap-berieseuteuseunaep-1.webp"
+    ],
+    "note": "블로그 리뷰 121 · 예약·간편결제",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-snap-seutyudiomose",
+    "region": "gyeonggi",
+    "name": "스튜디오모세",
+    "district": "용인시 기흥구 동백동",
+    "area": "수원·용인",
+    "lat": 37.2830247,
+    "lng": 127.1506086,
+    "summary": "아기사진·돌스냅 스튜디오 · 용인시 기흥구 동백동",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1319-0238",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1765208481",
+     "kakaomap": "http://place.map.kakao.com/182442036"
+    },
+    "blog": [],
+    "tags": {
+     "type": []
+    },
+    "moods": [
+     "인물·스튜디오"
+    ],
+    "photo": "images/venues/gyeonggi-snap-seutyudiomose-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-snap-seutyudiomose-1.webp",
+     "images/venues/gyeonggi-snap-seutyudiomose-2.webp",
+     "images/venues/gyeonggi-snap-seutyudiomose-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 2 · 블로그 리뷰 10 · 예약·주차·무선 인터넷",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-snap-aon",
+    "region": "gyeonggi",
+    "name": "aon",
+    "district": "성남시 분당구 판교동",
+    "area": "성남·분당",
+    "lat": 37.3902262,
+    "lng": 127.0938928,
+    "summary": "아기사진·돌스냅 스튜디오 · 성남시 분당구 판교동",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1339-6125",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/2006180213"
+    },
+    "blog": [
+     {
+      "title": "판교 아기사진관｜AON(아온 스튜디오)",
+      "url": "https://blog.naver.com/titipi99/224463571529"
+     },
+     {
+      "title": "[백일상스튜디오] aon(아온하우스)",
+      "url": "https://blog.naver.com/yeppi_joy/224383075602"
+     },
+     {
+      "title": "감각적인 백일상대여 추천 100일 상차림 아뜰리에아온 atelier_aon",
+      "url": "https://blog.naver.com/jee_bori/224420094928"
+     }
+    ],
+    "tags": {
+     "type": []
+    },
+    "moods": [
+     "인물·스튜디오"
+    ],
+    "photo": "images/venues/gyeonggi-snap-aon-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-snap-aon-1.webp",
+     "images/venues/gyeonggi-snap-aon-2.webp",
+     "images/venues/gyeonggi-snap-aon-3.webp"
+    ],
+    "note": "블로그 리뷰 7 · 예약·남/녀 화장실 구분·무선 인터넷·유아의자·대기공간·간편결제",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-snap-hyejaeheon",
+    "region": "gyeonggi",
+    "name": "혜재헌",
+    "district": "용인시 수지구 동천동",
+    "area": "수원·용인",
+    "lat": 37.345903,
+    "lng": 127.0583309,
+    "summary": "아기사진·돌스냅 스튜디오 · 용인시 수지구 동천동",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "010-8216-8504",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1810985241",
+     "kakaomap": "http://place.map.kakao.com/1728434392"
+    },
+    "blog": [
+     {
+      "title": "“이래서 한옥에서 찍나 봐요” 용인 혜재헌 한옥스튜디오 돌사진 ....",
+      "url": "https://blog.naver.com/mellongi123/224449602167"
+     },
+     {
+      "title": "돌스냅 | 혜재헌 한옥스튜디오",
+      "url": "https://blog.naver.com/sysy4459/224445792327"
+     },
+     {
+      "title": "[내돈내산]12개월 아이와 혜재헌 한옥 스튜디오 돌 한복 촬영 솔직 ....",
+      "url": "https://blog.naver.com/papavibe/224419209591"
+     }
+    ],
+    "tags": {
+     "type": []
+    },
+    "moods": [
+     "인물·스튜디오"
+    ],
+    "photo": "images/venues/gyeonggi-snap-hyejaeheon-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-snap-hyejaeheon-1.webp",
+     "images/venues/gyeonggi-snap-hyejaeheon-2.webp",
+     "images/venues/gyeonggi-snap-hyejaeheon-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 2 · 블로그 리뷰 63 · 예약·주차",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-snap-belra-seutyudio",
+    "region": "gyeonggi",
+    "name": "벨라 스튜디오",
+    "district": "남양주시 별내동",
+    "area": "남양주·구리·의정부",
+    "lat": 37.6468963,
+    "lng": 127.1255536,
+    "summary": "아기사진·돌스냅 스튜디오 · 남양주시 별내동",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1315-6006",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1687362068"
+    },
+    "blog": [
+     {
+      "title": "안양벨라산후조리원연계 애니스튜디오 100일촬영 후기",
+      "url": "https://blog.naver.com/yunsunn2/224453325140"
+     },
+     {
+      "title": "D+308 쌍둥이 성장앨범 후기｜안양 애니스튜디오 만삭부터 돌 촬영까....",
+      "url": "https://blog.naver.com/applesm10/224529415125"
+     },
+     {
+      "title": "수지산후조리원 추천 벨라니 후기",
+      "url": "https://blog.naver.com/josegimkorea/224529031826"
+     }
+    ],
+    "tags": {
+     "type": []
+    },
+    "moods": [
+     "인물·스튜디오"
+    ],
+    "photo": "images/venues/gyeonggi-snap-belra-seutyudio-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-snap-belra-seutyudio-1.webp",
+     "images/venues/gyeonggi-snap-belra-seutyudio-2.webp",
+     "images/venues/gyeonggi-snap-belra-seutyudio-3.webp"
+    ],
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-lodysnap-ansan",
+    "region": "gyeonggi",
+    "name": "로디스냅",
+    "district": "안산시 단원구 고잔동",
+    "area": "부천·광명·시흥",
+    "lat": 37.3091183,
+    "lng": 126.8306306,
+    "summary": "아기사진전문 · 안산시 단원구 고잔동 · 돌스냅·아기사진",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/32630517"
+    },
+    "blog": [
+     {
+      "title": "안산 마이어스 돌잔치 스냅사진 추천장소 프리뷰 [ 로디스냅 / 마이....",
+      "url": "https://blog.naver.com/rodystudio/221141487402"
+     },
+     {
+      "title": "GD컨벤션에서 돌스냅찍은 예은이 [로디스냅 / 첫돌잔치 / GD컨벤션 / ....",
+      "url": "https://blog.naver.com/rodystudio/220968503662"
+     },
+     {
+      "title": "로디스냅 상품안내",
+      "url": "https://blog.naver.com/rodystudio/220946169291"
+     }
+    ],
+    "tags": {},
+    "photo": "images/venues/gyeonggi-lodysnap-ansan-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-lodysnap-ansan-1.webp",
+     "images/venues/gyeonggi-lodysnap-ansan-2.webp",
+     "images/venues/gyeonggi-lodysnap-ansan-3.webp"
+    ],
+    "note": "운영 확인 2026-12-25 네이버 플레이스(아기사진전문) 운영 확인. 안산 고잔동 광덕대로 142. 돌스냅 업체 디렉터리 다수 등재. 출처: https://map.naver.com/p/entry/place/32630517",
+    "updated_at": "2026-12-25T06:00:00"
+   },
+   {
+    "id": "gyeonggi-jlsnap-namyangju",
+    "region": "gyeonggi",
+    "name": "제이엘스냅",
+    "district": "남양주시 별내동",
+    "area": "남양주·구리·의정부",
+    "lat": 37.6503234,
+    "lng": 127.1255097,
+    "summary": "아기사진전문 · 남양주시 별내동 · 돌스냅·아기사진",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1423-2002",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/31368300",
+     "blog": "https://blog.naver.com/jlsnap"
+    },
+    "blog": [
+     {
+      "title": "라마다호텔 수원 진마오 돌잔치 돌스냅 - 제이엘스냅(더 제이엘)",
+      "url": "https://blog.naver.com/jlsnap/220160947654"
+     },
+     {
+      "title": "[안양 시그니처파티플레이스] 분위기부터 서비스까지 완벽했던 소....",
+      "url": "https://blog.naver.com/dailyeon__/224437131109"
+     },
+     {
+      "title": "나도 이제 돌끝맘,시그니처파티플레이스 안양점 소규모돌잔치 후기",
+      "url": "https://blog.naver.com/twobrows_beauty/224422283556"
+     }
+    ],
+    "tags": {},
+    "photo": "images/venues/gyeonggi-jlsnap-namyangju-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-jlsnap-namyangju-1.webp",
+     "images/venues/gyeonggi-jlsnap-namyangju-2.webp",
+     "images/venues/gyeonggi-jlsnap-namyangju-3.webp"
+    ],
+    "note": "운영 확인 2026-12-25 네이버 플레이스(아기사진전문) 운영 확인. 남양주 별내3로 117. 사업자 정보 '영업중(2026-12-25)', 2016년 설립 사진관. 출처: https://marketbz.com/companyDetail/6890600479",
+    "updated_at": "2026-12-25T06:00:00",
+    "moods": [
+     "인물·스튜디오"
+    ]
    }
   ],
   "상차림": [
@@ -1903,6 +5879,678 @@
     },
     "photo": null,
     "photos": []
+   },
+   {
+    "id": "gyeonggi-onmam-dolsang",
+    "region": "gyeonggi",
+    "name": "온맘돌상",
+    "district": "성남시 분당구 대장동",
+    "area": "성남·분당",
+    "lat": 37.3679826,
+    "lng": 127.0713236,
+    "summary": "판교·분당 출장 돌상",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/3932576115"
+    },
+    "blog": [
+     {
+      "title": "판교 돌잔치 (온맘돌상 + 엄기스테이크하우스)",
+      "url": "https://blog.naver.com/ruisong28/224503242745"
+     },
+     {
+      "title": "잠실 소규모 돌잔치 후기 | 차이797 롯데캐슬점, 온맘돌상",
+      "url": "https://blog.naver.com/rionmommy-/224527819827"
+     },
+     {
+      "title": "[돌끝맘.ep3] 50만원 이하 가성비 돌상 후기_온맘돌상(내돈내산)",
+      "url": "https://blog.naver.com/myohwa96/224520272891"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상"
+     ]
+    },
+    "photo": "images/venues/gyeonggi-onmam-dolsang-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-onmam-dolsang-1.webp",
+     "images/venues/gyeonggi-onmam-dolsang-2.webp"
+    ],
+    "updated_at": "2026-12-25T04:00:00",
+    "note": "방문접수/출장·예약·단체 이용 가능·주차"
+   },
+   {
+    "id": "gyeonggi-dolsang-peulrorenseu-patihauseu-gacheondaeyeokjeom",
+    "region": "gyeonggi",
+    "name": "플로렌스 파티하우스 가천대역점",
+    "district": "성남시 수정구 태평동",
+    "area": "성남·분당",
+    "lat": 37.4456862,
+    "lng": 127.1271963,
+    "summary": "출장 돌상·백일상 상차림 · 성남시 수정구 태평동",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "발렛파킹",
+    "phone": "0507-1423-6114",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/12020644",
+     "kakaomap": "http://place.map.kakao.com/21328327"
+    },
+    "blog": [
+     {
+      "title": "[성남 판교 돌잔치] 플로렌스 파티하우스 가천대역점 소규모 돌잔치....",
+      "url": "https://blog.naver.com/happyyeongrak/224486428393"
+     },
+     {
+      "title": "성남돌잔치 준비 플로렌스 파티하우스 가천대역점 답사",
+      "url": "https://blog.naver.com/lottie_log/224470488511"
+     },
+     {
+      "title": "플로렌스 파티하우스 가천대역점으로 성남돌잔치 놀러간 후기!",
+      "url": "https://blog.naver.com/babo_be/224447706586"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상"
+     ]
+    },
+    "moods": [],
+    "photo": "images/venues/gyeonggi-dolsang-peulrorenseu-patihauseu-gacheondaeyeokjeom-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-dolsang-peulrorenseu-patihauseu-gacheondaeyeokjeom-1.webp",
+     "images/venues/gyeonggi-dolsang-peulrorenseu-patihauseu-gacheondaeyeokjeom-2.webp",
+     "images/venues/gyeonggi-dolsang-peulrorenseu-patihauseu-gacheondaeyeokjeom-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 333 · 블로그 리뷰 2,499 · 예약·단체 이용 가능·배달·남/녀 화장실 구분·포장·주차",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-dolsang-ruel-patipeulreiseu",
+    "region": "gyeonggi",
+    "name": "루엘 파티플레이스",
+    "district": "수원시 영통구 이의동",
+    "area": "수원·용인",
+    "lat": 37.312505,
+    "lng": 127.054845,
+    "summary": "출장 돌상·백일상 상차림 · 수원시 영통구 이의동",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1477-7222",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1268803002",
+     "kakaomap": "http://place.map.kakao.com/236178717"
+    },
+    "blog": [
+     {
+      "title": "수원 광교 루엘 파티플레이스 돌잔치 후기❤️",
+      "url": "https://blog.naver.com/santa811/224527763056"
+     },
+     {
+      "title": "돌잔치 계약 후기_루엘파티플레이스 라일락홀",
+      "url": "https://blog.naver.com/nakong98/224509562855"
+     },
+     {
+      "title": "수원 루엘파티플레이스 고퀄, 가성비 돌스냅 조은그라피(대표 촬영)....",
+      "url": "https://blog.naver.com/nmnmnmnm01/224500922090"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상"
+     ]
+    },
+    "moods": [],
+    "photo": "images/venues/gyeonggi-dolsang-ruel-patipeulreiseu-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-dolsang-ruel-patipeulreiseu-1.webp",
+     "images/venues/gyeonggi-dolsang-ruel-patipeulreiseu-2.webp",
+     "images/venues/gyeonggi-dolsang-ruel-patipeulreiseu-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 185 · 블로그 리뷰 310 · 남/녀 화장실 구분·유아의자·예약·단체 이용 가능·무선 인터넷·유아시설 (놀이방)",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-dolsang-mudeuonpati",
+    "region": "gyeonggi",
+    "name": "무드온파티",
+    "district": "수원시 팔달구 우만동",
+    "area": "수원·용인",
+    "lat": 37.2792996,
+    "lng": 127.0372687,
+    "summary": "출장 돌상·백일상 상차림 · 수원시 팔달구 우만동",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1390-6267",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1805337559",
+     "kakaomap": "http://place.map.kakao.com/1594485207"
+    },
+    "blog": [
+     {
+      "title": "아기 개월수 사진을 특별하게 만들어준 아이템 무드온파티 서커스....",
+      "url": "https://blog.naver.com/leaf_u_/224399316152"
+     },
+     {
+      "title": "아기생일풍선 무드온파티 서커스풍선으로 인생샷",
+      "url": "https://blog.naver.com/bbibyou/224397966708"
+     },
+     {
+      "title": "광교 돌잔치 풍선 추천｜코트야드 메리어트 호텔 점보풍선 배송 설....",
+      "url": "https://blog.naver.com/nuri6267/224454537283"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상"
+     ]
+    },
+    "moods": [],
+    "photo": "images/venues/gyeonggi-dolsang-mudeuonpati-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-dolsang-mudeuonpati-1.webp",
+     "images/venues/gyeonggi-dolsang-mudeuonpati-2.webp",
+     "images/venues/gyeonggi-dolsang-mudeuonpati-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 6 · 블로그 리뷰 127 · 포장·배달·예약·방문접수/출장·주차",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-dolsang-onyuteibeul",
+    "region": "gyeonggi",
+    "name": "온유테이블",
+    "district": "화성시 동탄구 영천동",
+    "area": "평택·화성·오산",
+    "lat": 37.2102128,
+    "lng": 127.0914041,
+    "summary": "출장 돌상·백일상 상차림 · 화성시 동탄구 영천동",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1309-7894",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1440464672",
+     "kakaomap": "http://place.map.kakao.com/934652671"
+    },
+    "blog": [
+     {
+      "title": "[육아] 셀프백일상 대여 온유테이블 내돈내산 후기",
+      "url": "https://blog.naver.com/kohy1414/224506505901"
+     },
+     {
+      "title": "셀프백일촬영 - 온유테이블 대여후기",
+      "url": "https://blog.naver.com/iponuser/224481190418"
+     },
+     {
+      "title": "셀프 백일상 | 온유테이블 오키드 백일상 • 한복대여 후기",
+      "url": "https://blog.naver.com/2t_up/224366876410"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상"
+     ]
+    },
+    "moods": [],
+    "photo": "images/venues/gyeonggi-dolsang-onyuteibeul-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-dolsang-onyuteibeul-1.webp",
+     "images/venues/gyeonggi-dolsang-onyuteibeul-2.webp",
+     "images/venues/gyeonggi-dolsang-onyuteibeul-3.webp"
+    ],
+    "note": "블로그 리뷰 22 · 예약·남/녀 화장실 구분·유아의자·무선 인터넷·단체 이용 가능·주차",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-dolsang-jeongyunbaekilsang",
+    "region": "gyeonggi",
+    "name": "정윤백일상",
+    "district": "수원시 권선구 금곡동",
+    "area": "수원·용인",
+    "lat": 37.2732872,
+    "lng": 126.9404737,
+    "summary": "출장 돌상·백일상 상차림 · 수원시 권선구 금곡동",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1322-2904",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1577092886",
+     "kakaomap": "http://place.map.kakao.com/695214055"
+    },
+    "blog": [
+     {
+      "title": "수원 화성 봉담 백일상 추천 정윤백일상 셀프백일상",
+      "url": "https://blog.naver.com/yezzo5/224511701676"
+     },
+     {
+      "title": "셀프 백일상 후기｜총각쓰떡 5만원대 백일떡·동탄 정윤 백일상 대....",
+      "url": "https://blog.naver.com/yejoo-c/224469238644"
+     },
+     {
+      "title": "[감성 백일상 추천] 정윤백일상 :: No.8 & 한복 대여 후기 상차림",
+      "url": "https://blog.naver.com/wjdals0066/224528948475"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상"
+     ]
+    },
+    "moods": [],
+    "photo": "images/venues/gyeonggi-dolsang-jeongyunbaekilsang-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-dolsang-jeongyunbaekilsang-1.webp",
+     "images/venues/gyeonggi-dolsang-jeongyunbaekilsang-2.webp",
+     "images/venues/gyeonggi-dolsang-jeongyunbaekilsang-3.webp"
+    ],
+    "note": "블로그 리뷰 36 · 예약",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-dolsang-bitnaon",
+    "region": "gyeonggi",
+    "name": "빛나온",
+    "district": "성남시 중원구 여수동",
+    "area": "성남·분당",
+    "lat": 37.4183371,
+    "lng": 127.1261296,
+    "summary": "출장 돌상·백일상 상차림 · 성남시 중원구 여수동",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1478-1573",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1902833759",
+     "kakaomap": "http://place.map.kakao.com/460792126"
+    },
+    "blog": [
+     {
+      "title": "분당.위례 돌끝맘 빛나온 돌상 후기",
+      "url": "https://blog.naver.com/sinhr0522/224489175351"
+     },
+     {
+      "title": "성남 자택 돌잔치, 하늘색 커튼 출장돌상 현장 후기 | 빛나온돌상",
+      "url": "https://blog.naver.com/binnaon_party/224519179601"
+     },
+     {
+      "title": "광교 행궁정찬 돌잔치, 리본베일 핑크 돌상 후기 | 빛나온돌상",
+      "url": "https://blog.naver.com/binnaon_party/224519204246"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상"
+     ]
+    },
+    "moods": [],
+    "photo": "images/venues/gyeonggi-dolsang-bitnaon-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-dolsang-bitnaon-1.webp",
+     "images/venues/gyeonggi-dolsang-bitnaon-2.webp",
+     "images/venues/gyeonggi-dolsang-bitnaon-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 3 · 블로그 리뷰 1 · 예약·포장·배달·단체 이용 가능·방문접수/출장·간편결제",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-dolsang-romaentikdolpati",
+    "region": "gyeonggi",
+    "name": "로맨틱돌파티",
+    "district": "부천시 원미구 역곡동",
+    "area": "부천·광명·시흥",
+    "lat": 37.4885135,
+    "lng": 126.8076647,
+    "summary": "출장 돌상·백일상 상차림 · 부천시 원미구 역곡동",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "070-4179-4620",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/31549666"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "출장 돌상"
+     ]
+    },
+    "moods": [],
+    "photo": "images/venues/gyeonggi-dolsang-romaentikdolpati-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-dolsang-romaentikdolpati-1.webp",
+     "images/venues/gyeonggi-dolsang-romaentikdolpati-2.webp",
+     "images/venues/gyeonggi-dolsang-romaentikdolpati-3.webp"
+    ],
+    "note": "블로그 리뷰 1",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-genieparty-gwacheon",
+    "region": "gyeonggi",
+    "name": "지니앤파티",
+    "district": "과천시 별양동",
+    "area": "안양·군포·과천",
+    "lat": 37.424461,
+    "lng": 126.9968084,
+    "summary": "이벤트,파티 · 과천시 별양동 · 출장 돌상·백일상",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1325-8960",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/20609975",
+     "blog": "https://blog.naver.com/heeya1468"
+    },
+    "blog": [
+     {
+      "title": "판교 더블트리바이힐튼_지니앤파티 돌상_내돈내산 후기",
+      "url": "https://blog.naver.com/garoro00/224472171119"
+     },
+     {
+      "title": "판교 백일잔치/ 우르르 판교점/ 지니앤파티/ 로이스타일 스냅촬영",
+      "url": "https://blog.naver.com/dr_yujin/224451948084"
+     },
+     {
+      "title": "소소한 돌잔치, 우설화 판교점 지니앤파티 돌상 후기",
+      "url": "https://blog.naver.com/michiko717/223850557254"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상"
+     ]
+    },
+    "photo": "images/venues/gyeonggi-genieparty-gwacheon-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-genieparty-gwacheon-1.webp",
+     "images/venues/gyeonggi-genieparty-gwacheon-2.webp",
+     "images/venues/gyeonggi-genieparty-gwacheon-3.webp"
+    ],
+    "note": "가격 돌상 35만원(돌상 31만+풍선 4만) · 돌상 대여 20만원대+떡 5만원 사례 · 조화 돌상·아기 의상 대여·간단 사회 포함 견적 · 운영 확인 2026-12-25 네이버 플레이스(이벤트·파티) 운영 확인. 과천 향촌6길, 출장 돌상·백일상 세팅 전문. 얼라노트 돌상 후기 8건(2025-04~2026-08), 다음 카페 공식 후기 확인. 출처: https://eollanote.com/place/%EB%8F%8C%EC%83%81/%EC%A7%80%EB%8B%88%EC%95%A4%ED%8C%8C%ED%8B%B0",
+    "updated_at": "2026-12-25T06:00:00"
+   },
+   {
+    "id": "gyeonggi-koala-dolsang-anyang",
+    "region": "gyeonggi",
+    "name": "코알라돌상",
+    "district": "안양시 만안구 안양동",
+    "area": "안양·군포·과천",
+    "lat": 37.4053987,
+    "lng": 126.9166479,
+    "summary": "소품대여 · 안양시 만안구 안양동 · 출장 돌상·백일상",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1376-9365",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1022515968"
+    },
+    "blog": [
+     {
+      "title": "집에서 아기 백일상 후기 (코알라돌상, 성남 덕순이네)",
+      "url": "https://blog.naver.com/hyemcheese/224523263736"
+     },
+     {
+      "title": "[내돈내산]코알라돌상 백일상 대여 후기",
+      "url": "https://blog.naver.com/b_salrim/224509164138"
+     },
+     {
+      "title": "셀프 백일상 대여 후기｜코알라 돌상 집에서 백일상 준비하기",
+      "url": "https://blog.naver.com/bukbukdad/224503192298"
+     }
+    ],
+    "tags": {
+     "type": [
+      "돌상 대여"
+     ]
+    },
+    "photo": "images/venues/gyeonggi-koala-dolsang-anyang-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-koala-dolsang-anyang-1.webp",
+     "images/venues/gyeonggi-koala-dolsang-anyang-2.webp",
+     "images/venues/gyeonggi-koala-dolsang-anyang-3.webp"
+    ],
+    "note": "가격 셀프 돌상 대여 39,800원(아기한복 무료 대여 포함) · 돌잡이용품 추가 3,000~4,500원 (2021-01 후기 기준) · 운영 확인 2026-12-25 네이버 플레이스(소품대여) 운영 확인. 안양 만안구, 셀프 돌상·백일상 대여(한복·소품 무료 대여 포함). 2021-01 사용 후기에서 대여가·구성 확인. 출처: https://m.blog.naver.com/topann/222197125382",
+    "updated_at": "2026-12-25T06:00:00"
+   },
+   {
+    "id": "gyeonggi-partysuette-hanam",
+    "region": "gyeonggi",
+    "name": "파티슈에뜨",
+    "district": "하남시 미사동",
+    "area": "하남·광주",
+    "lat": 37.5691025,
+    "lng": 127.2036057,
+    "summary": "소품대여 · 하남시 미사동 · 출장 돌상·백일상",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1591551936"
+    },
+    "blog": [
+     {
+      "title": "강동 하남 백일상 대여 업체 / '파티슈에뜨' 아기 백일상, 한복 대여....",
+      "url": "https://blog.naver.com/honey_bee0510/223967957001"
+     },
+     {
+      "title": "남양주 백일상 파티슈에뜨 한올테이블 보라 대여 솔직후기 왕강추",
+      "url": "https://blog.naver.com/suging324/223151783343"
+     },
+     {
+      "title": "파티슈에뜨 하남백일상 미사 백일상 강동백일상 남아 한복 안내해....",
+      "url": "https://blog.naver.com/dasan055/222995105393"
+     }
+    ],
+    "tags": {
+     "type": [
+      "돌상 대여"
+     ]
+    },
+    "photo": "images/venues/gyeonggi-partysuette-hanam-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-partysuette-hanam-1.webp",
+     "images/venues/gyeonggi-partysuette-hanam-2.webp",
+     "images/venues/gyeonggi-partysuette-hanam-3.webp"
+    ],
+    "note": "운영 확인 2026-12-25 네이버 플레이스(소품대여) 운영 확인. 하남 미사동로40번길 49-7. 상세 서비스·가격은 확인 필요. 출처: https://map.naver.com/p/entry/place/1591551936",
+    "updated_at": "2026-12-25T06:00:00"
+   },
+   {
+    "id": "gyeonggi-baekildolsangmoa-gimpo",
+    "region": "gyeonggi",
+    "name": "백일돌상모아",
+    "district": "김포시 운양동",
+    "area": "고양·파주·김포",
+    "lat": 37.6529868,
+    "lng": 126.6748021,
+    "summary": "소품대여 · 김포시 운양동 · 출장 돌상·백일상",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1325-1063",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1254646859"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "돌상 대여"
+     ]
+    },
+    "photo": "images/venues/gyeonggi-baekildolsangmoa-gimpo-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-baekildolsangmoa-gimpo-1.webp",
+     "images/venues/gyeonggi-baekildolsangmoa-gimpo-2.webp",
+     "images/venues/gyeonggi-baekildolsangmoa-gimpo-3.webp"
+    ],
+    "note": "가격 상차림+한복+돌잡이용품 구성 5만원 (자택 대여, 2026-04 후기) · 운영 확인 2026-12-25 네이버 플레이스(소품대여) 운영 확인. 김포한강11로, 백일·돌상 대여. 얼라노트 돌상 후기 1건(2026-04-01, 5만원 구성). 출처: https://eollanote.com/place/%EB%8F%8C%EC%83%81/%EB%B0%B1%EC%9D%BC%EB%8F%8C%EC%83%81%EB%AA%A8%EC%95%84",
+    "updated_at": "2026-12-25T06:00:00"
+   },
+   {
+    "id": "gyeonggi-subinmom-dolsang-paju",
+    "region": "gyeonggi",
+    "name": "수빈맘돌상",
+    "district": "파주시 문발동",
+    "area": "고양·파주·김포",
+    "lat": 37.7258364,
+    "lng": 126.6986484,
+    "summary": "이벤트,파티 · 파주시 문발동 · 출장 돌상·백일상",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "010-3180-1234",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1210398253",
+     "blog": "https://blog.naver.com/birthdayparty"
+    },
+    "blog": [
+     {
+      "title": "돌상대여 여성중앙이 추천한 수빈맘돌상입니다. (돌상대여 추천업....",
+      "url": "https://blog.naver.com/birthdayparty/221414849607"
+     },
+     {
+      "title": "수빈맘돌상 홈페이지",
+      "url": "https://blog.naver.com/birthdayparty/221404647963"
+     },
+     {
+      "title": "수빈맘돌상 ,돌잡이,돌복 당첨^^아싸~~~~~~비요",
+      "url": "https://blog.naver.com/lej5629/60120121913"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상"
+     ]
+    },
+    "photo": "images/venues/gyeonggi-subinmom-dolsang-paju-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-subinmom-dolsang-paju-1.webp",
+     "images/venues/gyeonggi-subinmom-dolsang-paju-2.webp",
+     "images/venues/gyeonggi-subinmom-dolsang-paju-3.webp"
+    ],
+    "note": "가격 확인 필요 (홈페이지·상담 문의) · 운영 확인 2026-12-25 네이버 플레이스(이벤트·파티) 운영 확인. 파주 교하동 지목로 68, 출장 돌상·파주 스튜디오 운영(자체 홈페이지 subin-mom.com). 출처: http://www.subin-mom.com/",
+    "updated_at": "2026-12-25T06:00:00"
    }
   ],
   "의상·한복": [
@@ -2071,6 +6719,1019 @@
      "images/venues/gyeonggi-haneulbit-hanbok-bucheon-2.webp",
      "images/venues/gyeonggi-haneulbit-hanbok-bucheon-3.webp"
     ]
+   },
+   {
+    "id": "gyeonggi-bomnal-jieun-hanbok",
+    "region": "gyeonggi",
+    "name": "봄날지은한복",
+    "district": "화성시 동탄구 장지동",
+    "area": "평택·화성·오산",
+    "lat": 37.1574901,
+    "lng": 127.1079896,
+    "summary": "한복 대여 · 돌잔치 한복·혼주",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "0507-1341-0790",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1120425427",
+     "kakaomap": "https://place.map.kakao.com/220564373"
+    },
+    "blog": [
+     {
+      "title": "동탄 봄날지은한복 (돌잔치 한복 대여)",
+      "url": "https://blog.naver.com/suemigod/224456383557"
+     },
+     {
+      "title": "돌잔치｜아기 의상대여 한복 동탄 '봄날지은한복', 드레스 '슈슈클....",
+      "url": "https://blog.naver.com/mang_6u/224450268446"
+     },
+     {
+      "title": "동탄 돌잔치 한복 ‘봄날지은한복’내돈내산",
+      "url": "https://blog.naver.com/jy_vvb/224447091619"
+     }
+    ],
+    "tags": {
+     "size": [
+      "아기",
+      "성인 여성",
+      "성인 남성"
+     ],
+     "fitting": [
+      "피팅 가능"
+     ]
+    },
+    "photo": "images/venues/gyeonggi-bomnal-jieun-hanbok-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-bomnal-jieun-hanbok-1.webp",
+     "images/venues/gyeonggi-bomnal-jieun-hanbok-2.webp",
+     "images/venues/gyeonggi-bomnal-jieun-hanbok-3.webp"
+    ],
+    "updated_at": "2026-12-25T04:00:00"
+   },
+   {
+    "id": "gyeonggi-hanbok-gukhyeonuriot-suwonbonjeom",
+    "region": "gyeonggi",
+    "name": "국현우리옷 수원본점",
+    "district": "수원시 권선구 권선동",
+    "area": "수원·용인",
+    "lat": 37.2612417,
+    "lng": 127.0239183,
+    "summary": "한복 대여·맞춤 · 수원시 권선구 권선동",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1476-1576",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/12072015"
+    },
+    "blog": [
+     {
+      "title": "[혼주 한복] 국현우리옷 수원본점 계약후기",
+      "url": "https://blog.naver.com/uyooa/224519980918"
+     },
+     {
+      "title": "[혼주한복] 국현우리옷 수원 본점 후기 (계약X)",
+      "url": "https://blog.naver.com/traveldiary-hye0/224517713689"
+     },
+     {
+      "title": "수원 한복집 국현우리옷 수원본점 혼주한복 계약 후기",
+      "url": "https://blog.naver.com/hj8904589/224497458079"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "moods": [],
+    "photo": "images/venues/gyeonggi-hanbok-gukhyeonuriot-suwonbonjeom-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-hanbok-gukhyeonuriot-suwonbonjeom-1.webp",
+     "images/venues/gyeonggi-hanbok-gukhyeonuriot-suwonbonjeom-2.webp",
+     "images/venues/gyeonggi-hanbok-gukhyeonuriot-suwonbonjeom-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 1,315 · 블로그 리뷰 1,011 · 무선 인터넷·예약·남/녀 화장실 구분·대기공간·주차",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-hanbok-beteulhanbok-suwonjeom",
+    "region": "gyeonggi",
+    "name": "베틀한복 수원점",
+    "district": "수원시 영통구 망포동",
+    "area": "수원·용인",
+    "lat": 37.2373951,
+    "lng": 127.0583022,
+    "summary": "한복 대여·맞춤 · 수원시 영통구 망포동",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "031-225-6988",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/13034907",
+     "kakaomap": "http://place.map.kakao.com/4773593"
+    },
+    "blog": [
+     {
+      "title": "베틀한복 수원점 후기~ 친정엄마 혼주 한복 변경 + 이모들 한복 대여",
+      "url": "https://blog.naver.com/wlw1000/224435402383"
+     },
+     {
+      "title": "한복 대여는 베틀한복 수원점에서 해야하는 이유!",
+      "url": "https://blog.naver.com/dayon__/224327134565"
+     },
+     {
+      "title": "돌잔치 한복 대여 후기 베틀한복 수원점",
+      "url": "https://blog.naver.com/n_nih_hi/224292859413"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "moods": [],
+    "photo": "images/venues/gyeonggi-hanbok-beteulhanbok-suwonjeom-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-hanbok-beteulhanbok-suwonjeom-1.webp",
+     "images/venues/gyeonggi-hanbok-beteulhanbok-suwonjeom-2.webp",
+     "images/venues/gyeonggi-hanbok-beteulhanbok-suwonjeom-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 660 · 블로그 리뷰 1,290 · 예약·주차·남/녀 화장실 구분·무선 인터넷·단체 이용 가능",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-hanbok-seonabihanbok",
+    "region": "gyeonggi",
+    "name": "서나비한복",
+    "district": "수원시 팔달구 인계동",
+    "area": "수원·용인",
+    "lat": 37.2671513,
+    "lng": 127.026323,
+    "summary": "한복 대여·맞춤 · 수원시 팔달구 인계동",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "031-233-3911",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1690769251",
+     "kakaomap": "http://place.map.kakao.com/131316141"
+    },
+    "blog": [
+     {
+      "title": "W11. 서나비 한복 ㅣ 수원 혼주 한복 대여 및 피팅 후기",
+      "url": "https://blog.naver.com/rang__log/224528372066"
+     },
+     {
+      "title": "수원혼주한복 수원서나비한복 후기",
+      "url": "https://blog.naver.com/843_gkssk/224524212800"
+     },
+     {
+      "title": "열번째. 수원혼주한복 수원서나비한복 양가혼주한복(260930)",
+      "url": "https://blog.naver.com/eunbi9701/224487885816"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "moods": [],
+    "photo": "images/venues/gyeonggi-hanbok-seonabihanbok-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-hanbok-seonabihanbok-1.webp",
+     "images/venues/gyeonggi-hanbok-seonabihanbok-2.webp",
+     "images/venues/gyeonggi-hanbok-seonabihanbok-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 431 · 블로그 리뷰 866 · 단체 이용 가능·예약·남/녀 화장실 구분·대기공간·주차",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-hanbok-mansumugang-suwonbonjeom",
+    "region": "gyeonggi",
+    "name": "만수무강 수원본점",
+    "district": "수원시 권선구 세류동",
+    "area": "수원·용인",
+    "lat": 37.2507261,
+    "lng": 127.0186353,
+    "summary": "한복 대여·맞춤 · 수원시 권선구 세류동",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1332-5233",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/21145750",
+     "kakaomap": "http://place.map.kakao.com/17340044"
+    },
+    "blog": [
+     {
+      "title": "만수무강 수원본점에서의 편안한 고급 원단 돌잔치한복",
+      "url": "https://blog.naver.com/juniora4348/224215177558"
+     },
+     {
+      "title": "만수무강 수원본점에서의 돌잔치한복 경험담",
+      "url": "https://blog.naver.com/blooma3944/224200250925"
+     },
+     {
+      "title": "돌잔치한복 대여의 정석 만수무강 수원본점",
+      "url": "https://blog.naver.com/luckzet/224140407780"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "moods": [],
+    "photo": "images/venues/gyeonggi-hanbok-mansumugang-suwonbonjeom-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-hanbok-mansumugang-suwonbonjeom-1.webp",
+     "images/venues/gyeonggi-hanbok-mansumugang-suwonbonjeom-2.webp",
+     "images/venues/gyeonggi-hanbok-mansumugang-suwonbonjeom-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 246 · 블로그 리뷰 1,090 · 예약",
+    "updated_at": "2026-12-25T03:50:00"
+   }
+  ],
+  "헤메": [
+   {
+    "id": "gyeonggi-cheongahan-nal-makeup",
+    "region": "gyeonggi",
+    "name": "청아한날 메이크업 광교점",
+    "district": "수원시 영통구 이의동",
+    "area": "수원·용인",
+    "lat": 37.2977753,
+    "lng": 127.0454207,
+    "summary": "메이크업 · 돌잔치·혼주 메이크업",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "0507-1419-1637",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1229804217",
+     "kakaomap": "https://place.map.kakao.com/183521236",
+     "site": "https://chahongsalon.com/"
+    },
+    "blog": [
+     {
+      "title": "수원메이크업 청아한날 메이크업 광교점 광교메이크업샵 방문 후기",
+      "url": "https://blog.naver.com/young3721/224476968912"
+     },
+     {
+      "title": "광교 헤어메이크업 [청아한날 메이크업 광교점] 두돌스냅 메이크업 ....",
+      "url": "https://blog.naver.com/ilyoung815/224445956870"
+     },
+     {
+      "title": "돌잔치 출장 메이크업 | 청아한날 메이크업 광교점",
+      "url": "https://blog.naver.com/zhaomin88/224444993057"
+     }
+    ],
+    "tags": {},
+    "photo": "images/venues/gyeonggi-cheongahan-nal-makeup-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-cheongahan-nal-makeup-1.webp",
+     "images/venues/gyeonggi-cheongahan-nal-makeup-2.webp",
+     "images/venues/gyeonggi-cheongahan-nal-makeup-3.webp"
+    ],
+    "updated_at": "2026-12-25T04:00:00"
+   },
+   {
+    "id": "gyeonggi-oreut-makeup",
+    "region": "gyeonggi",
+    "name": "오릇메이크업",
+    "district": "수원시 영통구 원천동",
+    "area": "수원·용인",
+    "lat": 37.271624,
+    "lng": 127.0589659,
+    "summary": "메이크업 · 돌잔치·혼주 메이크업",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "0507-1356-5026",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1912874719",
+     "kakaomap": "https://place.map.kakao.com/222915876"
+    },
+    "blog": [
+     {
+      "title": "광교 메이크업샵 추천 오릇메이크업에서 헤어메이크업 받고 온 후....",
+      "url": "https://blog.naver.com/bigpinksea/224313000798"
+     },
+     {
+      "title": "[수원메이크업샵]광교 오릇메이크업 세번째 방문후기(만삭촬영/돌....",
+      "url": "https://blog.naver.com/kongcheck88/224101983708"
+     },
+     {
+      "title": "광교메이크업 오릇메이크업, 브라이덜샤워 촬영 헤메 후기",
+      "url": "https://blog.naver.com/wlsekffo4452/223828044344"
+     }
+    ],
+    "tags": {
+     "type": [
+      "메이크업"
+     ]
+    },
+    "photo": "images/venues/gyeonggi-oreut-makeup-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-oreut-makeup-1.webp",
+     "images/venues/gyeonggi-oreut-makeup-2.webp",
+     "images/venues/gyeonggi-oreut-makeup-3.webp"
+    ],
+    "updated_at": "2026-12-25T04:00:00",
+    "note": "네이버 방문자 리뷰 160 · 블로그 리뷰 85 · 무선 인터넷·남/녀 화장실 구분·대기공간·예약·단체 이용 가능·방문접수/출장"
+   },
+   {
+    "id": "gyeonggi-heme-piembyuti",
+    "region": "gyeonggi",
+    "name": "피엠뷰티",
+    "district": "수원시 팔달구 남수동",
+    "area": "수원·용인",
+    "lat": 37.2817482,
+    "lng": 127.0197464,
+    "summary": "메이크업·헤어 · 수원시 팔달구 남수동",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1476-7926",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1947761977"
+    },
+    "blog": [
+     {
+      "title": "수원메이크업샵 피엠뷰티에서데일리메이크업 받고온후기",
+      "url": "https://blog.naver.com/gmltjsdl17/223869843235"
+     },
+     {
+      "title": "수원 행궁동 한복 스냅 헤어·메이크업 추천｜영화한복 제휴 업체 ....",
+      "url": "https://blog.naver.com/younghwahanbok/224469663740"
+     },
+     {
+      "title": "수원 행궁동 소규모 돌잔치｜대관·한복·돌스냅·헤어메이크업까지....",
+      "url": "https://blog.naver.com/younghwahanbok/224469683518"
+     }
+    ],
+    "tags": {
+     "type": [
+      "메이크업"
+     ]
+    },
+    "moods": [],
+    "photo": "images/venues/gyeonggi-heme-piembyuti-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-heme-piembyuti-1.webp",
+     "images/venues/gyeonggi-heme-piembyuti-2.webp",
+     "images/venues/gyeonggi-heme-piembyuti-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 80 · 블로그 리뷰 21 · 방문접수/출장·예약·무선 인터넷·대기공간·주차",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-heme-deoseutail-meikeueop",
+    "region": "gyeonggi",
+    "name": "더스타일 메이크업",
+    "district": "수원시 팔달구 화서동",
+    "area": "수원·용인",
+    "lat": 37.2847314,
+    "lng": 126.9903191,
+    "summary": "메이크업·헤어 · 수원시 팔달구 화서동",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1483-9511",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1502276881",
+     "kakaomap": "http://place.map.kakao.com/1945017046"
+    },
+    "blog": [
+     {
+      "title": "수원메이크업 더스타일 메이크업에서 하객 메이크업 받고 다녀온 ....",
+      "url": "https://blog.naver.com/mr_life65543/224512874666"
+     },
+     {
+      "title": "수원메이크업샵 더스타일 메이크업, 스튜디오 촬영 전 헤어메이크....",
+      "url": "https://blog.naver.com/jihye216_/224434557950"
+     },
+     {
+      "title": "혼주메이크업 맛집 '더스타일 메이크업' 한복 혼주 메이크업 후기~....",
+      "url": "https://blog.naver.com/hehehehe283/224503987499"
+     }
+    ],
+    "tags": {
+     "type": [
+      "메이크업"
+     ]
+    },
+    "moods": [],
+    "photo": "images/venues/gyeonggi-heme-deoseutail-meikeueop-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-heme-deoseutail-meikeueop-1.webp",
+     "images/venues/gyeonggi-heme-deoseutail-meikeueop-2.webp",
+     "images/venues/gyeonggi-heme-deoseutail-meikeueop-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 197 · 블로그 리뷰 298 · 방문접수/출장·예약·대기공간·남/녀 화장실 구분·단체 이용 가능·무선 인터넷",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-heme-mimoameikeueop-bundangjeom",
+    "region": "gyeonggi",
+    "name": "미모아메이크업 분당점",
+    "district": "성남시 분당구 구미동",
+    "area": "성남·분당",
+    "lat": 37.3405049,
+    "lng": 127.1080982,
+    "summary": "메이크업·헤어 · 성남시 분당구 구미동",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1332-8133",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1338513607",
+     "kakaomap": "http://place.map.kakao.com/1115793164"
+    },
+    "blog": [
+     {
+      "title": "[미모아 메이크업 분당점] 데일리 메이크업 & 헤어 솔직 후기 , 분당 ....",
+      "url": "https://blog.naver.com/ohhappyrin/224395392782"
+     },
+     {
+      "title": "분당 메이크업 촬영드레스 가봉날 미모아메이크업 분당점",
+      "url": "https://blog.naver.com/liebt71/224332339605"
+     },
+     {
+      "title": "분당 메이크업 미모아메이크업 분당점 데일리 헤메 솔직 후기! (+주....",
+      "url": "https://blog.naver.com/kkk8264/224283993752"
+     }
+    ],
+    "tags": {
+     "type": [
+      "메이크업"
+     ]
+    },
+    "moods": [],
+    "photo": "images/venues/gyeonggi-heme-mimoameikeueop-bundangjeom-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-heme-mimoameikeueop-bundangjeom-1.webp",
+     "images/venues/gyeonggi-heme-mimoameikeueop-bundangjeom-2.webp",
+     "images/venues/gyeonggi-heme-mimoameikeueop-bundangjeom-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 85 · 블로그 리뷰 120 · 예약·주차",
+    "updated_at": "2026-12-25T03:50:00"
+   }
+  ],
+  "케이크·꽃": [
+   {
+    "id": "gyeonggi-huicake-bundang",
+    "region": "gyeonggi",
+    "name": "휴케이크",
+    "district": "성남시 분당구 구미동",
+    "area": "성남·분당",
+    "lat": 37.3465772,
+    "lng": 127.1102543,
+    "summary": "분당 미금 레터링케이크 주문제작",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 58000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "58,000원~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차",
+    "phone": "0507-1306-5929",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1538893420",
+     "kakaomap": "https://place.map.kakao.com/1023078896"
+    },
+    "blog": [
+     {
+      "title": "분당 미금 휴케이크 레터링케이크 미니케이크 주문제작 후기",
+      "url": "https://blog.naver.com/eunjeongestherkim/224439859506"
+     },
+     {
+      "title": "미금역케이크 생화케이크 레터링 케이크 휴케이크",
+      "url": "https://blog.naver.com/ssk6599/224330421427"
+     },
+     {
+      "title": "분당 크리스마스케이크 추천 미금역 주문제작 레터링케이크 휴케이크",
+      "url": "https://blog.naver.com/gyomjilak/224525835503"
+     }
+    ],
+    "tags": {
+     "type": [
+      "케이크"
+     ]
+    },
+    "photo": "images/venues/gyeonggi-huicake-bundang-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-huicake-bundang-1.webp",
+     "images/venues/gyeonggi-huicake-bundang-2.webp",
+     "images/venues/gyeonggi-huicake-bundang-3.webp"
+    ],
+    "note": "네이버 플레이스 메뉴 기준 — 폭포케이크 (1호) 58,000원",
+    "updated_at": "2026-12-25T04:00:00"
+   },
+   {
+    "id": "gyeonggi-cake-peulreopi-peulrawo",
+    "region": "gyeonggi",
+    "name": "플러피 플라워",
+    "district": "성남시 수정구 신흥동",
+    "area": "성남·분당",
+    "lat": 37.4425898,
+    "lng": 127.151281,
+    "summary": "플라워 · 성남시 수정구 신흥동",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1408-7223",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1951455558",
+     "kakaomap": "http://place.map.kakao.com/1468148258"
+    },
+    "blog": [
+     {
+      "title": "성남 위례 분당 꽃집 플러피플라워 2026-2027 졸업식 꽃다발 예약 안내....",
+      "url": "https://blog.naver.com/fluffi__/224515601556"
+     }
+    ],
+    "tags": {
+     "type": [
+      "플라워"
+     ]
+    },
+    "moods": [],
+    "photo": "images/venues/gyeonggi-cake-peulreopi-peulrawo-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-cake-peulreopi-peulrawo-1.webp",
+     "images/venues/gyeonggi-cake-peulreopi-peulrawo-2.webp",
+     "images/venues/gyeonggi-cake-peulreopi-peulrawo-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 275 · 블로그 리뷰 89 · 포장·예약·무선 인터넷·배달·대기공간·간편결제",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-cake-deuryeobom-peulrawo",
+    "region": "gyeonggi",
+    "name": "드려봄 플라워",
+    "district": "고양시 일산동구 백석동",
+    "area": "고양·파주·김포",
+    "lat": 37.6459235,
+    "lng": 126.786467,
+    "summary": "플라워 · 고양시 일산동구 백석동",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1475-2131",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1282025916",
+     "kakaomap": "http://place.map.kakao.com/1808065846"
+    },
+    "blog": [
+     {
+      "title": "기념일 대형꽃다발 :: 일산 백석동 꽃집 드려봄플라워",
+      "url": "https://blog.naver.com/deryeobom/224458241354"
+     },
+     {
+      "title": "풍선 대형꽃다발 프로포즈 :: 일산 백석동 꽃집 드려봄플라워",
+      "url": "https://blog.naver.com/deryeobom/224458148325"
+     },
+     {
+      "title": "동탄 졸업식 꽃다발 예약 후기｜산척동 봄길플라워 35,000원 맞춤·화....",
+      "url": "https://blog.naver.com/haha880918/224528355048"
+     }
+    ],
+    "tags": {
+     "type": [
+      "플라워"
+     ]
+    },
+    "moods": [],
+    "photo": "images/venues/gyeonggi-cake-deuryeobom-peulrawo-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-cake-deuryeobom-peulrawo-1.webp",
+     "images/venues/gyeonggi-cake-deuryeobom-peulrawo-2.webp",
+     "images/venues/gyeonggi-cake-deuryeobom-peulrawo-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 87 · 블로그 리뷰 185 · 무선 인터넷·배달·예약·포장·주차",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-cake-ribeoeit-peulrawoaenpeulraenteu",
+    "region": "gyeonggi",
+    "name": "리버에잇 플라워앤플랜트",
+    "district": "용인시 수지구 동천동",
+    "area": "수원·용인",
+    "lat": 37.3377047,
+    "lng": 127.1021687,
+    "summary": "플라워 · 용인시 수지구 동천동",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1397-1168",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1936249177"
+    },
+    "blog": [
+     {
+      "title": "수지꽃집 동천동식물 동천유타워 리버에잇 플라워앤플랜트",
+      "url": "https://blog.naver.com/sesame9980/223250094148"
+     },
+     {
+      "title": "동천역 유타워 꽃집 : 리버에잇 플라워앤플랜트",
+      "url": "https://blog.naver.com/liasec/223859576580"
+     }
+    ],
+    "tags": {
+     "type": [
+      "플라워"
+     ]
+    },
+    "moods": [],
+    "photo": "images/venues/gyeonggi-cake-ribeoeit-peulrawoaenpeulraenteu-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-cake-ribeoeit-peulrawoaenpeulraenteu-1.webp",
+     "images/venues/gyeonggi-cake-ribeoeit-peulrawoaenpeulraenteu-2.webp",
+     "images/venues/gyeonggi-cake-ribeoeit-peulrawoaenpeulraenteu-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 42 · 블로그 리뷰 6 · 배달·예약·주차",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-cake-kkeulremangseupeulrawo",
+    "region": "gyeonggi",
+    "name": "끌레망스플라워",
+    "district": "고양시 덕양구 화정동",
+    "area": "고양·파주·김포",
+    "lat": 37.6278568,
+    "lng": 126.8289521,
+    "summary": "플라워 · 고양시 덕양구 화정동",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1357-2178",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/2058888664",
+     "kakaomap": "http://place.map.kakao.com/367451627"
+    },
+    "blog": [
+     {
+      "title": "고양 화정역 꽃집 끌레망스플라워, 화정동 크리스마스 꽃다발 후기",
+      "url": "https://blog.naver.com/wlqqhrl779/224523400329"
+     },
+     {
+      "title": "고양 화정동 꽃집 끌레망스플라워화정역 꽃다발 4만원대 선물 후기",
+      "url": "https://blog.naver.com/seh0204_/224519935739"
+     },
+     {
+      "title": "고양 화정역 꽃집 끌레망스플라워, 집안 분위기 확 살리는 감성 꽃....",
+      "url": "https://blog.naver.com/eunvy0122/224520864743"
+     }
+    ],
+    "tags": {
+     "type": [
+      "플라워"
+     ]
+    },
+    "moods": [],
+    "photo": "images/venues/gyeonggi-cake-kkeulremangseupeulrawo-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-cake-kkeulremangseupeulrawo-1.webp",
+     "images/venues/gyeonggi-cake-kkeulremangseupeulrawo-2.webp",
+     "images/venues/gyeonggi-cake-kkeulremangseupeulrawo-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 12 · 블로그 리뷰 8 · 예약·주차·반려동물 동반",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-cake-saeronekeikeu",
+    "region": "gyeonggi",
+    "name": "새로네케이크",
+    "district": "수원시 팔달구 고등동",
+    "area": "수원·용인",
+    "lat": 37.2744173,
+    "lng": 127.0036333,
+    "summary": "케이크 · 수원시 팔달구 고등동",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1317-7240",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/2010391192",
+     "kakaomap": "http://place.map.kakao.com/1424552043"
+    },
+    "blog": [
+     {
+      "title": "새로네케이크 이모저모 ˖ ꒰͡ ͜ ï ͜ ͡꒱ ⁺",
+      "url": "https://blog.naver.com/saeronea_cake/224500503022"
+     }
+    ],
+    "tags": {
+     "type": [
+      "케이크"
+     ]
+    },
+    "moods": [],
+    "photo": "images/venues/gyeonggi-cake-saeronekeikeu-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-cake-saeronekeikeu-1.webp",
+     "images/venues/gyeonggi-cake-saeronekeikeu-2.webp",
+     "images/venues/gyeonggi-cake-saeronekeikeu-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 33 · 블로그 리뷰 11 · 포장·배달·방문접수/출장·예약·주차",
+    "updated_at": "2026-12-25T03:50:00"
+   }
+  ],
+  "답례품": [
+   {
+    "id": "gyeonggi-gift-obeunaenti",
+    "region": "gyeonggi",
+    "name": "오븐앤티",
+    "district": "성남시 분당구 서현동",
+    "area": "성남·분당",
+    "lat": 37.3846046,
+    "lng": 127.1220848,
+    "summary": "돌잔치 답례품 · 성남시 분당구 서현동",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "03-7154-3605",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1666162899",
+     "kakaomap": "http://place.map.kakao.com/174286495"
+    },
+    "blog": [
+     {
+      "title": "야탑 오븐앤티 신상 디저트카페, 딸기머랭롤과 수제 구움과자 후기",
+      "url": "https://blog.naver.com/mohaji_log/224518772477"
+     }
+    ],
+    "tags": {
+     "type": [
+      "답례품"
+     ]
+    },
+    "moods": [],
+    "photo": "images/venues/gyeonggi-gift-obeunaenti-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-gift-obeunaenti-1.webp",
+     "images/venues/gyeonggi-gift-obeunaenti-2.webp",
+     "images/venues/gyeonggi-gift-obeunaenti-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 1,241 · 블로그 리뷰 117 · 포장·무선 인터넷·간편결제·주차",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-gift-3gongjang",
+    "region": "gyeonggi",
+    "name": "3공장",
+    "district": "고양시 일산동구 백석동",
+    "area": "고양·파주·김포",
+    "lat": 37.6493162,
+    "lng": 126.784696,
+    "summary": "돌잔치 답례품 · 고양시 일산동구 백석동",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "031-817-5580",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1894156910",
+     "kakaomap": "http://place.map.kakao.com/481420499"
+    },
+    "blog": [
+     {
+      "title": "일산 백석 카페 3공장｜내돈내산 휘낭시에 디저트 후기",
+      "url": "https://blog.naver.com/kuhoot/224526418008"
+     },
+     {
+      "title": "[일산 백석동 카페] 크리스마스 트리와 디저트가 맛있는 감성 카페 '....",
+      "url": "https://blog.naver.com/guwlwlwl/224507283540"
+     }
+    ],
+    "tags": {
+     "type": [
+      "답례품"
+     ]
+    },
+    "moods": [],
+    "photo": "images/venues/gyeonggi-gift-3gongjang-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-gift-3gongjang-1.webp",
+     "images/venues/gyeonggi-gift-3gongjang-2.webp",
+     "images/venues/gyeonggi-gift-3gongjang-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 441 · 블로그 리뷰 295 · 무선 인터넷·포장·예약·간편결제",
+    "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "gyeonggi-gift-beulraekdijeoteu",
+    "region": "gyeonggi",
+    "name": "블랙디저트",
+    "district": "고양시 일산동구 정발산동",
+    "area": "고양·파주·김포",
+    "lat": 37.6747054,
+    "lng": 126.780768,
+    "summary": "돌잔치 답례품 · 고양시 일산동구 정발산동",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "phone": "0507-1475-1765",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/2024797790",
+     "kakaomap": "http://place.map.kakao.com/1740545446"
+    },
+    "blog": [
+     {
+      "title": "블랙디저트 겉바속촉 수제 르뱅쿠키 답례품 선물세트 후기",
+      "url": "https://blog.naver.com/precise981/224471450184"
+     },
+     {
+      "title": "수제 르뱅쿠키 선물세트 블랙디저트, 센스 있는 답례품 추천",
+      "url": "https://blog.naver.com/kseula00/224515498020"
+     },
+     {
+      "title": "수능 답례품 추천, 블랙디저트 수제 르뱅쿠키 6구 솔직 후기",
+      "url": "https://blog.naver.com/dms22dud/224470870127"
+     }
+    ],
+    "tags": {
+     "type": [
+      "답례품"
+     ]
+    },
+    "moods": [],
+    "photo": "images/venues/gyeonggi-gift-beulraekdijeoteu-1.webp",
+    "photos": [
+     "images/venues/gyeonggi-gift-beulraekdijeoteu-1.webp",
+     "images/venues/gyeonggi-gift-beulraekdijeoteu-2.webp",
+     "images/venues/gyeonggi-gift-beulraekdijeoteu-3.webp"
+    ],
+    "note": "네이버 방문자 리뷰 189 · 블로그 리뷰 16 · 포장·배달·무선 인터넷·간편결제·주차",
+    "updated_at": "2026-12-25T03:50:00"
    }
   ]
  }
