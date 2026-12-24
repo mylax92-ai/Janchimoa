@@ -1,0 +1,687 @@
+{
+ "meta": {
+  "verified_date": "2026-12-25",
+  "region": "chungbuk"
+ },
+ "categories": {
+  "장소·룸": [
+   {
+    "id": "chungbuk-dasot-studio",
+    "region": "chungbuk",
+    "name": "다소곳스튜디오",
+    "district": "청주시 서원구 죽림동",
+    "area": "청주",
+    "lat": 36.6136814,
+    "lng": 127.4455155,
+    "summary": "청주 소규모 돌잔치·돌스냅 스튜디오 · 단독 공간대여",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1495-4477",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1713640974",
+     "kakaomap": "http://place.map.kakao.com/1071465521",
+     "blog": "https://blog.naver.com/dasogot_studio"
+    },
+    "blog": [
+     {
+      "title": "다소곳스튜디오 핑크 드레스 공주님 돌스냅",
+      "url": "https://blog.naver.com/lucynpaul_snap/224527158577"
+     },
+     {
+      "title": "청주 다소곳스튜디오 돌잔치 사샤아이폰스냅 촬영후기 | 햇살 예뻤....",
+      "url": "https://blog.naver.com/sachasnap/224526485479"
+     },
+     {
+      "title": "[청주 돌잔치] 청주 소규모 돌잔치 장소 다소곳 스튜디오 계약후기,....",
+      "url": "https://blog.naver.com/ibnueloes/224522798314"
+     }
+    ],
+    "tags": {
+     "type": [
+      "파티룸"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/chungbuk-dasot-studio-2.webp",
+    "photos": [
+     "images/venues/chungbuk-dasot-studio-2.webp",
+     "images/venues/chungbuk-dasot-studio-3.webp",
+     "images/venues/chungbuk-dasot-studio-1.webp"
+    ],
+    "note": "유아의자·놀이방·주차 · 돌잔치 사샤아이폰스냅·돌스냅 후기",
+    "updated_at": "2026-12-25T03:10:00"
+   },
+   {
+    "id": "chungbuk-sionsijae",
+    "region": "chungbuk",
+    "name": "시온시재",
+    "district": "청주시 청원구 내덕동",
+    "area": "청주",
+    "lat": 36.6623624,
+    "lng": 127.4808467,
+    "summary": "청주 한옥 프라이빗 돌잔치 스튜디오 · 한복 피팅",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1321-3532",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/2097481266",
+     "kakaomap": "http://place.map.kakao.com/1751371371",
+     "blog": "https://blog.naver.com/sionsijae"
+    },
+    "blog": [
+     {
+      "title": "청주 돌잔치 장소 시온시재 후기 소규모 한옥 돌잔치, 한복 당일 피....",
+      "url": "https://blog.naver.com/ourday_678/224526109234"
+     },
+     {
+      "title": "시온시재 청주 한옥 소규모 프라이빗 돌잔치&스냅 찐 후기",
+      "url": "https://blog.naver.com/willthiswork/224523880717"
+     },
+     {
+      "title": "청주돌스냅 시온시재 한옥 스튜디오 소규모 돌잔치 가족모임 스몰....",
+      "url": "https://blog.naver.com/snap_croquis/224502471340"
+     }
+    ],
+    "tags": {
+     "type": [
+      "별채"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "한옥·전통",
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/chungbuk-sionsijae-1.webp",
+    "photos": [
+     "images/venues/chungbuk-sionsijae-1.webp",
+     "images/venues/chungbuk-sionsijae-2.webp",
+     "images/venues/chungbuk-sionsijae-3.webp"
+    ],
+    "note": "한옥 단독대관 · 당일 한복 피팅 후기 · 주차",
+    "updated_at": "2026-12-25T03:10:00"
+   },
+   {
+    "id": "chungbuk-meid-yul",
+    "region": "chungbuk",
+    "name": "메이드율 스튜디오",
+    "district": "청주시 서원구 성화동",
+    "area": "청주",
+    "lat": 36.6139806,
+    "lng": 127.4457713,
+    "summary": "청주 소규모 돌잔치 스튜디오 · 돌상·돌스냅",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1367-0144",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1266512138",
+     "kakaomap": "http://place.map.kakao.com/2009881645",
+     "blog": "https://blog.naver.com/bbomi_aunt"
+    },
+    "blog": [
+     {
+      "title": "[청주 소규모 돌잔치] 메이드율스튜디오 돌잔치 예약 후기",
+      "url": "https://blog.naver.com/dkdkud818/224505011255"
+     },
+     {
+      "title": "[청주 돌스냅] 청주 메이드율스튜디오 돌잔치 후기 (포마이리틀 돌....",
+      "url": "https://blog.naver.com/foreverussnap/224499553236"
+     },
+     {
+      "title": "청주 소규모 돌잔치 준비, 메이드율스튜디오 예약 후기 (짝꿍 구해....",
+      "url": "https://blog.naver.com/whdmstjs2/224499491148"
+     }
+    ],
+    "tags": {
+     "type": [
+      "파티룸"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/chungbuk-meid-yul-2.webp",
+    "photos": [
+     "images/venues/chungbuk-meid-yul-2.webp",
+     "images/venues/chungbuk-meid-yul-1.webp"
+    ],
+    "note": "소규모 돌잔치 예약 후기 다수 · 돌상 세팅 공간 · 주차",
+    "updated_at": "2026-12-25T03:10:00"
+   },
+   {
+    "id": "chungbuk-sangchungotak",
+    "region": "chungbuk",
+    "name": "상춘고택",
+    "district": "청주시 흥덕구 옥산면",
+    "area": "청주",
+    "lat": 36.6869548,
+    "lng": 127.4072982,
+    "summary": "청주 옥산 한옥 한정식 · 소규모~대규모 돌잔치·상견례",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 35000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "1인 3.5만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "043-213-7772",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1939765039",
+     "kakaomap": "http://place.map.kakao.com/89077042"
+    },
+    "blog": [
+     {
+      "title": "청주 상춘고택 돌잔치 소규모 전통 돌스냅 촬영",
+      "url": "https://blog.naver.com/astersnap/224464612204"
+     },
+     {
+      "title": "소규모 대규모 청주 돌잔치 식당, 상춘고택 후기",
+      "url": "https://blog.naver.com/soenrose/224525073969"
+     },
+     {
+      "title": "청주 상춘고택 돌스냅 후기 - 레이스냅",
+      "url": "https://blog.naver.com/raysnap1/224434343359"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "한옥·전통"
+    ],
+    "photo": "images/venues/chungbuk-sangchungotak-1.webp",
+    "photos": [
+     "images/venues/chungbuk-sangchungotak-1.webp",
+     "images/venues/chungbuk-sangchungotak-2.webp"
+    ],
+    "note": "매화정식 35,000원·55,000원 코스 후기 · 전용 주차장 · 상견례·가족모임",
+    "updated_at": "2026-12-25T03:10:00"
+   },
+   {
+    "id": "chungbuk-bluechair-sonetto",
+    "region": "chungbuk",
+    "name": "블루체어소네뜨",
+    "district": "청주시 서원구 미평동",
+    "area": "청주",
+    "lat": 36.6012261,
+    "lng": 127.4590859,
+    "summary": "청주 돌잔치 전문 뷔페 · 돌스냅 연계",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1439-5952",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/2062506951"
+    },
+    "blog": [
+     {
+      "title": "블루체어소네뜨 돌잔치 돌스냅 이와스냅 베이직플러스 예약후기",
+      "url": "https://blog.naver.com/eewa_snap/224518919280"
+     },
+     {
+      "title": "#1 돌잔치 장소 정하기 ! / 블루체어 소네뜨",
+      "url": "https://blog.naver.com/kcw5383/224429813933"
+     },
+     {
+      "title": "블루체어소네뜨 돌잔치 돌스냅 이와스냅 베이직 예약후기",
+      "url": "https://blog.naver.com/eewa_snap/224341383145"
+     }
+    ],
+    "tags": {
+     "type": [
+      "뷔페"
+     ],
+     "room": []
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/chungbuk-bluechair-sonetto-1.webp",
+    "photos": [
+     "images/venues/chungbuk-bluechair-sonetto-1.webp"
+    ],
+    "note": "돌잔치 돌스냅(이와스냅 베이직플러스) 예약 후기 · 돌잔치 장소 후기",
+    "updated_at": "2026-12-25T03:10:00"
+   },
+   {
+    "id": "chungbuk-munhwadang",
+    "region": "chungbuk",
+    "name": "문화당",
+    "district": "충주시 연수동",
+    "area": "충주·제천",
+    "lat": 36.987914,
+    "lng": 127.941844,
+    "summary": "충주 한식 코스 · 상견례·돌잔치·환갑·칠순",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "043-845-6274",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/19934338",
+     "kakaomap": "http://place.map.kakao.com/13105347"
+    },
+    "blog": [
+     {
+      "title": "충주 문화당 상견례, 돌잔치, 환갑, 칠순 코스요리 메뉴 내돈내산 ....",
+      "url": "https://blog.naver.com/rad223/224503237123"
+     },
+     {
+      "title": "[충주 맛집] 문화당",
+      "url": "https://blog.naver.com/jakesday/224202142538"
+     },
+     {
+      "title": "충주 문화당 돌잔치 돌상 샤인파티 스냅 멜비유",
+      "url": "https://blog.naver.com/morning5229/224072841129"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ],
+     "room": []
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/chungbuk-munhwadang-1.webp",
+    "photos": [
+     "images/venues/chungbuk-munhwadang-1.webp",
+     "images/venues/chungbuk-munhwadang-2.webp"
+    ],
+    "note": "상견례·돌잔치·환갑·칠순 코스요리 운영 · 단체·주차",
+    "updated_at": "2026-12-25T03:10:00"
+   }
+  ],
+  "스냅·영상": [
+   {
+    "id": "chungbuk-aster",
+    "region": "chungbuk",
+    "name": "아스테르스냅&스튜디오",
+    "district": "청주시 청원구 율량동",
+    "area": "청주",
+    "lat": 36.668331,
+    "lng": 127.4924749,
+    "summary": "청주 돌스냅·아기사진 스튜디오 · 한옥 출장촬영",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1342-8086",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1463128938",
+     "kakaomap": "http://place.map.kakao.com/1675268715",
+     "blog": "https://blog.naver.com/astersnap"
+    },
+    "blog": [
+     {
+      "title": "돌잔치 스냅)아스테르스냅&스튜디오",
+      "url": "https://blog.naver.com/dongglory/224185123000"
+     },
+     {
+      "title": "청주 상춘고택 돌잔치 한옥 돌스냅 : 아스테르스냅",
+      "url": "https://blog.naver.com/meenninen/224169385358"
+     },
+     {
+      "title": "[아기돌잔치촬영/아스테르스냅] 청주 아스테르스냅 아기돌스냅 돌....",
+      "url": "https://blog.naver.com/eunjung326/223897131778"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "moods": [
+     "인물·스튜디오",
+     "야외·출장스냅"
+    ],
+    "photo": "images/venues/chungbuk-aster-2.webp",
+    "photos": [
+     "images/venues/chungbuk-aster-2.webp",
+     "images/venues/chungbuk-aster-3.webp"
+    ],
+    "note": "상춘고택 한옥 돌스냅·아기 돌스냅 후기 · 주차",
+    "updated_at": "2026-12-25T03:10:00"
+   },
+   {
+    "id": "chungbuk-iwa",
+    "region": "chungbuk",
+    "name": "이와스냅",
+    "district": "청주시 청원구 율량동",
+    "area": "청주",
+    "lat": 36.6692173,
+    "lng": 127.4878302,
+    "summary": "청주 아이폰 돌스냅 스튜디오",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/2005321554",
+     "blog": "https://blog.naver.com/eewa_snap"
+    },
+    "blog": [
+     {
+      "title": "돌잔치 준비 시작! [ 청주 아이폰 스냅 | 돌잔치 스냅 | 이와스냅 ]",
+      "url": "https://blog.naver.com/ebsyd12/224524855933"
+     },
+     {
+      "title": "청주 이와스냅 계약 후기(돌잔치스냅,청주아이폰스냅,이와스냅)",
+      "url": "https://blog.naver.com/ayqo/224520114569"
+     },
+     {
+      "title": "청주 돌잔치스냅_이와스냅 계약후기(짝꿍완료!)",
+      "url": "https://blog.naver.com/eun2884_/224516065244"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "moods": [
+     "야외·출장스냅"
+    ],
+    "photo": "images/venues/chungbuk-iwa-1.webp",
+    "photos": [
+     "images/venues/chungbuk-iwa-1.webp"
+    ],
+    "note": "아이폰 돌스냅 계약 후기 다수 · 돌잔치 스냅",
+    "updated_at": "2026-12-25T03:10:00"
+   },
+   {
+    "id": "chungbuk-moa-studio-chungju",
+    "region": "chungbuk",
+    "name": "모아스튜디오",
+    "district": "충주시 대소원면",
+    "area": "충주·제천",
+    "lat": 36.9870753,
+    "lng": 127.8325457,
+    "summary": "충주 소규모 돌잔치 패키지 스튜디오 · 아기 돌사진",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1348854678",
+     "kakaomap": "http://place.map.kakao.com/1610305402",
+     "blog": "https://blog.naver.com/merv_u"
+    },
+    "blog": [
+     {
+      "title": "충주 소규모 돌잔치 후기 | 직계가족 7명 모아스튜디오 돌잔치 패키....",
+      "url": "https://blog.naver.com/edenforest_/224373280526"
+     },
+     {
+      "title": "충주 모아스튜디오에서 소규모 돌잔치 예약 | 아기 돌 사진, 가족사....",
+      "url": "https://blog.naver.com/edenforest_/224349754523"
+     },
+     {
+      "title": "산이 첫돌 기록 카페밤밭 돌잔치 랄라래빗 떡언니네 모아스튜디오",
+      "url": "https://blog.naver.com/oshoia/224340174552"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "moods": [
+     "인물·스튜디오"
+    ],
+    "photo": "images/venues/chungbuk-moa-studio-chungju-1.webp",
+    "photos": [
+     "images/venues/chungbuk-moa-studio-chungju-1.webp",
+     "images/venues/chungbuk-moa-studio-chungju-2.webp",
+     "images/venues/chungbuk-moa-studio-chungju-3.webp"
+    ],
+    "note": "직계가족 7명 소규모 돌잔치 패키지 후기 · 유아시설·주차",
+    "updated_at": "2026-12-25T03:10:00"
+   }
+  ],
+  "상차림": [
+   {
+    "id": "chungbuk-onjeongtable",
+    "region": "chungbuk",
+    "name": "온정테이블",
+    "district": "청주시 상당구 금천동",
+    "area": "청주",
+    "lat": 36.6287293,
+    "lng": 127.5117169,
+    "summary": "청주 백일상·돌상 대여 · 셀프 세팅",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 55000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "백일상 5.5만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1398-3528",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/2024574687",
+     "kakaomap": "http://place.map.kakao.com/653532227"
+    },
+    "blog": [
+     {
+      "title": "청주 백일상 대여 온정테이블 가심비 대만족 상세후기",
+      "url": "https://blog.naver.com/narazoa89/224470657728"
+     },
+     {
+      "title": "[청주 온정테이블] 셀프 백일상 후기 : 아주 맘에 든...",
+      "url": "https://blog.naver.com/nahahaha00-/224364725034"
+     },
+     {
+      "title": "청주 백일상 대여, 돌상 대여 '온정테이블'",
+      "url": "https://blog.naver.com/jjilwol/224163482958"
+     }
+    ],
+    "tags": {
+     "type": [
+      "백일상",
+      "출장 돌상"
+     ]
+    },
+    "photo": "images/venues/chungbuk-onjeongtable-1.webp",
+    "photos": [
+     "images/venues/chungbuk-onjeongtable-1.webp",
+     "images/venues/chungbuk-onjeongtable-2.webp",
+     "images/venues/chungbuk-onjeongtable-3.webp"
+    ],
+    "note": "백일상 대여 5.5만~7.5만원 후기 · 추가금 없는 가성비 후기 · 주차",
+    "updated_at": "2026-12-25T03:10:00"
+   },
+   {
+    "id": "chungbuk-partyglam",
+    "region": "chungbuk",
+    "name": "파티글램",
+    "district": "청주시 상당구 서문동",
+    "area": "청주",
+    "lat": 36.6330996,
+    "lng": 127.4833303,
+    "summary": "청주 돌상 세팅 스튜디오 · 돌잔치 데코",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "043-221-0224",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1116566185",
+     "kakaomap": "http://place.map.kakao.com/424432455"
+    },
+    "blog": [
+     {
+      "title": "청주돌상은 파티글램에서 완벽세팅해요",
+      "url": "https://blog.naver.com/wlsgh3640/222191541215"
+     },
+     {
+      "title": "☆청주돌상, 청주돌잔치☆ 파티글램에서!",
+      "url": "https://blog.naver.com/wlsgh3640/221504482536"
+     },
+     {
+      "title": "청주 돌잔치, 청주돌상은 ☆파티글램☆",
+      "url": "https://blog.naver.com/wlsgh3640/221493823339"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상"
+     ]
+    },
+    "photo": "images/venues/chungbuk-partyglam-2.webp",
+    "photos": [
+     "images/venues/chungbuk-partyglam-2.webp",
+     "images/venues/chungbuk-partyglam-3.webp"
+    ],
+    "note": "청주 돌상·돌잔치 세팅 후기 · 예약제 · 주차",
+    "updated_at": "2026-12-25T03:10:00"
+   },
+   {
+    "id": "chungbuk-janchnal",
+    "region": "chungbuk",
+    "name": "잔칫날",
+    "district": "청주시 청원구 율량동",
+    "area": "청주",
+    "lat": 36.6663045,
+    "lng": 127.4921503,
+    "summary": "청주 백일·돌 촬영 스튜디오·상차림",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1396-4769",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1671516113",
+     "kakaomap": "http://place.map.kakao.com/1257972435"
+    },
+    "blog": [
+     {
+      "title": "청주 백일촬영추천:잔칫날스튜디오",
+      "url": "https://blog.naver.com/yj931121/224508752061"
+     },
+     {
+      "title": "청주 백일·돌 촬영, 어떤 프로그램을 선택하면 좋을까요? 잔칫날스....",
+      "url": "https://blog.naver.com/shal93/224342437006"
+     }
+    ],
+    "tags": {
+     "type": [
+      "백일상",
+      "출장 돌상"
+     ]
+    },
+    "photo": "images/venues/chungbuk-janchnal-1.webp",
+    "photos": [
+     "images/venues/chungbuk-janchnal-1.webp",
+     "images/venues/chungbuk-janchnal-2.webp",
+     "images/venues/chungbuk-janchnal-3.webp"
+    ],
+    "note": "청주 백일·돌 촬영 프로그램 운영 · 백일상·돌상",
+    "updated_at": "2026-12-25T03:10:00"
+   }
+  ]
+ }
+}
