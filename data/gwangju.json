@@ -1,0 +1,702 @@
+{
+ "meta": {
+  "verified_date": "2026-12-25",
+  "region": "gwangju"
+ },
+ "categories": {
+  "장소·룸": [
+   {
+    "id": "gwangju-holidayinn-hourglass",
+    "region": "gwangju",
+    "name": "홀리데이인 광주호텔 모래시계 레스토랑",
+    "district": "서구 치평동",
+    "area": "상무·서구",
+    "lat": 35.1476243,
+    "lng": 126.838128,
+    "summary": "홀리데이인 광주 1층 모래시계 뷔페 · 단체 돌잔치",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 88000,
+    "price_unit": "person",
+    "price_status": "verified",
+    "price_text": "1인 8.8만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "062-610-7000",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/19560475",
+     "kakaomap": "http://place.map.kakao.com/17462523",
+     "site": "http://higwangju.com/index.php?cate=004001"
+    },
+    "blog": [
+     {
+      "title": "광주 뷔페 추천 홀리데이인 광주호텔 모래시계 레스토랑 해산물 주....",
+      "url": "https://blog.naver.com/147048/224138443458"
+     },
+     {
+      "title": "광주 랍스터 맛집 홀리데이 인 광주호텔 모래시계레스토랑 평일 석....",
+      "url": "https://blog.naver.com/cuteminicho/223059745149"
+     },
+     {
+      "title": "광주 돌잔치 식당 홀리데이인 광주호텔 모래시계 뷔페 레스토랑 후....",
+      "url": "https://blog.naver.com/ja5876/224316621098"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔"
+     ],
+     "room": []
+    },
+    "moods": [
+     "호텔·모던"
+    ],
+    "photo": "images/venues/gwangju-holidayinn-hourglass-1.webp",
+    "photos": [
+     "images/venues/gwangju-holidayinn-hourglass-1.webp",
+     "images/venues/gwangju-holidayinn-hourglass-2.webp",
+     "images/venues/gwangju-holidayinn-hourglass-3.webp"
+    ],
+    "note": "주말 중식 뷔페 성인 88,000원·석식 132,000원·조식 38,500원 · 30인 이상 예약 시 주중 뷔페 가능 · 134석 뷔페 레스토랑·8인 이상 단체 예약 · 아기의자·단체사진 서비스",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "gwangju-brave-lotte-paravue",
+    "region": "gwangju",
+    "name": "브리브 광주 바이 롯데호텔 파라뷰",
+    "district": "서구 치평동",
+    "area": "상무·서구",
+    "lat": 35.152059,
+    "lng": 126.8505191,
+    "summary": "브리브 광주 바이 롯데호텔 17층 파라뷰 뷔페 · 돌잔치",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 88000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "1인 8.8만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "062-717-7000",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/2019453509",
+     "kakaomap": "http://place.map.kakao.com/21312252",
+     "site": "https://www.lottehotel.com/gwangju-breev/ko"
+    },
+    "blog": [
+     {
+      "title": "광주 호텔뷔페 브리브 광주 바이 롯데호텔 파라뷰, 아들과 다녀온 ....",
+      "url": "https://blog.naver.com/wnaldud3255/224474912794"
+     },
+     {
+      "title": "# 브리브 광주 바이 롯데호텔 파라뷰 레스토랑 디너 뷔페 후기",
+      "url": "https://blog.naver.com/hxxmx-/224461935025"
+     },
+     {
+      "title": "광주돌스냅, 브리브 광주 바이 롯데호텔 파라뷰 소규모 돌잔치, 스....",
+      "url": "https://blog.naver.com/suringe/224318753047"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔"
+     ],
+     "room": []
+    },
+    "moods": [
+     "호텔·모던"
+    ],
+    "photo": "images/venues/gwangju-brave-lotte-paravue-1.webp",
+    "photos": [
+     "images/venues/gwangju-brave-lotte-paravue-1.webp",
+     "images/venues/gwangju-brave-lotte-paravue-2.webp",
+     "images/venues/gwangju-brave-lotte-paravue-3.webp"
+    ],
+    "note": "뷔페 1인 88,000원(2026-07-30 기준, 기간 한정 생맥주 포함) · 50인 미만 대관료 400,000원 · 50인 이상 대관료 없음",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "gwangju-lumiel",
+    "region": "gwangju",
+    "name": "르미엘",
+    "district": "광산구 수완동",
+    "area": "광산",
+    "lat": 35.1993422,
+    "lng": 126.833295,
+    "summary": "광주 광산 프리미엄 뷔페 · 돌잔치 전문",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 40000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "1인 4만~",
+    "capacity_min": 50,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1436-4025",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1674431918",
+     "kakaomap": "http://place.map.kakao.com/1141706986"
+    },
+    "blog": [
+     {
+      "title": "광주 수완지구 소규모 돌잔치 르미엘 10명도 가능한 곳 뷔페 대박 내....",
+      "url": "https://blog.naver.com/party202yo/224527294325"
+     },
+     {
+      "title": "[광주 아이무드퍼스트 돌스냅 127] 2026.2.22 르미엘 앙뜨레홀",
+      "url": "https://blog.naver.com/i_mood_snap/224521780338"
+     },
+     {
+      "title": "광주돌스냅 르미엘｜소규모 돌잔치 촬영·사회 진행 제희스튜디오",
+      "url": "https://blog.naver.com/jehee_studio/224514820070"
+     }
+    ],
+    "tags": {
+     "type": [
+      "뷔페"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gwangju-lumiel-1.webp",
+    "photos": [
+     "images/venues/gwangju-lumiel-1.webp",
+     "images/venues/gwangju-lumiel-2.webp"
+    ],
+    "note": "1인 식대 약 40,000원 (돌잔치 후기 35건 중앙값, 얼라노트) · 홀·시간대별 상이 · 1인 식대 중앙값 4만원(후기 35건) · 앙뜨레·비바체·벨라·뮤즈홀 · 보증 50명~",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "gwangju-diningone-sangmu",
+    "region": "gwangju",
+    "name": "다이닝원 광주상무점",
+    "district": "서구 치평동",
+    "area": "상무·서구",
+    "lat": 35.1541301,
+    "lng": 126.8509404,
+    "summary": "광주상무 초밥뷔페 · 돌잔치 룸 D룸·A~C룸",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 26900,
+    "price_unit": "person",
+    "price_status": "verified",
+    "price_text": "1인 2.69만~",
+    "capacity_min": 8,
+    "capacity_max": 100,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "062-383-5985",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/2094746944",
+     "kakaomap": "http://place.map.kakao.com/1126632488"
+    },
+    "blog": [
+     {
+      "title": "광주 뷔페 다이닝원 광주상무점 주말 런치 아이와 놀이방 식당 추천",
+      "url": "https://blog.naver.com/reyi372/224380103592"
+     },
+     {
+      "title": "다이닝원 광주상무점 광주 돌잔치 소규모 모임 가능한 초밥 뷔페",
+      "url": "https://blog.naver.com/yrl2023/224374525346"
+     },
+     {
+      "title": "높은 퀄리티의 프리미엄 뷔페 '다이닝원 광주상무점'",
+      "url": "https://blog.naver.com/ezzun9/224361330062"
+     }
+    ],
+    "tags": {
+     "type": [
+      "뷔페"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gwangju-diningone-sangmu-1.webp",
+    "photos": [
+     "images/venues/gwangju-diningone-sangmu-1.webp",
+     "images/venues/gwangju-diningone-sangmu-2.webp"
+    ],
+    "note": "초밥뷔페 성인 평일런치 26,900원·평일저녁 31,900원·주말·공휴일 34,900원 · D룸 8인부터 · A~C룸 50~64명(폴딩도어 개방 시 최대 100명) · 놀이방·빔프로젝터",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "gwangju-banlecienne",
+    "region": "gwangju",
+    "name": "반르시엔",
+    "district": "동구 호남동",
+    "area": "동구",
+    "lat": 35.1477669,
+    "lng": 126.9117633,
+    "summary": "L7 충장 호텔 중식당 · 프라이빗룸·돌상 돌잔치",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 38500,
+    "price_unit": "person",
+    "price_status": "verified",
+    "price_text": "1인 3.85만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "062-717-1080",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1342190041",
+     "kakaomap": "http://place.map.kakao.com/90597133"
+    },
+    "blog": [
+     {
+      "title": "W1. 광주상견례ㅣ반르시엔 플로라페 혼주선물 추천",
+      "url": "https://blog.naver.com/super3956/224526450328"
+     },
+     {
+      "title": "광주돌잔치스냅 반르시엔｜소규모 돌잔치 촬영·사회 진행 제희스....",
+      "url": "https://blog.naver.com/jehee_studio/224507745975"
+     },
+     {
+      "title": "W 3. 광주 상견례 후기(광주 반르시엔)상견례 팜플렛(PPT)시안 공유",
+      "url": "https://blog.naver.com/ayunig/224487487591"
+     }
+    ],
+    "tags": {
+     "type": [
+      "중식당"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "호텔·모던"
+    ],
+    "photo": "images/venues/gwangju-banlecienne-1.webp",
+    "photos": [
+     "images/venues/gwangju-banlecienne-1.webp",
+     "images/venues/gwangju-banlecienne-2.webp"
+    ],
+    "note": "중식 코스 점심 38,500~65,000원 · 저녁 코스 50,000~150,000원 (난화 코스 65,000원) · 프라이빗 단체룸·돌상·빔프로젝터 준비 · 돌잔치·상견례 후기",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "gwangju-theparkrim",
+    "region": "gwangju",
+    "name": "더파크림",
+    "district": "서구 치평동",
+    "area": "상무·서구",
+    "lat": 35.1512145,
+    "lng": 126.8545323,
+    "summary": "광주 서구 소규모 돌잔치 전문 뷔페 · 녹원홀·잔디홀",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 38000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "1인 3.8만~",
+    "capacity_min": 30,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1477-7796",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/37253267",
+     "kakaomap": "http://place.map.kakao.com/22004010"
+    },
+    "blog": [
+     {
+      "title": "광주 소규모 돌잔치 식당 더파크림 상담 계약 후기",
+      "url": "https://blog.naver.com/wjdth401/224519538968"
+     },
+     {
+      "title": "광주 상무지구 더파크림 돌잔치 소규모파티 모임 공간 방문 후기",
+      "url": "https://blog.naver.com/hello_52/224491542147"
+     },
+     {
+      "title": "[돌잔치업체후기] 내돈내산 돌잔치 업체, 더파크림 장단점 솔직후기",
+      "url": "https://blog.naver.com/eddbb_mom/224481344097"
+     }
+    ],
+    "tags": {
+     "type": [
+      "뷔페"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "야외·가든",
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gwangju-theparkrim-1.webp",
+    "photos": [
+     "images/venues/gwangju-theparkrim-1.webp",
+     "images/venues/gwangju-theparkrim-2.webp"
+    ],
+    "note": "뷔페 1인 38,000원(2024-11 기준) · 돌잔치 패키지 70만원대 · 보증 30명(녹원홀·잔디홀)",
+    "updated_at": "2026-12-25T00:30:00"
+   }
+  ],
+  "스냅·영상": [
+   {
+    "id": "gwangju-photoangel",
+    "region": "gwangju",
+    "name": "포토엔젤",
+    "district": "서구 동천동",
+    "area": "상무·서구",
+    "lat": 35.1717054,
+    "lng": 126.8643696,
+    "summary": "광주 아기사진·돌스냅 전문 스튜디오",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 465000,
+    "price_unit": "package",
+    "price_status": "reported",
+    "price_text": "스냅 46.5만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1363-4266",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/12881392",
+     "kakaomap": "http://place.map.kakao.com/15813998"
+    },
+    "blog": [
+     {
+      "title": "포토엔젤 성장앨범, 주니어사진, 만삭사진",
+      "url": "https://blog.naver.com/chaechae92/224517143108"
+     },
+     {
+      "title": "[광주 / 동천동] 아기 돌사진 포토엔젤에서 사진찍고 왔어요~",
+      "url": "https://blog.naver.com/kys950919/224428858340"
+     },
+     {
+      "title": "[광주 포토 엔젤] [백일 사진]",
+      "url": "https://blog.naver.com/etoile_min_y/224408371712"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "moods": [
+     "인물·스튜디오"
+    ],
+    "photo": "images/venues/gwangju-photoangel-1.webp",
+    "photos": [
+     "images/venues/gwangju-photoangel-1.webp",
+     "images/venues/gwangju-photoangel-2.webp",
+     "images/venues/gwangju-photoangel-3.webp"
+    ],
+    "note": "약 465,000원 (돌잔치 스냅 후기 29건 중앙값, 얼라노트) · 돌잔치 스냅 후기 29건 중앙값 46.5만원 · 성장앨범·백일·돌사진 · 광주 서구 하남대로 스튜디오",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "gwangju-babyclassic",
+    "region": "gwangju",
+    "name": "베이비클래식",
+    "district": "광산구 신가동",
+    "area": "광산",
+    "lat": 35.1799222,
+    "lng": 126.8167542,
+    "summary": "광주 광산 아기사진 스튜디오 · 돌·백일 촬영",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 590000,
+    "price_unit": "package",
+    "price_status": "reported",
+    "price_text": "스냅 59만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "062-575-5785",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/11536270",
+     "kakaomap": "http://place.map.kakao.com/10379738"
+    },
+    "blog": [
+     {
+      "title": "베이비클래식 돌촬영 후기(내돈내산)",
+      "url": "https://blog.naver.com/roi_zip/224476269041"
+     },
+     {
+      "title": "[내돈내산] 광주 아기 스튜디오 내맘대로 다녀본 후기(베이비클래식....",
+      "url": "https://blog.naver.com/tndl1130/224440387904"
+     },
+     {
+      "title": "광주 베이비 클래식 스튜디오 백일 촬영 내돈내산 후기(백일, 돌 촬....",
+      "url": "https://blog.naver.com/lovely_jaea/223333398844"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "moods": [
+     "인물·스튜디오"
+    ],
+    "photo": "images/venues/gwangju-babyclassic-1.webp",
+    "photos": [
+     "images/venues/gwangju-babyclassic-1.webp",
+     "images/venues/gwangju-babyclassic-2.webp",
+     "images/venues/gwangju-babyclassic-3.webp"
+    ],
+    "note": "약 590,000원 (돌잔치 스냅 후기 18건 중앙값, 얼라노트) · 돌잔치 스냅 후기 18건 중앙값 59만원 · 베이비클래식포토 · 백일·돌 촬영 후기 다수",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "gwangju-hyunsnap",
+    "region": "gwangju",
+    "name": "현스냅",
+    "district": "동구 장동",
+    "area": "동구",
+    "lat": 35.1500604,
+    "lng": 126.9230596,
+    "summary": "광주 돌잔치·본식 스냅 · 돌 촬영신청서 운영",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "062-226-0858",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1645404664",
+     "kakaomap": "http://place.map.kakao.com/1330901006",
+     "site": "https://hyunsnap.com/70"
+    },
+    "blog": [
+     {
+      "title": "[돌끝맘] 돌잔치준비 마모아메종 현스냅 답례품셀프포장 가치잡이",
+      "url": "https://blog.naver.com/11destiny/224516629120"
+     },
+     {
+      "title": "[돌잔치 #3] 광주 돌스냅 '현스냅', 돌잔치를 더 빛내준 스냅 기록",
+      "url": "https://blog.naver.com/rae8592/224331653475"
+     },
+     {
+      "title": "[광주]스타파티오 돌잔치 찐후기, 광주 돌스냅, 현스냅",
+      "url": "https://blog.naver.com/chaechae92/224182563304"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "moods": [
+     "야외·출장스냅"
+    ],
+    "photo": "images/venues/gwangju-hyunsnap-1.webp",
+    "photos": [
+     "images/venues/gwangju-hyunsnap-1.webp",
+     "images/venues/gwangju-hyunsnap-2.webp",
+     "images/venues/gwangju-hyunsnap-3.webp"
+    ],
+    "note": "광주 본식·돌잔치 스냅(2015년~) · 홈페이지 돌 촬영신청서 접수·상담 안내 · 광주 외 지역 출장비 안내 · 얼라노트 후기 9건 · 금액 확인 필요",
+    "updated_at": "2026-12-25T00:30:00"
+   }
+  ],
+  "상차림": [
+   {
+    "id": "gwangju-partystory",
+    "region": "gwangju",
+    "name": "파티스토리",
+    "district": "북구 문흥동",
+    "area": "북구·남구",
+    "lat": 35.188935,
+    "lng": 126.9220834,
+    "summary": "광주 북구 출장 돌상·백일상 대여·상차림",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1402-4787",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/34479664",
+     "kakaomap": "http://place.map.kakao.com/1794034686"
+    },
+    "blog": [
+     {
+      "title": "[광주 소규모 돌잔치] 쉥카이 중식당 사파이어홀/파티스토리 돌상 ....",
+      "url": "https://blog.naver.com/beronicle/224279700318"
+     },
+     {
+      "title": "광주 라마다 반르시엔 소규모 돌잔치 후기! (+파티스토리 돌상)",
+      "url": "https://blog.naver.com/jihye__16/224159315638"
+     },
+     {
+      "title": "광주 쉥카이 중식당 에메랄드홀 돌잔치 아이폰돌스냅 웨이베이비 ....",
+      "url": "https://blog.naver.com/95_10_7/224327153252"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상"
+     ]
+    },
+    "photo": "images/venues/gwangju-partystory-1.webp",
+    "photos": [
+     "images/venues/gwangju-partystory-1.webp",
+     "images/venues/gwangju-partystory-2.webp",
+     "images/venues/gwangju-partystory-3.webp"
+    ],
+    "note": "돌상 대여·출장 상차림(셋팅~철수, 상차림 음식 준비) 병행 · 얼라노트 후기 10건 · 상담 견적 · 금액 확인 필요",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "gwangju-partycontainer",
+    "region": "gwangju",
+    "name": "파티컨테이너",
+    "district": "남구 행암동",
+    "area": "북구·남구",
+    "lat": 35.1034615,
+    "lng": 126.8920573,
+    "summary": "광주 남구 생화 돌상 출장 상차림",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/692531028"
+    },
+    "blog": [
+     {
+      "title": "광주 마모아메종에서 소규모돌잔치 예쁜 스냅사진은 스냅자카, 광",
+      "url": "https://blog.naver.com/suringe/224041428163"
+     },
+     {
+      "title": "광주 어반브룩 돌잔치 돌스냅 예쁜사진 스냅자카 , 광주 돌상",
+      "url": "https://blog.naver.com/suringe/223888205315"
+     },
+     {
+      "title": "직계가족 목포 돌잔치 (feat. 현대호텔,파티컨테이너,아기자기스냅)",
+      "url": "https://blog.naver.com/una__k/223215619069"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상"
+     ]
+    },
+    "photo": "images/venues/gwangju-partycontainer-1.webp",
+    "photos": [
+     "images/venues/gwangju-partycontainer-1.webp",
+     "images/venues/gwangju-partycontainer-2.webp",
+     "images/venues/gwangju-partycontainer-3.webp"
+    ],
+    "note": "생화 돌상 중심 광주 출장 돌상(행사 후 생화 포장 증정) · 얼라노트 후기 7건 · 광주 돌상 후기 22건 중앙값 300,000원(얼라노트) · 업체 금액 확인 필요",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "gwangju-partycompany",
+    "region": "gwangju",
+    "name": "파티앤컴퍼니",
+    "district": "서구 치평동",
+    "area": "상무·서구",
+    "lat": 35.1574218,
+    "lng": 126.8490457,
+    "summary": "광주·전남 서부 출장 돌상·백일상·생신상 상차림",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1496-9117",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/30868344",
+     "kakaomap": "http://place.map.kakao.com/1334655941"
+    },
+    "blog": [
+     {
+      "title": "광주 돌상업체 추천-파티앤컴퍼니 소규모 돌잔치 후기! 가성비 좋은",
+      "url": "https://blog.naver.com/skyblueyeh/224469587558"
+     },
+     {
+      "title": "#광주돌상#파티앤컴퍼니#정원일식돌상#광주돌잔치#광주전통돌상",
+      "url": "https://blog.naver.com/seoinmom9115/222900038879"
+     },
+     {
+      "title": "거목한정식_전통돌상",
+      "url": "https://blog.naver.com/seoinmom9115/223868900538"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상",
+      "백일상"
+     ]
+    },
+    "photo": "images/venues/gwangju-partycompany-1.webp",
+    "photos": [
+     "images/venues/gwangju-partycompany-1.webp",
+     "images/venues/gwangju-partycompany-2.webp",
+     "images/venues/gwangju-partycompany-3.webp"
+    ],
+    "note": "광주·전남 서부 출장 돌상·백일상·생신상·이벤트 상차림 전문 · 맞춤 견적 · 금액 확인 필요",
+    "updated_at": "2026-12-25T00:30:00"
+   }
+  ]
+ }
+}

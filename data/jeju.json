@@ -1,0 +1,708 @@
+{
+ "meta": {
+  "verified_date": "2026-12-25",
+  "region": "jeju"
+ },
+ "categories": {
+  "장소·룸": [
+   {
+    "id": "jeju-venue-samdadang",
+    "region": "jeju",
+    "name": "메종 글래드 제주 삼다정",
+    "district": "제주시 연동",
+    "area": "제주시",
+    "lat": 33.4853596,
+    "lng": 126.4884,
+    "summary": "메종 글래드 제주 1층 뷔페 · 아자리아룸 돌잔치",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 54000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "1인 5.4만~",
+    "capacity_min": 30,
+    "capacity_max": 36,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1321-8231",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/21037565",
+     "kakaomap": "http://place.map.kakao.com/1612374801"
+    },
+    "blog": [
+     {
+      "title": "메종글래드 제주 삼다정 화이트 플라워 생화돌상",
+      "url": "https://blog.naver.com/jejuparty_mama/224525438001"
+     },
+     {
+      "title": "제주 공항 5성급 호텔 조식 [메종 글래드 제주 삼다정] 후기",
+      "url": "https://blog.naver.com/ksaksa116/224497771828"
+     },
+     {
+      "title": "제주공항근처 5성급호텔 메종글래드 제주 삼다정 조식후기",
+      "url": "https://blog.naver.com/goied1217/224471926232"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "호텔·모던"
+    ],
+    "photo": "images/venues/jeju-venue-samdadang-1.webp",
+    "photos": [
+     "images/venues/jeju-venue-samdadang-1.webp",
+     "images/venues/jeju-venue-samdadang-2.webp"
+    ],
+    "note": "돌잔치 후기 기준 1인 식대 중앙값 5.4만원 (후기 4건) · 통유리 아자리아룸(최소 보증 30명·최대 36명) · 뷔페 메뉴·디저트 다양 · 해산물·그릴 코너 만족",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "jeju-venue-aria",
+    "region": "jeju",
+    "name": "그랜드 조선 제주 아리아",
+    "district": "서귀포시 색달동",
+    "area": "서귀포시",
+    "lat": 33.2525857,
+    "lng": 126.408044,
+    "summary": "그랜드 조선 제주 뷔페 · 프라이빗룸 돌잔치",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 99000,
+    "price_unit": "person",
+    "price_status": "verified",
+    "price_text": "1인 9.9만~",
+    "capacity_min": 10,
+    "capacity_max": 80,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "064-735-8989",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1148700335",
+     "kakaomap": "http://place.map.kakao.com/1517751295",
+     "site": "https://gjj.josunhotel.com/event/get.do?eventSn=2422214"
+    },
+    "blog": [
+     {
+      "title": "제주 중문 아기랑 식당 추천 | 그랜드 조선 제주 아리아 런치 할인 ....",
+      "url": "https://blog.naver.com/bbuggutrip/224493109851"
+     },
+     {
+      "title": "제주 호텔 뷔페 추천 그랜드 조선 제주 아리아 런치 프라이빗 룸",
+      "url": "https://blog.naver.com/imyeonf/224409467131"
+     },
+     {
+      "title": "그랜드조선 제주 아리아 돌잔치 돌스냅 제주돌잔치 영상 - 제이스엔....",
+      "url": "https://blog.naver.com/joinho86/224334672444"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "호텔·모던"
+    ],
+    "photo": "images/venues/jeju-venue-aria-1.webp",
+    "photos": [
+     "images/venues/jeju-venue-aria-1.webp",
+     "images/venues/jeju-venue-aria-2.webp"
+    ],
+    "note": "아리아 뷔페 성인 99,000원·아동 54,000원(2026 기준) · 돌잔치 후기 1인 9.9만원·총 92.2만원 · 그랑 제이 코스 180,000~200,000원(1인) · 프라이빗룸 10~80명(런치 12:00~14:30, 디너 18:00~21:30) · 상차림 미제공·외부 '모우어' 연계 가능",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "jeju-venue-jwmarriott",
+    "region": "jeju",
+    "name": "JW 메리어트 제주 리조트 & 스파",
+    "district": "서귀포시 호근동",
+    "area": "서귀포시",
+    "lat": 33.2438256,
+    "lng": 126.5385371,
+    "summary": "제주 5성급 호텔 · 플라잉 호그 프라이빗룸 돌잔치",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 2000000,
+    "price_unit": "package",
+    "price_status": "reported",
+    "price_text": "패키지 200만~",
+    "capacity_min": 10,
+    "capacity_max": 50,
+    "private_room": true,
+    "outside_dolsang": true,
+    "parking": null,
+    "phone": "064-803-7777",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1261237917",
+     "kakaomap": "http://place.map.kakao.com/1292047314",
+     "site": "https://www.marriott.com/en-us/hotels/cjuju-jw-marriott-jeju-resort-and-spa/overview/"
+    },
+    "blog": [
+     {
+      "title": "[제주도 신년회] JW 메리어트 제주 리조트 & 스파 신년회 사회 보고 ....",
+      "url": "https://blog.naver.com/lyj_3326/223735008714"
+     },
+     {
+      "title": "JW 메리어트 제주 리조트 & 스파 숙박 후기 | 야외 자쿠지, 히노키탕....",
+      "url": "https://blog.naver.com/eaude_shu/224511496548"
+     },
+     {
+      "title": "[제주] 19개월 아기랑 다녀온 JW 메리어트 제주 리조트 & 스파 후기",
+      "url": "https://blog.naver.com/ouestmonbonheure/224508614812"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "호텔·모던"
+    ],
+    "photo": "images/venues/jeju-venue-jwmarriott-1.webp",
+    "photos": [
+     "images/venues/jeju-venue-jwmarriott-1.webp",
+     "images/venues/jeju-venue-jwmarriott-2.webp",
+     "images/venues/jeju-venue-jwmarriott-3.webp"
+    ],
+    "note": "플라잉 호그 프라이빗룸 돌잔치 패키지 200만원~ (10~50인·5코스·4시간, 돌상·한복 포함) · 돌잔치 후기 1인 15만원(7명, 최소 이용금액 200만원) · 그랜드볼룸·우드페커 등 연회 공간",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "jeju-venue-lottecity",
+    "region": "jeju",
+    "name": "롯데시티호텔 제주",
+    "district": "제주시 연동",
+    "area": "제주시",
+    "lat": 33.4906126,
+    "lng": 126.4865928,
+    "summary": "제주시 4성급 호텔 · 씨카페 돌잔치",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "돌잔치 결제 시 무료주차",
+    "phone": "064-730-1000",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/33704736",
+     "kakaomap": "http://place.map.kakao.com/23183577",
+     "site": "https://www.lottehotel.com/jeju-city/ko"
+    },
+    "blog": [
+     {
+      "title": "롯데시티호텔 제주 수영장은 1월에 쉬어요, 스탠다드 트윈 화요일 15....",
+      "url": "https://blog.naver.com/mirtorymart/224523578681"
+     },
+     {
+      "title": "롯데시티호텔 제주 조식 | 뷔페 씨카페 메뉴 종류",
+      "url": "https://blog.naver.com/kongzzo/224520594458"
+     },
+     {
+      "title": "제주공항 근처 호텔 추천 롯데시티호텔 제주 숙박 후기 조식 가격 ....",
+      "url": "https://blog.naver.com/ironsky0701/224518237067"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔"
+     ],
+     "room": []
+    },
+    "moods": [
+     "호텔·모던"
+    ],
+    "photo": "images/venues/jeju-venue-lottecity-1.webp",
+    "photos": [
+     "images/venues/jeju-venue-lottecity-1.webp",
+     "images/venues/jeju-venue-lottecity-2.webp",
+     "images/venues/jeju-venue-lottecity-3.webp"
+    ],
+    "note": "씨카페 돌잔치 · 층고가 높아 큰 돌상 설치 가능 · 돌잔치 결제 시 무료주차 · 주차 편함 3/4 · 식대 확인 필요",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "jeju-venue-suite",
+    "region": "jeju",
+    "name": "스위트호텔 제주",
+    "district": "서귀포시 색달동",
+    "area": "서귀포시",
+    "lat": 33.249058,
+    "lng": 126.4083726,
+    "summary": "중문 5성급 호텔 · 라테라스 돌잔치",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "064-738-3800",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/10983842",
+     "kakaomap": "http://place.map.kakao.com/27184194",
+     "site": "https://www.suites.co.kr/Jeju/Ko/Restaurant"
+    },
+    "blog": [
+     {
+      "title": "제주 중문 호텔 스위트호텔 제주 5성급 숙소 솔직후기",
+      "url": "https://blog.naver.com/koms0000/224529037517"
+     },
+     {
+      "title": "스위트호텔 제주 패밀리 테라스룸, 서귀포 중문단지 가성비 킹왕짱 ....",
+      "url": "https://blog.naver.com/like_glassy/224528398674"
+     },
+     {
+      "title": "스위트호텔 제주, 중문관광단지 도보 5성급 가격·조식·수영장 총정....",
+      "url": "https://blog.naver.com/darim5050/224528092202"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔"
+     ],
+     "room": []
+    },
+    "moods": [
+     "호텔·모던"
+    ],
+    "photo": "images/venues/jeju-venue-suite-1.webp",
+    "photos": [
+     "images/venues/jeju-venue-suite-1.webp",
+     "images/venues/jeju-venue-suite-2.webp",
+     "images/venues/jeju-venue-suite-3.webp"
+    ],
+    "note": "호텔 공식 레스토랑 라테라스 돌잔치 안내(자연과 어우러진 공간, 편리한 주차) · 식대 확인 필요",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "jeju-venue-skyon5",
+    "region": "jeju",
+    "name": "제주신화월드 스카이 온 파이브 다이닝",
+    "district": "서귀포시 안덕면",
+    "area": "서귀포시",
+    "lat": 33.3075729,
+    "lng": 126.3175965,
+    "summary": "제주신화월드 메리어트관 5층 뷔페 · 독립룸 돌잔치",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 55000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "1인 5.5만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1494-1428",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1124109388",
+     "kakaomap": "http://place.map.kakao.com/618763228",
+     "site": "https://www.shinhwaworld.com/signaturedining/37341.jhtml"
+    },
+    "blog": [
+     {
+      "title": "제주신화월드 스카이 온 파이브 다이닝 돌잔치 후기 | 뷔페, 비용, ....",
+      "url": "https://blog.naver.com/jcsoso30/224196537394"
+     },
+     {
+      "title": "제주신화월드 스카이 온 파이브 다이닝 뷔페 내돈내산 후기",
+      "url": "https://blog.naver.com/9704019/224489471528"
+     },
+     {
+      "title": "서귀포 호텔 뷔페 맛집 제주신화월드 스카이 온 파이브 다이닝 가격....",
+      "url": "https://blog.naver.com/popori270/224479674874"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "호텔·모던"
+    ],
+    "photo": "images/venues/jeju-venue-skyon5-1.webp",
+    "photos": [
+     "images/venues/jeju-venue-skyon5-1.webp",
+     "images/venues/jeju-venue-skyon5-2.webp"
+    ],
+    "note": "돌잔치 후기 기준 1인 식대 중앙값 5.5만원·총액 중앙값 66.3만원 (후기 2건) · 소수 인원 별도 공간·포토테이블 배치 용이",
+    "updated_at": "2026-12-25T00:30:00"
+   }
+  ],
+  "스냅·영상": [
+   {
+    "id": "jeju-snap-nana",
+    "region": "jeju",
+    "name": "나나스냅",
+    "district": "제주시 조천읍",
+    "area": "제주시",
+    "lat": 33.5186338,
+    "lng": 126.6262043,
+    "summary": "제주 돌스냅 스튜디오 · 해녀·돌하르방 컨셉",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 198000,
+    "price_unit": "package",
+    "price_status": "verified",
+    "price_text": "스냅 19.8만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1401-2774",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1213724259",
+     "kakaomap": "http://place.map.kakao.com/981710707"
+    },
+    "blog": [
+     {
+      "title": "[내돈내산] 제주도 해녀컨셉 대만족 후기 with 나나스냅",
+      "url": "https://blog.naver.com/hjyo35/224505569434"
+     },
+     {
+      "title": "제주 \"나나스냅\" 내돈내산 | 아기 돌스냅 바다 돌하르방 & 남매촬영 [....",
+      "url": "https://blog.naver.com/mj-angel/224503369783"
+     },
+     {
+      "title": "제주도 가족여행 준비 나나스냅 해녀컨셉 형제 촬영 예약 완료! (조....",
+      "url": "https://blog.naver.com/flfflo/224464793876"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "moods": [
+     "야외·출장스냅",
+     "감성·자연광"
+    ],
+    "photo": "images/venues/jeju-snap-nana-1.webp",
+    "photos": [
+     "images/venues/jeju-snap-nana-1.webp",
+     "images/venues/jeju-snap-nana-2.webp",
+     "images/venues/jeju-snap-nana-3.webp"
+    ],
+    "note": "돌잔치 스냅 비용 중앙값 20만원 (후기 40건) · 가격표: 아기돌하르방 198,000원 / 숲속돌상촬영 398,000원 / 아기해녀촬영 198,000원 · 컨셉 다양 14/39 · 결과물 만족 8/39 · 카카오·구글 지도에는 제주시 오등8길 16으로 등록되어 있어 방문 전 주소 확인 필요",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "jeju-snap-narae",
+    "region": "jeju",
+    "name": "나래스냅",
+    "district": "제주시 애월읍",
+    "area": "제주시",
+    "lat": 33.4627675,
+    "lng": 126.3666008,
+    "summary": "제주 돌스냅 스튜디오 · 아기해녀·크리스마스 컨셉",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 200000,
+    "price_unit": "package",
+    "price_status": "reported",
+    "price_text": "스냅 20만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1357-5373",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1811514175"
+    },
+    "blog": [
+     {
+      "title": "웃음 비싼 쌍둥이, 결국 터졌습니다 제주 원조 아기해녀 나래스냅 ....",
+      "url": "https://blog.naver.com/parrot962/224470536335"
+     },
+     {
+      "title": "제주 나래스냅 후기 ღ 제주에서 아기와 특별한 추억만들기",
+      "url": "https://blog.naver.com/jyumi87/224525446268"
+     },
+     {
+      "title": "제주 나래스냅 크리스마스 동화 분위기 4살 쌍둥이 스냅촬영 후기",
+      "url": "https://blog.naver.com/dnakk/224521432452"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "moods": [
+     "야외·출장스냅",
+     "감성·자연광"
+    ],
+    "photo": "images/venues/jeju-snap-narae-1.webp",
+    "photos": [
+     "images/venues/jeju-snap-narae-1.webp",
+     "images/venues/jeju-snap-narae-2.webp",
+     "images/venues/jeju-snap-narae-3.webp"
+    ],
+    "note": "돌잔치 스냅 비용 중앙값 20만원 (후기 10건) · 보정 빠름 3/10 · 결과물 만족 3/10 · 영상 촬영 포함 사례",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "jeju-snap-withbliss",
+    "region": "jeju",
+    "name": "위드블리스 시돌이네 스냅&스타일링 제주",
+    "district": "서귀포시 남원읍",
+    "area": "서귀포시",
+    "lat": 33.2750542,
+    "lng": 126.6973598,
+    "summary": "서귀포 돌스냅·한복 스타일링 · 호텔 돌잔치 연계",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 550000,
+    "price_unit": "package",
+    "price_status": "reported",
+    "price_text": "스냅 55만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1999236344",
+     "instagram": "https://www.instagram.com/withbliss_jejusnap"
+    },
+    "blog": [
+     {
+      "title": "제주도 돌스냅 후기",
+      "url": "https://blog.naver.com/2choyi/224348421372"
+     },
+     {
+      "title": "제주 돌스냅·백일·가족사진 요즘 소식 | 다미사진관·노리포토그라",
+      "url": "https://blog.naver.com/jesuslovecyh/224334377924"
+     },
+     {
+      "title": "제주도 돌스냅 추천/ 위드블리스 스냅 /제주한복스냅 / 제주가족스",
+      "url": "https://blog.naver.com/kame3073/224256125998"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "moods": [
+     "야외·출장스냅",
+     "한옥·전통"
+    ],
+    "photo": "images/venues/jeju-snap-withbliss-1.webp",
+    "photos": [
+     "images/venues/jeju-snap-withbliss-1.webp",
+     "images/venues/jeju-snap-withbliss-2.webp",
+     "images/venues/jeju-snap-withbliss-3.webp"
+    ],
+    "note": "돌잔치 스냅 비용 중앙값 55만원 (후기 9건) · 호텔 돌잔치 연계 스냅·한복 스타일링 · 결과물 만족·원본 다수 후기",
+    "updated_at": "2026-12-25T00:30:00"
+   }
+  ],
+  "상차림": [
+   {
+    "id": "jeju-dolsang-wonderfulmama",
+    "region": "jeju",
+    "name": "원더풀마마",
+    "district": "제주시 삼도이동",
+    "area": "제주시",
+    "lat": 33.5156837,
+    "lng": 126.5215392,
+    "summary": "제주시 출장 돌상·백일상 상차림",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 440000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "돌상 44만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "064-755-5765",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/37529875",
+     "kakaomap": "http://place.map.kakao.com/24975813",
+     "site": "http://wonderfulm.co.kr/"
+    },
+    "blog": [
+     {
+      "title": "원더풀 마마 돌상 후기~",
+      "url": "https://blog.naver.com/qmffhrmrhd/224457836892"
+     },
+     {
+      "title": "제주 돌상 / 원더풀마마 / 미소담 돌잔치",
+      "url": "https://blog.naver.com/jjongloves/224455940892"
+     },
+     {
+      "title": "제주 정가네밥상 돌잔치 스냅 사진 아일렛스냅 원더풀마마",
+      "url": "https://blog.naver.com/islet_snap/224328451449"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상"
+     ]
+    },
+    "photo": "images/venues/jeju-dolsang-wonderfulmama-1.webp",
+    "photos": [
+     "images/venues/jeju-dolsang-wonderfulmama-1.webp",
+     "images/venues/jeju-dolsang-wonderfulmama-2.webp",
+     "images/venues/jeju-dolsang-wonderfulmama-3.webp"
+    ],
+    "note": "출장 돌상 비용 중앙값 44만원 (후기 19건) · 전통 고급형 2단상(모형 과일·떡)+포토테이블 세팅 35만원 사례(2026-03) · 디자인 예쁨 6/18 · 세팅·진행 4/18",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "jeju-dolsang-bebelaverly",
+    "region": "jeju",
+    "name": "베베러블리",
+    "district": "제주시 아라이동",
+    "area": "제주시",
+    "lat": 33.4923034,
+    "lng": 126.542465,
+    "summary": "제주시 출장 돌상·백일상 · 백일사진 스튜디오",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 345000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "돌상 34.5만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "010-5633-3152",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1749548470",
+     "kakaomap": "http://place.map.kakao.com/1380753275"
+    },
+    "blog": [
+     {
+      "title": "제주 아기 백일사진 베베러블리 후기ㅣ 5만원 촬영 솔직 후기 제주",
+      "url": "https://blog.naver.com/v_vhj2/224527743617"
+     },
+     {
+      "title": "제주 백일사진 촬영 후기, 베베러블리 ♡ 백일상·가족사진·누드촬....",
+      "url": "https://blog.naver.com/couple_trip/224510735566"
+     },
+     {
+      "title": "제주 아기 100일사진 베베러블리 촬영 후기｜전통 백일상부터 옛날 ....",
+      "url": "https://blog.naver.com/gmldnjs54/224505795265"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상",
+      "백일상"
+     ]
+    },
+    "photo": "images/venues/jeju-dolsang-bebelaverly-1.webp",
+    "photos": [
+     "images/venues/jeju-dolsang-bebelaverly-1.webp"
+    ],
+    "note": "출장 돌상 비용 중앙값 34.5만원 (후기 12건; 31.5만원 사례) · 세팅·진행 3/12 · 돌잡이 용품 3/12 · 실물 떡·과일 2/12 · 카카오맵 주소는 제주시 오남로 7-6",
+    "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "jeju-dolsang-partyandmore",
+    "region": "jeju",
+    "name": "파티앤모어",
+    "district": "제주시 이호이동",
+    "area": "제주시",
+    "lat": 33.492675,
+    "lng": 126.4619702,
+    "summary": "제주시 출장 돌상 · 떡·과일·포토테이블·의상 포함",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/37822834",
+     "kakaomap": "http://place.map.kakao.com/1840967119",
+     "site": "http://partyandmorejeju.com/"
+    },
+    "blog": [
+     {
+      "title": "꾸준히 사랑받는 제주 돌상 추천, 파티앤모어",
+      "url": "https://blog.naver.com/bo9jeong/224521387022"
+     },
+     {
+      "title": "분위기 있는 돌상을 찾는다면 파티앤모어 제주도 돌상 추천",
+      "url": "https://blog.naver.com/bo9jeong/224449114840"
+     },
+     {
+      "title": "제주돌상 전문 출장 파티앤모어, 첫돌 준비 올인원 패키지",
+      "url": "https://blog.naver.com/bear_couple_/224391858307"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상"
+     ]
+    },
+    "photo": "images/venues/jeju-dolsang-partyandmore-1.webp",
+    "photos": [
+     "images/venues/jeju-dolsang-partyandmore-1.webp",
+     "images/venues/jeju-dolsang-partyandmore-2.webp",
+     "images/venues/jeju-dolsang-partyandmore-3.webp"
+    ],
+    "note": "떡·과일·포토테이블·아기 의상 포함 6/13 · 세팅 설명·응대 친절 · 출장 돌상·백일상 · 공개 후기에 금액 미기재",
+    "updated_at": "2026-12-25T00:30:00"
+   }
+  ]
+ }
+}

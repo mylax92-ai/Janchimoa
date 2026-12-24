@@ -2080,7 +2080,11 @@ const REGIONS = [
   { key: 'daegu',     label: '대구',      ph: '예: 수성구 범어동' },
   { key: 'ulsan',     label: '울산',      ph: '예: 남구 삼산동' },
   { key: 'gyeongnam', label: '경남',      ph: '예: 김해시 내외동' },
-  { key: 'etc',       label: '기타 지역', ph: '예: 춘천시 · 청주시 (시·군·구 + 동)' }
+  { key: 'jeju',      label: '제주',      ph: '예: 제주시 연동' },
+  { key: 'daejeon',   label: '대전·세종', ph: '예: 유성구 봉명동' },
+  { key: 'gwangju',   label: '광주',      ph: '예: 서구 치평동' },
+  { key: 'gangwon',   label: '강원',      ph: '예: 춘천시 동내면' },
+  { key: 'etc',       label: '기타 지역', ph: '예: 청주시 · 전주시 (시·군·구 + 동)' }
 ];
 const REGION_BY_KEY = Object.fromEntries(REGIONS.map(r => [r.key, r]));
 /* 업체 1곳의 시·도 — 데이터에 region(key)이 있으면 그대로, 없으면 area·district 로 판별 */
@@ -2135,12 +2139,51 @@ const DAEGU_AREAS = [
   { key: '동구',        districts: '동구', center: [35.8860, 128.6350] },
   { key: '남구·앞산',   districts: '남구', center: [35.8380, 128.5700] }
 ];
-const REGION_AREAS = { seoul: SEOUL_AREAS, gyeonggi: GYEONGGI_AREAS, incheon: INCHEON_AREAS, daegu: DAEGU_AREAS };
+/* 울산 4권역 · 경남 3권역 · 제주 2권역 · 대전·세종 3권역 · 광주 4권역 · 강원 3권역 (2026-12-25 전국 확장 2단계) */
+const ULSAN_AREAS = [
+  { key: '남구',      districts: '남구', center: [35.5387, 129.3290] },
+  { key: '중구',      districts: '중구', center: [35.5685, 129.3320] },
+  { key: '북구',      districts: '북구', center: [35.5820, 129.3610] },
+  { key: '동구·울주', districts: '동구 · 울주군', center: [35.5300, 129.3800] }
+];
+const GYEONGNAM_AREAS = [
+  { key: '창원', districts: '창원시', center: [35.2280, 128.6810] },
+  { key: '김해', districts: '김해시', center: [35.2340, 128.8890] },
+  { key: '양산', districts: '양산시', center: [35.3350, 129.0370] }
+];
+const JEJU_AREAS = [
+  { key: '제주시',   districts: '제주시', center: [33.4880, 126.4880] },
+  { key: '서귀포시', districts: '서귀포시', center: [33.2540, 126.5600] }
+];
+const DAEJEON_AREAS = [
+  { key: '유성구', districts: '대전 유성구', center: [36.3760, 127.3800] },
+  { key: '서구',   districts: '대전 서구', center: [36.3450, 127.3750] },
+  { key: '세종시', districts: '세종특별자치시', center: [36.5000, 127.2600] }
+];
+const GWANGJU_AREAS = [
+  { key: '상무·서구',   districts: '서구 · 상무지구', center: [35.1500, 126.8480] },
+  { key: '광산',        districts: '광산구', center: [35.1900, 126.8200] },
+  { key: '동구',        districts: '동구', center: [35.1480, 126.9130] },
+  { key: '북구·남구',   districts: '북구 · 남구', center: [35.1600, 126.9000] }
+];
+const GANGWON_AREAS = [
+  { key: '춘천', districts: '춘천시', center: [37.8560, 127.7420] },
+  { key: '원주', districts: '원주시', center: [37.3350, 127.9400] },
+  { key: '강릉', districts: '강릉시', center: [37.7620, 128.9050] }
+];
+const REGION_AREAS = { seoul: SEOUL_AREAS, gyeonggi: GYEONGGI_AREAS, incheon: INCHEON_AREAS, daegu: DAEGU_AREAS,
+  ulsan: ULSAN_AREAS, gyeongnam: GYEONGNAM_AREAS, jeju: JEJU_AREAS, daejeon: DAEJEON_AREAS, gwangju: GWANGJU_AREAS, gangwon: GANGWON_AREAS };
 const REGION_CENTER = {
   seoul:    { center: [37.5450, 126.9950], zoom: 11 },
   gyeonggi: { center: [37.3500, 127.0500], zoom: 9 },
   incheon:  { center: [37.4563, 126.7052], zoom: 10 },
-  daegu:    { center: [35.8714, 128.6014], zoom: 10 }
+  daegu:    { center: [35.8714, 128.6014], zoom: 10 },
+  ulsan:    { center: [35.5450, 129.3150], zoom: 10 },
+  gyeongnam: { center: [35.2500, 128.8000], zoom: 9 },
+  jeju:     { center: [33.3800, 126.5500], zoom: 9 },
+  daejeon:  { center: [36.4200, 127.3300], zoom: 10 },
+  gwangju:  { center: [35.1550, 126.8550], zoom: 11 },
+  gangwon:  { center: [37.6500, 128.2000], zoom: 8 }
 };
 const regionAreas = key => (REGION_AREAS[key] || []).map(a => a.key);
 /* 지금 보고 있는 시·도 기준으로 이 업체가 속하는지 — 부산(기본)은 region 이 따로 붙은 타지역만 거르고 기존 부산 데이터는 그대로 둔다.
@@ -2151,11 +2194,23 @@ function inRegion(it, rgKey) {
   return !(it.region && it.region !== 'busan');
 }
 /* 그 시·도 화면에서 이 업체가 어느 권역에 보이는지 — 자기 권역이 없으면(다른 지역 기반 출장 업체 등) '출장'으로 묶는다 */
+/* 경남은 부산 데이터의 '경남권'(김해·양산) 업체도 함께 보이므로, area 가 '경남권'이면 district 로 김해·양산·창원을 찾아 준다 */
+function gyeongnamAreaFallback(it, raw) {
+  if (![].concat(raw || []).includes('경남권')) return [];
+  const d = String(it.district || '');
+  const out = [];
+  if (d.indexOf('창원') >= 0) out.push('창원');
+  if (d.indexOf('김해') >= 0) out.push('김해');
+  if (d.indexOf('양산') >= 0) out.push('양산');
+  return out;
+}
 function areaKeysFor(it, rgKey) {
   const opts = regionAreas(rgKey);
   const raw = [].concat(it.area || []).filter(Boolean);
   const hit = raw.filter(a => opts.indexOf(a) >= 0);
-  return hit.length ? hit : ['출장'];
+  if (hit.length) return hit;
+  if (rgKey === 'gyeongnam') { const g = gyeongnamAreaFallback(it, raw); if (g.length) return g; }
+  return ['출장'];
 }
 /* 지역별 권역 필터 옵션 — 권역 목록이 있는 시·도에서만 옵션을 덮어쓴다 (권역 목록 + 출장) */
 function areaDefFor(def, rg) {
@@ -2165,7 +2220,9 @@ function areaDefFor(def, rg) {
   const get = it => {
     const raw = base(it) || [];
     const hit = raw.filter(a => opts.indexOf(a) >= 0);
-    return hit.length ? hit : ['출장'];
+    if (hit.length) return hit;
+    if (rg.key === 'gyeongnam') { const g = gyeongnamAreaFallback(it, raw); if (g.length) return g; }
+    return ['출장'];
   };
   return { ...def, options: [...opts, '출장'], get };
 }
@@ -2220,7 +2277,8 @@ const DATA_URL = 'data/busan.json';
 let DATA = { meta: {}, categories: {} };
 let DATA_READY = false;
 /* 시·도별 추가 데이터 — 기본(부산)은 DATA_URL, 서울 등은 data/{key}.json 을 부팅 때 DATA 로 미리 합쳐 둔다 */
-const REGION_DATA_URLS = { seoul: 'data/seoul.json', gyeonggi: 'data/gyeonggi.json', incheon: 'data/incheon.json', daegu: 'data/daegu.json' };
+const REGION_DATA_URLS = { seoul: 'data/seoul.json', gyeonggi: 'data/gyeonggi.json', incheon: 'data/incheon.json', daegu: 'data/daegu.json',
+  ulsan: 'data/ulsan.json', gyeongnam: 'data/gyeongnam.json', jeju: 'data/jeju.json', daejeon: 'data/daejeon.json', gwangju: 'data/gwangju.json', gangwon: 'data/gangwon.json' };
 const DATA_REGIONS_LOADED = {};
 const jmNormName = s => String(s || '').toLowerCase().replace(/\s+/g, '').replace(/[()\[\]·]/g, '');
 /* 시·도 데이터를 합칠 때 같은 업체(같은 id 또는 같은 이름+분야)는 새 항목을 만들지 않고
