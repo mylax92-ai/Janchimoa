@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-25",
+  "verified_date": "2026-12-26",
   "region": "ulsan"
  },
  "categories": {
@@ -706,6 +706,265 @@
     ],
     "note": "색감·디자인 선택지 다양 · 문의 응대 친절 · 풍선 파티전문 · 공개 후기에 금액 미기재",
     "updated_at": "2026-12-25T00:30:00"
+   }
+  ],
+  "의상·한복": [
+   {
+    "id": "ulsan-wanggwabi-hanbok",
+    "region": "ulsan",
+    "name": "왕과비한복",
+    "district": "남구",
+    "area": "남구",
+    "lat": 35.5407637,
+    "lng": 129.3269575,
+    "summary": "울산 남구 한복대여 · 돌잔치·혼주·하객 한복",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "052-266-3400",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/16386081",
+     "kakaomap": "http://place.map.kakao.com/8012699",
+     "instagram": "https://www.instagram.com/wanggwabi"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "photo": "images/venues/ulsan-wanggwabi-hanbok-1.webp",
+    "photos": [
+     "images/venues/ulsan-wanggwabi-hanbok-1.webp",
+     "images/venues/ulsan-wanggwabi-hanbok-2.webp",
+     "images/venues/ulsan-wanggwabi-hanbok-3.webp"
+    ],
+    "note": "가격 확인 필요 (네이버 가격표 '돌잔치한복 변동' 등록) · 운영 확인 2026-12-26: 네이버 플레이스 '한복대여' 별점 4.98·리뷰 840건, 영업 확인(10:30 오픈). Google 3.6·8건. 돌잔치한복·혼주·신랑신부·하객한복 취급, 건물 뒤 주차. 인스타 @wanggwabi. · 전화: 네이버 052-266-3400 · 카카오·구글 052-256-3600",
+    "updated_at": "2026-12-26T02:00:00"
+   },
+   {
+    "id": "ulsan-theone",
+    "region": "ulsan",
+    "name": "더완",
+    "district": "남구 삼산동",
+    "area": "남구",
+    "lat": 35.547513,
+    "lng": 129.3260226,
+    "summary": "삼산동 한복대여·헤메 한곳에 · 돌잔치 3인 세트",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1457-8347",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1868991508",
+     "kakaomap": "http://place.map.kakao.com/1667591065",
+     "instagram": "https://www.instagram.com/theone_hanbok"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "한복대여"
+     ],
+     "size": [
+      "아기",
+      "성인 여성",
+      "성인 남성"
+     ]
+    },
+    "photo": "images/venues/ulsan-theone-1.webp",
+    "photos": [
+     "images/venues/ulsan-theone-1.webp",
+     "images/venues/ulsan-theone-2.webp",
+     "images/venues/ulsan-theone-3.webp"
+    ],
+    "note": "가격 한복 대여 비용 중앙값 45만원 · 메이크업 35만원(얼라노트) · '돌잔치 3인(부모+아이)+헤어메이크업' 세트 운영 · 운영 확인 2026-12-26: 네이버 플레이스 '한복대여' 리뷰 246건, 영업 확인(10:00 오픈). 얼라노트 한복 후기 12건·메이크업 후기 23건. 한복과 헤어메이크업을 한곳에서 진행(세이브존 웨딩거리).",
+    "updated_at": "2026-12-26T02:00:00"
+   },
+   {
+    "id": "ulsan-gaon-hanbok",
+    "region": "ulsan",
+    "name": "가온한복",
+    "district": "남구",
+    "area": "남구",
+    "lat": 35.5469774,
+    "lng": 129.3251919,
+    "summary": "삼산웨딩거리 한복대여 · 돌잔치·혼주 한복",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1400-7828",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1602025822",
+     "instagram": "https://www.instagram.com/ulsangaon"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "photo": "images/venues/ulsan-gaon-hanbok-1.webp",
+    "photos": [
+     "images/venues/ulsan-gaon-hanbok-1.webp",
+     "images/venues/ulsan-gaon-hanbok-2.webp",
+     "images/venues/ulsan-gaon-hanbok-3.webp"
+    ],
+    "note": "가격 한복 대여 비용 중앙값 65만원(얼라노트 금액 기재 후기 기준, 후기 29건) · 네이버 가격표 혼주한복 30만~54만원 · 운영 확인 2026-12-26: 네이버 플레이스 '한복대여' 리뷰 98건, 영업 확인(10:00 오픈). 얼라노트 돌잔치 한복 후기 29건(울산 한복 1위). 인스타 @ulsangaon.",
+    "updated_at": "2026-12-26T02:00:00"
+   }
+  ],
+  "헤메": [
+   {
+    "id": "ulsan-abecdejay-makeup",
+    "region": "ulsan",
+    "name": "아벡데제이메이크업",
+    "district": "남구 삼산동",
+    "area": "남구",
+    "lat": 35.5444562,
+    "lng": 129.3390098,
+    "summary": "삼산동 돌잔치 메이크업 · 헤어·메이크업",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1501421536"
+    },
+    "blog": [],
+    "tags": {},
+    "photo": "images/venues/ulsan-abecdejay-makeup-1.webp",
+    "photos": [
+     "images/venues/ulsan-abecdejay-makeup-1.webp",
+     "images/venues/ulsan-abecdejay-makeup-2.webp",
+     "images/venues/ulsan-abecdejay-makeup-3.webp"
+    ],
+    "note": "가격 메이크업 13만원(얼라노트 금액 기재 후기 기준, 후기 12건) · 운영 확인 2026-12-26: 네이버 플레이스 '메이크업' 리뷰 4건·영업 확인(06:00 오픈). Google 운영(OPERATIONAL). 얼라노트 돌잔치 메이크업 후기 12건. 전화번호 미표기(예약·주차 안내).",
+    "updated_at": "2026-12-26T02:00:00"
+   }
+  ],
+  "케이크·꽃": [
+   {
+    "id": "ulsan-yenas-cake",
+    "region": "ulsan",
+    "name": "예나스케이크",
+    "district": "남구",
+    "area": "남구",
+    "lat": 35.5412337,
+    "lng": 129.3328944,
+    "summary": "울산 남구 레터링 케이크 · 도시락·홀케이크 주문제작",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1321-7061",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1168925985",
+     "kakaomap": "http://place.map.kakao.com/280778482",
+     "blog": "https://m.blog.naver.com/jung2899/224247116017"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "케이크"
+     ]
+    },
+    "photo": "images/venues/ulsan-yenas-cake-1.webp",
+    "photos": [
+     "images/venues/ulsan-yenas-cake-1.webp",
+     "images/venues/ulsan-yenas-cake-2.webp",
+     "images/venues/ulsan-yenas-cake-3.webp"
+    ],
+    "note": "가격 도시락 케이크 15,000원(+레터링 3,000원) · 홀케이크·2단 등 디자인별 상이 (2026-04 후기 기준) · 운영 확인 2026-12-26: Kakao·Google(4.7·6건) 운영. 2026-05·2026-04·2025-02 블로그 후기 다수(레터링·캐릭터·포토 케이크, 당일 주문 가능, 월요일 휴무, 대현중 앞으로 이전).",
+    "updated_at": "2026-12-26T02:00:00"
+   }
+  ],
+  "사회·이벤트": [
+   {
+    "id": "ulsan-partyhaebom",
+    "region": "ulsan",
+    "name": "파티해봄",
+    "district": "남구",
+    "area": "남구",
+    "lat": 35.5460869,
+    "lng": 129.3347578,
+    "summary": "울산 남구 풍선장식·포토존 · 돌잔치·환갑 이벤트",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1497-2076",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1920441550",
+     "blog": "https://blog.naver.com/partyhaebom",
+     "instagram": "https://www.instagram.com/partyhaebom",
+     "store": "https://smartstore.naver.com/partyhaebom"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "풍선장식"
+     ]
+    },
+    "photo": "images/venues/ulsan-partyhaebom-1.webp",
+    "photos": [
+     "images/venues/ulsan-partyhaebom-1.webp",
+     "images/venues/ulsan-partyhaebom-2.webp",
+     "images/venues/ulsan-partyhaebom-3.webp"
+    ],
+    "note": "가격 확인 필요 (가격표 변동) · 돌잔치 환갑 칠순 팔순 풍선장식 · 픽셀/백월 포토존 · 레터링풍선(20·22·24인치) · 헬륨다발 · 풍선꽃다발 · 운영 확인 2026-12-26: 네이버 플레이스 '이벤트,파티' 리뷰 154건, 영업 확인(10:00 오픈). 가격표에 '돌잔치 환갑 칠순 팔순 풍선장식'·'픽셀/백월 포토존' 항목 등록. 블로그·인스타·스마트스토어 partyhaebom, 예약 시 24시 무인 픽업 가능.",
+    "updated_at": "2026-12-26T02:00:00"
    }
   ]
  }

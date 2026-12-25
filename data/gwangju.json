@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-25",
+  "verified_date": "2026-12-26",
   "region": "gwangju"
  },
  "categories": {
@@ -696,6 +696,258 @@
     ],
     "note": "광주·전남 서부 출장 돌상·백일상·생신상·이벤트 상차림 전문 · 맞춤 견적 · 금액 확인 필요",
     "updated_at": "2026-12-25T00:30:00"
+   }
+  ],
+  "의상·한복": [
+   {
+    "id": "gwangju-goee-hanbok",
+    "region": "gwangju",
+    "name": "고이한복",
+    "district": "동구 불로동",
+    "area": "동구",
+    "lat": 35.1460175,
+    "lng": 126.9131207,
+    "summary": "광주 천변 한복대여 · 돌잔치 한복",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1424-1654",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1381087583",
+     "instagram": "https://www.instagram.com/goee_hanbok"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "photo": "images/venues/gwangju-goee-hanbok-1.webp",
+    "photos": [
+     "images/venues/gwangju-goee-hanbok-1.webp",
+     "images/venues/gwangju-goee-hanbok-2.webp",
+     "images/venues/gwangju-goee-hanbok-3.webp"
+    ],
+    "note": "가격 확인 필요 (돌잔치 한복 대여, 금액 기재 후기 없음) · 운영 확인 2026-12-26: 네이버 플레이스 '한복대여' 리뷰 254건, 영업 확인(10:00 오픈). 얼라노트 돌잔치 한복 후기 16건(광주 한복 1위). 광주천변, 금남로4가역 1번 출구 650m. 인스타 @goee_hanbok.",
+    "updated_at": "2026-12-26T02:00:00"
+   },
+   {
+    "id": "gwangju-bettle-hanbok",
+    "region": "gwangju",
+    "name": "베틀한복 광주광역시점",
+    "district": "동구",
+    "area": "동구",
+    "lat": 35.1455732,
+    "lng": 126.9164922,
+    "summary": "광주 동구 한복대여 · 돌잔치·혼주 한복",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "062-374-7288",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1691366077",
+     "kakaomap": "http://place.map.kakao.com/2026933923",
+     "site": "http://www.bettl.co.kr/",
+     "instagram": "https://www.instagram.com/bettlehanbok_gwangju"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "photo": "images/venues/gwangju-bettle-hanbok-1.webp",
+    "photos": [
+     "images/venues/gwangju-bettle-hanbok-1.webp",
+     "images/venues/gwangju-bettle-hanbok-2.webp",
+     "images/venues/gwangju-bettle-hanbok-3.webp"
+    ],
+    "note": "가격 확인 필요 (네이버 가격표에 '돌잔치한복' 항목 등록, 금액 변동) · 운영 확인 2026-12-26: 네이버 플레이스 '한복대여' 리뷰 1,906건, 영업 확인(10:00~19:00, 화요일 휴무). Google 4.2·16건. 얼라노트 돌잔치 한복 후기 5건. 문화전당역 3번 출구 309m.",
+    "updated_at": "2026-12-26T02:00:00"
+   }
+  ],
+  "헤메": [
+   {
+    "id": "gwangju-wavy-makeup",
+    "region": "gwangju",
+    "name": "웨이비메이크업",
+    "district": "서구 마륵동",
+    "area": "상무·서구",
+    "lat": 35.1435897,
+    "lng": 126.8405109,
+    "summary": "상무지구 헤어·메이크업 · 돌드레스 렌탈·제작",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1444-0720",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1439362259",
+     "kakaomap": "http://place.map.kakao.com/287011040",
+     "blog": "https://blog.naver.com/rana0418"
+    },
+    "blog": [],
+    "tags": {},
+    "photo": "images/venues/gwangju-wavy-makeup-1.webp",
+    "photos": [
+     "images/venues/gwangju-wavy-makeup-1.webp",
+     "images/venues/gwangju-wavy-makeup-2.webp",
+     "images/venues/gwangju-wavy-makeup-3.webp"
+    ],
+    "note": "가격 헤어·메이크업 비용 중앙값 25만원(얼라노트 금액 기재 후기 기준, 후기 19건) · 돌드레스 렌탈&제작 운영 · 운영 확인 2026-12-26: 네이버 플레이스 '메이크업' 리뷰 281건, 영업 확인(06:00 오픈). 얼라노트 돌잔치 메이크업 후기 19건(광주 메이크업 1위). 가격표에 웨딩/한복/행사/촬영 헤메·돌드레스 렌탈 등록.",
+    "updated_at": "2026-12-26T02:00:00"
+   },
+   {
+    "id": "gwangju-dalkom-makeup",
+    "region": "gwangju",
+    "name": "달콤메이크업",
+    "district": "서구",
+    "area": "상무·서구",
+    "lat": 35.1561917,
+    "lng": 126.8640718,
+    "summary": "광주 상무 메이크업 · 돌잔치 헤어·메이크업",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "062-456-7499",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1690329669",
+     "kakaomap": "http://place.map.kakao.com/2054908032",
+     "blog": "https://blog.naver.com/dnjskqkqwnj"
+    },
+    "blog": [],
+    "tags": {},
+    "photo": "images/venues/gwangju-dalkom-makeup-1.webp",
+    "photos": [
+     "images/venues/gwangju-dalkom-makeup-1.webp",
+     "images/venues/gwangju-dalkom-makeup-2.webp",
+     "images/venues/gwangju-dalkom-makeup-3.webp"
+    ],
+    "note": "가격 확인 필요 · 운영 확인 2026-12-26: Google 5.0·6건·Kakao 운영(OPERATIONAL). 얼라노트 돌잔치 메이크업 후기(2026-12-23: 저녁까지 메이크업·헤어 유지 만족). 블로그 dnjskqkqwnj.",
+    "updated_at": "2026-12-26T02:00:00"
+   }
+  ],
+  "케이크·꽃": [
+   {
+    "id": "gwangju-mos-cake",
+    "region": "gwangju",
+    "name": "모스케이크",
+    "district": "서구 쌍촌동",
+    "area": "상무·서구",
+    "lat": 35.1491517,
+    "lng": 126.8577879,
+    "summary": "쌍촌동 입체 동물 케이크 · 주문제작 예약제",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "010-2549-5594",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1456355364",
+     "kakaomap": "http://place.map.kakao.com/394366152",
+     "blog": "https://m.blog.naver.com/pwjdtjgus/223303970936"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "케이크"
+     ]
+    },
+    "photo": "images/venues/gwangju-mos-cake-1.webp",
+    "photos": [
+     "images/venues/gwangju-mos-cake-1.webp",
+     "images/venues/gwangju-mos-cake-2.webp",
+     "images/venues/gwangju-mos-cake-3.webp"
+    ],
+    "note": "가격 미니(동물) 케이크 39,000원 · 도시락/미니/1~3호/2단 등 사이즈별 상담 (2023-12 후기 기준) · 운영 확인 2026-12-26: Kakao·Google 운영(OPERATIONAL). 2023-12-26 내돈내산 블로그 후기에서 입체 동물 케이크·가격·예약제(월 휴무) 확인. 네이버 플레이스(카페·디저트, 0507-1407-0099) 등록 확인",
+    "updated_at": "2026-12-26T02:00:00"
+   }
+  ],
+  "사회·이벤트": [
+   {
+    "id": "gwangju-balloon-nara",
+    "region": "gwangju",
+    "name": "풍선나라",
+    "district": "북구 신안동",
+    "area": "북구·남구",
+    "lat": 35.1678243,
+    "lng": 126.9027972,
+    "summary": "북구 풍선장식·포토존 · 헬륨풍선·행사용품 대여",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "062-526-9250",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/11620056",
+     "kakaomap": "http://place.map.kakao.com/8572556",
+     "site": "http://aceballoon.net/"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "풍선장식"
+     ]
+    },
+    "photo": "images/venues/gwangju-balloon-nara-1.webp",
+    "photos": [
+     "images/venues/gwangju-balloon-nara-1.webp",
+     "images/venues/gwangju-balloon-nara-2.webp",
+     "images/venues/gwangju-balloon-nara-3.webp"
+    ],
+    "note": "가격 확인 필요 (상담 견적) · 헬륨풍선·아치·포토존·행사용품 대여 · 운영 확인 2026-12-26: 공식 홈페이지 aceballoon.net·Kakao·Google(4.0·7건) 운영. 풍선장식·포토존·파티 세팅·행사용품 대여 전문(대표 연락처 010-6616-4114). 셀레뉴에 돌잔치·파티룸 카테고리 등록.",
+    "updated_at": "2026-12-26T02:00:00"
    }
   ]
  }

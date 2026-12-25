@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-25",
+  "verified_date": "2026-12-26",
   "region": "gangwon"
  },
  "categories": {
@@ -704,6 +704,138 @@
     "note": "약 550,000원 (연지돌상 후기 8건 중앙값, 얼라노트) · 강릉 전통 돌상·백일상 출장 · 아기·혼주 한복 대여 · 강릉 주요 호텔·식당 출장",
     "updated_at": "2026-12-25T00:30:00"
    }
-  ]
+  ],
+  "의상·한복": [
+   {
+    "id": "gangwon-bidanbi-happybebe",
+    "region": "gangwon",
+    "name": "비단비&해피베베하우스",
+    "district": "강릉시 교동",
+    "area": "강릉",
+    "lat": 37.7558534,
+    "lng": 128.8843577,
+    "summary": "강릉 한복대여·아기 돌복 · 해피베베 돌 촬영·메이크업",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1415-8872",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/31543271",
+     "kakaomap": "http://place.map.kakao.com/14684031",
+     "site": "http://cafe.daum.net/happybebehouse/"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "한복대여"
+     ],
+     "size": [
+      "아기",
+      "성인 여성",
+      "성인 남성"
+     ]
+    },
+    "photo": "images/venues/gangwon-bidanbi-happybebe-1.webp",
+    "photos": [
+     "images/venues/gangwon-bidanbi-happybebe-1.webp",
+     "images/venues/gangwon-bidanbi-happybebe-2.webp",
+     "images/venues/gangwon-bidanbi-happybebe-3.webp"
+    ],
+    "note": "가격 확인 필요 (한복 대여·아기 돌복, 금액 기재 후기 없음) · 운영 확인 2026-12-26: 네이버 플레이스 '한복' 리뷰 30건, 영업 확인(11:00 오픈). Kakao(033-651-8872)·Google('해피베베메이크업&비단비') 운영 확인. 아기 돌복·한복대여와 해피베베하우스(돌 촬영·메이크업) 함께 운영. 카페 cafe.daum.net/happybebehouse.",
+    "updated_at": "2026-12-26T02:00:00"
+   }
+  ],
+  "헤메": [
+   {
+    "id": "gangwon-esom-makeup-chuncheon",
+    "region": "gangwon",
+    "name": "이솜메이크업 춘천",
+    "district": "춘천시 효자동",
+    "area": "춘천",
+    "lat": 37.866391,
+    "lng": 127.729705,
+    "summary": "춘천 헤어·메이크업 · 돌잔치 메이크업",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1342-8956",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/2098025184",
+     "kakaomap": "http://place.map.kakao.com/952249528",
+     "instagram": "https://www.instagram.com/esom__hm"
+    },
+    "blog": [],
+    "tags": {},
+    "photo": "images/venues/gangwon-esom-makeup-chuncheon-1.webp",
+    "photos": [
+     "images/venues/gangwon-esom-makeup-chuncheon-1.webp",
+     "images/venues/gangwon-esom-makeup-chuncheon-2.webp",
+     "images/venues/gangwon-esom-makeup-chuncheon-3.webp"
+    ],
+    "note": "가격 확인 필요 · 운영 확인 2026-12-26: 네이버 플레이스 '메이크업' 리뷰 47건, 영업 확인(05:00 오픈). Kakao 등록 주소 동일. 얼라노트 메이크업 최신 후기(2026-12-23). 인스타 @esom__hm.",
+    "updated_at": "2026-12-26T02:00:00"
+   }
+  ],
+  "케이크·꽃": [
+   {
+    "id": "gangwon-lovelychonchon-cake",
+    "region": "gangwon",
+    "name": "러블리숑숑",
+    "district": "춘천시 칠전동",
+    "area": "춘천",
+    "lat": 37.8430943,
+    "lng": 127.7134438,
+    "summary": "춘천 수제 케이크·타르트 · 주문 제작 케이크",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "033-262-0512",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/35643804"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "케이크"
+     ]
+    },
+    "photo": "images/venues/gangwon-lovelychonchon-cake-1.webp",
+    "photos": [
+     "images/venues/gangwon-lovelychonchon-cake-1.webp",
+     "images/venues/gangwon-lovelychonchon-cake-2.webp",
+     "images/venues/gangwon-lovelychonchon-cake-3.webp"
+    ],
+    "note": "가격 당근케이크 1호 39,000원 · 치즈케이크 홀 33,000원 · 미니 타르트 5,000원대 (다이닝코드 메뉴) · 주문 제작 케이크 · 운영 확인 2026-12-26: Google 4.5·61건 운영. 네이버 공개 후기 140건 교차검증(동네커피노트). 춘천 수제 케이크 주문 제작·타르트 카페(2021~2025 후기 다수, 일요일 휴무).",
+    "updated_at": "2026-12-26T02:00:00"
+   }
+  ],
+  "사회·이벤트": []
  }
 }

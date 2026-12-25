@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-25",
+  "verified_date": "2026-12-26",
   "region": "gyeongbuk"
  },
  "categories": {
@@ -689,6 +689,48 @@
     "note": "산죽한정식 야외 돌잔치·라한호텔 돌잔치 세팅 후기 · 20인 미만 사회 진행",
     "updated_at": "2026-12-25T03:10:00"
    }
-  ]
+  ],
+  "의상·한복": [],
+  "헤메": [
+   {
+    "id": "gyeongbuk-goeunnale-makeup",
+    "region": "gyeongbuk",
+    "name": "고은날에",
+    "district": "구미시",
+    "area": "구미",
+    "lat": 36.128518,
+    "lng": 128.3276844,
+    "summary": "구미 돌잔치 메이크업 · 헤어·메이크업",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "010-8898-1578",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1865358274",
+     "site": "https://naver.me/GyNlIYVH"
+    },
+    "blog": [],
+    "tags": {},
+    "photo": "images/venues/gyeongbuk-goeunnale-makeup-1.webp",
+    "photos": [
+     "images/venues/gyeongbuk-goeunnale-makeup-1.webp",
+     "images/venues/gyeongbuk-goeunnale-makeup-2.webp",
+     "images/venues/gyeongbuk-goeunnale-makeup-3.webp"
+    ],
+    "note": "가격 확인 필요 · 운영 확인 2026-12-26: Google 5.0·1건·네이버 예약 링크(naver.me/GyNlIYVH) 운영. 얼라노트 구미 돌잔치 메이크업 후기 5건.",
+    "updated_at": "2026-12-26T02:00:00"
+   }
+  ],
+  "케이크·꽃": [],
+  "사회·이벤트": []
  }
 }

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-25",
+  "verified_date": "2026-12-26",
   "region": "chungnam"
  },
  "categories": {
@@ -698,6 +698,52 @@
     "note": "송연한정식·신라스테이 출장 돌상 후기 · 방문 접수·출장",
     "updated_at": "2026-12-25T03:10:00"
    }
-  ]
+  ],
+  "의상·한복": [
+   {
+    "id": "chungnam-teahilla-cheonan",
+    "region": "chungnam",
+    "name": "테힐라한복 천안점",
+    "district": "천안시 서북구 불당동",
+    "area": "천안",
+    "lat": 36.8121794,
+    "lng": 127.1084334,
+    "summary": "천안 불당 한복대여 · 돌잔치·가족 한복",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "041-573-5563",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/37608204",
+     "site": "https://teahillashop.com/store-cheonan"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "photo": "images/venues/chungnam-teahilla-cheonan-1.webp",
+    "photos": [
+     "images/venues/chungnam-teahilla-cheonan-1.webp",
+     "images/venues/chungnam-teahilla-cheonan-2.webp",
+     "images/venues/chungnam-teahilla-cheonan-3.webp"
+    ],
+    "note": "가격 확인 필요 (혼주한복 35만~55만원 정찰제 · 돌잔치 한복은 구성별 지점 안내) · 운영 확인 2026-12-26: Google 4.4·7건·공식 홈페이지 teahillashop.com/store-cheonan 운영(OPERATIONAL). 얼라노트 한복 후기 2건. 전국 16개 직영점 중 천안점(돌잔치·가족 한복 대여).",
+    "updated_at": "2026-12-26T02:00:00"
+   }
+  ],
+  "헤메": [],
+  "케이크·꽃": [],
+  "사회·이벤트": []
  }
 }

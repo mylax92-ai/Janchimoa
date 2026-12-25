@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-25",
+  "verified_date": "2026-12-26",
   "region": "jeonbuk"
  },
  "categories": {
@@ -695,6 +695,51 @@
     "note": "오니풀·궁한정식 돌상 후기 · 전주 출장",
     "updated_at": "2026-12-25T03:10:00"
    }
-  ]
+  ],
+  "의상·한복": [
+   {
+    "id": "jeonbuk-ipda-hanbok",
+    "region": "jeonbuk",
+    "name": "입다한복",
+    "district": "전주시 완산구 풍남동",
+    "area": "전주 완산·한옥마을",
+    "lat": 35.8163807,
+    "lng": 127.1534338,
+    "summary": "전주한옥마을 한복대여 · 돌잔치 한복",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "010-7799-7358",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1367469017"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "photo": "images/venues/jeonbuk-ipda-hanbok-1.webp",
+    "photos": [
+     "images/venues/jeonbuk-ipda-hanbok-1.webp",
+     "images/venues/jeonbuk-ipda-hanbok-2.webp",
+     "images/venues/jeonbuk-ipda-hanbok-3.webp"
+    ],
+    "note": "가격 한복 대여 25만원(얼라노트 금액 기재 후기 기준) · 후기 31건(+전주한옥마을점 13건) · 운영 확인 2026-12-26: Google 5.0·5건 운영(OPERATIONAL). 얼라노트 전주 돌잔치 한복 후기 31건(입다한복·전주한옥마을점 합산 44건).",
+    "updated_at": "2026-12-26T02:00:00"
+   }
+  ],
+  "헤메": [],
+  "케이크·꽃": [],
+  "사회·이벤트": []
  }
 }
