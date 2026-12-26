@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-26",
+  "verified_date": "2026-12-27",
   "region": "gyeongbuk"
  },
  "categories": {
@@ -18,14 +18,14 @@
      "baek",
      "family"
     ],
-    "price_min": null,
+    "price_min": 95000,
     "price_unit": "person",
-    "price_status": "inquiry",
-    "capacity_min": null,
-    "capacity_max": null,
+    "price_status": "reported",
+    "capacity_min": 10,
+    "capacity_max": 30,
     "private_room": true,
-    "outside_dolsang": null,
-    "parking": null,
+    "outside_dolsang": true,
+    "parking": "매장 전용 · 영일대 호수 주차장",
     "phone": "054-280-8920",
     "links": {
      "place": "https://map.naver.com/p/entry/place/1686405247",
@@ -60,10 +60,13 @@
     "photo": "images/venues/gyeongbuk-hotel-yeongildae-1.webp",
     "photos": [
      "images/venues/gyeongbuk-hotel-yeongildae-1.webp",
-     "images/venues/gyeongbuk-hotel-yeongildae-2.webp"
+     "images/venues/gyeongbuk-hotel-yeongildae-2.webp",
+     "images/venues/gyeongbuk-hotel-yeongildae-3.webp"
     ],
-    "note": "호텔영일대 진진 중식·벨라셰나 양식 돌잔치 후기 · 주차",
-    "updated_at": "2026-12-25T03:10:00"
+    "note": "호텔영일대 진진 중식·벨라셰나 양식 돌잔치 후기 · 주차 · 2026-12-27 보강: 벨라셰나 D코스 1인 95,000원(돌잔치는 D코스 이상 가능)·성인 10명 보증(기본 120만 원) · 홀 30석·룸1 16석·룸2 10석 · 영업 수~월 11:30~21:00(점심 11:30~15:00·저녁 17:30~21:00), 화요일 휴무 · 돌상은 외부 업체 세팅(돌상업체 필수) · 매장 전용 주차장·영일대 호수 주차장(만차 시 P3) · 출처: 2026 네이버 블로그 후기·메뉴판",
+    "updated_at": "2026-12-27T01:06:00",
+    "price_text": "D코스 1인 95,000원",
+    "price_note": "돌잔치는 D코스 이상 · 성인 10명 보증"
    },
    {
     "id": "gyeongbuk-andamiro",
@@ -525,6 +528,40 @@
     ],
     "note": "실내·야외 한옥 돌촬영 후기 · 주차",
     "updated_at": "2026-12-25T03:10:00"
+   },
+   {
+    "id": "gyeongbuk-neowailyeon-snap",
+    "region": "gyeongbuk",
+    "name": "너와일년",
+    "district": "구미시 남통동",
+    "area": "구미",
+    "lat": 36.1113432,
+    "lng": 128.3152715,
+    "summary": "구미 돌 스냅 스튜디오 · 돌잔치 촬영",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "054-454-1511",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1473099176"
+    },
+    "blog": [],
+    "tags": {},
+    "photo": "images/venues/gyeongbuk-neowailyeon-snap-1.webp",
+    "photos": [
+     "images/venues/gyeongbuk-neowailyeon-snap-1.webp"
+    ],
+    "note": "가격 스냅 촬영 비용 중앙값 47만원(얼라노트 금액 기재 후기, 후기 48건) · 운영 확인 2026-12-27: Google 지도 5.0·1건 운영(OPERATIONAL), 전화 054-454-1511. 얼라노트 구미 돌잔치 스냅 후기 48건·금액 기재 후기 47만원(구미 스냅 1위).",
+    "updated_at": "2026-12-27T01:00:00"
    }
   ],
   "상차림": [
@@ -688,9 +725,90 @@
     ],
     "note": "산죽한정식 야외 돌잔치·라한호텔 돌잔치 세팅 후기 · 20인 미만 사회 진행",
     "updated_at": "2026-12-25T03:10:00"
+   },
+   {
+    "id": "gyeongbuk-haneul-event",
+    "region": "gyeongbuk",
+    "name": "하늘이벤트&파티샵",
+    "district": "구미시 상모동",
+    "area": "구미",
+    "lat": 36.0884064,
+    "lng": 128.3518737,
+    "summary": "구미 돌상·파티샵 · 돌상 세팅·이벤트",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "054-465-3558",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/35489400"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "출장 돌상"
+     ]
+    },
+    "photo": "images/venues/gyeongbuk-haneul-event-1.webp",
+    "photos": [
+     "images/venues/gyeongbuk-haneul-event-1.webp",
+     "images/venues/gyeongbuk-haneul-event-2.webp",
+     "images/venues/gyeongbuk-haneul-event-3.webp"
+    ],
+    "note": "가격 확인 필요 (돌상·파티 상담 견적, 얼라노트 후기 2건) · 운영 확인 2026-12-27: Google 지도 5.0·1건 운영(OPERATIONAL), 전화 054-465-3558. 얼라노트 구미 돌상 후기 2건.",
+    "updated_at": "2026-12-27T01:00:00"
    }
   ],
-  "의상·한복": [],
+  "의상·한복": [
+   {
+    "id": "gyeongbuk-hanboknal-hanbok",
+    "region": "gyeongbuk",
+    "name": "한복날",
+    "district": "포항시 남구",
+    "area": "포항",
+    "lat": 36.0082147,
+    "lng": 129.3458803,
+    "summary": "포항 남구 한복대여 · 돌잔치 한복",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "010-8885-8701",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1968703265"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "photo": "images/venues/gyeongbuk-hanboknal-hanbok-1.webp",
+    "photos": [
+     "images/venues/gyeongbuk-hanboknal-hanbok-1.webp",
+     "images/venues/gyeongbuk-hanboknal-hanbok-2.webp",
+     "images/venues/gyeongbuk-hanboknal-hanbok-3.webp"
+    ],
+    "note": "가격 한복 대여 54만원(얼라노트 금액 기재 후기, 후기 5건) · 운영 확인 2026-12-27: Google 지도 5.0·1건 운영(OPERATIONAL), 전화 010-8885-8701. 얼라노트 포항 돌잔치 한복 후기 5건·금액 기재 후기 54만원.",
+    "updated_at": "2026-12-27T01:00:00"
+   }
+  ],
   "헤메": [
    {
     "id": "gyeongbuk-goeunnale-makeup",
@@ -728,9 +846,128 @@
     ],
     "note": "가격 확인 필요 · 운영 확인 2026-12-26: Google 5.0·1건·네이버 예약 링크(naver.me/GyNlIYVH) 운영. 얼라노트 구미 돌잔치 메이크업 후기 5건.",
     "updated_at": "2026-12-26T02:00:00"
+   },
+   {
+    "id": "gyeongbuk-queenbeauty-makeup",
+    "region": "gyeongbuk",
+    "name": "퀸뷰티샵",
+    "district": "포항시 남구 상도동",
+    "area": "포항",
+    "lat": 36.0137836,
+    "lng": 129.3541631,
+    "summary": "포항 상도동 메이크업 · 돌잔치 헤어·메이크업",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "054-277-3512",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1961916978"
+    },
+    "blog": [],
+    "tags": {},
+    "photo": "images/venues/gyeongbuk-queenbeauty-makeup-1.webp",
+    "photos": [
+     "images/venues/gyeongbuk-queenbeauty-makeup-1.webp",
+     "images/venues/gyeongbuk-queenbeauty-makeup-2.webp",
+     "images/venues/gyeongbuk-queenbeauty-makeup-3.webp"
+    ],
+    "note": "가격 확인 필요 (돌잔치 메이크업, 얼라노트 후기 5건·금액 미기재) · 운영 확인 2026-12-27: Google 지도 '퀸뷰티샵' 운영(OPERATIONAL), 전화 054-277-3512. 얼라노트 포항 돌잔치 메이크업 후기 5건.",
+    "updated_at": "2026-12-27T01:00:00"
    }
   ],
-  "케이크·꽃": [],
-  "사회·이벤트": []
+  "케이크·꽃": [
+   {
+    "id": "gyeongbuk-gyeohaeng-cake",
+    "region": "gyeongbuk",
+    "name": "그여행",
+    "district": "포항시 북구 죽도동",
+    "area": "포항",
+    "lat": 36.016045,
+    "lng": 129.3529066,
+    "summary": "포항 죽도동 주문 케이크 · 돌 케이크·레터링",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "010-2140-1998",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1437471569"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "케이크"
+     ]
+    },
+    "photo": "images/venues/gyeongbuk-gyeohaeng-cake-1.webp",
+    "photos": [
+     "images/venues/gyeongbuk-gyeohaeng-cake-1.webp",
+     "images/venues/gyeongbuk-gyeohaeng-cake-2.webp",
+     "images/venues/gyeongbuk-gyeohaeng-cake-3.webp"
+    ],
+    "note": "가격 확인 필요 (주문 케이크, 가격 비공개) · 운영 확인 2026-12-27: Google 지도 4.3·7건 운영(OPERATIONAL), 전화 010-2140-1998. 포항 죽도동 주문 케이크.",
+    "updated_at": "2026-12-27T01:00:00"
+   }
+  ],
+  "사회·이벤트": [
+   {
+    "id": "gyeongbuk-stella-balloon",
+    "region": "gyeongbuk",
+    "name": "스텔라벌룬",
+    "district": "포항시 북구",
+    "area": "포항",
+    "lat": 36.0554442,
+    "lng": 129.360508,
+    "summary": "포항 풍선장식·파티 · 돌잔치 풍선 데코",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1422-0393",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1146071294",
+     "instagram": "https://www.instagram.com/stella_balloon_party"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "풍선장식"
+     ]
+    },
+    "photo": "images/venues/gyeongbuk-stella-balloon-1.webp",
+    "photos": [
+     "images/venues/gyeongbuk-stella-balloon-1.webp",
+     "images/venues/gyeongbuk-stella-balloon-2.webp",
+     "images/venues/gyeongbuk-stella-balloon-3.webp"
+    ],
+    "note": "가격 확인 필요 (풍선장식·파티 상담 견적) · 운영 확인 2026-12-27: 네이버 플레이스 '이벤트,파티' 방문자리뷰 1·블로그리뷰 42, 전화 0507-1422-0393. 인스타 @stella_balloon_party. 포항 풍선장식·파티.",
+    "updated_at": "2026-12-27T01:00:00"
+   }
+  ]
  }
 }

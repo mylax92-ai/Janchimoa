@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-26",
+  "verified_date": "2026-12-27",
   "region": "jeonbuk"
  },
  "categories": {
@@ -194,14 +194,14 @@
      "baek",
      "family"
     ],
-    "price_min": null,
+    "price_min": 45000,
     "price_unit": "person",
-    "price_status": "inquiry",
+    "price_status": "verified",
     "capacity_min": null,
     "capacity_max": null,
     "private_room": true,
     "outside_dolsang": null,
-    "parking": null,
+    "parking": "주차장 보유",
     "phone": "0507-1439-1732",
     "links": {
      "place": "https://map.naver.com/p/entry/place/1347917813",
@@ -236,10 +236,13 @@
     "photo": "images/venues/jeonbuk-villare-1.webp",
     "photos": [
      "images/venues/jeonbuk-villare-1.webp",
-     "images/venues/jeonbuk-villare-3.webp"
+     "images/venues/jeonbuk-villare-3.webp",
+     "images/venues/jeonbuk-villare-4.webp"
     ],
-    "note": "단독홀 돌잔치 패키지 후기 · 방송 출연 MC 사회",
-    "updated_at": "2026-12-25T03:10:00"
+    "note": "단독홀 돌잔치 패키지 후기 · 방송 출연 MC 사회 · 2026-12-27 보강: 업체 공식 블로그 안내 — 대관료 무료 · 돌상·전문 사회자·초대장·성장영상·포토테이블 포함 돌잔치 패키지 350,000원 · 식대 1인 45,000원 별도 · 주차장 보유 · 출처: 빌라레 공식 블로그(2026)",
+    "updated_at": "2026-12-27T01:06:00",
+    "price_text": "1인 45,000원",
+    "price_note": "돌잔치 패키지 350,000원 · 대관료 무료"
    },
    {
     "id": "jeonbuk-onipool",
@@ -531,6 +534,43 @@
     ],
     "note": "경기전 한옥 야외촬영 60~90분 후기",
     "updated_at": "2026-12-25T03:10:00"
+   },
+   {
+    "id": "jeonbuk-thebit-bisure-snap",
+    "region": "jeonbuk",
+    "name": "더빛비슈어",
+    "district": "전주시 덕진구",
+    "area": "전주 덕진·송천",
+    "lat": 35.8669885,
+    "lng": 127.129117,
+    "summary": "전주 스냅 스튜디오 · 돌잔치 촬영",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1680797237",
+     "instagram": "https://www.instagram.com/thebom_studio_7"
+    },
+    "blog": [],
+    "tags": {},
+    "photo": "images/venues/jeonbuk-thebit-bisure-snap-1.webp",
+    "photos": [
+     "images/venues/jeonbuk-thebit-bisure-snap-1.webp",
+     "images/venues/jeonbuk-thebit-bisure-snap-2.webp",
+     "images/venues/jeonbuk-thebit-bisure-snap-3.webp"
+    ],
+    "note": "가격 확인 필요 (스냅 촬영, 얼라노트 후기 40건·금액 미기재) · 운영 확인 2026-12-27: 네이버 플레이스 '사진,스튜디오' 블로그리뷰 73(전화 미등록 → null). 인스타 @thebom_studio_7. 얼라노트 전주 돌잔치 스냅 후기 40건(전주 스냅 상위).",
+    "updated_at": "2026-12-27T01:00:00"
    }
   ],
   "상차림": [
@@ -694,6 +734,46 @@
     ],
     "note": "오니풀·궁한정식 돌상 후기 · 전주 출장",
     "updated_at": "2026-12-25T03:10:00"
+   },
+   {
+    "id": "jeonbuk-partyyeon-dolsang",
+    "region": "jeonbuk",
+    "name": "파티연",
+    "district": "익산시 부송동",
+    "area": "익산",
+    "lat": 35.9545076,
+    "lng": 126.9928671,
+    "summary": "익산 출장 돌상 · 전주·익산 돌상 세팅",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "063-832-5050",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/20065944"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "출장 돌상"
+     ]
+    },
+    "photo": "images/venues/jeonbuk-partyyeon-dolsang-1.webp",
+    "photos": [
+     "images/venues/jeonbuk-partyyeon-dolsang-1.webp",
+     "images/venues/jeonbuk-partyyeon-dolsang-2.webp",
+     "images/venues/jeonbuk-partyyeon-dolsang-3.webp"
+    ],
+    "note": "가격 돌상 비용 중앙값 40만원(얼라노트 금액 기재 후기, 전라권 후기 20건) · 운영 확인 2026-12-27: Google 지도 운영(OPERATIONAL), 전화 063-832-5050. 얼라노트 전라권 돌상 후기 20건(1위)·금액 기재 후기 40만원, 전주 13건·익산 4건.",
+    "updated_at": "2026-12-27T01:00:00"
    }
   ],
   "의상·한복": [
@@ -736,10 +816,171 @@
     ],
     "note": "가격 한복 대여 25만원(얼라노트 금액 기재 후기 기준) · 후기 31건(+전주한옥마을점 13건) · 운영 확인 2026-12-26: Google 5.0·5건 운영(OPERATIONAL). 얼라노트 전주 돌잔치 한복 후기 31건(입다한복·전주한옥마을점 합산 44건).",
     "updated_at": "2026-12-26T02:00:00"
+   },
+   {
+    "id": "jeonbuk-mama-hanbok-jeonju",
+    "region": "jeonbuk",
+    "name": "마마한복 전주한옥마을점",
+    "district": "전주시 완산구 교동",
+    "area": "전주 완산·한옥마을",
+    "lat": 35.8139947,
+    "lng": 127.1528312,
+    "summary": "전주한옥마을 한복대여 · 돌잔치 한복",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1311-0945",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1422337599"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "photo": "images/venues/jeonbuk-mama-hanbok-jeonju-1.webp",
+    "photos": [
+     "images/venues/jeonbuk-mama-hanbok-jeonju-1.webp",
+     "images/venues/jeonbuk-mama-hanbok-jeonju-2.webp",
+     "images/venues/jeonbuk-mama-hanbok-jeonju-3.webp"
+    ],
+    "note": "가격 한복 대여 15만원(얼라노트 금액 기재 후기, 후기 28건) · 운영 확인 2026-12-27: 네이버 플레이스 '한복대여' 방문자리뷰 385·별점 4.91·블로그리뷰 1285, 전화 0507-1311-0945. Google 지도 '마마한복' 5.0·5건 운영(OPERATIONAL). 얼라노트 전주 돌잔치 한복 후기 28건·금액 기재 후기 15만원.",
+    "updated_at": "2026-12-27T01:00:00"
    }
   ],
-  "헤메": [],
-  "케이크·꽃": [],
-  "사회·이벤트": []
+  "헤메": [
+   {
+    "id": "jeonbuk-platd-makeup",
+    "region": "jeonbuk",
+    "name": "플랫디 메이크업",
+    "district": "전주시 완산구",
+    "area": "전주 완산·한옥마을",
+    "lat": 35.817163,
+    "lng": 127.1446166,
+    "summary": "전주 한옥마을 메이크업 · 돌잔치 헤어·메이크업",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "010-9484-6134",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1708462973",
+     "kakaomap": "http://place.map.kakao.com/245832252"
+    },
+    "blog": [],
+    "tags": {},
+    "photo": "images/venues/jeonbuk-platd-makeup-1.webp",
+    "photos": [
+     "images/venues/jeonbuk-platd-makeup-1.webp",
+     "images/venues/jeonbuk-platd-makeup-2.webp",
+     "images/venues/jeonbuk-platd-makeup-3.webp"
+    ],
+    "note": "가격 돌잔치 메이크업 17만원(얼라노트 금액 기재 후기, 후기 28건) · 운영 확인 2026-12-27: Google '플랫디 메이크업'·카카오맵 '플랫디메이크업' 운영(OPERATIONAL), 전화 010-9484-6134. 얼라노트 전주 돌잔치 메이크업 후기 28건·금액 기재 후기 17만원.",
+    "updated_at": "2026-12-27T01:00:00"
+   }
+  ],
+  "케이크·꽃": [
+   {
+    "id": "jeonbuk-thehan-bake-cake",
+    "region": "jeonbuk",
+    "name": "더한베이크",
+    "district": "전주시 완산구 서신동",
+    "area": "전주 완산·한옥마을",
+    "lat": 35.8279525,
+    "lng": 127.1143357,
+    "summary": "전주 서신동 주문 케이크 · 돌 케이크·디저트",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1309-9535",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1700314924",
+     "instagram": "https://www.instagram.com/thehan__bake"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "케이크"
+     ]
+    },
+    "photo": "images/venues/jeonbuk-thehan-bake-cake-1.webp",
+    "photos": [
+     "images/venues/jeonbuk-thehan-bake-cake-1.webp",
+     "images/venues/jeonbuk-thehan-bake-cake-2.webp",
+     "images/venues/jeonbuk-thehan-bake-cake-3.webp"
+    ],
+    "note": "가격 확인 필요 (케이크·디저트 주문 제작, 가격 비공개) · 운영 확인 2026-12-27: 네이버 플레이스 '카페,디저트' 방문자리뷰 99·별점 4.67·블로그리뷰 128, 전화 0507-1309-9535. 인스타 @thehan__bake. 전주 서신동 케이크 주문 제작.",
+    "updated_at": "2026-12-27T01:00:00"
+   }
+  ],
+  "사회·이벤트": [
+   {
+    "id": "jeonbuk-partyandballoon-jeonbuk",
+    "region": "jeonbuk",
+    "name": "파티앤벌룬코리아전북지사",
+    "district": "전주시 완산구",
+    "area": "전주 완산·한옥마을",
+    "lat": 35.825514,
+    "lng": 127.1198044,
+    "summary": "전주 풍선장식·파티 · 파티앤벌룬 전북지사",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "063-277-4222",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/11599913"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "풍선장식"
+     ]
+    },
+    "photo": "images/venues/jeonbuk-partyandballoon-jeonbuk-1.webp",
+    "photos": [
+     "images/venues/jeonbuk-partyandballoon-jeonbuk-1.webp",
+     "images/venues/jeonbuk-partyandballoon-jeonbuk-2.webp",
+     "images/venues/jeonbuk-partyandballoon-jeonbuk-3.webp"
+    ],
+    "note": "가격 확인 필요 (풍선장식·파티 상담 견적) · 운영 확인 2026-12-27: Google 지도 4.7·6건 운영(OPERATIONAL), 전화 063-277-4222. 파티앤벌룬코리아 전북지사 — 돌잔치·행사 풍선장식.",
+    "updated_at": "2026-12-27T01:00:00"
+   }
+  ]
  }
 }

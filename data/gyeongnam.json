@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-26",
+  "verified_date": "2026-12-27",
   "region": "gyeongnam"
  },
  "categories": {
@@ -634,9 +634,84 @@
     ],
     "note": "출장 돌상 27만원 (김해점 후기 2건 기준) · 본점 브랑쉐 중앙값 31만원(후기 6건) · 돌잡이 용품·진행 포함 · 기본 구성에도 충분 후기",
     "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "gyeongnam-bitnal-space-dolsang",
+    "region": "gyeongnam",
+    "name": "빛날공간",
+    "district": "김해시",
+    "area": "김해",
+    "lat": 35.2299869,
+    "lng": 128.8589638,
+    "summary": "김해 돌상·소품 대여 · 돌상 세팅",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1355098544"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "돌상 대여"
+     ]
+    },
+    "photo": "images/venues/gyeongnam-bitnal-space-dolsang-1.webp",
+    "photos": [
+     "images/venues/gyeongnam-bitnal-space-dolsang-1.webp",
+     "images/venues/gyeongnam-bitnal-space-dolsang-2.webp",
+     "images/venues/gyeongnam-bitnal-space-dolsang-3.webp"
+    ],
+    "note": "가격 확인 필요 (돌상·소품 대여, 가격 비공개) · 운영 확인 2026-12-27: 네이버 플레이스 '소품대여' 방문자리뷰 33·블로그리뷰 35(전화 미등록 → null). 김해 돌상·소품 대여.",
+    "updated_at": "2026-12-27T01:00:00"
    }
   ],
-  "의상·한복": [],
+  "의상·한복": [
+   {
+    "id": "gyeongnam-chaea-hanbok",
+    "region": "gyeongnam",
+    "name": "채아한복",
+    "district": "창원시 마산회원구",
+    "area": "창원",
+    "lat": 35.2504777,
+    "lng": 128.5996175,
+    "summary": "창원 마산 한복대여 · 돌잔치 한복",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "070-7374-6321",
+    "links": {},
+    "blog": [],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "photo": null,
+    "photos": [],
+    "note": "가격 한복 대여 50만원(얼라노트 금액 기재 후기, 후기 7건) · 운영 확인 2026-12-27: Google 지도 운영(OPERATIONAL), 전화 070-7374-6321. 얼라노트 창원 돌잔치 한복 후기 7건·금액 기재 후기 50만원(창원 한복 1위). · 사진 확인 필요",
+    "updated_at": "2026-12-27T01:00:00"
+   }
+  ],
   "헤메": [
    {
     "id": "gyeongnam-hane-makeup",
@@ -673,9 +748,120 @@
     ],
     "note": "가격 확인 필요 · 운영 확인 2026-12-26: Google 운영(OPERATIONAL)·인스타 @_hane_208. 얼라노트 창원 돌잔치 메이크업 최신 후기(2026-12-20: 상담 후 컨셉에 맞춰 헤메 진행).",
     "updated_at": "2026-12-26T02:00:00"
+   },
+   {
+    "id": "gyeongnam-anmut-makeup",
+    "region": "gyeongnam",
+    "name": "안무트 메이크업 부티크",
+    "district": "김해시",
+    "area": "김해",
+    "lat": 35.1779037,
+    "lng": 128.8113226,
+    "summary": "김해 메이크업 부티크 · 돌잔치 헤어·메이크업",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "010-5754-3026",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1862561180"
+    },
+    "blog": [],
+    "tags": {},
+    "photo": "images/venues/gyeongnam-anmut-makeup-1.webp",
+    "photos": [
+     "images/venues/gyeongnam-anmut-makeup-1.webp",
+     "images/venues/gyeongnam-anmut-makeup-2.webp",
+     "images/venues/gyeongnam-anmut-makeup-3.webp"
+    ],
+    "note": "가격 돌잔치 메이크업 14만원(얼라노트 금액 기재 후기, 후기 13건) · 운영 확인 2026-12-27: Google 지도 운영(OPERATIONAL), 전화 010-5754-3026. 얼라노트 김해 돌잔치 메이크업 후기 13건·금액 기재 후기 14만원(김해 메이크업 1위).",
+    "updated_at": "2026-12-27T01:00:00"
    }
   ],
-  "케이크·꽃": [],
-  "사회·이벤트": []
+  "케이크·꽃": [
+   {
+    "id": "gyeongnam-unadolche-cake",
+    "region": "gyeongnam",
+    "name": "우나돌체",
+    "district": "창원시 성산구",
+    "area": "창원",
+    "lat": 35.2269572,
+    "lng": 128.6792978,
+    "summary": "창원 성산구 주문 케이크 · 돌 케이크·레터링",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/37683582"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "케이크"
+     ]
+    },
+    "photo": "images/venues/gyeongnam-unadolche-cake-1.webp",
+    "photos": [
+     "images/venues/gyeongnam-unadolche-cake-1.webp",
+     "images/venues/gyeongnam-unadolche-cake-2.webp"
+    ],
+    "note": "가격 확인 필요 (주문 케이크, 가격 비공개) · 운영 확인 2026-12-27: Google 지도 4.8·10건 운영(OPERATIONAL, 전화 미표기 → null). 창원 성산구 주문 케이크.",
+    "updated_at": "2026-12-27T01:00:00"
+   }
+  ],
+  "사회·이벤트": [
+   {
+    "id": "gyeongnam-gimhae-balloon",
+    "region": "gyeongnam",
+    "name": "김해풍선",
+    "district": "김해시 외동",
+    "area": "김해",
+    "lat": 35.2345995,
+    "lng": 128.8553273,
+    "summary": "김해 풍선장식·파티 · 돌잔치 풍선 데코",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "055-322-4785",
+    "links": {},
+    "blog": [],
+    "tags": {
+     "type": [
+      "풍선장식"
+     ]
+    },
+    "photo": null,
+    "photos": [],
+    "note": "가격 확인 필요 (풍선장식 상담 견적) · 운영 확인 2026-12-27: Google 지도 운영(OPERATIONAL), 전화 055-322-4785. 김해 풍선장식·파티. · 사진 확인 필요",
+    "updated_at": "2026-12-27T01:00:00"
+   }
+  ]
  }
 }

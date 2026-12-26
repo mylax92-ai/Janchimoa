@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-26",
+  "verified_date": "2026-12-27",
   "region": "ulsan"
  },
  "categories": {
@@ -80,14 +80,14 @@
      "baek",
      "family"
     ],
-    "price_min": null,
+    "price_min": 65000,
     "price_unit": "person",
-    "price_status": "inquiry",
+    "price_status": "reported",
     "capacity_min": 30,
     "capacity_max": null,
     "private_room": true,
     "outside_dolsang": false,
-    "parking": null,
+    "parking": "무료 주차",
     "phone": "0507-1360-8007",
     "links": {
      "place": "https://map.naver.com/p/entry/place/1138078737",
@@ -123,10 +123,13 @@
     "photos": [
      "images/venues/ulsan-venue-tanibay-1.webp",
      "images/venues/ulsan-venue-tanibay-2.webp",
-     "images/venues/ulsan-venue-tanibay-3.webp"
+     "images/venues/ulsan-venue-tanibay-3.webp",
+     "images/venues/ulsan-venue-tanibay-4.webp"
     ],
-    "note": "PADO 뷔페 레스토랑 내 독립룸 3개(피리홀 30~54명, 해금홀 60명~, 호텔3 40명~) · 주말 디너 타임 위주 돌잔치 · 외부 돌상 반입 불가(호텔 플라워샵만 가능) · 식대·대관료는 확인 필요",
-    "updated_at": "2026-12-25T00:30:00"
+    "note": "PADO 뷔페 레스토랑 내 독립룸 3개(피리홀 30~54명, 해금홀 60명~, 호텔3 40명~) · 주말 디너 타임 위주 돌잔치 · 외부 돌상 반입 불가(호텔 플라워샵만 가능) · 식대·대관료는 확인 필요 · 2026-12-27 보강: 파도 뷔페 주말 1인 65,000원(투숙객 10% 58,500원) · 뷔페 영업 월~금 18:00~21:00, 토 12:00~21:00, 일 12:00~15:00 · 피리홀 최소 보증 30명(최대 54명)·해금홀 60명~ · 무료 주차 · 출처: 방문 후기(2026-01·2026-08) 네이버 블로그",
+    "updated_at": "2026-12-27T01:06:00",
+    "price_text": "뷔페 1인 65,000원",
+    "price_note": "주말 기준 · 투숙객 10% 58,500원"
    },
    {
     "id": "ulsan-venue-glow-bukgu",
@@ -838,6 +841,126 @@
     ],
     "note": "가격 한복 대여 비용 중앙값 65만원(얼라노트 금액 기재 후기 기준, 후기 29건) · 네이버 가격표 혼주한복 30만~54만원 · 운영 확인 2026-12-26: 네이버 플레이스 '한복대여' 리뷰 98건, 영업 확인(10:00 오픈). 얼라노트 돌잔치 한복 후기 29건(울산 한복 1위). 인스타 @ulsangaon.",
     "updated_at": "2026-12-26T02:00:00"
+   },
+   {
+    "id": "ulsan-yeobim-hanbok",
+    "region": "ulsan",
+    "name": "여밈한복",
+    "district": "남구 달동",
+    "area": "남구",
+    "lat": 35.5408944,
+    "lng": 129.3268835,
+    "summary": "울산 달동 한복대여 · 돌잔치·가족 한복",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "052-227-8798",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1868980075"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "photo": "images/venues/ulsan-yeobim-hanbok-1.webp",
+    "photos": [
+     "images/venues/ulsan-yeobim-hanbok-1.webp",
+     "images/venues/ulsan-yeobim-hanbok-2.webp",
+     "images/venues/ulsan-yeobim-hanbok-3.webp"
+    ],
+    "note": "가격 확인 필요 (돌잔치 의상·한복 업체, 금액 게시 없음) · 운영 확인 2026-12-27: 네이버 플레이스 '한복대여' 방문자리뷰 64·블로그리뷰 141, 전화 052-227-8798 · Google 지도 5·1건 운영(OPERATIONAL) · 예약, 주차, 남/녀 화장실 구분, 무선 인터넷, 방문접수/출장",
+    "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "ulsan-bomnae-hanbok",
+    "region": "ulsan",
+    "name": "봄날애한복",
+    "district": "남구 삼산동",
+    "area": "남구",
+    "lat": 35.5465131,
+    "lng": 129.3283413,
+    "summary": "울산 삼산동 한복대여 · 돌잔치·아기 한복",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "052-272-7770",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1190173551"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "photo": "images/venues/ulsan-bomnae-hanbok-1.webp",
+    "photos": [
+     "images/venues/ulsan-bomnae-hanbok-1.webp",
+     "images/venues/ulsan-bomnae-hanbok-2.webp",
+     "images/venues/ulsan-bomnae-hanbok-3.webp"
+    ],
+    "note": "가격 확인 필요 (돌잔치 의상·한복 업체, 금액 게시 없음) · 운영 확인 2026-12-27: 네이버 플레이스 '한복대여' 방문자리뷰 19·블로그리뷰 49, 전화 052-272-7770 · Google 지도 5·1건 운영(OPERATIONAL) · 주차, 무선 인터넷, 남/녀 화장실 구분, 예약",
+    "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "ulsan-hanboknara-hanbok",
+    "region": "ulsan",
+    "name": "한복나라",
+    "district": "남구 달동",
+    "area": "남구",
+    "lat": 35.5413579,
+    "lng": 129.3259196,
+    "summary": "울산 달동 한복대여 · 돌잔치·가족 한복",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1411-3041",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/34052650"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "photo": "images/venues/ulsan-hanboknara-hanbok-1.webp",
+    "photos": [
+     "images/venues/ulsan-hanboknara-hanbok-1.webp",
+     "images/venues/ulsan-hanboknara-hanbok-2.webp",
+     "images/venues/ulsan-hanboknara-hanbok-3.webp"
+    ],
+    "note": "가격 확인 필요 (돌잔치 의상·한복 업체, 금액 게시 없음) · 운영 확인 2026-12-27: 네이버 플레이스 '한복대여' 방문자리뷰 146·블로그리뷰 585, 전화 0507-1411-3041 · Google 지도 3.2·6건 운영(OPERATIONAL) · 예약, 무선 인터넷, 남/녀 화장실 구분, 주차",
+    "updated_at": "2026-12-27T01:00:00"
    }
   ],
   "헤메": [
@@ -876,6 +999,124 @@
     ],
     "note": "가격 메이크업 13만원(얼라노트 금액 기재 후기 기준, 후기 12건) · 운영 확인 2026-12-26: 네이버 플레이스 '메이크업' 리뷰 4건·영업 확인(06:00 오픈). Google 운영(OPERATIONAL). 얼라노트 돌잔치 메이크업 후기 12건. 전화번호 미표기(예약·주차 안내).",
     "updated_at": "2026-12-26T02:00:00"
+   },
+   {
+    "id": "ulsan-makeup-yeohea",
+    "region": "ulsan",
+    "name": "메이크업 여해",
+    "district": "남구 삼산동",
+    "area": "남구",
+    "lat": 35.5415365,
+    "lng": 129.340234,
+    "summary": "울산 삼산동 메이크업 · 돌잔치 헤어·메이크업",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1475-1206",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1397705687"
+    },
+    "blog": [],
+    "tags": {},
+    "photo": "images/venues/ulsan-makeup-yeohea-1.webp",
+    "photos": [
+     "images/venues/ulsan-makeup-yeohea-1.webp",
+     "images/venues/ulsan-makeup-yeohea-2.webp",
+     "images/venues/ulsan-makeup-yeohea-3.webp"
+    ],
+    "note": "가격 확인 필요 (돌잔치 헤메 업체, 금액 게시 없음) · 운영 확인 2026-12-27: 네이버 플레이스 '메이크업' 방문자리뷰 181·블로그리뷰 96, 전화 0507-1475-1206 · Google 지도 -·0건 운영(확인 필요) · 예약, 무선 인터넷, 방문접수/출장, 단체 이용 가능",
+    "updated_at": "2026-12-27T01:00:00"
+   }
+  ],
+  "답례품": [
+   {
+    "id": "ulsan-mimidang-tteok",
+    "region": "ulsan",
+    "name": "미미당",
+    "district": "울주군 범서읍 구영리",
+    "area": "동구·울주",
+    "lat": 35.5693378,
+    "lng": 129.245651,
+    "summary": "울산 범서 떡집 · 돌답례떡·떡케이크",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1365-0931",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1212404553",
+     "instagram": "https://www.instagram.com/mi_mi_dang/"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "떡"
+     ]
+    },
+    "photo": "images/venues/ulsan-mimidang-tteok-1.webp",
+    "photos": [
+     "images/venues/ulsan-mimidang-tteok-1.webp",
+     "images/venues/ulsan-mimidang-tteok-2.webp",
+     "images/venues/ulsan-mimidang-tteok-3.webp"
+    ],
+    "note": "가격 확인 필요 (돌잔치 답례품 업체, 금액 게시 없음) · 운영 확인 2026-12-27: 네이버 플레이스 '떡,한과' 방문자리뷰 6·블로그리뷰 95, 전화 0507-1365-0931 · Google 지도 5·1건 운영(OPERATIONAL) · 영업 월~금 08:00 ~ 17:00 / 토~일 08:00~11:59 · 포장, 예약, 주차",
+    "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "ulsan-tteoknarae-tteok",
+    "region": "ulsan",
+    "name": "떡나래",
+    "district": "남구 달동",
+    "area": "남구",
+    "lat": 35.5344313,
+    "lng": 129.321523,
+    "summary": "울산 남구 떡집 · 돌답례떡·앙버터떡",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1368-6477",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/16433379"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "떡"
+     ]
+    },
+    "photo": "images/venues/ulsan-tteoknarae-tteok-1.webp",
+    "photos": [
+     "images/venues/ulsan-tteoknarae-tteok-1.webp",
+     "images/venues/ulsan-tteoknarae-tteok-2.webp"
+    ],
+    "note": "가격 확인 필요 (돌잔치 답례품 업체, 금액 게시 없음) · 운영 확인 2026-12-27: 네이버 플레이스 '떡,한과' 방문자리뷰 796·블로그리뷰 812, 전화 0507-1368-6477 · Google 지도 4.8·35건 운영(OPERATIONAL) · 예약, 포장, 배달, 간편결제, 주차",
+    "updated_at": "2026-12-27T01:00:00"
    }
   ],
   "케이크·꽃": [
@@ -920,6 +1161,126 @@
     ],
     "note": "가격 도시락 케이크 15,000원(+레터링 3,000원) · 홀케이크·2단 등 디자인별 상이 (2026-04 후기 기준) · 운영 확인 2026-12-26: Kakao·Google(4.7·6건) 운영. 2026-05·2026-04·2025-02 블로그 후기 다수(레터링·캐릭터·포토 케이크, 당일 주문 가능, 월요일 휴무, 대현중 앞으로 이전).",
     "updated_at": "2026-12-26T02:00:00"
+   },
+   {
+    "id": "ulsan-angttu-cake",
+    "region": "ulsan",
+    "name": "앙뚜케이크",
+    "district": "중구 성남동",
+    "area": "중구",
+    "lat": 35.555877,
+    "lng": 129.319403,
+    "summary": "울산 성남동 주문 케이크 · 돌 케이크·레터링",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1496-0730",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/32407519"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "케이크"
+     ]
+    },
+    "photo": "images/venues/ulsan-angttu-cake-1.webp",
+    "photos": [
+     "images/venues/ulsan-angttu-cake-1.webp",
+     "images/venues/ulsan-angttu-cake-2.webp",
+     "images/venues/ulsan-angttu-cake-3.webp"
+    ],
+    "note": "가격 확인 필요 (돌잔치 케이크·꽃 업체, 금액 게시 없음) · 운영 확인 2026-12-27: 네이버 플레이스 '카페,디저트' 방문자리뷰 196·블로그리뷰 271, 전화 0507-1496-0730 · Google 지도 4.7·40건 운영(OPERATIONAL) · 영업 월 휴무 / 화~일 12:00 ~ 21:00 · 무선 인터넷, 포장, 단체 이용 가능, 배달, 예약, 주차",
+    "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "ulsan-mamon-cake",
+    "region": "ulsan",
+    "name": "마몬케이크",
+    "district": "남구 삼산동",
+    "area": "남구",
+    "lat": 35.5436525,
+    "lng": 129.341371,
+    "summary": "울산 삼산동 주문 케이크 · 돌 케이크·캐릭터 케이크",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1130385662"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "케이크"
+     ]
+    },
+    "photo": "images/venues/ulsan-mamon-cake-1.webp",
+    "photos": [
+     "images/venues/ulsan-mamon-cake-1.webp",
+     "images/venues/ulsan-mamon-cake-2.webp",
+     "images/venues/ulsan-mamon-cake-3.webp"
+    ],
+    "note": "가격 확인 필요 (돌잔치 케이크·꽃 업체, 금액 게시 없음) · 운영 확인 2026-12-27: 네이버 플레이스 '케이크전문' 방문자리뷰 1·블로그리뷰 50, 전화 미등록 · Google 지도 5·1건 운영(OPERATIONAL) · 영업 월~일 10:00 ~ 12:00 · 포장, 주차",
+    "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "ulsan-okei-cake",
+    "region": "ulsan",
+    "name": "오케이크",
+    "district": "남구 무거동",
+    "area": "남구",
+    "lat": 35.5493623,
+    "lng": 129.2560076,
+    "summary": "울산 무거동 주문 케이크 · 돌 케이크·레터링",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1437-7761",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1178188185"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "케이크"
+     ]
+    },
+    "photo": "images/venues/ulsan-okei-cake-1.webp",
+    "photos": [
+     "images/venues/ulsan-okei-cake-1.webp",
+     "images/venues/ulsan-okei-cake-2.webp",
+     "images/venues/ulsan-okei-cake-3.webp"
+    ],
+    "note": "가격 확인 필요 (돌잔치 케이크·꽃 업체, 금액 게시 없음) · 운영 확인 2026-12-27: 네이버 플레이스 '케이크전문' 방문자리뷰 101·블로그리뷰 39, 전화 0507-1437-7761 · Google 지도 5·2건 운영(OPERATIONAL) · 영업 월~토 10:30 ~ 22:00 / 일 휴무 · 포장, 예약, 무선 인터넷, 배달, 대기공간, 간편결제, 주차",
+    "updated_at": "2026-12-27T01:00:00"
    }
   ],
   "사회·이벤트": [
@@ -965,6 +1326,46 @@
     ],
     "note": "가격 확인 필요 (가격표 변동) · 돌잔치 환갑 칠순 팔순 풍선장식 · 픽셀/백월 포토존 · 레터링풍선(20·22·24인치) · 헬륨다발 · 풍선꽃다발 · 운영 확인 2026-12-26: 네이버 플레이스 '이벤트,파티' 리뷰 154건, 영업 확인(10:00 오픈). 가격표에 '돌잔치 환갑 칠순 팔순 풍선장식'·'픽셀/백월 포토존' 항목 등록. 블로그·인스타·스마트스토어 partyhaebom, 예약 시 24시 무인 픽업 가능.",
     "updated_at": "2026-12-26T02:00:00"
+   },
+   {
+    "id": "ulsan-mario-balloon",
+    "region": "ulsan",
+    "name": "파티용품 마리오벌룬",
+    "district": "남구 달동",
+    "area": "남구",
+    "lat": 35.5382732,
+    "lng": 129.3141278,
+    "summary": "울산 달동 풍선장식·파티용품 · 돌잔치 풍선 데코",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1390-1354",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/11620093"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "풍선장식"
+     ]
+    },
+    "photo": "images/venues/ulsan-mario-balloon-1.webp",
+    "photos": [
+     "images/venues/ulsan-mario-balloon-1.webp",
+     "images/venues/ulsan-mario-balloon-2.webp",
+     "images/venues/ulsan-mario-balloon-3.webp"
+    ],
+    "note": "가격 확인 필요 (돌잔치 사회·이벤트 업체, 금액 게시 없음) · 운영 확인 2026-12-27: 네이버 플레이스 '이벤트,파티' 방문자리뷰 114·블로그리뷰 568, 전화 0507-1390-1354 · Google 지도 4.6·7건 운영(OPERATIONAL) · 예약, 주차, 배달, 방문접수/출장, 무선 인터넷, 남/녀 화장실 구분",
+    "updated_at": "2026-12-27T01:00:00"
    }
   ]
  }

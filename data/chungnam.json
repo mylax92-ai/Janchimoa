@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-26",
+  "verified_date": "2026-12-27",
   "region": "chungnam"
  },
  "categories": {
@@ -259,14 +259,14 @@
      "baek",
      "family"
     ],
-    "price_min": null,
+    "price_min": 60000,
     "price_unit": "person",
-    "price_status": "inquiry",
-    "capacity_min": null,
+    "price_status": "reported",
+    "capacity_min": 15,
     "capacity_max": null,
-    "private_room": null,
-    "outside_dolsang": null,
-    "parking": null,
+    "private_room": true,
+    "outside_dolsang": true,
+    "parking": "전용 주차장",
     "phone": "041-546-1080",
     "links": {
      "place": "https://map.naver.com/p/entry/place/33068526",
@@ -300,10 +300,13 @@
     "photo": "images/venues/chungnam-oldmill-1.webp",
     "photos": [
      "images/venues/chungnam-oldmill-1.webp",
-     "images/venues/chungnam-oldmill-2.webp"
+     "images/venues/chungnam-oldmill-2.webp",
+     "images/venues/chungnam-oldmill-3.webp"
     ],
-    "note": "야외 정원 돌잔치·돌스냅 후기 · 주차",
-    "updated_at": "2026-12-25T03:10:00"
+    "note": "야외 정원 돌잔치·돌스냅 후기 · 주차 · 2026-12-27 보강: 한식 1인 60,000원(갈비탕 정식)·대관료 100,000원 별도(15인분 이상 주문 시 선택) · 1층 컨퍼런스룸 보증 30명(30~60명)·3층 파티룸A 보증 15명(15~36명)·파티룸B 보증 20명(20~48명) · 외부 돌상 반입 가능 · 전용 주차장(제1·2주차장) · 점심 11:00~14:30·저녁 16:30~20:00 · 출처: 2026 네이버 블로그 후기",
+    "updated_at": "2026-12-27T01:06:00",
+    "price_text": "한식 1인 60,000원",
+    "price_note": "대관료 10만 원 별도"
    },
    {
     "id": "chungnam-nokhouse",
@@ -531,6 +534,43 @@
     ],
     "note": "백일촬영·돌사진·가족사진 후기 · 유아의자·주차",
     "updated_at": "2026-12-25T03:10:00"
+   },
+   {
+    "id": "chungnam-viviyourlove-cheonan-snap",
+    "region": "chungnam",
+    "name": "비비유어러브 천안본점",
+    "district": "천안시 서북구 성성동",
+    "area": "천안",
+    "lat": 36.8435748,
+    "lng": 127.137429,
+    "summary": "천안 성성동 돌·백일 스냅 · 아기사진",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "010-2744-2651",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1673909683",
+     "kakaomap": "http://place.map.kakao.com/429096621"
+    },
+    "blog": [],
+    "tags": {},
+    "photo": "images/venues/chungnam-viviyourlove-cheonan-snap-1.webp",
+    "photos": [
+     "images/venues/chungnam-viviyourlove-cheonan-snap-1.webp",
+     "images/venues/chungnam-viviyourlove-cheonan-snap-2.webp",
+     "images/venues/chungnam-viviyourlove-cheonan-snap-3.webp"
+    ],
+    "note": "가격 확인 필요 (돌·백일 스냅, 얼라노트 후기 44건·금액 미기재) · 운영 확인 2026-12-27: 카카오맵 '비비유어러브 천안본점' 등록(천안시 서북구 성성11길 27, 전화 010-2744-2651). 얼라노트 천안 돌잔치 스냅 후기 44건(천안 스냅 최상위).",
+    "updated_at": "2026-12-27T01:00:00"
    }
   ],
   "상차림": [
@@ -697,6 +737,46 @@
     ],
     "note": "송연한정식·신라스테이 출장 돌상 후기 · 방문 접수·출장",
     "updated_at": "2026-12-25T03:10:00"
+   },
+   {
+    "id": "chungnam-madeleine-homeparty",
+    "region": "chungnam",
+    "name": "마들렌홈파티",
+    "district": "천안시 서북구 성정동",
+    "area": "천안",
+    "lat": 36.8268818,
+    "lng": 127.1399914,
+    "summary": "천안 홈파티 돌상 · 돌상 대여·세팅",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "041-551-7061",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1533391756"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "출장 돌상"
+     ]
+    },
+    "photo": "images/venues/chungnam-madeleine-homeparty-1.webp",
+    "photos": [
+     "images/venues/chungnam-madeleine-homeparty-1.webp",
+     "images/venues/chungnam-madeleine-homeparty-2.webp",
+     "images/venues/chungnam-madeleine-homeparty-3.webp"
+    ],
+    "note": "가격 돌상 18만원(얼라노트 금액 기재 후기, 후기 6건) · 운영 확인 2026-12-27: Google 지도 '마들렌홈파티' 운영(OPERATIONAL), 전화 041-551-7061. 얼라노트 천안 돌상 후기 6건·금액 기재 후기 18만원.",
+    "updated_at": "2026-12-27T01:00:00"
    }
   ],
   "의상·한복": [
@@ -740,10 +820,166 @@
     ],
     "note": "가격 확인 필요 (혼주한복 35만~55만원 정찰제 · 돌잔치 한복은 구성별 지점 안내) · 운영 확인 2026-12-26: Google 4.4·7건·공식 홈페이지 teahillashop.com/store-cheonan 운영(OPERATIONAL). 얼라노트 한복 후기 2건. 전국 16개 직영점 중 천안점(돌잔치·가족 한복 대여).",
     "updated_at": "2026-12-26T02:00:00"
+   },
+   {
+    "id": "chungnam-areum-hanbok",
+    "region": "chungnam",
+    "name": "아름한복",
+    "district": "천안시 서북구",
+    "area": "천안",
+    "lat": 36.7993833,
+    "lng": 127.1287512,
+    "summary": "천안 한복대여 · 돌잔치 한복",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "041-579-0144",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/30920538",
+     "kakaomap": "http://place.map.kakao.com/17147806"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "photo": "images/venues/chungnam-areum-hanbok-1.webp",
+    "photos": [
+     "images/venues/chungnam-areum-hanbok-1.webp",
+     "images/venues/chungnam-areum-hanbok-2.webp",
+     "images/venues/chungnam-areum-hanbok-3.webp"
+    ],
+    "note": "가격 확인 필요 (돌잔치 한복 대여, 얼라노트 후기 20건·금액 미기재) · 운영 확인 2026-12-27: 카카오맵 '아름한복' 등록(천안시 서북구 미라4길 18, 전화 041-579-0144). 얼라노트 천안 돌잔치 한복 후기 20건(천안 한복 상위).",
+    "updated_at": "2026-12-27T01:00:00"
    }
   ],
-  "헤메": [],
-  "케이크·꽃": [],
-  "사회·이벤트": []
+  "헤메": [
+   {
+    "id": "chungnam-mui-makeup",
+    "region": "chungnam",
+    "name": "무이 메이크업",
+    "district": "천안시 서북구 불당동",
+    "area": "천안",
+    "lat": 36.8104795,
+    "lng": 127.1019442,
+    "summary": "천안 불당동 메이크업 · 돌잔치 헤어·메이크업",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "010-9171-7409",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1243912879",
+     "kakaomap": "http://place.map.kakao.com/1821049516"
+    },
+    "blog": [],
+    "tags": {},
+    "photo": "images/venues/chungnam-mui-makeup-1.webp",
+    "photos": [
+     "images/venues/chungnam-mui-makeup-1.webp",
+     "images/venues/chungnam-mui-makeup-2.webp"
+    ],
+    "note": "가격 돌잔치 메이크업 8.8만원(얼라노트 금액 기재 후기, 후기 18건) · 운영 확인 2026-12-27: 카카오맵 '무이'·Google '무이 메이크업' 운영(OPERATIONAL), 전화 010-9171-7409. 얼라노트 천안 돌잔치 메이크업 후기 18건·금액 기재 후기 8.8만원(천안 메이크업 상위).",
+    "updated_at": "2026-12-27T01:00:00"
+   }
+  ],
+  "케이크·꽃": [
+   {
+    "id": "chungnam-neulgom-cake",
+    "region": "chungnam",
+    "name": "늘곰케이크",
+    "district": "아산시",
+    "area": "아산",
+    "lat": 36.7742908,
+    "lng": 127.0139129,
+    "summary": "아산 주문 케이크 · 돌 케이크·레터링",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "041-545-0550",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/37525925"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "케이크"
+     ]
+    },
+    "photo": "images/venues/chungnam-neulgom-cake-1.webp",
+    "photos": [
+     "images/venues/chungnam-neulgom-cake-1.webp",
+     "images/venues/chungnam-neulgom-cake-2.webp",
+     "images/venues/chungnam-neulgom-cake-3.webp"
+    ],
+    "note": "가격 확인 필요 (주문 케이크, 가격 비공개) · 운영 확인 2026-12-27: Google 지도 4.9·7건 운영(OPERATIONAL), 전화 041-545-0550. 아산 주문 케이크 전문.",
+    "updated_at": "2026-12-27T01:00:00"
+   }
+  ],
+  "사회·이벤트": [
+   {
+    "id": "chungnam-partyq-balloon",
+    "region": "chungnam",
+    "name": "파티앤벌룬코리아 천안지사 파티큐",
+    "district": "천안시 서북구 두정동",
+    "area": "천안",
+    "lat": 36.8319576,
+    "lng": 127.1377227,
+    "summary": "천안 풍선장식·파티 · 파티앤벌룬 천안지사",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "041-579-1789",
+    "links": {},
+    "blog": [],
+    "tags": {
+     "type": [
+      "풍선장식"
+     ]
+    },
+    "photo": "images/venues/chungnam-partyq-balloon-1.webp",
+    "photos": [
+     "images/venues/chungnam-partyq-balloon-1.webp"
+    ],
+    "note": "가격 확인 필요 (풍선장식·파티 상담 견적) · 운영 확인 2026-12-27: Google 지도 4.4·44건 운영(OPERATIONAL), 전화 041-579-1789. 파티앤벌룬코리아 천안지사(파티큐) — 돌잔치·행사 풍선장식.",
+    "updated_at": "2026-12-27T01:00:00"
+   }
+  ]
  }
 }

@@ -2192,7 +2192,7 @@ const GANGWON_AREAS = [
   { key: '원주', districts: '원주시', center: [37.3350, 127.9400] },
   { key: '강릉', districts: '강릉시', center: [37.7620, 128.9050] }
 ];
-/* 충북 2권역 · 충남 2권역 · 전북 2권역 · 전남 3권역 · 경북 3권역 (2026-12-25 전국 확장 3단계) */
+/* 충북 2권역 · 충남 2권역 · 전북 3권역(2026-12-27 익산 추가) · 전남 3권역 · 경북 3권역 (2026-12-25 전국 확장 3단계) */
 const CHUNGBUK_AREAS = [
   { key: '청주',     districts: '청주시', center: [36.6424, 127.4890] },
   { key: '충주·제천', districts: '충주시 · 제천시', center: [36.9910, 127.9259] }
@@ -2203,7 +2203,8 @@ const CHUNGNAM_AREAS = [
 ];
 const JEONBUK_AREAS = [
   { key: '전주 완산·한옥마을', districts: '전주시 완산구 · 한옥마을·객사', center: [35.8140, 127.1450] },
-  { key: '전주 덕진·송천',    districts: '전주시 덕진구 · 송천·만성', center: [35.8450, 127.1300] }
+  { key: '전주 덕진·송천',    districts: '전주시 덕진구 · 송천·만성', center: [35.8450, 127.1300] },
+  { key: '익산',              districts: '익산시', center: [35.9483, 126.9577] }
 ];
 const JEONNAM_AREAS = [
   { key: '여수',      districts: '여수시', center: [34.7604, 127.6622] },
@@ -3892,7 +3893,7 @@ function renderMy() {
       ${JM_SESSION && JM_LINK ? `<button data-act="owner-photo">장소 태그 사진 올리기 ${ic('camera', 16)}</button>` : ''}
       <button data-act="partner">업체 등록 · 제휴 ${ic('right', 16)}</button>
       <button data-act="share-app">🔗 잔치모아 앱 공유하기 ${ic('share', 16)}</button>
-      <a class="row" href="guide.html">전국 가족행사 준비 가이드 <span>업체 1,192곳 · 가격 정리</span>${ic('right', 16)}</a>
+      <a class="row" href="guide.html">전국 가족행사 준비 가이드 <span>업체 1,271곳 · 가격 정리</span>${ic('right', 16)}</a>
       <div class="row">정보 기준일 <span class="num">${fmtDate(DATA.meta.verified_date)}</span></div>
       <button class="danger" data-act="clear-data">찜 · 비교 목록 지우기</button>
     </div>
