@@ -2674,8 +2674,11 @@ async function copyText(text) {
    ========================================================= */
 const SHARE_TITLE = '잔치모아 · 전국 가족행사 비교';
 const SHARE_TEXT = '돌잔치·상견례·가족모임 장소부터 예산·체크리스트까지 한눈에 비교해 봐!';
+/* 공유 링크 버전 — 카톡·메신저는 같은 URL의 미리보기(OG)를 오래 캐시해요. 공유할 때 버전을 붙여야 새 썸네일로 다시 긁어요 */
+const SHARE_URL_VERSION = '20261227';
+const shareUrl = () => window.location.origin + '/?v=' + SHARE_URL_VERSION;
 async function shareApp() {
-  const url = window.location.origin;
+  const url = shareUrl();
   if (navigator.share) {
     try { await navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url }); return; }
     catch (e) { if (e && e.name === 'AbortError') return; }  /* 공유를 그만두면 조용히 넘어감 */
@@ -2688,7 +2691,7 @@ async function shareApp() {
 /* 업체 상세 공유 — 앱 링크 + 업체 이름 */
 async function shareVenue(it) {
   if (!it) return;
-  const url = window.location.origin;
+  const url = shareUrl();
   const title = it.name + ' · 잔치모아';
   const text = [it.name, regionText(it), it.category].filter(Boolean).join(' · ');
   if (navigator.share) {
