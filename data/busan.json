@@ -11671,7 +11671,8 @@
         "price_text": "85,500원",
         "price_note": "한복·돌잡이용품 추가 + 배송비 포함 총 85,500원 (2026-08-31 후기) · 공식 판매처는 네이버 스마트스토어(m.smartstore.naver.com/sbsb21)와 인스타그램·스레드. 2026-12-20 접속 시 스마트스토어는 HTTP 429(요청 제한)로 가격표를 직접 확인하지 못했고, 2026-08-31 네이버 블로그 후기(부산 내당 행사)에 배송비 포함 85,500원으로 기재돼 있어 reported로 분류. 실제 판매가는 스마트스토어에서 확인 필요. 백일상 무료대여 이벤트(2026-07) 등 진행 이력 있음.",
         "note": "문의: 인스타·스레드 DM / 스마트스토어 문의",
-        "updated_at": "2026-12-21T08:00:00"
+        "updated_at": "2026-12-21T08:00:00",
+        "nationwide": true
       },
       {
         "id": "dolsang-100days-table",
@@ -11713,7 +11714,8 @@
         "price_text": "14.5만~",
         "price_note": "New 연화테이블 145,000원 (범보의자·방석, 한복, 왕복배송비, 모형과일, 이름엽서 무료) · 정장 바디수트 15,000원 · 공식 스레드(@100days_table) 2026-11-16 게시글에 New 연화테이블 145,000원·무료 구성 안내, 11/21 기준 '12월부터 예약 가능' 안내. 공식 카카오채널에 백일·돌 기본 한복 무료, 정장 바디수트 15,000원, 경단떡/수수떡 세트 10,000원, 멍석 10,000원, 캘리그라피 엽서 7,000원 추가 옵션 안내. 모든 전통상은 돌상으로 변경 가능. 사업자: 백일후애(대표 정윤희).",
         "note": "문의: 카카오톡 채널 '백일후애__테이블' (전화번호 미공개) · 카카오톡 채널 '백일후애__테이블' 문의",
-        "updated_at": "2026-12-21T08:00:00"
+        "updated_at": "2026-12-21T08:00:00",
+        "nationwide": true
       },
       {
         "id": "dolsang-kind-sisters",
@@ -11754,7 +11756,8 @@
         "unit_price": null,
         "price_note": "공식 블로그·카페에 기본 대여료를 공개하지 않아 가격 문의로 표시(2026-12-17 구성 안내 글에도 금액 미표기). 13종 디자인(라움·가람-플라워·은반·담홍·청아도·연화도·만개화·화접도 등), 대여용 배경 현수막 기본 동봉, 성함/포토 현수막·감사장·DIY 풍선세트·생신 토퍼 추가 옵션. 전국 택배 발송.",
         "note": "가격 비공개 (대표 카페·전화·카톡 상담) · 공식 블로그·카페에 기본 대여료를 공개하지 않아 가격 문의로 표시(2026-12-17 구성 안내 글에도 금액 미표기). 13종 디자인(라움·가람-플라워·은반·담홍·청아도·연화도·만개화·화접도 등), 대여용 배경 현수막 기본 동봉, 성함/포토 현수막·감사장·DIY 풍선세트·생신 토퍼 추가 옵션. 전국 택배 발송.",
-        "updated_at": "2026-12-21T08:00:00"
+        "updated_at": "2026-12-21T08:00:00",
+        "nationwide": true
       },
       {
         "id": "dolsang-sohuijae",
@@ -15500,7 +15503,8 @@
             "성인 여성"
           ]
         },
-        "unit_price": null
+        "unit_price": null,
+        "nationwide": true
       },
       {
         "id": "hanbok-yoonsun",
@@ -17509,7 +17513,8 @@
         "price_text": "6만~",
         "price_note": "남아 기본 수트 60,000원~ / 프리미엄 90,000원~ · 여아 기본 드레스 60,000원~ / 프리미엄 70,000원~ · 왕복 택배비 8,000원 · 보증금 50,000원 · 2026-08-31 후기: 수트 대여비 65,000원 + 택배비 8,000원 + 보증금 50,000원. 2026-09-08 7곳 비교글: 남아 기본 6만원/프리미엄 9만원, 여아 기본 6만원/프리미엄 7만원(에반 65,000·카이 70,000·피터 90,000·하티 90,000). 2026-08-20 비교글: 돌드레스 대여료 5만~6.5만원 + 왕복택배비 8,000원 + 보증금 5만원. 구성: 수트·셔츠·리본타이·넥타이·모자 2종·신발 2종·왕관·부토니에·아빠 보타이. 여아 드레스 3~7호(7호 키 112~120cm). 피팅 불가.",
         "note": "문의: 카카오톡 채널·인스타 DM (전화번호 미공개)",
-        "updated_at": "2026-12-21T08:00:00"
+        "updated_at": "2026-12-21T08:00:00",
+        "nationwide": true
       },
       {
         "id": "rental-gracewe",
@@ -17551,7 +17556,8 @@
         "price_text": "15만~",
         "price_note": "롤카라 미카도 실크 돌드레스 1~2세용 풀세트(보넷·헤어장식·슈즈·드레스·볼레로) 대여 150,000원 · 돌정장·아기턱시도 150,000원 · 공식몰 그레이스위 상품페이지에 대여가 150,000원(판매 800,000원, 제작 3주) 표기 확인. 돌정장(미카도실크 네이비)·아기턱시도 150,000원, 배송비 8,000원(15만원 미만 주문 시 왕복 7,000원 고객부담·15만원 이상 무료), 대여기간 2박3일. 실시간 재고는 확인하지 못함. 상호 그레이스 위, 대표 위정미, 사업자등록번호 314-21-56048.",
         "note": "문의: 이메일 poohjm27@naver.com (전화번호 미확인) · 이메일 poohjm27@naver.com (전화번호 미확인)",
-        "updated_at": "2026-12-21T08:00:00"
+        "updated_at": "2026-12-21T08:00:00",
+        "nationwide": true
       },
       {
         "id": "rental-boboini",
@@ -17592,7 +17598,8 @@
         "unit_price": null,
         "price_text": "3.7만~",
         "price_note": "자체제작 프리미엄 백일·돌한복 대여 37,000원(소비자가 70,000원) · 배송비 8,000원 · 전국 택배(제주·도서산간 별도 문의) · 공식몰 상품페이지(detail.html?product_no=23) 판매가 37,000원·소비자가 70,000원·배송비 8,000원·전국 배송 확인. 상품 옵션에 '한복만 대여'와 '상차림과 함께 대여' 선택 가능(001가윤~009이설 등 9종). 상호 아이밍, 대표 박성훈, 사업자등록번호 787-13-01595, 통신판매업 2021-수원권선-0201.",
-        "updated_at": "2026-12-21T08:00:00"
+        "updated_at": "2026-12-21T08:00:00",
+        "nationwide": true
       },
       {
         "id": "hanbok-onyujae",
@@ -20345,7 +20352,8 @@
           ]
         },
         "unit_price": 2790,
-        "unit_note": "곰돌이 수건 1장"
+        "unit_note": "곰돌이 수건 1장",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-honeystick",
@@ -20386,7 +20394,8 @@
           ]
         },
         "unit_price": 2670,
-        "unit_note": "꿀스틱 10포"
+        "unit_note": "꿀스틱 10포",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-handwash",
@@ -20435,7 +20444,8 @@
           ]
         },
         "unit_price": 3958,
-        "unit_note": "핸드워시 1개(손잡이 상자 완포장)"
+        "unit_note": "핸드워시 1개(손잡이 상자 완포장)",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-dripbag",
@@ -20488,7 +20498,8 @@
           ]
         },
         "unit_price": 3450,
-        "unit_note": "드립백 3봉"
+        "unit_note": "드립백 3봉",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-ricestick",
@@ -20529,7 +20540,8 @@
           ]
         },
         "unit_price": 4650,
-        "unit_note": "쌀 스틱 5포(5색 한 벌)"
+        "unit_note": "쌀 스틱 5포(5색 한 벌)",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-photomug",
@@ -20570,7 +20582,8 @@
           ]
         },
         "unit_price": 7000,
-        "unit_note": "머그컵 1개(사진 인쇄)"
+        "unit_note": "머그컵 1개(사진 인쇄)",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-aromabar",
@@ -20611,7 +20624,8 @@
           ]
         },
         "unit_price": 2325,
-        "unit_note": "아로마비누 1구"
+        "unit_note": "아로마비누 1구",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-pinksalt",
@@ -20655,7 +20669,8 @@
           ]
         },
         "unit_price": 4500,
-        "unit_note": "그라인더 1개(선물포장)"
+        "unit_note": "그라인더 1개(선물포장)",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-flowertea",
@@ -20699,7 +20714,8 @@
           ]
         },
         "unit_price": 13000,
-        "unit_note": "메리골드 꽃차 + 꿀 1세트"
+        "unit_note": "메리골드 꽃차 + 꿀 1세트",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-walnut",
@@ -20752,7 +20768,8 @@
           ]
         },
         "unit_price": 4980,
-        "unit_note": "호두정과 1세트(감사스티커 포함)"
+        "unit_note": "호두정과 1세트(감사스티커 포함)",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-mona-towel",
@@ -20797,7 +20814,8 @@
           ]
         },
         "unit_price": 11900,
-        "unit_note": "타월 1장 + 핸드워시 250ml"
+        "unit_note": "타월 1장 + 핸드워시 250ml",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-blanc-towel",
@@ -20842,7 +20860,8 @@
           ]
         },
         "unit_price": 12500,
-        "unit_note": "수건 1장 + 핸드워시(상자 포장)"
+        "unit_note": "수건 1장 + 핸드워시(상자 포장)",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-donggubat",
@@ -20886,7 +20905,8 @@
           ]
         },
         "unit_price": 15300,
-        "unit_note": "가꿈비누 3종 1세트"
+        "unit_note": "가꿈비누 3종 1세트",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-cocodor",
@@ -20930,7 +20950,8 @@
           ]
         },
         "unit_price": 11560,
-        "unit_note": "디퓨저 500ml 1개"
+        "unit_note": "디퓨저 500ml 1개",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-terarosa",
@@ -20974,7 +20995,8 @@
           ]
         },
         "unit_price": 4356,
-        "unit_note": "드립백 3봉"
+        "unit_note": "드립백 3봉",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-honeyhoney",
@@ -21018,7 +21040,8 @@
           ]
         },
         "unit_price": 2980,
-        "unit_note": "꿀스틱 10포 상자 1개"
+        "unit_note": "꿀스틱 10포 상자 1개",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-osulloc",
@@ -21062,7 +21085,8 @@
           ]
         },
         "unit_price": 9450,
-        "unit_note": "티백 10입(10종 각 1입)"
+        "unit_note": "티백 10입(10종 각 1입)",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-grain",
@@ -21106,7 +21130,8 @@
           ]
         },
         "unit_price": 14500,
-        "unit_note": "곡물 4종 1세트(1.6kg)"
+        "unit_note": "곡물 4종 1세트(1.6kg)",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-jcookie",
@@ -21150,7 +21175,8 @@
           ]
         },
         "unit_price": 11900,
-        "unit_note": "쿠키세트 + 쇼핑백 1세트"
+        "unit_note": "쿠키세트 + 쇼핑백 1세트",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-songhee-hankwa",
@@ -21194,7 +21220,8 @@
           ]
         },
         "unit_price": 12900,
-        "unit_note": "찹쌀유과 100g 1봉"
+        "unit_note": "찹쌀유과 100g 1봉",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-cottonharmony-towel",
@@ -21238,7 +21265,8 @@
           ]
         },
         "unit_price": 3990,
-        "unit_note": "호텔수건 200g 1장"
+        "unit_note": "호텔수건 200g 1장",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-scandi-towel",
@@ -21282,7 +21310,8 @@
           ]
         },
         "unit_price": 3990,
-        "unit_note": "호텔 타올 1장"
+        "unit_note": "호텔 타올 1장",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-wooju-oranda",
@@ -21326,7 +21355,8 @@
           ]
         },
         "unit_price": 1066,
-        "unit_note": "오란다 30g 1개"
+        "unit_note": "오란다 30g 1개",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-hwabaek-yakgwa",
@@ -21370,7 +21400,8 @@
           ]
         },
         "unit_price": 13490,
-        "unit_note": "약과 420g 1박스"
+        "unit_note": "약과 420g 1박스",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-ghents-financier",
@@ -21414,7 +21445,8 @@
           ]
         },
         "unit_price": 31500,
-        "unit_note": "구움과자 15종 1세트(660g)"
+        "unit_note": "구움과자 15종 1세트(660g)",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-jeju-tea",
@@ -21458,7 +21490,8 @@
           ]
         },
         "unit_price": 13670,
-        "unit_note": "액상차 3종 1세트(200g×3)"
+        "unit_note": "액상차 3종 1세트(200g×3)",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-pyeongchang-tea",
@@ -21502,7 +21535,8 @@
           ]
         },
         "unit_price": 27000,
-        "unit_note": "건강차 6종 1세트"
+        "unit_note": "건강차 6종 1세트",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-pierre-umbrella",
@@ -21546,7 +21580,8 @@
           ]
         },
         "unit_price": 12380,
-        "unit_note": "2단 자동우산 1개"
+        "unit_note": "2단 자동우산 1개",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-nad-body",
@@ -21590,7 +21625,8 @@
           ]
         },
         "unit_price": 21900,
-        "unit_note": "바디워시 1L + 바디로션 1L 1세트"
+        "unit_note": "바디워시 1L + 바디로션 1L 1세트",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-jemella-body",
@@ -21634,7 +21670,8 @@
           ]
         },
         "unit_price": 16800,
-        "unit_note": "바디세트 1세트(500ml+500ml+샤워볼)"
+        "unit_note": "바디세트 1세트(500ml+500ml+샤워볼)",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-jemella-handcream",
@@ -21678,7 +21715,8 @@
           ]
         },
         "unit_price": 1908,
-        "unit_note": "핸드크림 1개(5종 중 1종)"
+        "unit_note": "핸드크림 1개(5종 중 1종)",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-medifl-handcream",
@@ -21722,7 +21760,8 @@
           ]
         },
         "unit_price": 1200,
-        "unit_note": "핸드크림 80ml 1개"
+        "unit_note": "핸드크림 80ml 1개",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-deulnyeok-oil",
@@ -21766,7 +21805,8 @@
           ]
         },
         "unit_price": 14800,
-        "unit_note": "참기름 350ml + 들기름 350ml 1세트"
+        "unit_note": "참기름 350ml + 들기름 350ml 1세트",
+        "nationwide": true
       },
       {
         "id": "gift-coupang-goryeo-spoon",
@@ -21810,7 +21850,8 @@
           ]
         },
         "unit_price": 18700,
-        "unit_note": "2인용 수저 2벌 + 케이스 1세트"
+        "unit_note": "2인용 수저 2벌 + 케이스 1세트",
+        "nationwide": true
       },
       {
         "id": "gift-ssalbeulli",
@@ -23783,7 +23824,8 @@
           ]
         },
         "unit_price": 11500,
-        "unit_note": "핑크솔트·통후추 그라인더 + 리필 1세트"
+        "unit_note": "핑크솔트·통후추 그라인더 + 리필 1세트",
+        "nationwide": true
       },
       {
         "id": "gift-bc-donggubat-clean-cotton",
@@ -23827,7 +23869,8 @@
           ]
         },
         "unit_price": 14900,
-        "unit_note": "클린 코튼 240g 1개"
+        "unit_note": "클린 코튼 240g 1개",
+        "nationwide": true
       },
       {
         "id": "gift-bc-donggubat-hinoki",
@@ -23871,7 +23914,8 @@
           ]
         },
         "unit_price": 14900,
-        "unit_note": "히노키 포레스트 240g 1개"
+        "unit_note": "히노키 포레스트 240g 1개",
+        "nationwide": true
       }
     ],
     "케이크·꽃": [

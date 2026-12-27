@@ -2247,9 +2247,19 @@ const REGION_CENTER = {
   gyeongbuk: { center: [36.0500, 128.8000], zoom: 8 }
 };
 const regionAreas = key => (REGION_AREAS[key] || []).map(a => a.key);
+/* 전국 배송(온라인·택배) 업체 — 답례품 쿠팡·네이버 상품, 온라인 대여처럼 매장 방문 없이 택배로 받는 곳.
+   데이터에 nationwide:true 로 표시하거나, 권역(area)이 '온라인·택배' 면 전국 배송으로 보고 어느 시·도 화면에서나 노출한다 (2026-12-28) */
+const NATIONWIDE_AREA = '온라인·택배';
+function isNationwide(it) {
+  if (!it) return false;
+  if (it.nationwide === true) return true;
+  return [].concat(it.area || []).map(String).indexOf(NATIONWIDE_AREA) >= 0;
+}
 /* 지금 보고 있는 시·도 기준으로 이 업체가 속하는지 — 부산(기본)은 region 이 따로 붙은 타지역만 거르고 기존 부산 데이터는 그대로 둔다.
-   여러 시·도에 걸친 출장 업체는 regions 배열(예: ['seoul','incheon'])에 지역 키를 모두 담아 어느 지역에서도 보이게 한다 */
+   여러 시·도에 걸친 출장 업체는 regions 배열(예: ['seoul','incheon'])에 지역 키를 모두 담아 어느 지역에서도 보이게 한다
+   전국 배송 업체는 시·도와 묶이지 않으므로 어느 지역에서도 보인다 */
 function inRegion(it, rgKey) {
+  if (isNationwide(it)) return true;
   const rg = (rgKey && rgKey !== 'busan' && REGION_BY_KEY[rgKey]) || null;
   if (rg) return Array.isArray(it.regions) ? it.regions.indexOf(rg.key) >= 0 : regionOf(it) === rg.key;
   return !(it.region && it.region !== 'busan');
@@ -2266,6 +2276,8 @@ function gyeongnamAreaFallback(it, raw) {
   return out;
 }
 function areaKeysFor(it, rgKey) {
+  /* 전국 배송 업체는 모든 시·도에서 '온라인·택배' 권역으로 보인다 — 엉뚱한 구·군이나 '출장'으로 묶지 않는다 */
+  if (isNationwide(it)) return [NATIONWIDE_AREA];
   const opts = regionAreas(rgKey);
   const raw = [].concat(it.area || []).filter(Boolean);
   const hit = raw.filter(a => opts.indexOf(a) >= 0);
@@ -2273,19 +2285,20 @@ function areaKeysFor(it, rgKey) {
   if (rgKey === 'gyeongnam') { const g = gyeongnamAreaFallback(it, raw); if (g.length) return g; }
   return ['출장'];
 }
-/* 지역별 권역 필터 옵션 — 권역 목록이 있는 시·도에서만 옵션을 덮어쓴다 (권역 목록 + 출장) */
+/* 지역별 권역 필터 옵션 — 권역 목록이 있는 시·도에서만 옵션을 덮어쓴다 (권역 목록 + 온라인·택배 + 출장) */
 function areaDefFor(def, rg) {
   if (def.key !== 'area' || !rg || !REGION_AREAS[rg.key]) return def;
   const opts = regionAreas(rg.key);
   const base = def.get || (it => [].concat(it.area || []));
   const get = it => {
+    if (isNationwide(it)) return [NATIONWIDE_AREA];
     const raw = base(it) || [];
     const hit = raw.filter(a => opts.indexOf(a) >= 0);
     if (hit.length) return hit;
     if (rg.key === 'gyeongnam') { const g = gyeongnamAreaFallback(it, raw); if (g.length) return g; }
     return ['출장'];
   };
-  return { ...def, options: [...opts, '출장'], get };
+  return { ...def, options: [...opts, NATIONWIDE_AREA, '출장'], get };
 }
 /* 시·도 + 상세 지역 → 저장용 district / area (입점 폼·사장님 편집·관리자 편집 공용) */
 function sidoDistrict(sidoKey, detail) {
@@ -2332,7 +2345,8 @@ const naverMap  = q => 'https://map.naver.com/p/search/' + encodeURIComponent(q)
    photo(대표 사진 또는 null), photos(사진 배열), links({instagram, store(스마트스토어), blog, place, kakaomap, kakao} 입력한 것만 버튼 노출 — kakao는 '카카오톡 문의' 버튼),
    blog([{title,url}] 최대 3개),
    tags({필터키:[값...]}) — 필터키는 아래 CATEGORY_FILTERS 참고
-   region(선택: 시·도 key — 없으면 area·district 로 자동 판별, regionOf 참고)
+   region(선택: 시·도 key — 없으면 area·district 로 자동 판별, regionOf 참고),
+   nationwide(true = 전국 배송·온라인 주문이라 시·도와 묶지 않고 어느 지역 화면에서도 노출 — false/없음이면 area 가 '온라인·택배'일 때도 전국 배송으로 본다, isNationwide 참고)
    ========================================================= */
 const DATA_URL = 'data/busan.json';
 let DATA = { meta: {}, categories: {} };
