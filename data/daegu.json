@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-25",
+  "verified_date": "2026-12-29",
   "region": "daegu"
  },
  "categories": {
@@ -122,14 +122,14 @@
     "purposes": [
      "baek"
     ],
-    "price_min": null,
+    "price_min": 50000,
     "price_unit": "person",
-    "price_status": "inquiry",
-    "capacity_min": null,
-    "capacity_max": null,
-    "private_room": null,
-    "outside_dolsang": null,
-    "parking": null,
+    "price_status": "reported",
+    "capacity_min": 8,
+    "capacity_max": 20,
+    "private_room": true,
+    "outside_dolsang": false,
+    "parking": "대백프라자 주차장 3시간 무료(행사 3시간 30분)",
     "phone": "010-4477-7724",
     "links": {
      "place": "https://map.naver.com/p/entry/place/1122815700",
@@ -159,7 +159,12 @@
     "photos": [
      "images/venues/daegu-samdaeae-1.webp",
      "images/venues/daegu-samdaeae-2.webp"
-    ]
+    ],
+    "price_text": "돌잔치 1인 5만~",
+    "price_note": "돌잔치 식대 성인(중학생 이상) 50,000원·초등학생 18,900원·유아(36개월 이상 미취학) 8,900원, 서비스 이용료 180,000원 별도(대관·돌상·돌잡이 진행·촬영 도움). 룸별 기본 보증식대 달룸 40만·별룸 60만·해룸 80만 원(서비스 이용료 포함 시 58만·78만·98만). 일반 뷔페 평일 런치 25,900원·평일 디너 28,900원·주말 32,900원(2026-12 후기 기준)",
+    "hours": "월~금 11:30~21:00(브레이크 15:00~17:30·라스트오더 20:00) · 토·일·공휴일 11:30~21:30(브레이크 15:00~17:00·라스트오더 20:30) · 행사 11:00/13:30/16:30/19:00",
+    "note": "소규모 돌잔치 뷔페 · 서비스 이용료 18만 원(대관·돌상·돌잡이 진행·촬영 도움, 예약금 18만 원) + 식대 별도 · 돌잔치 식대 성인 50,000원·초등 18,900원·미취학 8,900원 · 룸별 기본 보증식대 달룸 40만·별룸 60만·해룸 80만 원 · 돌상 기본 포함(화이트톤)·외부 돌상 업체 이용 불가 · 대백프라자 주차 3시간 무료 · 달룸 8~10인·별룸 약 12인·해룸 16~20인",
+    "updated_at": "2026-12-29T01:05:00"
    },
    {
     "id": "daegu-terrace-suseong",
@@ -446,14 +451,14 @@
      "baek",
      "family"
     ],
-    "price_min": null,
+    "price_min": 65000,
     "price_unit": "person",
-    "price_status": "inquiry",
+    "price_status": "reported",
     "capacity_min": null,
-    "capacity_max": null,
-    "private_room": null,
-    "outside_dolsang": null,
-    "parking": null,
+    "capacity_max": 70,
+    "private_room": true,
+    "outside_dolsang": false,
+    "parking": "어린이세상 공영주차장 2시간 무료",
     "phone": "053-766-2100",
     "links": {
      "place": "https://map.naver.com/p/entry/place/1713872456"
@@ -487,7 +492,12 @@
     ],
     "moods": [
      "한옥·전통"
-    ]
+    ],
+    "price_text": "1인 6.5만~",
+    "price_note": "돌잔치 식대 1인 65,000원(2026-11 계약 후기) · 수용 70명·보증 50명 계약 사례(2026-12 하객 후기) · 돌상은 제휴 업체만 이용 가능(외부·셀프 세팅 불가)",
+    "hours": "화~일 11:30~22:00(브레이크 15:00~17:00) · 월 휴무",
+    "note": "수성 한옥 한정식 · 돌잔치·상견례 · 돌잔치 식대 1인 65,000원(2026-11)·수용 70명·보증 50명 사례(2026-12) · 돌상은 협력(제휴) 업체만 이용 가능, 외부 돌상·셀프 세팅 불가 · 화~일 11:30~22:00(브레이크 15:00~17:00, 월 휴무) · 어린이세상 공영주차장 2시간 무료",
+    "updated_at": "2026-12-29T01:05:00"
    },
    {
     "id": "daegu-san-hanjeongsik",
@@ -606,14 +616,14 @@
      "baek",
      "family"
     ],
-    "price_min": null,
+    "price_min": 40000,
     "price_unit": "person",
-    "price_status": "inquiry",
-    "capacity_min": null,
+    "price_status": "reported",
+    "capacity_min": 40,
     "capacity_max": null,
     "private_room": null,
     "outside_dolsang": null,
-    "parking": null,
+    "parking": "건물 주차 가능",
     "phone": "053-522-4455",
     "links": {
      "place": "https://map.naver.com/p/entry/place/34043265"
@@ -642,7 +652,12 @@
     "photos": [
      "images/venues/daegu-zenith-buffet-1.webp",
      "images/venues/daegu-zenith-buffet-2.webp"
-    ]
+    ],
+    "price_text": "성인 1인 4만~",
+    "price_note": "성인 식대 4만 원대 · 소인 5세 미취학부터 식대 발생(연령별 상이) · 최소 보증인원 40명부터(2026-09 후기 기준)",
+    "hours": "화~금 10:00~18:00 · 토·일 10:00~21:00 · 월 휴무",
+    "note": "달서 뷔페 · 돌잔치 · 성인 식대 4만 원대·소인 5세 미취학부터 식대 발생 · 보증인원 최소 40명부터(2026-09) · 화~금 10:00~18:00 / 토~일 10:00~21:00 / 월 휴무 · 건물 주차 가능 · 홀: 아트홀·노블레스홀·엔젤홀·지니어스홀·컨벤션홀·그랜드홀",
+    "updated_at": "2026-12-29T01:05:00"
    },
    {
     "id": "daegu-theflower-buffet",
@@ -1790,6 +1805,61 @@
     ],
     "note": "네이버 방문자 리뷰 31 · 블로그 리뷰 19 · 예약·유아의자·무선 인터넷·주차·반려동물 동반",
     "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "daegu-suseong-babyu",
+    "region": "daegu",
+    "name": "베이비유 대구점",
+    "district": "수성구 상동",
+    "area": "수성",
+    "lat": 35.8350035,
+    "lng": 128.6139607,
+    "summary": "대구 아기사진 스튜디오 · 돌사진·성장앨범",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1355-4701",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/12909464"
+    },
+    "blog": [
+     {
+      "title": "대구 돌촬영, 첫돌 사진 스튜디오 선택할 때 꼭 확인할 3가지",
+      "url": "https://blog.naver.com/happybabyu/224516019267"
+     },
+     {
+      "title": "대구 성장앨범, 50일부터 돌까지 촬영 솔직 후기 (ft. 베이비유 대구....",
+      "url": "https://blog.naver.com/ttr02085/224353197590"
+     },
+     {
+      "title": "대구베이비스튜디오 고르다 지친 엄마라면, 예약 전에 이것만 확인....",
+      "url": "https://blog.naver.com/happybabyu/224441397197"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "photo": "images/venues/daegu-suseong-babyu-1.webp",
+    "photos": [
+     "images/venues/daegu-suseong-babyu-1.webp",
+     "images/venues/daegu-suseong-babyu-2.webp",
+     "images/venues/daegu-suseong-babyu-3.webp",
+     "images/venues/daegu-suseong-babyu-4.webp"
+    ],
+    "note": "방문자리뷰 558·별점 4.91·블로그리뷰 334, 예약·주차·대기공간. 돌사진·50일·100일·성장앨범 후기 확인. 가격 비공개(상담 문의). · 구글맵 \"베이비유 대구경북본점\" 평점 4.6·리뷰 43 OPERATIONAL 교차 확인(카카오맵 미확인) · 2026-12-29 네이버 플레이스 상세 재확인(주소·좌표·전화·리뷰)",
+    "updated_at": "2026-12-29T01:05:00",
+    "moods": [
+     "인물·스튜디오"
+    ]
    }
   ],
   "상차림": [
@@ -2085,6 +2155,62 @@
     ],
     "note": "네이버 방문자 리뷰 1 · 블로그 리뷰 19 · 예약",
     "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "daegu-suseong-partyflori",
+    "region": "daegu",
+    "name": "파티플로리",
+    "district": "수성구 지산동",
+    "area": "수성",
+    "lat": 35.8196947,
+    "lng": 128.6365798,
+    "summary": "대구 백일상·돌상 대여 · 셀프 백일잔치 상차림",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1414-5790",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/32960023",
+     "kakaomap": "http://place.map.kakao.com/1881350478"
+    },
+    "blog": [
+     {
+      "title": "집에서 셀프 백일잔치 준비하기 파티플로리 백일상 대여 내돈내산 ....",
+      "url": "https://blog.naver.com/xhthgmlxh/224477416296"
+     },
+     {
+      "title": "파티플로리 | 셀프백일상 대여 내돈내산 후기",
+      "url": "https://blog.naver.com/noori0910/224370470618"
+     },
+     {
+      "title": "돈이 하나도 안 아까웠던 '파티플로리' 100일상 대여 내돈내산 솔직 ....",
+      "url": "https://blog.naver.com/011013940214/224402915743"
+     }
+    ],
+    "tags": {
+     "type": [
+      "백일상",
+      "돌상 대여"
+     ]
+    },
+    "photo": "images/venues/daegu-suseong-partyflori-1.webp",
+    "photos": [
+     "images/venues/daegu-suseong-partyflori-1.webp",
+     "images/venues/daegu-suseong-partyflori-2.webp",
+     "images/venues/daegu-suseong-partyflori-3.webp",
+     "images/venues/daegu-suseong-partyflori-4.webp"
+    ],
+    "note": "방문자리뷰 6·블로그리뷰 5, 예약·주차. 셀프 백일상 대여·집에서 백일잔치 후기 확인. 가격 비공개(상담 문의). 카카오맵 확인 · 2026-12-29 네이버 플레이스 상세 재확인(주소·좌표·전화·리뷰)",
+    "updated_at": "2026-12-29T01:05:00"
    }
   ],
   "의상·한복": [
@@ -2251,6 +2377,67 @@
     ],
     "note": "네이버 방문자 리뷰 2 · 블로그 리뷰 14 · 예약·남/녀 화장실 구분·주차",
     "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "daegu-dalseo-byeoldama-hanbok",
+    "region": "daegu",
+    "name": "별담아한복",
+    "district": "달서구 감삼동",
+    "area": "달서·달성",
+    "lat": 35.8455102,
+    "lng": 128.5363597,
+    "summary": "달서 한복대여 · 돌잔치·혼주 한복",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 490000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "돌잔치 한복 49만",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1369-2419",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1113440303"
+    },
+    "blog": [
+     {
+      "title": "아기 돌잔치 준비, 대구 별담아 한복 피팅 다녀왔어요",
+      "url": "https://blog.naver.com/home92813/223989943899"
+     },
+     {
+      "title": "[대구 달서구] 별담아한복 대구혼주한복대여 예식한복 어디서 대여....",
+      "url": "https://blog.naver.com/africaxia/223656524591"
+     },
+     {
+      "title": "혼주한복 잘하는 곳 추천, 가족들 한복까지 기억에 남은 별담아한복....",
+      "url": "https://blog.naver.com/lite_purple/224438037114"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한복대여"
+     ],
+     "size": [
+      "아기",
+      "성인 여성",
+      "성인 남성"
+     ]
+    },
+    "photo": "images/venues/daegu-dalseo-byeoldama-hanbok-1.webp",
+    "photos": [
+     "images/venues/daegu-dalseo-byeoldama-hanbok-1.webp",
+     "images/venues/daegu-dalseo-byeoldama-hanbok-2.webp",
+     "images/venues/daegu-dalseo-byeoldama-hanbok-3.webp",
+     "images/venues/daegu-dalseo-byeoldama-hanbok-4.webp"
+    ],
+    "note": "방문자리뷰 27·블로그리뷰 20, 예약·주차·유아의자·출장. 아기 돌잔치 한복 피팅 후기 확인. · 구글맵 \"별담아한복\" OPERATIONAL 교차 확인(카카오맵 미확인) · 2026-12-29 네이버 플레이스 상세 재확인(주소·좌표·전화·리뷰)",
+    "updated_at": "2026-12-29T01:05:00",
+    "price_note": "네이버 플레이스 메뉴 — 돌잔치 한복 490,000원·하객한복 200,000~250,000원·프리미엄 혼주한복 550,000원(행사가 350,000원)·신랑신부 한복 550,000원(2026-12-29 확인)"
    }
   ],
   "헤메": [
@@ -2304,6 +2491,63 @@
     ],
     "note": "네이버 방문자 리뷰 253 · 블로그 리뷰 143 · 예약·방문접수/출장·무선 인터넷·대기공간·주차·반려동물 동반",
     "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "daegu-junggu-adela-makeup",
+    "region": "daegu",
+    "name": "아델라메이크업",
+    "district": "중구 삼덕동3가",
+    "area": "중구·동성로",
+    "lat": 35.8651566,
+    "lng": 128.6084678,
+    "summary": "대구 메이크업·헤어 · 돌잔치·혼주 헤어메이크업",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 100000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "메이크업 10만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1322-8632",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1034259308",
+     "kakaomap": "http://place.map.kakao.com/1017663406"
+    },
+    "blog": [
+     {
+      "title": "W23[대구/헤어메이크업]'아델라메이크업' 내돈내산 찐 후기",
+      "url": "https://blog.naver.com/luvmya0710/224429683619"
+     },
+     {
+      "title": "[아델라메이크업] 야외스냅 메이크업 후기(feat.내돈내산)",
+      "url": "https://blog.naver.com/eunnnn_iii/224433001009"
+     },
+     {
+      "title": "[ 방문기록 / 대구 메이크업 ] 대구 아델라 메이크업 스폐셜 코스 후....",
+      "url": "https://blog.naver.com/on_su6in/224299015284"
+     }
+    ],
+    "tags": {
+     "type": [
+      "메이크업"
+     ]
+    },
+    "photo": "images/venues/daegu-junggu-adela-makeup-1.webp",
+    "photos": [
+     "images/venues/daegu-junggu-adela-makeup-1.webp",
+     "images/venues/daegu-junggu-adela-makeup-2.webp",
+     "images/venues/daegu-junggu-adela-makeup-3.webp",
+     "images/venues/daegu-junggu-adela-makeup-4.webp"
+    ],
+    "note": "방문자리뷰 814·별점 4.88·블로그리뷰 189, 예약·주차·유아의자·놀이방·출장 가능. 헤어메이크업·야외스냅 후기 다수. · 카카오맵 \"아델라메이크업\"·구글맵 평점 5·리뷰 2건 OPERATIONAL 교차 확인 · 2026-12-29 네이버 플레이스 상세 재확인(주소·좌표·전화·리뷰)",
+    "updated_at": "2026-12-29T01:05:00",
+    "price_note": "네이버 플레이스 메뉴 — 아델라 메이크업 단품 100,000원·헤어+메이크업 130,000원·남자 헤어+메이크업 70,000원·스페셜 케어+헤어+메이크업 200,000원·웨딩본식(신랑신부) 500,000원(2026-12-29 확인)"
    }
   ],
   "케이크·꽃": [
@@ -2361,6 +2605,117 @@
     ],
     "note": "네이버 방문자 리뷰 283 · 블로그 리뷰 262 · 단체 이용 가능·포장·배달·방문접수/출장·예약·무선 인터넷",
     "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "daegu-suseong-kongjipatji-tteok",
+    "region": "daegu",
+    "name": "콩지팥지수제떡",
+    "district": "수성구 지산동",
+    "area": "수성",
+    "lat": 35.8369793,
+    "lng": 128.6298013,
+    "summary": "수성 수제떡·떡케이크 · 돌·백일 답례떡",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 50000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "망개떡 케이크 5만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1347-0787",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/32982982",
+     "kakaomap": "http://place.map.kakao.com/20941006"
+    },
+    "blog": [
+     {
+      "title": "대구 연말 선물하기 좋은 대구 떡케이크 콩지팥지수제떡 망개떡 케....",
+      "url": "https://blog.naver.com/marobod/224520197864"
+     },
+     {
+      "title": "대구 수제떡 콩지팥지(KONGJI) 방문기 | 떡 하나에서 사람을 키우는 일",
+      "url": "https://blog.naver.com/puha7942/224531054953"
+     },
+     {
+      "title": "대구::수성구 지산동 수제 떡집 | 콩지팥지 | 어머니 생신 떡케이크 ....",
+      "url": "https://blog.naver.com/hdo960617/224516469457"
+     }
+    ],
+    "tags": {
+     "type": [
+      "떡케이크"
+     ]
+    },
+    "photo": "images/venues/daegu-suseong-kongjipatji-tteok-1.webp",
+    "photos": [
+     "images/venues/daegu-suseong-kongjipatji-tteok-1.webp",
+     "images/venues/daegu-suseong-kongjipatji-tteok-2.webp",
+     "images/venues/daegu-suseong-kongjipatji-tteok-3.webp",
+     "images/venues/daegu-suseong-kongjipatji-tteok-4.webp"
+    ],
+    "note": "방문자리뷰 556·블로그리뷰 536, 예약·포장·배달·출장·주차. 떡케이크·답례떡 후기 다수. 카카오맵 확인 · 2026-12-29 네이버 플레이스 상세 재확인(주소·좌표·전화·리뷰)",
+    "updated_at": "2026-12-29T01:05:00",
+    "price_note": "네이버 플레이스 메뉴 — 망개떡 케이크 50,000원·모듬떡 케이크 65,000원·영양&망개 모듬떡 세트 25,000원·망개떡 세트 18,000원·답례떡 3,800원·합격 찹쌀떡 17,500원(2026-12-29 확인)"
+   },
+   {
+    "id": "daegu-namgu-byeolbitdama-tteokcake",
+    "region": "daegu",
+    "name": "대구 별빛담아 떡케이크 백일떡 답례떡",
+    "district": "남구 대명동",
+    "area": "남구·앞산",
+    "lat": 35.8330263,
+    "lng": 128.5697044,
+    "summary": "대구 떡케이크·백일떡 답례떡 · 돌·칠순 상차림",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1407-3421",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/38498267"
+    },
+    "blog": [
+     {
+      "title": "대구 개업답례떡 2구 가격은 얼마일까요?｜별빛담아 대구점",
+      "url": "https://blog.naver.com/hee5922/224490526295"
+     },
+     {
+      "title": "[대구떡집] 칠순 잔치를 밝혀준 '별빛담아' 칠순 떡케이크 & 떡상차....",
+      "url": "https://blog.naver.com/jin1yun/224429550499"
+     },
+     {
+      "title": "대구 칠순떡케이크 2호 복보자기 가격은? 예약부터 보관까지 별빛담....",
+      "url": "https://blog.naver.com/hee5922/224491048168"
+     }
+    ],
+    "tags": {
+     "type": [
+      "떡케이크"
+     ]
+    },
+    "photo": "images/venues/daegu-namgu-byeolbitdama-tteokcake-1.webp",
+    "photos": [
+     "images/venues/daegu-namgu-byeolbitdama-tteokcake-1.webp",
+     "images/venues/daegu-namgu-byeolbitdama-tteokcake-2.webp",
+     "images/venues/daegu-namgu-byeolbitdama-tteokcake-3.webp",
+     "images/venues/daegu-namgu-byeolbitdama-tteokcake-4.webp"
+    ],
+    "note": "방문자리뷰 40·블로그리뷰 427, 예약·포장·배달·주차. 백일·돌·칠순 상차림·꽃보자기 떡케이크 후기 확인. 가격 비공개(메뉴 텍스트만 등록). · 구글맵 \"별빛담아\" OPERATIONAL 교차 확인(카카오맵 검색 미확인) · 2026-12-29 네이버 플레이스 상세 재확인(주소·좌표·전화·리뷰)",
+    "updated_at": "2026-12-29T01:05:00"
    }
   ],
   "답례품": [
@@ -2418,6 +2773,63 @@
     ],
     "note": "네이버 방문자 리뷰 134 · 블로그 리뷰 47 · 포장·예약·주차",
     "updated_at": "2026-12-25T03:50:00"
+   }
+  ],
+  "사회·이벤트": [
+   {
+    "id": "daegu-dalseo-ballooncafe",
+    "region": "daegu",
+    "name": "벌룬까페",
+    "district": "달서구 두류동",
+    "area": "달서·달성",
+    "lat": 35.8565746,
+    "lng": 128.5643087,
+    "summary": "대구 풍선장식·포토존 · 돌잔치 풍선 데코",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1311-0909",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/19793127",
+     "kakaomap": "http://place.map.kakao.com/9073084"
+    },
+    "blog": [
+     {
+      "title": "대구풍선장식｜대구광역시청 산격청사 카페 연말연시 2027 신년 풍....",
+      "url": "https://blog.naver.com/esther35-/224529124544"
+     },
+     {
+      "title": "대구 크리스마스 풍선장식｜달서아이꿈센터 층별 포토존 장식 벌룬....",
+      "url": "https://blog.naver.com/esther35-/224527769721"
+     },
+     {
+      "title": "(풍선장식)2026 신당초등학교 입학식 시청각실 풍선장식 [벌룬까페]",
+      "url": "https://blog.naver.com/esther35-/224490083541"
+     }
+    ],
+    "tags": {
+     "type": [
+      "풍선장식"
+     ]
+    },
+    "photo": "images/venues/daegu-dalseo-ballooncafe-1.webp",
+    "photos": [
+     "images/venues/daegu-dalseo-ballooncafe-1.webp",
+     "images/venues/daegu-dalseo-ballooncafe-2.webp",
+     "images/venues/daegu-dalseo-ballooncafe-3.webp",
+     "images/venues/daegu-dalseo-ballooncafe-4.webp"
+    ],
+    "note": "방문자리뷰 97·블로그리뷰 186, 포장·배달·출장·예약·주차. 풍선장식·포토존 시공 후기(가격 비공개). 카카오맵 확인 · 2026-12-29 네이버 플레이스 상세 재확인(주소·좌표·전화·리뷰)",
+    "updated_at": "2026-12-29T01:05:00"
    }
   ]
  }

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-27",
+  "verified_date": "2026-12-29",
   "region": "jeju"
  },
  "categories": {
@@ -910,6 +910,66 @@
     ],
     "note": "가격 확인 필요 (돌잔치 한복 대여, 금액 기재 후기 없음) · 운영 확인 2026-12-27: 네이버 플레이스 '한복대여' 방문자리뷰 17·블로그리뷰 5, 전화 0507-1437-3517. 인스타 @gain_hanbok. 제주시 도남동 한복 대여.",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "jeju-hanbok-1140777281",
+    "region": "jeju",
+    "name": "황금단",
+    "district": "제주시",
+    "area": "제주시",
+    "lat": 33.4810821,
+    "lng": 126.5247991,
+    "summary": "제주시 한복대여 · 돌잔치·혼주 한복",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "064-757-6004",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1140777281",
+     "kakaomap": "http://place.map.kakao.com/2136781980"
+    },
+    "blog": [
+     {
+      "title": "제주시 소규모 돌잔치 준비 후기: 장소, 돌상, 한복, 스냅",
+      "url": "https://blog.naver.com/novella326/224498344787"
+     },
+     {
+      "title": "[제주 피로연 한복] 서귀포 황금단 신랑신부 대여 & 혼주 한복 헤메 ....",
+      "url": "https://blog.naver.com/dearjeju-/224458892746"
+     },
+     {
+      "title": "[제주]제주시 피로연 한복 혼주한복 대여 황금단 후기(웨딩한복 내....",
+      "url": "https://blog.naver.com/hoso0066/224297233698"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한복대여"
+     ],
+     "size": [
+      "아기",
+      "성인 여성",
+      "성인 남성"
+     ]
+    },
+    "photo": "images/venues/jeju-hanbok-1140777281-1.webp",
+    "photos": [
+     "images/venues/jeju-hanbok-1140777281-1.webp",
+     "images/venues/jeju-hanbok-1140777281-2.webp",
+     "images/venues/jeju-hanbok-1140777281-3.webp",
+     "images/venues/jeju-hanbok-1140777281-4.webp"
+    ],
+    "note": "방문자리뷰 324·별점 4.97·블로그리뷰 117, 예약·주차. 제주시 소규모 돌잔치 준비 후기(한복)·피로연 한복·혼주 한복 대여 후기 확인. 가격 비공개(상담 문의). 카카오맵 확인 · 2026-12-29 네이버 플레이스 상세 재확인(주소·좌표·전화·리뷰)",
+    "updated_at": "2026-12-29T01:05:00"
    }
   ],
   "헤메": [
@@ -948,6 +1008,118 @@
     ],
     "note": "가격 확인 필요 (돌잔치 메이크업, 금액 기재 후기 없음) · 운영 확인 2026-12-27: 네이버 플레이스 '메이크업' 방문자리뷰 60·별점 4.99·블로그리뷰 58, 전화 0507-1323-0241. 제주시 메이크업샵.",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "jeju-hairmakeup-1308606877",
+    "region": "jeju",
+    "name": "샵공육사",
+    "district": "제주시",
+    "area": "제주시",
+    "lat": 33.5226911,
+    "lng": 126.5843236,
+    "summary": "제주시 메이크업·헤어 · 돌잔치 헤어메이크업",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1304-5320",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1308606877",
+     "kakaomap": "http://place.map.kakao.com/74203343"
+    },
+    "blog": [
+     {
+      "title": "제주시 삼양이동 \"샵공육사\" : 돌잔치 메이크업 후기",
+      "url": "https://blog.naver.com/kk_08/224064211913"
+     },
+     {
+      "title": "[내돈내산 결혼준비#3] 제주 헤어 메이크업샵 샵공육사#064 헤메, 동....",
+      "url": "https://blog.naver.com/dearmymate_/224437145456"
+     },
+     {
+      "title": "제주 웨딩스냅 헤어 메이크업샵, '샵공육사' 추천 리얼 후기",
+      "url": "https://blog.naver.com/dhwabc96/224243314071"
+     }
+    ],
+    "tags": {
+     "type": [
+      "메이크업"
+     ]
+    },
+    "photo": "images/venues/jeju-hairmakeup-1308606877-1.webp",
+    "photos": [
+     "images/venues/jeju-hairmakeup-1308606877-1.webp",
+     "images/venues/jeju-hairmakeup-1308606877-2.webp",
+     "images/venues/jeju-hairmakeup-1308606877-3.webp",
+     "images/venues/jeju-hairmakeup-1308606877-4.webp"
+    ],
+    "note": "방문자리뷰 117·블로그리뷰 71, 간편결제·주차. 제주시 돌잔치 메이크업 후기·웨딩 스냅 헤어메이크업 후기 확인. 가격 비공개(상담 문의). 카카오맵 확인 · 2026-12-29 네이버 플레이스 상세 재확인(주소·좌표·전화·리뷰)",
+    "updated_at": "2026-12-29T01:05:00"
+   },
+   {
+    "id": "jeju-hairmakeup-2071411105",
+    "region": "jeju",
+    "name": "이지뷰티룸",
+    "district": "서귀포시",
+    "area": "서귀포시",
+    "lat": 33.2423327,
+    "lng": 126.5997508,
+    "summary": "서귀포 메이크업·헤어 · 돌잔치·혼주 헤어메이크업",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 160000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "돌잔치 헤어메이크업 16만",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1349-0827",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/2071411105",
+     "kakaomap": "http://place.map.kakao.com/1737495661"
+    },
+    "blog": [
+     {
+      "title": "제주 야외결혼식 헤어메이크업, 이지뷰티룸 출장 후기",
+      "url": "https://blog.naver.com/ez-room/224464395896"
+     },
+     {
+      "title": "서귀포메이크업 / 신화월드출장메이크업 헤어 이지뷰티룸",
+      "url": "https://blog.naver.com/ez-room/224470601301"
+     },
+     {
+      "title": "제주하객메이크업 원피스에 어울리는 헤메추천",
+      "url": "https://blog.naver.com/ez-room/224467134023"
+     }
+    ],
+    "tags": {
+     "type": [
+      "메이크업"
+     ]
+    },
+    "photo": "images/venues/jeju-hairmakeup-2071411105-1.webp",
+    "photos": [
+     "images/venues/jeju-hairmakeup-2071411105-1.webp",
+     "images/venues/jeju-hairmakeup-2071411105-2.webp",
+     "images/venues/jeju-hairmakeup-2071411105-3.webp",
+     "images/venues/jeju-hairmakeup-2071411105-4.webp"
+    ],
+    "note": "방문자리뷰 2·블로그리뷰 6, 방문접수/출장·주차. 서귀포·중문 출장 헤어메이크업 후기 확인. 카카오맵 확인 · 2026-12-29 네이버 플레이스 상세 재확인(주소·좌표·전화·리뷰)",
+    "updated_at": "2026-12-29T01:05:00",
+    "price_note": "네이버 플레이스 메뉴 — 피로연/돌잔치 헤어메이크업 160,000원·여성 데일리 헤어메이크업 130,000원·혼주메이크업 160,000원·남성 추가 30,000원(2026-12-29 확인)"
    }
   ],
   "케이크·꽃": [
@@ -1033,6 +1205,63 @@
     ],
     "note": "가격 확인 필요 (돌 케이크·주문 케이크, 가격 비공개) · 운영 확인 2026-12-27: Google 지도 4.3·144건 운영(OPERATIONAL), 전화 064-759-3383. 제주시 돌 케이크·주문 케이크.",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "jeju-cakeflower-1173397677",
+    "region": "jeju",
+    "name": "계절상점",
+    "district": "제주시",
+    "area": "제주시",
+    "lat": 33.4632154,
+    "lng": 126.5313864,
+    "summary": "제주시 앙금플라워 떡케이크 · 레터링케이크",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 55000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "떡케이크 5.5만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1477-1987",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1173397677",
+     "kakaomap": "http://place.map.kakao.com/1879332406"
+    },
+    "blog": [
+     {
+      "title": "제주 부모님 생신케이크 추천 계절상점 앙금케이크 추천",
+      "url": "https://blog.naver.com/k_jungmin_/224433158453"
+     },
+     {
+      "title": "제주 레터링케이크 추천, '계절상점' 너무 예뻐서 못 먹을 뻔한 10주....",
+      "url": "https://blog.naver.com/linestory37/224213156526"
+     },
+     {
+      "title": "제주 레터링케이크 전문점 주문제작 케이크 - 계절상점",
+      "url": "https://blog.naver.com/bgangel282/223760676973"
+     }
+    ],
+    "tags": {
+     "type": [
+      "떡케이크"
+     ]
+    },
+    "photo": "images/venues/jeju-cakeflower-1173397677-1.webp",
+    "photos": [
+     "images/venues/jeju-cakeflower-1173397677-1.webp",
+     "images/venues/jeju-cakeflower-1173397677-2.webp",
+     "images/venues/jeju-cakeflower-1173397677-3.webp",
+     "images/venues/jeju-cakeflower-1173397677-4.webp"
+    ],
+    "note": "방문자리뷰 173·별점 5·블로그리뷰 168, 예약·포장·배달·주차. 앙금케이크·레터링케이크 주문 후기 확인. 카카오맵 확인 · 2026-12-29 네이버 플레이스 상세 재확인(주소·좌표·전화·리뷰)",
+    "updated_at": "2026-12-29T01:05:00",
+    "price_note": "네이버 플레이스 등록 메뉴 — 플라워 떡케이크 55,000원·풍성한 스타일 65,000원·숫자케이크 반지 케이크 85,000원·2단 플라워 떡케이크 115,000원(2026-12-28 확인)"
    }
   ],
   "사회·이벤트": [
@@ -1118,6 +1347,122 @@
     ],
     "note": "가격 확인 필요 (풍선장식·파티 상담 견적) · 운영 확인 2026-12-27: Google 지도 운영(OPERATIONAL), 전화 050-71418-8875. 제주시 애월읍 풍선장식·파티.",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "jeju-party-1112867537",
+    "region": "jeju",
+    "name": "피크닉메이트",
+    "district": "제주시",
+    "area": "제주시",
+    "lat": 33.4720917,
+    "lng": 126.5492699,
+    "summary": "제주시 풍선장식·파티 · 돌잔치 풍선·헬륨풍선",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 3500,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "헬륨풍선 1개 3,500원~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1488-8201",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1112867537",
+     "kakaomap": "http://place.map.kakao.com/1388849862"
+    },
+    "blog": [
+     {
+      "title": "제주도 생일파티 풍선은 여기서! 피크닉메이트 & 해피데이제주",
+      "url": "https://blog.naver.com/picnic-mate/224485088488"
+     },
+     {
+      "title": "제주도 화동풍선 | 해피데이제주",
+      "url": "https://blog.naver.com/picnic-mate/224501062403"
+     },
+     {
+      "title": "[제주 호텔 풍선 이벤트] 아빠가 준비한 첫 생일 서프라이즈",
+      "url": "https://blog.naver.com/picnic-mate/224485636588"
+     }
+    ],
+    "tags": {
+     "type": [
+      "풍선장식"
+     ]
+    },
+    "photo": "images/venues/jeju-party-1112867537-1.webp",
+    "photos": [
+     "images/venues/jeju-party-1112867537-1.webp",
+     "images/venues/jeju-party-1112867537-2.webp",
+     "images/venues/jeju-party-1112867537-3.webp",
+     "images/venues/jeju-party-1112867537-4.webp"
+    ],
+    "note": "방문자리뷰 148·별점 4.99·블로그리뷰 275, 예약·방문접수/출장·배달·주차. 생일·돌잔치 풍선·화동풍선·호텔 풍선 후기 확인. 카카오맵 확인 · 2026-12-29 네이버 플레이스 상세 재확인(주소·좌표·전화·리뷰)",
+    "updated_at": "2026-12-29T01:05:00",
+    "price_note": "네이버 플레이스 메뉴 — 고무 헬륨풍선 3,500원·리플렉스 헬륨풍선 4,000원·은박 하트 9,000원·대형 스탠드 케이크 풍선 25,000원·숫자 헬륨풍선 27,000원·레터링 헬륨풍선(24인치) 46,000원(2026-12-29 확인)"
+   }
+  ],
+  "답례품": [
+   {
+    "id": "jeju-gift-13511924",
+    "region": "jeju",
+    "name": "수라간떡방",
+    "district": "제주시",
+    "area": "제주시",
+    "lat": 33.4861999,
+    "lng": 126.4844769,
+    "summary": "제주 오메기떡·답례품 · 선물포장·택배",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 6000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "오메기떡 5개 선물포장 6,000원~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1387-6902",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/13511924",
+     "kakaomap": "http://place.map.kakao.com/10547741"
+    },
+    "blog": [
+     {
+      "title": "제주시 노형동 떡집 제주 오메기떡 선물세트 답례품 추천 - 수라간....",
+      "url": "https://blog.naver.com/daisiedays/224512958187"
+     },
+     {
+      "title": "제주 떡집/제주 수라간떡방♥/첨가제 없는 쫄깃쫄깃 맛있는 제주 오....",
+      "url": "https://blog.naver.com/hy0519/224520025653"
+     },
+     {
+      "title": "제주 오메기떡 택배 주문 수라간떡방, 20개 가격·선물포장 후기와 ....",
+      "url": "https://blog.naver.com/hongkolog/224424039689"
+     }
+    ],
+    "tags": {
+     "type": [
+      "떡답례"
+     ]
+    },
+    "photo": "images/venues/jeju-gift-13511924-1.webp",
+    "photos": [
+     "images/venues/jeju-gift-13511924-1.webp",
+     "images/venues/jeju-gift-13511924-2.webp",
+     "images/venues/jeju-gift-13511924-3.webp",
+     "images/venues/jeju-gift-13511924-4.webp"
+    ],
+    "note": "방문자리뷰 963·블로그리뷰 766, 포장·배달·예약·출장. 제주 오메기떡 답례품·선물세트 후기 확인. 카카오맵 확인 · 2026-12-29 네이버 플레이스 상세 재확인(주소·좌표·전화·리뷰)",
+    "updated_at": "2026-12-29T01:05:00",
+    "price_note": "네이버 플레이스 메뉴 — 오메기떡 낱개 1,000원·5개 선물포장 6,000원·10개 11,000원·20개 22,000원·30개 30,000원·50개 50,000원·택배 20알 27,000원·30알 35,000원(2026-12-29 확인)"
    }
   ]
  }

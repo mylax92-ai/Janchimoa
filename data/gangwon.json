@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-27",
+  "verified_date": "2026-12-29",
   "region": "gangwon"
  },
  "categories": {
@@ -869,6 +869,68 @@
     ],
     "note": "가격 확인 필요 (한복 대여, 가격 비공개) · 운영 확인 2026-12-27: Google 지도 5.0·5건 운영(OPERATIONAL), 전화 033-744-2808. 원주 중앙동 한복 대여(돌잔치·행사 한복).",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "gangwon-hanbok-12004922",
+    "region": "gangwon",
+    "name": "만수무강한복대여점",
+    "district": "원주시",
+    "area": "원주",
+    "lat": 37.3395548,
+    "lng": 127.9527258,
+    "summary": "원주 한복대여 · 돌복·아동복·혼주 한복",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 30000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "돌복·아동복 3만",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1351-3909",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/12004922",
+     "kakaomap": "http://place.map.kakao.com/8292644"
+    },
+    "blog": [
+     {
+      "title": "원주 만수무강한복대여점 방문기, 고운 한복의 풍경",
+      "url": "https://blog.naver.com/compensa2074/224263271323"
+     },
+     {
+      "title": "원주 만수무강한복대여점, 한복의 깊이를 마주한 기록",
+      "url": "https://blog.naver.com/ddpmce552/224260746460"
+     },
+     {
+      "title": "원주 한복 대여, 고민은 끝! 만수무강한복대여점에서 인생 한복 찾....",
+      "url": "https://blog.naver.com/privacy1316/224252790617"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한복대여"
+     ],
+     "size": [
+      "아기",
+      "성인 여성",
+      "성인 남성"
+     ]
+    },
+    "photo": "images/venues/gangwon-hanbok-12004922-1.webp",
+    "photos": [
+     "images/venues/gangwon-hanbok-12004922-1.webp",
+     "images/venues/gangwon-hanbok-12004922-2.webp",
+     "images/venues/gangwon-hanbok-12004922-3.webp",
+     "images/venues/gangwon-hanbok-12004922-4.webp"
+    ],
+    "note": "방문자리뷰 19·별점 4.41·블로그리뷰 138, 예약·주차·배달. 원주 한복대여 방문 후기 확인. 카카오맵 \"만수무강 한복대여맞춤\" 확인 · 2026-12-29 네이버 플레이스 상세 재확인(주소·좌표·전화·리뷰)",
+    "updated_at": "2026-12-29T01:05:00",
+    "price_note": "네이버 플레이스 메뉴 — 돌복 및 아동복 30,000원·결혼식 하객 전통한복 200,000원·당의 한복 250,000원·퓨전·드레스한복 200,000원·커플룩 400,000원(2026-12-29 확인)"
    }
   ],
   "헤메": [
@@ -945,6 +1007,120 @@
     ],
     "note": "가격 확인 필요 (돌잔치 메이크업, 얼라노트 후기 5건·금액 미기재) · 운영 확인 2026-12-27: Google 지도 5.0·1건 운영(OPERATIONAL), 전화 033-911-3470. 얼라노트 춘천 돌잔치 메이크업 후기 5건(춘천 메이크업 상위).",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "gangwon-hairmakeup-1337948452",
+    "region": "gangwon",
+    "name": "뷰티그라피",
+    "district": "춘천시",
+    "area": "춘천",
+    "lat": 37.9072277,
+    "lng": 127.7384271,
+    "summary": "춘천 메이크업·헤어 · 돌잔치·웨딩 헤어메이크업",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 180000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "1인 18만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1379-1712",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1337948452",
+     "kakaomap": "http://place.map.kakao.com/1198648748"
+    },
+    "blog": [
+     {
+      "title": "춘천 돌잔치 엄마 헤어메이크업 | 이우열포토그라피 돌스냅",
+      "url": "https://blog.naver.com/beauty_graphy/224485009047"
+     },
+     {
+      "title": "춘천 우두동 뷰티그라피 여름뮤트 헤메 받은 후기",
+      "url": "https://blog.naver.com/awwwcx/224269503761"
+     },
+     {
+      "title": "제휴 업체 안내 (공간대여/헤어∙메이크업/부케)",
+      "url": "https://blog.naver.com/kongsnap1/224327447868"
+     }
+    ],
+    "tags": {
+     "type": [
+      "메이크업"
+     ]
+    },
+    "photo": "images/venues/gangwon-hairmakeup-1337948452-1.webp",
+    "photos": [
+     "images/venues/gangwon-hairmakeup-1337948452-1.webp",
+     "images/venues/gangwon-hairmakeup-1337948452-2.webp",
+     "images/venues/gangwon-hairmakeup-1337948452-3.webp",
+     "images/venues/gangwon-hairmakeup-1337948452-4.webp"
+    ],
+    "note": "방문자리뷰 217·블로그리뷰 80, 방문접수/출장·예약·주차. 춘천 돌잔치 엄마 헤어메이크업·스냅 후기 확인. 카카오맵 확인 · 2026-12-29 네이버 플레이스 상세 재확인(주소·좌표·전화·리뷰)",
+    "updated_at": "2026-12-29T01:05:00",
+    "price_note": "네이버 플레이스 메뉴 — 여자 메이크업&헤어 180,000원·남자 메이크업&헤어 70,000원·웨딩 메이크업&헤어 400,000원·퍼스널 메이크업 클래스 200,000원(에어브러쉬 변동가격)(2026-12-29 확인)"
+   },
+   {
+    "id": "gangwon-hairmakeup-11492651",
+    "region": "gangwon",
+    "name": "쁘띠웨딩",
+    "district": "춘천시",
+    "area": "춘천",
+    "lat": 37.874336,
+    "lng": 127.740625,
+    "summary": "춘천 메이크업·헤어 · 돌잔치·한복 메이크업",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 170000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "1인 17만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1445-8007",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/11492651",
+     "kakaomap": "http://place.map.kakao.com/8401515"
+    },
+    "blog": [
+     {
+      "title": "돌드레스대여 춘천 쁘띠웨딩 돌잔치 드레스 후기",
+      "url": "https://blog.naver.com/nanhe2/223761797856"
+     },
+     {
+      "title": "2026 한복모델선발대회 춘천 쁘띠웨딩, 한인코 한복모델 메이크업",
+      "url": "https://blog.naver.com/piyofilm/224250815668"
+     },
+     {
+      "title": "춘천 한복 메이크업, 쁘띠웨딩 “상처 위에 핀 한복, 춘천에서 세계....",
+      "url": "https://blog.naver.com/powerkorea0505/224116872260"
+     }
+    ],
+    "tags": {
+     "type": [
+      "메이크업"
+     ]
+    },
+    "photo": "images/venues/gangwon-hairmakeup-11492651-1.webp",
+    "photos": [
+     "images/venues/gangwon-hairmakeup-11492651-1.webp",
+     "images/venues/gangwon-hairmakeup-11492651-2.webp",
+     "images/venues/gangwon-hairmakeup-11492651-3.webp",
+     "images/venues/gangwon-hairmakeup-11492651-4.webp"
+    ],
+    "note": "방문자리뷰 93·블로그리뷰 177, 예약. 춘천 돌잔치 드레스·한복 메이크업 후기 확인(얼라노트 돌잔치 후기 등재). 카카오맵 확인 · 2026-12-29 네이버 플레이스 상세 재확인(주소·좌표·전화·리뷰)",
+    "updated_at": "2026-12-29T01:05:00",
+    "price_note": "네이버 플레이스 메뉴 — 일반 메이크업&헤어 실장 지정 170,000원·원장 지정 220,000원·남자 80,000원·아동 80,000원·중고등학생 120,000원(2026-12-29 확인)"
    }
   ],
   "케이크·꽃": [
@@ -1070,6 +1246,63 @@
     ],
     "note": "가격 확인 필요 (풍선장식·파티 상담 견적) · 운영 확인 2026-12-27: 네이버 플레이스 '이벤트,파티' 방문자리뷰 3·블로그리뷰 37, 전화 0507-1371-4020. 인스타 @o.world_balloon. 강릉 풍선장식.",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "gangwon-party-1670120865",
+    "region": "gangwon",
+    "name": "미미벌룬",
+    "district": "춘천시",
+    "area": "춘천",
+    "lat": 37.8771804,
+    "lng": 127.7282511,
+    "summary": "춘천 풍선장식·레터링풍선 · 돌잔치·백일 풍선",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 4000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "꽃풍선 4,000원~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1670120865",
+     "kakaomap": "http://place.map.kakao.com/920791722"
+    },
+    "blog": [
+     {
+      "title": "내돈내산 춘천 소규모 돌잔치 후기[작은숲카페,더화다꽃집,미미벌....",
+      "url": "https://blog.naver.com/joo22195/224092525807"
+     },
+     {
+      "title": "춘천 백일·돌잔치 레터링풍선｜춘천헬륨풍선 전국택배 미미벌룬",
+      "url": "https://blog.naver.com/mimiballoon/224352134443"
+     },
+     {
+      "title": "원주 누리다스냅·다이닝원·메리골드 돌잔치부터 춘천 미미벌룬까....",
+      "url": "https://blog.naver.com/jesuslovecyh/224353306315"
+     }
+    ],
+    "tags": {
+     "type": [
+      "풍선장식"
+     ]
+    },
+    "photo": "images/venues/gangwon-party-1670120865-1.webp",
+    "photos": [
+     "images/venues/gangwon-party-1670120865-1.webp",
+     "images/venues/gangwon-party-1670120865-2.webp",
+     "images/venues/gangwon-party-1670120865-3.webp",
+     "images/venues/gangwon-party-1670120865-4.webp"
+    ],
+    "note": "방문자리뷰 16·블로그리뷰 101, 배달·포장·예약·주차. 춘천 소규모 돌잔치 후기·백일·돌잔치 레터링풍선 후기 확인. 카카오맵 확인 · 2026-12-29 네이버 플레이스 상세 재확인(주소·좌표·전화·리뷰)",
+    "updated_at": "2026-12-29T01:05:00",
+    "price_note": "네이버 플레이스 메뉴 — 꽃풍선 한 송이 4,000원·벌룬케이크 20,000원·24인치 레터링풍선 38,000원(2026-12-29 확인)"
    }
   ]
  }

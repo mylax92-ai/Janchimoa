@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-25",
+  "verified_date": "2026-12-29",
   "region": "incheon"
  },
  "categories": {
@@ -397,15 +397,15 @@
      "baek",
      "family"
     ],
-    "price_min": null,
+    "price_min": 58000,
     "price_unit": "person",
-    "price_status": "inquiry",
+    "price_status": "reported",
     "capacity_min": null,
     "capacity_max": null,
-    "private_room": null,
-    "outside_dolsang": null,
-    "parking": null,
-    "phone": null,
+    "private_room": true,
+    "outside_dolsang": true,
+    "parking": "전용 주차장(50대 이상)·주차요원 안내",
+    "phone": "0507-1423-0518",
     "links": {
      "place": "https://map.naver.com/p/entry/place/16516856"
     },
@@ -433,7 +433,12 @@
     "photos": [
      "images/venues/incheon-ariarirang-1.webp",
      "images/venues/incheon-ariarirang-2.webp"
-    ]
+    ],
+    "price_text": "1인 5.8만~",
+    "price_note": "아리정식 58,000원·별정식 73,000원·상견례정식 83,000원(1인 코스, 네이버 지도 메뉴·2026-12 방문 후기). 8인 이하 예약금 5만 원·9인 이상 10만 원",
+    "hours": "월~금 11:30~21:00(브레이크 14:30~16:30·라스트오더 20:00) · 주말 12:00~21:00(브레이크 15:00~16:30)",
+    "note": "돌잔치·백일·쌍둥이 돌잔치·상견례 후기 다수 · 독립 룸(청실룸 등) · 외부 출장돌상 반입 사례(스토리담 출장돌상 후기) · 아리정식 58,000원·별정식 73,000원·상견례정식 83,000원 · 8인 이하 예약금 5만 원·9인 이상 10만 원 · 전용 주차장 50대 이상(주차요원)",
+    "updated_at": "2026-12-29T01:05:00"
    },
    {
     "id": "incheon-mokhyang",
@@ -498,14 +503,14 @@
      "baek",
      "family"
     ],
-    "price_min": null,
+    "price_min": 26900,
     "price_unit": "person",
-    "price_status": "inquiry",
+    "price_status": "reported",
     "capacity_min": null,
     "capacity_max": null,
-    "private_room": null,
-    "outside_dolsang": null,
-    "parking": null,
+    "private_room": true,
+    "outside_dolsang": true,
+    "parking": "건물 지하주차장 무료",
     "phone": "032-567-5985",
     "links": {
      "place": "https://map.naver.com/p/entry/place/2023001822"
@@ -534,7 +539,12 @@
     "photos": [
      "images/venues/incheon-diningone-cheongna-1.webp",
      "images/venues/incheon-diningone-cheongna-2.webp"
-    ]
+    ],
+    "price_text": "성인 뷔페 평일 점심 2.69만~",
+    "price_note": "성인 뷔페 평일 점심 26,900원·평일 저녁 31,900원·주말·공휴일 34,900원, 초등학생 주말 17,900원·미취학 9,900원(2026-12-25 후기·가격표). 돌잔치 단체실(B룸) 출장돌상 20만 원대(별도)",
+    "hours": "매일 11:00~21:30(라스트오더 21:00)",
+    "note": "돌잔치 B룸 단체실에서 출장돌상(20만 원대·별도)과 소규모 돌잔치 진행 후기 · 뷔페 성인 평일 점심 26,900원·평일 저녁 31,900원·주말·공휴일 34,900원, 초등 주말 17,900원·미취학 9,900원 · 건물 지하주차장 무료 · 매일 11:00~21:30(라스트오더 21:00) · 매장 내 키즈카페",
+    "updated_at": "2026-12-29T01:05:00"
    },
    {
     "id": "incheon-goru-hanjeongsik",
@@ -1660,6 +1670,64 @@
     ],
     "note": "네이버 방문자 리뷰 245 · 블로그 리뷰 50 · 예약·유아의자·반려동물 동반·주차",
     "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "incheon-songhwa-yusuheon-hanok-studio",
+    "region": "incheon",
+    "name": "돌사진 한옥스튜디오 유수헌",
+    "district": "제물포구 화평동",
+    "area": "제물포·영종",
+    "lat": 37.4787136,
+    "lng": 126.6326804,
+    "summary": "인천 한옥 돌사진 스튜디오 · 전통 돌상·고궁 가족촬영",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 390000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "돌사진 39만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "010-3811-1884",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1703425386"
+    },
+    "blog": [
+     {
+      "title": "인천 한옥스튜디오 유수헌 인천돌사진 내돈내산 솔직후기",
+      "url": "https://blog.naver.com/emwoarni/224530855968"
+     },
+     {
+      "title": "[인천 돌사진 스튜디오] 한옥스튜디오 유수헌 내돈내산 솔직 후기 ....",
+      "url": "https://blog.naver.com/tjdud_92/224526742131"
+     },
+     {
+      "title": "인천돌사진 유수헌, 전통돌상부터 부뚜막까지 담은 한옥돌사진",
+      "url": "https://blog.naver.com/chaks1226/224521440991"
+     }
+    ],
+    "tags": {
+     "type": [],
+     "room": []
+    },
+    "photo": "images/venues/incheon-songhwa-yusuheon-hanok-studio-1.webp",
+    "photos": [
+     "images/venues/incheon-songhwa-yusuheon-hanok-studio-1.webp",
+     "images/venues/incheon-songhwa-yusuheon-hanok-studio-2.webp",
+     "images/venues/incheon-songhwa-yusuheon-hanok-studio-3.webp",
+     "images/venues/incheon-songhwa-yusuheon-hanok-studio-4.webp"
+    ],
+    "note": "방문자리뷰 107·별점 4.79·블로그리뷰 177, 예약·주차·발렛. 실내 한옥 세트 돌사진·고궁 가족촬영 후기 다수. 전통 돌상 포함. · 구글맵 \"유수헌\" 평점 5·리뷰 1건 영업 중(OPERATIONAL)·전화 010-3811-1884 교차 확인(카카오맵 미등록) · 2026-12-29 네이버 플레이스 상세 재확인(주소·좌표·전화·리뷰)",
+    "updated_at": "2026-12-29T01:05:00",
+    "price_note": "네이버 플레이스 메뉴 — 까치발(아기 한옥돌사진·한복 포함) 390,000원·걸음마 590,000원·한걸음(실내 가족 한옥돌촬영) 790,000원·두걸음류(가족 한옥+고궁) 990,000원·세걸음 1,490,000원·나들이(고궁 전용) 790,000원(2026-12-29 확인)",
+    "moods": [
+     "한옥·전통",
+     "인물·스튜디오"
+    ]
    }
   ],
   "상차림": [
@@ -1895,6 +1963,61 @@
     ],
     "note": "네이버 방문자 리뷰 1 · 블로그 리뷰 9 · 예약·방문접수/출장",
     "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "incheon-seohae-chocolabebe",
+    "region": "incheon",
+    "name": "쇼콜라베베",
+    "district": "서해구 청라동",
+    "area": "청라·서해·검단",
+    "lat": 37.5256704,
+    "lng": 126.6322772,
+    "summary": "청라 출장 돌상·백일상 · 한옥·플라워 돌상",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/33675412",
+     "kakaomap": "http://place.map.kakao.com/618564136"
+    },
+    "blog": [
+     {
+      "title": "송도 쉐라톤 소규모 돌잔치 8인 베네 후기, 쇼콜라베베 돌상까지",
+      "url": "https://blog.naver.com/dkstn802/224502525851"
+     },
+     {
+      "title": "하얏트 리젠시 인천 파라다이스시티 돌잔치, 마켓카페 룸별 돌상차....",
+      "url": "https://blog.naver.com/1stchocola/224533857684"
+     },
+     {
+      "title": "인천 그랜드하얏트 돌잔치｜파인룸·쇼콜라베베",
+      "url": "https://blog.naver.com/hong_snap/224470813531"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상"
+     ]
+    },
+    "photo": "images/venues/incheon-seohae-chocolabebe-1.webp",
+    "photos": [
+     "images/venues/incheon-seohae-chocolabebe-1.webp",
+     "images/venues/incheon-seohae-chocolabebe-2.webp",
+     "images/venues/incheon-seohae-chocolabebe-3.webp",
+     "images/venues/incheon-seohae-chocolabebe-4.webp"
+    ],
+    "note": "방문자리뷰 9·별점 4.5·블로그리뷰 10, 예약·방문접수/출장·주차. 돌상·백일상 출장 세팅 후기(쉐라톤·하얏트·경원재 등), 가격 비공개(상담 문의). 카카오맵 확인 · 2026-12-29 네이버 플레이스 상세 재확인(주소·좌표·전화·리뷰)",
+    "updated_at": "2026-12-29T01:05:00"
    }
   ],
   "의상·한복": [
@@ -2119,6 +2242,66 @@
     ],
     "note": "네이버 방문자 리뷰 660 · 블로그 리뷰 242",
     "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "incheon-songdo-hui-hanbok",
+    "region": "incheon",
+    "name": "희한복",
+    "district": "연수구 송도동",
+    "area": "송도·연수",
+    "lat": 37.3995601,
+    "lng": 126.6377507,
+    "summary": "송도 한복대여 · 돌잔치·가족 한복",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/35978097",
+     "kakaomap": "http://place.map.kakao.com/1512474221"
+    },
+    "blog": [
+     {
+      "title": "인천 송도 희한복 돌잔치 한복돌아기한복 돌준맘",
+      "url": "https://blog.naver.com/yooong_2/224348462677"
+     },
+     {
+      "title": "설연재 희한복｜ 송도 돌잔치 가족한복 3인 대여 내돈내산후기",
+      "url": "https://blog.naver.com/ptan2126/224231306638"
+     },
+     {
+      "title": "인천 혼주 한복 대여 추천 | 송도 한복 희한복·선릿한복·이루리한....",
+      "url": "https://blog.naver.com/formerci/224274121441"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한복대여"
+     ],
+     "size": [
+      "아기",
+      "성인 여성",
+      "성인 남성"
+     ]
+    },
+    "photo": "images/venues/incheon-songdo-hui-hanbok-1.webp",
+    "photos": [
+     "images/venues/incheon-songdo-hui-hanbok-1.webp",
+     "images/venues/incheon-songdo-hui-hanbok-2.webp",
+     "images/venues/incheon-songdo-hui-hanbok-3.webp",
+     "images/venues/incheon-songdo-hui-hanbok-4.webp"
+    ],
+    "note": "방문자리뷰 39·블로그리뷰 44, 주차. 아기 돌잔치 한복·가족 3인 한복 대여 후기 확인, 가격 비공개(상담 문의). 카카오맵 확인 · 2026-12-29 네이버 플레이스 상세 재확인(주소·좌표·전화·리뷰)",
+    "updated_at": "2026-12-29T01:05:00"
    }
   ],
   "헤메": [
@@ -2163,6 +2346,177 @@
     ],
     "note": "네이버 방문자 리뷰 649 · 블로그 리뷰 384 · 예약·무선 인터넷·남/녀 화장실 구분·반려동물 동반·대기공간·주차",
     "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "incheon-bupyeong-beautijoe",
+    "region": "incheon",
+    "name": "뷰티조에 부평",
+    "district": "부평구 부평동",
+    "area": "부평·계양",
+    "lat": 37.4938438,
+    "lng": 126.7243109,
+    "summary": "부평 메이크업·헤어 · 돌잔치·본식 헤어메이크업",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 80000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "1인 8만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1393-8503",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1810804870",
+     "kakaomap": "http://place.map.kakao.com/2133763897"
+    },
+    "blog": [
+     {
+      "title": "부평메이크업 추천 뷰티조에｜본식 드레스 셀렉 전 메이크업 후기",
+      "url": "https://blog.naver.com/sls0512/224429346273"
+     },
+     {
+      "title": "부평 메이크업샵 뷰티조에에서 데일리헤어메이크업 받고 인생사진 ....",
+      "url": "https://blog.naver.com/gileuneee_/224433064202"
+     },
+     {
+      "title": "인천 부평 메이크업샵 추천 | 뷰티조에서 메이크업 받고 온 후기 !",
+      "url": "https://blog.naver.com/msuum/224432209145"
+     }
+    ],
+    "tags": {
+     "type": [
+      "메이크업"
+     ]
+    },
+    "photo": "images/venues/incheon-bupyeong-beautijoe-1.webp",
+    "photos": [
+     "images/venues/incheon-bupyeong-beautijoe-1.webp",
+     "images/venues/incheon-bupyeong-beautijoe-2.webp",
+     "images/venues/incheon-bupyeong-beautijoe-3.webp",
+     "images/venues/incheon-bupyeong-beautijoe-4.webp"
+    ],
+    "note": "방문자리뷰 857·블로그리뷰 290, 예약·주차·무선인터넷. 본식·혼주·데일리 헤어메이크업 후기 다수. 카카오맵 확인 · 2026-12-29 네이버 플레이스 상세 재확인(주소·좌표·전화·리뷰)",
+    "updated_at": "2026-12-29T01:05:00",
+    "price_note": "네이버 플레이스 메뉴 — [평일주말] 메이크업 80,000~90,000원·헤어 30,000~40,000원·헤어+메이크업 90,000~100,000원·남자 60,000원·혼주/드투 140,000~150,000원·웨딩촬영 300,000원·웨딩본식 400,000원·새벽 스케줄 10,000~60,000원(2026-12-29 확인)"
+   },
+   {
+    "id": "incheon-songdo-jiae-beauty",
+    "region": "incheon",
+    "name": "지애뷰티",
+    "district": "연수구 송도동",
+    "area": "송도·연수",
+    "lat": 37.3841581,
+    "lng": 126.6420918,
+    "summary": "송도 메이크업·헤어 · 돌잔치·혼주 헤어메이크업",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 140000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "1인 14만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1311-8451",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1156719527",
+     "kakaomap": "http://place.map.kakao.com/1169563795"
+    },
+    "blog": [
+     {
+      "title": "[인천혼주메이크업] 송도 지애뷰티 혼주 헤어메이크업 후기!",
+      "url": "https://blog.naver.com/dbwldud9797/224455971210"
+     },
+     {
+      "title": "송도메이크업 지애뷰티 후기 둘째 백일 가족사진",
+      "url": "https://blog.naver.com/ahrarajo93/224517338899"
+     },
+     {
+      "title": "[인천 지애뷰티]데일리메이크업 후기 면접 웨딩 메이크업 추천",
+      "url": "https://blog.naver.com/meowmeow1-1/224515035134"
+     }
+    ],
+    "tags": {
+     "type": [
+      "메이크업"
+     ]
+    },
+    "photo": "images/venues/incheon-songdo-jiae-beauty-1.webp",
+    "photos": [
+     "images/venues/incheon-songdo-jiae-beauty-1.webp",
+     "images/venues/incheon-songdo-jiae-beauty-2.webp",
+     "images/venues/incheon-songdo-jiae-beauty-3.webp",
+     "images/venues/incheon-songdo-jiae-beauty-4.webp"
+    ],
+    "note": "방문자리뷰 262·별점 4.88·블로그리뷰 355, 예약·주차·단체·대기공간. 혼주·백일 가족사진·웨딩 헤어메이크업 후기. 카카오맵 확인 · 2026-12-29 네이버 플레이스 상세 재확인(주소·좌표·전화·리뷰)",
+    "updated_at": "2026-12-29T01:05:00",
+    "price_note": "네이버 플레이스 메뉴 — 돌잔치(정장·드레스) 140,000원·한복(가족혼주·한복돌잔치 포함) 150,000원·여자혼주 170,000원·드레스투어 170,000원·웨딩촬영 250,000원·웨딩본식 340,000원·새벽 6~9시 얼리스타트 25,000원, VAT 10% 별도(2026-12-29 확인)"
+   },
+   {
+    "id": "incheon-guweol-dahlia-makeup",
+    "region": "incheon",
+    "name": "달리아메이크업",
+    "district": "남동구 구월동",
+    "area": "남동·미추홀",
+    "lat": 37.4549425,
+    "lng": 126.6979877,
+    "summary": "구월동 메이크업 · 웨딩·스냅 헤어메이크업",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 99000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "스페셜 메이크업 9.9만",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1389-7911",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1413451761",
+     "kakaomap": "http://place.map.kakao.com/1095110541"
+    },
+    "blog": [
+     {
+      "title": "인천메이크업샵 추천 구월동 달리아메이크업 셀카 500장 찍게 만든 ....",
+      "url": "https://blog.naver.com/chopawitht1/224463715067"
+     },
+     {
+      "title": "구월동 메이크업샵 달리아 메이크업, 야외스냅촬영 드메 준비 후기",
+      "url": "https://blog.naver.com/eroom_38f/224457630920"
+     },
+     {
+      "title": "인천 헤메샵) 웨딩촬영헤메 달리아메이크업 내돈내산 찐후기 (오락....",
+      "url": "https://blog.naver.com/dldbqls_727/224424782639"
+     }
+    ],
+    "tags": {
+     "type": [
+      "메이크업"
+     ]
+    },
+    "photo": "images/venues/incheon-guweol-dahlia-makeup-1.webp",
+    "photos": [
+     "images/venues/incheon-guweol-dahlia-makeup-1.webp",
+     "images/venues/incheon-guweol-dahlia-makeup-2.webp",
+     "images/venues/incheon-guweol-dahlia-makeup-3.webp",
+     "images/venues/incheon-guweol-dahlia-makeup-4.webp"
+    ],
+    "note": "방문자리뷰 182·블로그리뷰 69, 예약·주차·유아의자·대기공간. 야외스냅·웨딩촬영 헤어메이크업 후기. 카카오맵 확인 · 2026-12-29 네이버 플레이스 상세 재확인(주소·좌표·전화·리뷰)",
+    "updated_at": "2026-12-29T01:05:00",
+    "price_note": "네이버 플레이스 메뉴 — 스페셜 메이크업 99,000원(2026-12-29 확인)"
    }
   ],
   "케이크·꽃": [
@@ -2220,6 +2574,120 @@
     ],
     "note": "네이버 방문자 리뷰 1,647 · 블로그 리뷰 100 · 포장·단체 이용 가능·무선 인터넷·남/녀 화장실 구분·예약·유아의자",
     "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "incheon-bupyeong-minheeseries-tteokcake",
+    "region": "incheon",
+    "name": "민희씨리즈 떡케이크",
+    "district": "부평구 갈산동",
+    "area": "부평·계양",
+    "lat": 37.5113436,
+    "lng": 126.731069,
+    "summary": "부평 떡케이크·백일떡 · 돌·백일 상차림떡",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 59000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "떡케이크 1호 5.9만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1367-4124",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1373005268",
+     "kakaomap": "http://place.map.kakao.com/587434772"
+    },
+    "blog": [
+     {
+      "title": "인천 부평 백일상 백일떡 백일케이크 '민희씨리즈 떡케이크' 후기",
+      "url": "https://blog.naver.com/ksj53080/224368563184"
+     },
+     {
+      "title": "인천 부평 백일떡 돌떡 답례떡, 첫돌 상차림떡부터 돌잔치 답례떡까....",
+      "url": "https://blog.naver.com/minhee_c_riz/224516997834"
+     },
+     {
+      "title": "우리 아기 백일떡은 집근처 부평 민희씨리즈에서!",
+      "url": "https://blog.naver.com/mehahis/224393221720"
+     }
+    ],
+    "tags": {
+     "type": [
+      "떡케이크"
+     ]
+    },
+    "photo": "images/venues/incheon-bupyeong-minheeseries-tteokcake-1.webp",
+    "photos": [
+     "images/venues/incheon-bupyeong-minheeseries-tteokcake-1.webp",
+     "images/venues/incheon-bupyeong-minheeseries-tteokcake-2.webp",
+     "images/venues/incheon-bupyeong-minheeseries-tteokcake-3.webp",
+     "images/venues/incheon-bupyeong-minheeseries-tteokcake-4.webp"
+    ],
+    "note": "방문자리뷰 213·별점 4.99·블로그리뷰 205, 예약·포장·주차. 백일상·백일떡·돌상차림떡·답례떡 후기 확인. 카카오맵 확인 · 2026-12-29 네이버 플레이스 상세 재확인(주소·좌표·전화·리뷰)",
+    "updated_at": "2026-12-29T01:05:00",
+    "price_note": "네이버 플레이스 메뉴 — 떡케이크 1호 59,000원·2호 79,000원·3호 99,000원·4호 119,000원(숫자초 2개 포함), 백일떡·생신떡 3종 실속세트 90,000원·풍성세트 110,000원, 2단케이크 149,000~189,000원, 용돈(반전)케이크 79,000~219,000원(2026-12-29 확인)"
+   },
+   {
+    "id": "incheon-yeonsu-suanhwa-tteokcake",
+    "region": "incheon",
+    "name": "수앤화 앙금플라워 떡케이크",
+    "district": "연수구 청학동",
+    "area": "송도·연수",
+    "lat": 37.4177428,
+    "lng": 126.6730431,
+    "summary": "연수 앙금플라워 떡케이크 · 백일·돌 답례떡",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 60000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "1호 6만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1323-1770",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1924486256",
+     "kakaomap": "http://place.map.kakao.com/804446425"
+    },
+    "blog": [
+     {
+      "title": "[인천 연수구] \"수앤화\" 백일 답례떡 내돈내산 후기",
+      "url": "https://blog.naver.com/dec_22/224490702749"
+     },
+     {
+      "title": "인천 송도 백설기 첫돌떡 수앤화케이크 후기 ː 답례떡",
+      "url": "https://blog.naver.com/rimm_920/224082673334"
+     },
+     {
+      "title": "청학동 떡케이크 수앤화｜앙금플라워 케이크 재주문 후기, 조카 생....",
+      "url": "https://blog.naver.com/doremifasolll_/224441575662"
+     }
+    ],
+    "tags": {
+     "type": [
+      "떡케이크"
+     ]
+    },
+    "photo": "images/venues/incheon-yeonsu-suanhwa-tteokcake-1.webp",
+    "photos": [
+     "images/venues/incheon-yeonsu-suanhwa-tteokcake-1.webp",
+     "images/venues/incheon-yeonsu-suanhwa-tteokcake-2.webp",
+     "images/venues/incheon-yeonsu-suanhwa-tteokcake-3.webp",
+     "images/venues/incheon-yeonsu-suanhwa-tteokcake-4.webp"
+    ],
+    "note": "방문자리뷰 76·블로그리뷰 183, 포장·예약·주차. 백일 답례떡·첫돌떡·앙금플라워 케이크 후기 확인. 카카오맵 확인 · 2026-12-29 네이버 플레이스 상세 재확인(주소·좌표·전화·리뷰)",
+    "updated_at": "2026-12-29T01:05:00",
+    "price_note": "네이버 플레이스 등록 메뉴 — 1호(지름 15cm) 60,000원·2호(18cm) 79,000원·3호(21cm) 95,000원·2단케이크(1호+3호) 155,000원(2026-12-28 확인)"
    }
   ],
   "답례품": [
@@ -2276,6 +2744,122 @@
     ],
     "note": "네이버 방문자 리뷰 3,058 · 블로그 리뷰 798 · 포장·배달·예약·무선 인터넷·남/녀 화장실 구분·대기공간",
     "updated_at": "2026-12-25T03:50:00"
+   },
+   {
+    "id": "incheon-songdo-dagwahansang",
+    "region": "incheon",
+    "name": "다과한상",
+    "district": "연수구 송도동",
+    "area": "송도·연수",
+    "lat": 37.3818888,
+    "lng": 126.6394761,
+    "summary": "송도 화과자 답례품 · 돌잔치·상견례 선물",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 11000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "화과자 2구 1.1만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1441-0048",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1385015794",
+     "kakaomap": "http://place.map.kakao.com/170333148"
+    },
+    "blog": [
+     {
+      "title": "W.1-18 인천 송도 상견례 선물 '다과한상' 내돈내산｜상견례 고급화과....",
+      "url": "https://blog.naver.com/daramji_life/224482508285"
+     },
+     {
+      "title": "[웨딩] 상견례 답례품 화과자 추천 ｜ 다과한상 ♡⃛",
+      "url": "https://blog.naver.com/ohhappyseul/224489482519"
+     },
+     {
+      "title": "송도 답례품 화과자, 환갑선물 상견례선물 추천 : 다과한상",
+      "url": "https://blog.naver.com/baelee819/224524616981"
+     }
+    ],
+    "tags": {
+     "type": [
+      "화과자"
+     ]
+    },
+    "photo": "images/venues/incheon-songdo-dagwahansang-1.webp",
+    "photos": [
+     "images/venues/incheon-songdo-dagwahansang-1.webp",
+     "images/venues/incheon-songdo-dagwahansang-2.webp",
+     "images/venues/incheon-songdo-dagwahansang-3.webp",
+     "images/venues/incheon-songdo-dagwahansang-4.webp"
+    ],
+    "note": "방문자리뷰 411·블로그리뷰 83, 예약·포장·주차·단체. 상견례·환갑·돌잔치 화과자 답례품 후기 확인. 카카오맵 확인 · 2026-12-29 네이버 플레이스 상세 재확인(주소·좌표·전화·리뷰)",
+    "updated_at": "2026-12-29T01:05:00",
+    "price_note": "네이버 플레이스 메뉴 — 화과자 2구 11,000원·4구 22,000원·6구 33,000원·9구 48,000원·12구 63,000원·15구 83,000원(쇼핑백 포함), 기업 답례품 주문제작·클래스 운영(2026-12-29 확인)"
+   }
+  ],
+  "사회·이벤트": [
+   {
+    "id": "incheon-songdo-balloon-eonni",
+    "region": "incheon",
+    "name": "풍선언니",
+    "district": "연수구 송도동",
+    "area": "송도·연수",
+    "lat": 37.3707137,
+    "lng": 126.6468789,
+    "summary": "송도 풍선장식·파티 · 돌잔치 풍선·레터링풍선",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 35000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "레터링풍선 3.5만~",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1396-1284",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/2074234743",
+     "kakaomap": "http://place.map.kakao.com/1746037803"
+    },
+    "blog": [
+     {
+      "title": "인천 송도 돌잔치풍선 풍선언니, 장소 사진만 보냈는데! 금손 사장....",
+      "url": "https://blog.naver.com/aha05002/224481310393"
+     },
+     {
+      "title": "송도 풍선언니, 레터링풍선 아빠 생일파티 풍선 주문 제작 솔직 후....",
+      "url": "https://blog.naver.com/dengdeng1991/224485231591"
+     },
+     {
+      "title": "인천 환갑 용돈풍선 활짝박스 펄풍선으로 고급스럽게 채운 환갑 이....",
+      "url": "https://blog.naver.com/sosofeast/224494201530"
+     }
+    ],
+    "tags": {
+     "type": [
+      "풍선장식"
+     ]
+    },
+    "photo": "images/venues/incheon-songdo-balloon-eonni-1.webp",
+    "photos": [
+     "images/venues/incheon-songdo-balloon-eonni-1.webp",
+     "images/venues/incheon-songdo-balloon-eonni-2.webp",
+     "images/venues/incheon-songdo-balloon-eonni-3.webp",
+     "images/venues/incheon-songdo-balloon-eonni-4.webp"
+    ],
+    "note": "블로그리뷰 23(방문자리뷰 미표기), 방문접수/출장·예약·주차. 송도 돌잔치 풍선·레터링풍선 주문 후기 확인, 장소 사진 기반 맞춤 제작. 카카오맵 확인 · 2026-12-29 네이버 플레이스 상세 재확인(주소·좌표·전화·리뷰)",
+    "updated_at": "2026-12-29T01:05:00",
+    "price_note": "네이버 플레이스 메뉴 — 웨딩풍선 35,000원·레터링풍선 35,000원(2026-12-29 확인)"
    }
   ]
  }
