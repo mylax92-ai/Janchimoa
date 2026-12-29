@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-27",
+  "verified_date": "2026-12-30",
   "region": "gyeongnam"
  },
  "categories": {
@@ -710,6 +710,65 @@
     "photos": [],
     "note": "가격 한복 대여 50만원(얼라노트 금액 기재 후기, 후기 7건) · 운영 확인 2026-12-27: Google 지도 운영(OPERATIONAL), 전화 070-7374-6321. 얼라노트 창원 돌잔치 한복 후기 7건·금액 기재 후기 50만원(창원 한복 1위). · 사진 확인 필요",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "gyeongnam-hanbok-bidangung",
+    "region": "gyeongnam",
+    "name": "비단궁",
+    "district": "창원시 성산구",
+    "area": "창원",
+    "lat": 35.2215877,
+    "lng": 128.6749454,
+    "summary": "창원 한복대여 · 돌잔치 가족 한복·본식 한복",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 500000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "돌잔치 한복대여(3인) 50만~",
+    "price_note": "네이버 플레이스 메뉴 — 돌잔치 한복대여(3인) 500,000원·700,000원, 본식 한복대여 베이직 250,000원·프리미엄 350,000원·시그니처 450,000원(2026-12-30 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1411-3827",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/36005606",
+     "kakaomap": "http://place.map.kakao.com/632816543",
+     "blog": "https://blog.naver.com/bidangung2",
+     "instagram": "https://www.instagram.com/bidangung"
+    },
+    "blog": [
+     {
+      "title": "종로신부한복대여 자개장식에 반해 비단궁종로본점에서 고른 날",
+      "url": "https://blog.naver.com/crazyjug/224474223968"
+     },
+     {
+      "title": "종로 한복대여 돌잔치 앞두고 찾은 비단궁종로본점, 가족 한복 직접....",
+      "url": "https://blog.naver.com/convenienthd/224450534709"
+     },
+     {
+      "title": "인생 한복을 입어 볼 수 있는 [창원한복] 비단궁",
+      "url": "https://blog.naver.com/mim3309/224469273594"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "photo": "images/venues/gyeongnam-hanbok-bidangung-1.webp",
+    "photos": [
+     "images/venues/gyeongnam-hanbok-bidangung-1.webp",
+     "images/venues/gyeongnam-hanbok-bidangung-2.webp",
+     "images/venues/gyeongnam-hanbok-bidangung-3.webp",
+     "images/venues/gyeongnam-hanbok-bidangung-4.webp"
+    ],
+    "note": "창원 성산구 한복대여점 · 창원·종로 돌잔치 가족한복 후기 다수 · 예약·단체·대기공간 · 2026-12-30 확인: 네이버 플레이스 '한복대여' 방문자리뷰 405·별점 5.0·블로그리뷰 1,130, 전화 0507-1411-3827. 카카오맵·구글맵 '비단궁' 영업 중 교차 확인. 인스타 @bidangung.",
+    "updated_at": "2026-12-30T01:05:00"
    }
   ],
   "헤메": [
@@ -784,6 +843,64 @@
     ],
     "note": "가격 돌잔치 메이크업 14만원(얼라노트 금액 기재 후기, 후기 13건) · 운영 확인 2026-12-27: Google 지도 운영(OPERATIONAL), 전화 010-5754-3026. 얼라노트 김해 돌잔치 메이크업 후기 13건·금액 기재 후기 14만원(김해 메이크업 1위).",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "gyeongnam-hairmakeup-wooyeonhi",
+    "region": "gyeongnam",
+    "name": "우연히",
+    "district": "창원시 의창구",
+    "area": "창원",
+    "lat": 35.258125,
+    "lng": 128.6340247,
+    "summary": "창원 메이크업·헤어 · 돌잔치·혼주 헤어메이크업",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 120000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "돌잔치 헤어&메이크업 12만",
+    "price_note": "네이버 플레이스 메뉴 — 돌잔치 헤어&메이크업 120,000원·한복&혼주 헤어&메이크업 120,000원·데일리 70,000원·하객 90,000원·드레스투어 100,000원·남자 50,000원(2026-12-30 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1393-5124",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1032648066",
+     "kakaomap": "http://place.map.kakao.com/2102674920",
+     "blog": "https://blog.naver.com/hu2222222",
+     "instagram": "https://www.instagram.com/wo__yeonhee"
+    },
+    "blog": [
+     {
+      "title": "창원 도계동 우연히 메이크업 데일리 화장 추천",
+      "url": "https://blog.naver.com/kimso5012/224494738666"
+     },
+     {
+      "title": "창원메이크업 - 우연히",
+      "url": "https://blog.naver.com/jaeok_0115/224532457616"
+     },
+     {
+      "title": "W10 : 창원 리허설 메이크업 내돈내산, 우연히",
+      "url": "https://blog.naver.com/hhj5338/224453332601"
+     }
+    ],
+    "tags": {
+     "type": [
+      "메이크업"
+     ]
+    },
+    "photo": "images/venues/gyeongnam-hairmakeup-wooyeonhi-1.webp",
+    "photos": [
+     "images/venues/gyeongnam-hairmakeup-wooyeonhi-1.webp",
+     "images/venues/gyeongnam-hairmakeup-wooyeonhi-2.webp",
+     "images/venues/gyeongnam-hairmakeup-wooyeonhi-3.webp"
+    ],
+    "note": "창원 도계동 메이크업·헤어샵 · 창원 리허설·드레스투어·돌잔치 헤어메이크업 후기 · 예약·단체·주차 · 2026-12-30 확인: 네이버 플레이스 '메이크업' 방문자리뷰 468·블로그리뷰 146, 전화 0507-1393-5124. 카카오맵 '우연히' 교차 확인. 인스타 @wo__yeonhee.",
+    "updated_at": "2026-12-30T01:05:00"
    }
   ],
   "케이크·꽃": [
@@ -825,6 +942,123 @@
     ],
     "note": "가격 확인 필요 (주문 케이크, 가격 비공개) · 운영 확인 2026-12-27: Google 지도 4.8·10건 운영(OPERATIONAL, 전화 미표기 → null). 창원 성산구 주문 케이크.",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "gyeongnam-cake-creamforet",
+    "region": "gyeongnam",
+    "name": "크림포레 케이크",
+    "district": "창원시 마산합포구 월영동",
+    "area": "창원",
+    "lat": 35.1757726,
+    "lng": 128.5556463,
+    "summary": "창원 마산 케이크 · 기념일·생일 케이크 주문제작",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 35000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "생과일 종합 1호 3.5만",
+    "price_note": "네이버 플레이스 메뉴 — 생과일 종합 1호 35,000원·딸기케이크 1호 38,000원(2026-12-28 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1373-3784",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1525376397",
+     "kakaomap": "http://place.map.kakao.com/426374656",
+     "blog": "https://blog.naver.com/clickcb7025",
+     "instagram": "https://www.instagram.com/creamforet"
+    },
+    "blog": [
+     {
+      "title": "마산 월영동 댓거리 케이크 맛집 우유크림 시즌 과일케이크 내돈내....",
+      "url": "https://blog.naver.com/zswnfl123/224441919744"
+     },
+     {
+      "title": "[창원 케이크 맛집] 크림포레 재방문 크리스마스 케이크 예약•픽업....",
+      "url": "https://blog.naver.com/sbin1995/224534441747"
+     },
+     {
+      "title": "특별한날 기념일케이크 당일예약 가능한 마산 크림포레 케이크 내....",
+      "url": "https://blog.naver.com/noxxkeepgoing-/224315540280"
+     }
+    ],
+    "tags": {
+     "type": [
+      "케이크"
+     ]
+    },
+    "photo": "images/venues/gyeongnam-cake-creamforet-1.webp",
+    "photos": [
+     "images/venues/gyeongnam-cake-creamforet-1.webp",
+     "images/venues/gyeongnam-cake-creamforet-2.webp",
+     "images/venues/gyeongnam-cake-creamforet-3.webp",
+     "images/venues/gyeongnam-cake-creamforet-4.webp"
+    ],
+    "note": "창원 마산 월영동 케이크집 · 마산 기념일·생일·크리스마스 케이크 후기 다수 · 포장·예약·방문접수 · 2026-12-30 확인: 네이버 플레이스 '케이크전문' 방문자리뷰 664·블로그리뷰 85, 전화 0507-1373-3784. 카카오맵 '크림포레'(창원시 마산합포구 밤밭고개로 378-27) 교차 확인. 인스타 @creamforet.",
+    "updated_at": "2026-12-30T01:05:00"
+   },
+   {
+    "id": "gyeongnam-cake-oursummer",
+    "region": "gyeongnam",
+    "name": "아워써머",
+    "district": "양산시 물금읍",
+    "area": "양산",
+    "lat": 35.3312198,
+    "lng": 129.0067212,
+    "summary": "양산 물금 주문제작 케이크 · 레터링·도시락케이크",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1365-6425",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1602108416",
+     "kakaomap": "http://place.map.kakao.com/48002756",
+     "blog": "https://blog.naver.com/our_summer____",
+     "instagram": "https://www.instagram.com/our_summer____"
+    },
+    "blog": [
+     {
+      "title": "양산 레터링케이크 아워써머 가격 만족후기",
+      "url": "https://blog.naver.com/lejina84/224045266248"
+     },
+     {
+      "title": "양산 도시락케이크| 아워써머",
+      "url": "https://blog.naver.com/kde4861/223102377930"
+     },
+     {
+      "title": "2023 양산 아워써머 크리스마스 케이크 디자인 안내",
+      "url": "https://blog.naver.com/our_summer____/223279197901"
+     }
+    ],
+    "tags": {
+     "type": [
+      "케이크",
+      "레터링케이크"
+     ]
+    },
+    "photo": "images/venues/gyeongnam-cake-oursummer-1.webp",
+    "photos": [
+     "images/venues/gyeongnam-cake-oursummer-1.webp",
+     "images/venues/gyeongnam-cake-oursummer-2.webp",
+     "images/venues/gyeongnam-cake-oursummer-3.webp",
+     "images/venues/gyeongnam-cake-oursummer-4.webp"
+    ],
+    "note": "양산 물금읍 케이크집 · 양산 레터링·도시락케이크 후기 · 포장·예약·배달 · 가격은 주문 상담(변동가격) · 2026-12-30 확인: 네이버 플레이스 '케이크전문' 방문자리뷰 161·블로그리뷰 145, 전화 0507-1365-6425. 카카오맵 '아워써머' 교차 확인. 인스타 @our_summer____.",
+    "updated_at": "2026-12-30T01:05:00"
    }
   ],
   "사회·이벤트": [
@@ -861,6 +1095,65 @@
     "photos": [],
     "note": "가격 확인 필요 (풍선장식 상담 견적) · 운영 확인 2026-12-27: Google 지도 운영(OPERATIONAL), 전화 055-322-4785. 김해 풍선장식·파티. · 사진 확인 필요",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "gyeongnam-event-novcabinet",
+    "region": "gyeongnam",
+    "name": "11월의 캐비닛",
+    "district": "창원시 마산회원구",
+    "area": "창원",
+    "lat": 35.219759,
+    "lng": 128.5622499,
+    "summary": "창원 풍선·헬륨풍선 · 돌잔치 레터링풍선·포토존 장식",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 29000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "레터링 버블 벌룬 2.9만~",
+    "price_note": "네이버 플레이스 메뉴 — 20인치 레터링 버블 벌룬(헬륨) 29,000원·22인치 32,000원·24인치 35,000원·10인치 레터링 꽃풍선 33,000~41,500원·헬륨가스 20개입 35,000원·30개입 45,000원·60개입 85,000원(2026-12-30 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1339-0117",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1527755736",
+     "kakaomap": "http://place.map.kakao.com/1071579814",
+     "blog": "https://blog.naver.com/rladud3120",
+     "instagram": "https://www.instagram.com/11wol.cabinet"
+    },
+    "blog": [
+     {
+      "title": "경남 창원 마산 진해 풍선기둥 풍선장식",
+      "url": "https://blog.naver.com/rladud3120/224429114825"
+     },
+     {
+      "title": "경남 창원 마산 진해 풍선장식 풍선아치 행사장식",
+      "url": "https://blog.naver.com/rladud3120/224429100609"
+     },
+     {
+      "title": "경남 창원 마산 진해 풍선기둥 무대장식 현수막풍선장식",
+      "url": "https://blog.naver.com/rladud3120/224429104235"
+     }
+    ],
+    "tags": {
+     "type": [
+      "풍선장식"
+     ]
+    },
+    "photo": "images/venues/gyeongnam-event-novcabinet-1.webp",
+    "photos": [
+     "images/venues/gyeongnam-event-novcabinet-1.webp",
+     "images/venues/gyeongnam-event-novcabinet-2.webp",
+     "images/venues/gyeongnam-event-novcabinet-3.webp",
+     "images/venues/gyeongnam-event-novcabinet-4.webp"
+    ],
+    "note": "창원 마산 풍선·헬륨풍선·풍선장식샵 · 첫돌 레터링풍선·풍선아치·무대장식 후기 · 예약·출장·포장 · 2026-12-30 확인: 네이버 플레이스 '이벤트,파티' 방문자리뷰 2·블로그리뷰 124, 전화 0507-1339-0117. 카카오맵·구글맵 '11월의캐비닛' 영업 중(5.0·1건) 교차 확인. 인스타 @11wol.cabinet.",
+    "updated_at": "2026-12-30T01:05:00"
    }
   ]
  }

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-27",
+  "verified_date": "2026-12-30",
   "region": "jeonnam"
  },
  "categories": {
@@ -140,14 +140,14 @@
      "baek",
      "family"
     ],
-    "price_min": null,
+    "price_min": 59000,
     "price_unit": "person",
-    "price_status": "inquiry",
+    "price_status": "reported",
     "capacity_min": null,
     "capacity_max": null,
     "private_room": true,
     "outside_dolsang": null,
-    "parking": null,
+    "parking": "매장 앞 주차장·맞은편 전용 주차장",
     "phone": null,
     "links": {
      "place": "https://map.naver.com/p/entry/place/1532733403",
@@ -183,8 +183,11 @@
      "images/venues/jeonnam-kkotip-hanjeongsik-1.webp",
      "images/venues/jeonnam-kkotip-hanjeongsik-2.webp"
     ],
-    "note": "3층 연회장 · 돌잔치·칠순·상견례 후기 · 주차",
-    "updated_at": "2026-12-25T03:10:00"
+    "note": "3층 연회장 · 돌잔치·칠순·상견례 후기 · 주차 · 2026-12-30 보강: 코스 순천 59,000원·남도 79,000원·꽃잎 99,000원 · 매일 11:00~21:00(브레이크 15:00~17:00·라스트오더 20:10) · 매장 앞·맞은편 전용 주차장 · 프라이빗 룸 다수·아기의자 구비·평일 네이버예약/주말 캐치테이블·전화 예약 권장 · 25명 단체 예약 사례(룸 연결)",
+    "updated_at": "2026-12-30T01:05:00",
+    "price_text": "코스 1인 5.9만~",
+    "price_note": "순천 코스 59,000원·남도 코스 79,000원·꽃잎 코스 99,000원(2026-12 후기) · 프라이빗 룸 다수·아기의자 구비 · 25명 단체 예약 시 룸을 터서 진행 사례",
+    "hours": "매일 11:00~21:00(브레이크 15:00~17:00·라스트오더 20:10)"
    },
    {
     "id": "jeonnam-teddum",
@@ -658,6 +661,62 @@
     "photos": [],
     "note": "가격 돌상 패키지 85만원(기본 돌상+3인 의상+엄마 헤메+스냅+진행, 장소 별도 · 얼라노트 금액 기재 후기 1건) · 순천 출장비 2만원 별도(후기) · 운영 확인 2026-12-27: 얼라노트 순천 돌상 후기 17건(순천·여수·광양, 금액 기재 후기 85만원). 네이버 블로그 소개글에 \"여수·순천·광양 돌잔치·가족기념일, 상담문의 010-6650-2105\" 명시. 출장 전문으로 매장·도로명 주소 비공개 → address·좌표 null. · 사진 확인 필요",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "jeonnam-dolsang-gobidan",
+    "region": "jeonnam",
+    "name": "고비단",
+    "district": "광양시 중동",
+    "area": "순천·광양",
+    "lat": 34.9399625,
+    "lng": 127.6928844,
+    "summary": "광양 백일상·돌상 상차림·백일떡 · 답례품",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1367-9353",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1462380360",
+     "kakaomap": "http://place.map.kakao.com/1187538356",
+     "blog": "https://blog.naver.com/gobidan_"
+    },
+    "blog": [
+     {
+      "title": "셀프 백일상 광양 고비단 백일떡  후기",
+      "url": "https://blog.naver.com/wls9572/224384785332"
+     },
+     {
+      "title": "[육아일기] 광양 고비단 떡공방/ 광양 백일떡집추천/ 광양 꽃송편/ ....",
+      "url": "https://blog.naver.com/song9735/224145255402"
+     },
+     {
+      "title": "아기 백일상준비 / 셀프 백일상 특별한 생일 / 광양 백일떡집 고비단",
+      "url": "https://blog.naver.com/dearmy_hinn/224356667635"
+     }
+    ],
+    "tags": {
+     "type": [
+      "백일상",
+      "출장 돌상"
+     ]
+    },
+    "photo": "images/venues/jeonnam-dolsang-gobidan-1.webp",
+    "photos": [
+     "images/venues/jeonnam-dolsang-gobidan-1.webp",
+     "images/venues/jeonnam-dolsang-gobidan-2.webp",
+     "images/venues/jeonnam-dolsang-gobidan-3.webp",
+     "images/venues/jeonnam-dolsang-gobidan-4.webp"
+    ],
+    "note": "광양 중동 떡공방 · 셀프 백일상 대여·백일떡·돌상차림 세트·답례품 후기 · 포장·예약·배달·주차 · 2026-12-30 확인: 네이버 플레이스 '떡,한과' 방문자리뷰 41·블로그리뷰 31, 전화 0507-1367-9353. 카카오맵·구글맵 '고비단' 영업 중 교차 확인.",
+    "updated_at": "2026-12-30T01:05:00"
    }
   ],
   "의상·한복": [
@@ -782,6 +841,120 @@
     ],
     "note": "가격 한복 대여 15만원(얼라노트 금액 기재 후기, 후기 4건) · 운영 확인 2026-12-27: 네이버 플레이스 '한복대여' 방문자리뷰 11·블로그리뷰 44, 전화 061-744-0684. Google 지도 5.0·1건 운영(OPERATIONAL). 얼라노트 순천 돌잔치 한복 후기 4건·금액 기재 후기 15만원.",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "jeonnam-hanbok-pyomijin",
+    "region": "jeonnam",
+    "name": "표미진우리옷",
+    "district": "목포시 옥암동",
+    "area": "목포·무안",
+    "lat": 34.8083415,
+    "lng": 126.4303375,
+    "summary": "목포 한복대여 · 돌잔치 아기·가족 한복",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 80000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "가족한복 8만~",
+    "price_note": "네이버 플레이스 메뉴 — 가족한복 80,000~150,000원·가족한복(신랑신부) 100,000~150,000원·혼주한복 100,000~200,000원(2026-12-30 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1376-8766",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/16826107",
+     "kakaomap": "http://place.map.kakao.com/11220780",
+     "blog": "https://blog.naver.com/pinkpink1052"
+    },
+    "blog": [
+     {
+      "title": "목포 아기 돌잔치 한복대여, 웨딩한복대여 전문점 [표미진우리옷 후....",
+      "url": "https://blog.naver.com/rkdcns147/223743735802"
+     },
+     {
+      "title": "삼십 년, 이대째 내려오는 전통 있는 한복집 목포 표미진우리옷 추....",
+      "url": "https://blog.naver.com/kyungminpp/223679895891"
+     },
+     {
+      "title": "W14. 혼주 한복 표미진우리옷 재방문 후기 / 어머님 할머님 대만족",
+      "url": "https://blog.naver.com/myheeeeju1004/224180073077"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "photo": "images/venues/jeonnam-hanbok-pyomijin-1.webp",
+    "photos": [
+     "images/venues/jeonnam-hanbok-pyomijin-1.webp",
+     "images/venues/jeonnam-hanbok-pyomijin-2.webp",
+     "images/venues/jeonnam-hanbok-pyomijin-3.webp",
+     "images/venues/jeonnam-hanbok-pyomijin-4.webp"
+    ],
+    "note": "목포 30년 전통 한복집 · 목포 아기 돌잔치 한복대여 후기 · 예약 · 2026-12-30 확인: 네이버 플레이스 '한복대여' 방문자리뷰 184·별점 4.92·블로그리뷰 58, 전화 0507-1376-8766. 카카오맵 '표미진 우리옷 목포본점'·구글맵(4.7·6건) 영업 중 교차 확인.",
+    "updated_at": "2026-12-30T01:05:00"
+   },
+   {
+    "id": "jeonnam-hanbok-thenal-suncheon",
+    "region": "jeonnam",
+    "name": "더날한복 순천점",
+    "district": "순천시 조례동",
+    "area": "순천·광양",
+    "lat": 34.9501411,
+    "lng": 127.5154719,
+    "summary": "순천 한복대여 · 돌잔치 가족 한복·혼주 한복",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1382-3468",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1715055232",
+     "kakaomap": "http://place.map.kakao.com/1597723192",
+     "blog": "https://blog.naver.com/mm3468"
+    },
+    "blog": [
+     {
+      "title": "특별한 하루, 시간이 지나도 후회 없는 한복 선택법｜더날한복 순천....",
+      "url": "https://blog.naver.com/mm3468/224525067318"
+     },
+     {
+      "title": "순천 돌잔치 한복대여｜더날한복 가족한복 후기",
+      "url": "https://blog.naver.com/chaedo_purple_/224393978552"
+     },
+     {
+      "title": "순천한복대여 혼주한복 전문 더날한복 순천점",
+      "url": "https://blog.naver.com/mm3468/224502578390"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "photo": "images/venues/jeonnam-hanbok-thenal-suncheon-1.webp",
+    "photos": [
+     "images/venues/jeonnam-hanbok-thenal-suncheon-1.webp",
+     "images/venues/jeonnam-hanbok-thenal-suncheon-2.webp",
+     "images/venues/jeonnam-hanbok-thenal-suncheon-3.webp",
+     "images/venues/jeonnam-hanbok-thenal-suncheon-4.webp"
+    ],
+    "note": "순천 조례동 한복대여점 · 순천 돌잔치 한복대여·가족한복 후기 · 예약·주차·대기공간 · 2026-12-30 확인: 네이버 플레이스 '한복대여' 방문자리뷰 1,253·블로그리뷰 179, 전화 0507-1382-3468. 카카오맵·구글맵 '더날한복 순천점' 영업 중 교차 확인.",
+    "updated_at": "2026-12-30T01:05:00"
    }
   ],
   "헤메": [
@@ -821,6 +994,64 @@
     ],
     "note": "가격 확인 필요 (돌잔치 메이크업·헤어, 금액 기재 후기 없음) · 운영 확인 2026-12-27: 네이버 플레이스 '메이크업' 방문자리뷰 43·별점 5·블로그리뷰 13, 전화 0507-1438-4243. Google 지도 5.0·1건 운영(OPERATIONAL). 인스타 @hyomin_makeup.",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "jeonnam-hairmakeup-cheongdam-bride",
+    "region": "jeonnam",
+    "name": "청담브라이드",
+    "district": "여수시 웅천동",
+    "area": "여수",
+    "lat": 34.7478263,
+    "lng": 127.6769776,
+    "summary": "여수 웅천 메이크업 · 돌잔치·웨딩 헤어메이크업",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 180000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "메이크업 18만~ (후기 중앙값)",
+    "price_note": "얼라노트 순천·여수 권역 메이크업 후기 3건 금액 중앙값 18만 원(2026-12 확인) · 네이버 메뉴 미등록(상담 문의)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "061-681-1119",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1219433424",
+     "kakaomap": "http://place.map.kakao.com/198508055",
+     "instagram": "https://www.instagram.com/cdbride"
+    },
+    "blog": [
+     {
+      "title": "여수 웅천 청담브라이드 돌잔치 메이크업 | 다들 어디서 했냐고 물....",
+      "url": "https://blog.naver.com/wonhyeon_lee/224447074854"
+     },
+     {
+      "title": "오동재한옥호텔1층돌잔치_여수 소규모 돌잔치 추천_로이블루 첫돌 ....",
+      "url": "https://blog.naver.com/skyboongss/224434798616"
+     },
+     {
+      "title": "돌잔치ㅣ돌끝맘의 여수 돌잔치 업체 및 준비과정 공유(신라스테이,....",
+      "url": "https://blog.naver.com/dgss1230/224327304351"
+     }
+    ],
+    "tags": {
+     "type": [
+      "메이크업"
+     ]
+    },
+    "photo": "images/venues/jeonnam-hairmakeup-cheongdam-bride-1.webp",
+    "photos": [
+     "images/venues/jeonnam-hairmakeup-cheongdam-bride-1.webp",
+     "images/venues/jeonnam-hairmakeup-cheongdam-bride-2.webp",
+     "images/venues/jeonnam-hairmakeup-cheongdam-bride-3.webp",
+     "images/venues/jeonnam-hairmakeup-cheongdam-bride-4.webp"
+    ],
+    "note": "여수 웅천동 메이크업샵 · 여수 돌잔치 메이크업 후기 · 예약·주차 · 2026-12-30 확인: 네이버 플레이스 '웨딩메이크업' 방문자리뷰 39·블로그리뷰 28, 전화 061-681-1119. 카카오맵 '청담브라이드'(여수시 웅남3길 7) 교차 확인. 인스타 @cdbride.",
+    "updated_at": "2026-12-30T01:05:00"
    }
   ],
   "케이크·꽃": [
@@ -864,6 +1095,63 @@
     ],
     "note": "가격 확인 필요 (돌잔치·레터링 케이크 주문 제작, 메뉴 가격 비공개) · 운영 확인 2026-12-27: Google 지도 4.1·73건 운영(OPERATIONAL), 전화 010-9431-5824. 카카오맵 '딸기네집케이크 목포점' 등록(목포시 하당로 78, 061-282-5665).",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "jeonnam-cake-clock",
+    "region": "jeonnam",
+    "name": "케이크어클락",
+    "district": "순천시 석현동",
+    "area": "순천·광양",
+    "lat": 34.9671527,
+    "lng": 127.4854767,
+    "summary": "순천 주문제작 케이크 · 돌·생일 레터링 케이크",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 16000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "도시락케이크 1.6만~",
+    "price_note": "네이버 플레이스 메뉴 — 도시락케이크 16,000원·미니케이크 30,000원부터(2026-12-28 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1373-1149",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1876772640",
+     "kakaomap": "http://place.map.kakao.com/1543444174"
+    },
+    "blog": [
+     {
+      "title": "순천대근처 레터링케이크 케이크어클락",
+      "url": "https://blog.naver.com/today_re/224493745580"
+     },
+     {
+      "title": "[순천 주문제작 케이크] 케이크어클락에서 주문한 자동차 타요 케이....",
+      "url": "https://blog.naver.com/rlawjddms00_/224323559581"
+     },
+     {
+      "title": "[ 레터링케이크 ] 선생님 퇴직 케이크, 엄마 생신 케이크 | 순천 케이....",
+      "url": "https://blog.naver.com/kangseo_j/224038888041"
+     }
+    ],
+    "tags": {
+     "type": [
+      "케이크",
+      "레터링케이크"
+     ]
+    },
+    "photo": "images/venues/jeonnam-cake-clock-1.webp",
+    "photos": [
+     "images/venues/jeonnam-cake-clock-1.webp",
+     "images/venues/jeonnam-cake-clock-2.webp",
+     "images/venues/jeonnam-cake-clock-3.webp"
+    ],
+    "note": "순천대 인근 주문제작 케이크집 · 순천 주문제작·레터링 케이크 후기 · 포장·예약·주차 · 2026-12-30 확인: 네이버 플레이스 '케이크전문' 방문자리뷰 121·별점 4.78·블로그리뷰 52, 전화 0507-1373-1149. 카카오맵·구글맵 '케이크어클락' 영업 중(5.0·1건) 교차 확인.",
+    "updated_at": "2026-12-30T01:05:00"
    }
   ],
   "사회·이벤트": [

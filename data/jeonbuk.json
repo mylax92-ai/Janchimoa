@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-27",
+  "verified_date": "2026-12-30",
   "region": "jeonbuk"
  },
  "categories": {
@@ -18,14 +18,14 @@
      "baek",
      "family"
     ],
-    "price_min": null,
-    "price_unit": "person",
-    "price_status": "inquiry",
-    "capacity_min": null,
-    "capacity_max": null,
+    "price_min": 1700000,
+    "price_unit": "package",
+    "price_status": "reported",
+    "capacity_min": 10,
+    "capacity_max": 30,
     "private_room": true,
     "outside_dolsang": null,
-    "parking": null,
+    "parking": "학인당 앞 3대 · 인근 국립무형유산원 지상주차장(무료·도보 10분)·교동주차장(유료·도보 1분)",
     "phone": "0507-1485-9929",
     "links": {
      "place": "https://map.naver.com/p/entry/place/1250140116",
@@ -57,8 +57,11 @@
      "images/venues/jeonbuk-hagindang-1.webp",
      "images/venues/jeonbuk-hagindang-2.webp"
     ],
-    "note": "학인당 영빈관 · 대청 돌상·마당 촬영 후기 · 예약제",
-    "updated_at": "2026-12-25T03:10:00"
+    "note": "학인당 영빈관 · 대청 돌상·마당 촬영 후기 · 예약제 · 2026-12-30 보강: 생화돌상 패키지 170만 원(기준 10인·최대 30인, 추가 1인 4만 원) · 포함: VIP 영빈관 대관·떡갈비 도시락 10개·전통차+계절과일+약과+떡·자개돌상+생화장식+돌잡이 사회 진행 · 대관 3시간(오전/오후 2타임) · 학인당 앞 3대 주차, 인근 무료(국립무형유산원)·유료(교동주차장) · 상담 10:00~18:00 사전예약제",
+    "updated_at": "2026-12-30T01:05:00",
+    "price_text": "생화돌상 패키지 170만~ (10인 기준)",
+    "price_note": "생화돌상 패키지 170만 원(기준 10인·최대 30인, 10인 초과 시 1인 4만 원 추가) — VIP 영빈관 대관·떡갈비 도시락 10개·전통차+계절과일+약과+떡·자개돌상+생화장식+돌잡이 사회 진행 포함(2026-06 후기 기준) · 대관은 오전·오후 2타임, 타임당 3시간",
+    "hours": "상담 10:00~18:00(사전예약제) · 대관 오전·오후 2타임(3시간)"
    },
    {
     "id": "jeonbuk-shilla-stay-jeonju",
@@ -856,6 +859,65 @@
     ],
     "note": "가격 한복 대여 15만원(얼라노트 금액 기재 후기, 후기 28건) · 운영 확인 2026-12-27: 네이버 플레이스 '한복대여' 방문자리뷰 385·별점 4.91·블로그리뷰 1285, 전화 0507-1311-0945. Google 지도 '마마한복' 5.0·5건 운영(OPERATIONAL). 얼라노트 전주 돌잔치 한복 후기 28건·금액 기재 후기 15만원.",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "jeonbuk-hanbok-thebit",
+    "region": "jeonbuk",
+    "name": "더빛한복",
+    "district": "전주시 덕진구 송천동2가",
+    "area": "전주 덕진·송천",
+    "lat": 35.8670085,
+    "lng": 127.1209296,
+    "summary": "전주 한복대여 · 돌잔치 아기·가족 한복·한옥 돌스냅",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 450000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "돌잔치 아가한복 45만~",
+    "price_note": "네이버 플레이스 메뉴 — 돌잔치 아가한복 1인 450,000원·엄마한복 550,000원·아빠한복 550,000원·돌잔치 가족한복 3인 1,200,000원·소품비용 1인 100,000원(2026-12-30 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1381-3520",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1024956186",
+     "kakaomap": "http://place.map.kakao.com/1879142043",
+     "blog": "https://blog.naver.com/tbhbk",
+     "instagram": "https://www.instagram.com/thebom_tbhbk"
+    },
+    "blog": [
+     {
+      "title": "전주한옥돌스냅 가격 184만 원부터, 더빛한복 구성과 예약 시기 정리",
+      "url": "https://blog.naver.com/nolzadc/224532710497"
+     },
+     {
+      "title": "[후기] 전주 돌잔치 학인당 더빛한복 피팅",
+      "url": "https://blog.naver.com/djsdirdl40/224496253285"
+     },
+     {
+      "title": "전주 돌잔치 고메 스퀘어 (더 빛 한복)",
+      "url": "https://blog.naver.com/kjy0594/224531627584"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "photo": "images/venues/jeonbuk-hanbok-thebit-1.webp",
+    "photos": [
+     "images/venues/jeonbuk-hanbok-thebit-1.webp",
+     "images/venues/jeonbuk-hanbok-thebit-2.webp",
+     "images/venues/jeonbuk-hanbok-thebit-3.webp",
+     "images/venues/jeonbuk-hanbok-thebit-4.webp"
+    ],
+    "note": "전주 돌잔치 한복·한옥 돌스냅 전문 · 돌잔치 아기한복 45만·엄마·아빠 한복 55만·가족 3인 120만 원(네이버 메뉴) · 학인당·고궁담 등 전주 돌잔치 후기 다수 · 예약·주차·유아의자 · 2026-12-30 확인: 네이버 플레이스 '한복대여' 방문자리뷰 134·블로그리뷰 287, 전화 0507-1381-3520. 카카오맵 '더빛한복' 교차 확인. 인스타 @thebom_tbhbk. 얼라노트 한복 후기 48건.",
+    "updated_at": "2026-12-30T01:05:00"
    }
   ],
   "헤메": [
@@ -895,6 +957,118 @@
     ],
     "note": "가격 돌잔치 메이크업 17만원(얼라노트 금액 기재 후기, 후기 28건) · 운영 확인 2026-12-27: Google '플랫디 메이크업'·카카오맵 '플랫디메이크업' 운영(OPERATIONAL), 전화 010-9484-6134. 얼라노트 전주 돌잔치 메이크업 후기 28건·금액 기재 후기 17만원.",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "jeonbuk-hairmakeup-kimyeonhee",
+    "region": "jeonbuk",
+    "name": "김연희메이크업",
+    "district": "전주시 완산구 효자동2가",
+    "area": "전주 완산·한옥마을",
+    "lat": 35.8155738,
+    "lng": 127.1047354,
+    "summary": "전주 효자동 메이크업·헤어 · 돌잔치·혼주·한복 헤어메이크업",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 165000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "혼주·한복·돌잔치 16.5만",
+    "price_note": "네이버 플레이스 메뉴 — 혼주·한복·돌잔치·연주회 165,000원·하객·면접·데일리 143,000원·남자 헤어메이크업 77,000원·드라이 55,000원·업스타일 88,000원·본식 440,000원·웨딩촬영 330,000원(2026-12-30 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1412-6956",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1153511527",
+     "kakaomap": "http://place.map.kakao.com/285254300",
+     "blog": "https://blog.naver.com/kkizx12"
+    },
+    "blog": [
+     {
+      "title": "전주 메이크업 후기 모음, 웨딩 혼주 하객 연주회 데일리 돌잔치 프....",
+      "url": "https://blog.naver.com/kkizx12/224299389094"
+     },
+     {
+      "title": "전주 하객메이크업 후기, 잘하는 곳 추천, 김연희메이크업",
+      "url": "https://blog.naver.com/kkizx12/224442890650"
+     },
+     {
+      "title": "전주 메이크업 후기, 웨딩 본식 신부 하객 혼주 돌잔치 데일리 연주....",
+      "url": "https://blog.naver.com/kkizx12/224417062445"
+     }
+    ],
+    "tags": {
+     "type": [
+      "메이크업"
+     ]
+    },
+    "photo": "images/venues/jeonbuk-hairmakeup-kimyeonhee-1.webp",
+    "photos": [
+     "images/venues/jeonbuk-hairmakeup-kimyeonhee-1.webp",
+     "images/venues/jeonbuk-hairmakeup-kimyeonhee-2.webp",
+     "images/venues/jeonbuk-hairmakeup-kimyeonhee-3.webp",
+     "images/venues/jeonbuk-hairmakeup-kimyeonhee-4.webp"
+    ],
+    "note": "전주 효자동 메이크업·헤어샵 · 돌잔치·혼주·한복 헤어메이크업 후기 다수 · 예약·주차·단체 · 2026-12-30 확인: 네이버 플레이스 '메이크업' 방문자리뷰 156·별점 4.98·블로그리뷰 1,568, 전화 0507-1412-6956. 카카오맵·구글맵 '김연희메이크업' 영업 중 교차 확인.",
+    "updated_at": "2026-12-30T01:05:00"
+   },
+   {
+    "id": "jeonbuk-hairmakeup-vinarae",
+    "region": "jeonbuk",
+    "name": "바이나래",
+    "district": "익산시 영등동",
+    "area": "익산",
+    "lat": 35.9527124,
+    "lng": 126.9764168,
+    "summary": "익산 메이크업·헤어 · 돌잔치·행사 헤어메이크업",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 120000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "데일리 12만·행사 14.5만~",
+    "price_note": "네이버 플레이스 메뉴 — 데일리헤어메이크업 120,000원·행사메이크업+드라이 145,000원·행사메이크업+묶음헤어 170,000원·혼주헤어메이크업 여 170,000원·남 88,000원·본식 450,000원·남자 헤어메이크업 88,000원(2026-12-30 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1346-1816",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1968997528",
+     "kakaomap": "http://place.map.kakao.com/118713075",
+     "blog": "https://blog.naver.com/snr0204"
+    },
+    "blog": [
+     {
+      "title": "[익산]퍼스너컬러 ‘바이나래’",
+      "url": "https://blog.naver.com/madebykuk/224446414988"
+     },
+     {
+      "title": "[익산] 익산 메이크업 잘하는 곳  바이나래",
+      "url": "https://blog.naver.com/skarndthf726/223868225680"
+     }
+    ],
+    "tags": {
+     "type": [
+      "메이크업"
+     ]
+    },
+    "photo": "images/venues/jeonbuk-hairmakeup-vinarae-1.webp",
+    "photos": [
+     "images/venues/jeonbuk-hairmakeup-vinarae-1.webp",
+     "images/venues/jeonbuk-hairmakeup-vinarae-2.webp",
+     "images/venues/jeonbuk-hairmakeup-vinarae-3.webp",
+     "images/venues/jeonbuk-hairmakeup-vinarae-4.webp"
+    ],
+    "note": "익산 영등동 메이크업샵 · 익산 돌잔치 헤어메이크업 후기 · 예약·주차 · 2026-12-30 확인: 네이버 플레이스 '메이크업' 방문자리뷰 412·블로그리뷰 139, 전화 0507-1346-1816. 카카오맵·구글맵 '바이나래' 영업 중 교차 확인.",
+    "updated_at": "2026-12-30T01:05:00"
    }
   ],
   "케이크·꽃": [
@@ -938,6 +1112,62 @@
     ],
     "note": "가격 확인 필요 (케이크·디저트 주문 제작, 가격 비공개) · 운영 확인 2026-12-27: 네이버 플레이스 '카페,디저트' 방문자리뷰 99·별점 4.67·블로그리뷰 128, 전화 0507-1309-9535. 인스타 @thehan__bake. 전주 서신동 케이크 주문 제작.",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "jeonbuk-cake-marigold",
+    "region": "jeonbuk",
+    "name": "메리골드레터링케이크",
+    "district": "전주시 덕진구 송천동1가",
+    "area": "전주 덕진·송천",
+    "lat": 35.8548566,
+    "lng": 127.118977,
+    "summary": "전주 송천동 레터링·주문제작 케이크 · 돌 케이크",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1324-5388",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1851022067",
+     "instagram": "https://www.instagram.com/_merry_gold.cake"
+    },
+    "blog": [
+     {
+      "title": "전주 송천동 케이크 맛집 메리골드케이크 예쁜 레터링케이크",
+      "url": "https://blog.naver.com/onehane/224519575742"
+     },
+     {
+      "title": "전주케이크 메리골드케이크 딸기 트리 주문제작 일요일 무인픽업 ....",
+      "url": "https://blog.naver.com/sdkqkeio85/224501033421"
+     },
+     {
+      "title": "전북 전주 송천동 레터링케이크 미감 짱인 집 ‘메리골드레터링케....",
+      "url": "https://blog.naver.com/since150327/224316162580"
+     }
+    ],
+    "tags": {
+     "type": [
+      "케이크",
+      "레터링케이크"
+     ]
+    },
+    "photo": "images/venues/jeonbuk-cake-marigold-1.webp",
+    "photos": [
+     "images/venues/jeonbuk-cake-marigold-1.webp",
+     "images/venues/jeonbuk-cake-marigold-2.webp",
+     "images/venues/jeonbuk-cake-marigold-3.webp",
+     "images/venues/jeonbuk-cake-marigold-4.webp"
+    ],
+    "note": "전주 송천동 레터링·주문제작 케이크 · 돌케이크 제작 후기 · 예약·포장·배달 · 가격은 주문 상담(변동가격) · 2026-12-30 확인: 네이버 플레이스 '케이크전문' 방문자리뷰 394·블로그리뷰 125, 전화 0507-1324-5388. 구글맵 '메리골드케이크' 영업 중 교차 확인(카카오맵 미등록). 인스타 @_merry_gold.cake.",
+    "updated_at": "2026-12-30T01:05:00"
    }
   ],
   "사회·이벤트": [
@@ -980,6 +1210,62 @@
     ],
     "note": "가격 확인 필요 (풍선장식·파티 상담 견적) · 운영 확인 2026-12-27: Google 지도 4.7·6건 운영(OPERATIONAL), 전화 063-277-4222. 파티앤벌룬코리아 전북지사 — 돌잔치·행사 풍선장식.",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "jeonbuk-event-ballooning",
+    "region": "jeonbuk",
+    "name": "벌루닝",
+    "district": "전주시 완산구 다가동4가",
+    "area": "전주 완산·한옥마을",
+    "lat": 35.8198612,
+    "lng": 127.1387547,
+    "summary": "전주 풍선장식·용돈풍선 · 돌잔치 포토존·자이언트플라워",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1359-9957",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1315776395",
+     "kakaomap": "http://place.map.kakao.com/55066459",
+     "blog": "https://blog.naver.com/ballooning-",
+     "instagram": "https://www.instagram.com/ballooning_official"
+    },
+    "blog": [
+     {
+      "title": "전주 용돈풍선 벌루닝, 아빠 환갑 선물 깜짝 이벤트 내돈내산 후기",
+      "url": "https://blog.naver.com/hwhw2026/224524294923"
+     },
+     {
+      "title": "전주 부모님 칠순 잔치 / 용돈풍선 / 벌루닝 용돈박스 환갑 칠순 팔....",
+      "url": "https://blog.naver.com/ballooning-/224441196489"
+     },
+     {
+      "title": "전주 부모님 환갑 잔치 | 칠순·팔순·구순 용돈박스 제작은 벌루닝",
+      "url": "https://blog.naver.com/ballooning-/224439380891"
+     }
+    ],
+    "tags": {
+     "type": [
+      "풍선장식"
+     ]
+    },
+    "photo": "images/venues/jeonbuk-event-ballooning-1.webp",
+    "photos": [
+     "images/venues/jeonbuk-event-ballooning-1.webp",
+     "images/venues/jeonbuk-event-ballooning-2.webp",
+     "images/venues/jeonbuk-event-ballooning-3.webp"
+    ],
+    "note": "전주 풍선장식·용돈풍선·포토존 · 전주 신라스테이 돌잔치 포토존·환갑·칠순 용돈박스 후기 · 주차 · 2026-12-30 확인: 네이버 플레이스 '이벤트,파티' 방문자리뷰 8·블로그리뷰 73, 전화 0507-1359-9957. 카카오맵·구글맵 '벌루닝' 영업 중 교차 확인. 인스타 @ballooning_official.",
+    "updated_at": "2026-12-30T01:05:00"
    }
   ]
  }

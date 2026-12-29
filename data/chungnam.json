@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-27",
+  "verified_date": "2026-12-30",
   "region": "chungnam"
  },
  "categories": {
@@ -83,7 +83,7 @@
     "price_min": null,
     "price_unit": "person",
     "price_status": "inquiry",
-    "capacity_min": null,
+    "capacity_min": 30,
     "capacity_max": null,
     "private_room": true,
     "outside_dolsang": null,
@@ -124,8 +124,8 @@
      "images/venues/chungnam-terracehill-2.webp",
      "images/venues/chungnam-terracehill-3.webp"
     ],
-    "note": "단독대관 돌잔치·스몰웨딩 상담 후기 · 주차",
-    "updated_at": "2026-12-25T03:10:00"
+    "note": "단독대관 돌잔치·스몰웨딩 상담 후기 · 주차 · 2026-12-30 보강: 최소 보증인원 30명부터 · 단독 3시간 대관(타 행사와 겹치지 않음) · 실내+테라스+야외 전체 활용 · 돌상·포토테이블·웰컴보드 기본 포함, DIY 구성 가능 · 케이터링 선택·전용 플래너 진행 · 가격은 상담 문의(비공개)",
+    "updated_at": "2026-12-30T01:05:00"
    },
    {
     "id": "chungnam-gonggan-yuwol",
@@ -861,6 +861,121 @@
     ],
     "note": "가격 확인 필요 (돌잔치 한복 대여, 얼라노트 후기 20건·금액 미기재) · 운영 확인 2026-12-27: 카카오맵 '아름한복' 등록(천안시 서북구 미라4길 18, 전화 041-579-0144). 얼라노트 천안 돌잔치 한복 후기 20건(천안 한복 상위).",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "chungnam-hanbok-darye-melissa",
+    "region": "chungnam",
+    "name": "다례한복 멜리사메이크업",
+    "district": "천안시 서북구 성정동",
+    "area": "천안",
+    "lat": 36.8187149,
+    "lng": 127.1388939,
+    "summary": "천안 한복대여+메이크업 · 돌잔치 한복·헤어메이크업",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 500000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "돌잔치 한복&메이크업 세트 50만",
+    "price_note": "네이버 플레이스 메뉴 — 돌잔치 한복&메이크업 set 500,000원 · 얼라노트 한복 후기 9건 금액 중앙값 50만 원(2026-12 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1354-2097",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1054803620",
+     "blog": "https://blog.naver.com/kwakkwak2097",
+     "instagram": "https://www.instagram.com/hanbok_darye"
+    },
+    "blog": [
+     {
+      "title": "천안다례한복/멜리사메이크업, 돌잔치 준비 본격 시작! 옷과 메이크....",
+      "url": "https://blog.naver.com/sinoo24/224408800636"
+     },
+     {
+      "title": "천안 다례한복 돌잔치 의상대여 솔직 후기",
+      "url": "https://blog.naver.com/kkuo356/224527005875"
+     },
+     {
+      "title": "[돌준맘] 내포/홍성/예산 한옥 야외 돌잔치 (천안 다례한복)",
+      "url": "https://blog.naver.com/eksql093/224470912249"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한복대여",
+      "메이크업"
+     ]
+    },
+    "photo": "images/venues/chungnam-hanbok-darye-melissa-1.webp",
+    "photos": [
+     "images/venues/chungnam-hanbok-darye-melissa-1.webp",
+     "images/venues/chungnam-hanbok-darye-melissa-2.webp",
+     "images/venues/chungnam-hanbok-darye-melissa-3.webp",
+     "images/venues/chungnam-hanbok-darye-melissa-4.webp"
+    ],
+    "note": "천안 돌잔치 한복 대여+멜리사메이크업 · 돌잔치 의상대여·한옥 야외 돌잔치 후기 다수 · 예약·주차 · 2026-12-30 확인: 네이버 플레이스 '한복대여' 방문자리뷰 809·블로그리뷰 349, 전화 0507-1354-2097. 구글맵 '다례한복 멜리사메이크업' 영업 중 교차 확인. 인스타 @hanbok_darye.",
+    "updated_at": "2026-12-30T01:05:00"
+   },
+   {
+    "id": "chungnam-hanbok-yusiyoung",
+    "region": "chungnam",
+    "name": "유시영한복",
+    "district": "천안시 서북구 성정동",
+    "area": "천안",
+    "lat": 36.8184114,
+    "lng": 127.1385355,
+    "summary": "천안 한복대여 · 아기 돌한복·가족 한복",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1365-5244",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/13043729",
+     "kakaomap": "http://place.map.kakao.com/15004350",
+     "blog": "https://blog.naver.com/yoosiyoung-hanbok"
+    },
+    "blog": [
+     {
+      "title": "아기 돌한복 대여｜유시영한복 방문 및 피팅 후기 ♥",
+      "url": "https://blog.naver.com/kingkongtiler/224528900742"
+     },
+     {
+      "title": "왜 우리는 새로운 공간이 필요했을까? [천안한복 유시영한복 · 시엘....",
+      "url": "https://blog.naver.com/yoosiyoung-hanbok/224355135208"
+     },
+     {
+      "title": "혼주한복, 2부한복으로 유명한 천안 유시영한복 내돈내산 리뷰(본식....",
+      "url": "https://blog.naver.com/me3592/224322675022"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "photo": "images/venues/chungnam-hanbok-yusiyoung-1.webp",
+    "photos": [
+     "images/venues/chungnam-hanbok-yusiyoung-1.webp",
+     "images/venues/chungnam-hanbok-yusiyoung-2.webp",
+     "images/venues/chungnam-hanbok-yusiyoung-3.webp",
+     "images/venues/chungnam-hanbok-yusiyoung-4.webp"
+    ],
+    "note": "천안 한복집 · 아기 돌한복 대여·피팅 후기(2026-12) · 혼주·2부한복 상담 · 예약·주차 · 가격은 상담 문의 · 2026-12-30 확인: 네이버 플레이스 '한복대여' 방문자리뷰 355·블로그리뷰 237, 전화 0507-1365-5244. 카카오맵·구글맵 '유시영한복' 영업 중(4.6·10건) 교차 확인.",
+    "updated_at": "2026-12-30T01:05:00"
    }
   ],
   "헤메": [
@@ -899,6 +1014,63 @@
     ],
     "note": "가격 돌잔치 메이크업 8.8만원(얼라노트 금액 기재 후기, 후기 18건) · 운영 확인 2026-12-27: 카카오맵 '무이'·Google '무이 메이크업' 운영(OPERATIONAL), 전화 010-9171-7409. 얼라노트 천안 돌잔치 메이크업 후기 18건·금액 기재 후기 8.8만원(천안 메이크업 상위).",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "chungnam-hairmakeup-moon",
+    "region": "chungnam",
+    "name": "모온메이크업",
+    "district": "천안시 서북구 불당동",
+    "area": "천안",
+    "lat": 36.8108714,
+    "lng": 127.1014933,
+    "summary": "천안 불당동 메이크업 · 돌잔치·가족 헤어메이크업",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1326-5721",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1626762050",
+     "kakaomap": "http://place.map.kakao.com/394369087",
+     "blog": "https://blog.naver.com/mo_onmakeup",
+     "instagram": "https://www.instagram.com/mo.onmakeup"
+    },
+    "blog": [
+     {
+      "title": "아산 돌잔치 헤어부터 메이크업까지 만족스러웠던 모온메이크업",
+      "url": "https://blog.naver.com/mo5835/223716726408"
+     },
+     {
+      "title": "육아 일상 | 천안아산에서 돌잔치 준비하기 돌준맘 모온 메이크업",
+      "url": "https://blog.naver.com/ggm7144/223809844440"
+     },
+     {
+      "title": "천안 프로필: 불당동 모온 메이크업 / 두정동 알무드 스튜디오",
+      "url": "https://blog.naver.com/qlxkalswjd/223974500963"
+     }
+    ],
+    "tags": {
+     "type": [
+      "메이크업"
+     ]
+    },
+    "photo": "images/venues/chungnam-hairmakeup-moon-1.webp",
+    "photos": [
+     "images/venues/chungnam-hairmakeup-moon-1.webp",
+     "images/venues/chungnam-hairmakeup-moon-2.webp",
+     "images/venues/chungnam-hairmakeup-moon-3.webp",
+     "images/venues/chungnam-hairmakeup-moon-4.webp"
+    ],
+    "note": "천안 불당동 메이크업샵 · 돌잔치·가족 헤어메이크업 상담 후기 · 예약·출장·주차 · 2026-12-30 확인: 네이버 플레이스 '메이크업' 방문자리뷰 1,093·블로그리뷰 79, 전화 0507-1326-5721. 카카오맵·구글맵 '모온메이크업' 영업 중 교차 확인. 인스타 @mo.onmakeup. 얼라노트 메이크업 후기 5건.",
+    "updated_at": "2026-12-30T01:05:00"
    }
   ],
   "케이크·꽃": [
@@ -941,6 +1113,62 @@
     ],
     "note": "가격 확인 필요 (주문 케이크, 가격 비공개) · 운영 확인 2026-12-27: Google 지도 4.9·7건 운영(OPERATIONAL), 전화 041-545-0550. 아산 주문 케이크 전문.",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "chungnam-cake-supul-asan",
+    "region": "chungnam",
+    "name": "수풀떡케이크 아산본점",
+    "district": "아산시 배방읍 장재리",
+    "area": "아산",
+    "lat": 36.7910773,
+    "lng": 127.0914459,
+    "summary": "아산 배방 떡케이크 · 백일·돌 답례떡·행사다과",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1384-1391",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1787857390",
+     "blog": "https://blog.naver.com/ert1229"
+    },
+    "blog": [
+     {
+      "title": "천안아산 돌잔치 / 100일 떡 주문, 답례품 장소:: 배방 수풀떡케이크",
+      "url": "https://blog.naver.com/ssong_sso/224298691407"
+     },
+     {
+      "title": "[수풀떡케이크] 천안 아산, 평택, 안성 붉은말띠 백일, 돌잔치 상차....",
+      "url": "https://blog.naver.com/ert1229/224291594945"
+     },
+     {
+      "title": "[수풀떡케이크] 천안 아산 우리아기 돌 답례품, 행사다과로 특별한....",
+      "url": "https://blog.naver.com/ert1229/224210473169"
+     }
+    ],
+    "tags": {
+     "type": [
+      "떡케이크",
+      "답례떡"
+     ]
+    },
+    "photo": "images/venues/chungnam-cake-supul-asan-1.webp",
+    "photos": [
+     "images/venues/chungnam-cake-supul-asan-1.webp",
+     "images/venues/chungnam-cake-supul-asan-2.webp",
+     "images/venues/chungnam-cake-supul-asan-3.webp",
+     "images/venues/chungnam-cake-supul-asan-4.webp"
+    ],
+    "note": "아산 배방 앙금플라워 떡케이크·백일떡·돌 답례품 후기 다수 · 예약·포장·배달·단체 · 2026-12-30 확인: 네이버 플레이스 '케이크전문' 방문자리뷰 38·블로그리뷰 275, 전화 0507-1384-1391. 카카오맵 '수풀케이크'(아산시 배방읍 용연동길 64-45) 교차 확인.",
+    "updated_at": "2026-12-30T01:05:00"
    }
   ],
   "사회·이벤트": [
@@ -979,6 +1207,63 @@
     ],
     "note": "가격 확인 필요 (풍선장식·파티 상담 견적) · 운영 확인 2026-12-27: Google 지도 4.4·44건 운영(OPERATIONAL), 전화 041-579-1789. 파티앤벌룬코리아 천안지사(파티큐) — 돌잔치·행사 풍선장식.",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "chungnam-event-balloonangel",
+    "region": "chungnam",
+    "name": "풍선천사이벤트",
+    "district": "천안시 서북구 백석동",
+    "area": "천안",
+    "lat": 36.8243043,
+    "lng": 127.1112592,
+    "summary": "천안 풍선장식·풍선배달 · 돌잔치·백일 포토존 풍선",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1471-4336",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/13545325",
+     "kakaomap": "http://place.map.kakao.com/14552511",
+     "blog": "https://blog.naver.com/1004hanmam",
+     "instagram": "https://www.instagram.com/balloonangel_event"
+    },
+    "blog": [
+     {
+      "title": "천안 아산 돌잔치 준비 필수품!!! 커스텀 풍선 돌잔치 풍선 묶음 배....",
+      "url": "https://blog.naver.com/1004hanmam/224362561793"
+     },
+     {
+      "title": "프라이빗 한 신불당동 이화원 식당으로 첫돌잔치 돌잔치 풍선 배달",
+      "url": "https://blog.naver.com/1004hanmam/224385344565"
+     },
+     {
+      "title": "[천안아산 첫돌 풍선] 아산 올드밀 & 비렌티 돌잔치 헬륨풍선",
+      "url": "https://blog.naver.com/1004hanmam/223119427986"
+     }
+    ],
+    "tags": {
+     "type": [
+      "풍선장식"
+     ]
+    },
+    "photo": "images/venues/chungnam-event-balloonangel-1.webp",
+    "photos": [
+     "images/venues/chungnam-event-balloonangel-1.webp",
+     "images/venues/chungnam-event-balloonangel-2.webp",
+     "images/venues/chungnam-event-balloonangel-3.webp",
+     "images/venues/chungnam-event-balloonangel-4.webp"
+    ],
+    "note": "천안 풍선장식·헬륨풍선 배달 · 돌잔치·백일잔치 포토존 풍선장식 후기 · 예약·포장·배달·주차 · 2026-12-30 확인: 네이버 플레이스 '이벤트,파티' 블로그리뷰 18, 전화 0507-1471-4336. 카카오맵 '풍선천사이벤트'(천안시 서북구 백석공단1로 10) 교차 확인 · 구글맵은 불당동 주소로 표기(사무실 병기·이전 가능). 인스타 @balloonangel_event.",
+    "updated_at": "2026-12-30T01:05:00"
    }
   ]
  }

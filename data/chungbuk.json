@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-27",
+  "verified_date": "2026-12-30",
   "region": "chungbuk"
  },
  "categories": {
@@ -77,14 +77,14 @@
     "purposes": [
      "baek"
     ],
-    "price_min": null,
+    "price_min": 50000,
     "price_unit": "person",
-    "price_status": "inquiry",
+    "price_status": "reported",
     "capacity_min": null,
-    "capacity_max": null,
+    "capacity_max": 16,
     "private_room": true,
     "outside_dolsang": null,
-    "parking": null,
+    "parking": "건물 주차장 8대 정도 · 아랫층 한복·메이크업 공간",
     "phone": "0507-1321-3532",
     "links": {
      "place": "https://map.naver.com/p/entry/place/2097481266",
@@ -123,8 +123,11 @@
      "images/venues/chungbuk-sionsijae-2.webp",
      "images/venues/chungbuk-sionsijae-3.webp"
     ],
-    "note": "한옥 단독대관 · 당일 한복 피팅 후기 · 주차",
-    "updated_at": "2026-12-25T03:10:00"
+    "note": "한옥 단독대관 · 당일 한복 피팅 후기 · 주차 · 2026-12-30 보강: 수용 인원 16명(청주 소규모 돌잔치 3곳 비교 후기 2026-12) · 식대(케이터링) 1인 5만 원 이상 · 15명 기준 대관·돌패키지·식대 합계 200만 원대 · 돌상 기본조화/분재/생화 3종 선택 · 건물 주차장 8대·아랫층 한복·메이크업 공간 · 대관 16명 이하·주말 돌잔치·주중 한옥스튜디오(전화 010-4727-3532)",
+    "updated_at": "2026-12-30T01:05:00",
+    "price_text": "식대 1인 5만~",
+    "price_note": "식대(케이터링) 1인 5만 원 이상 · 15명 기준 대관·돌패키지(3인 한복·헤어메이크업 포함)·식대 합계 200만 원대(2026-12 후기 기준) · 돌상 기본조화·분재·생화 3종 옵션",
+    "hours": null
    },
    {
     "id": "chungbuk-meid-yul",
@@ -762,6 +765,61 @@
     ],
     "note": "가격 확인 필요 (돌상 세팅·대여, 얼라노트 후기 7건·금액 미기재) · 운영 확인 2026-12-27: 네이버 플레이스 '이벤트,파티' 방문자리뷰 1·별점 5·블로그리뷰 19, 전화 043-239-7333. Google 지도 '한상돌상스튜디오' 5.0·1건·'한상돌상본점' 운영(OPERATIONAL). 얼라노트 청주 돌상 후기 7건.",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "chungbuk-dolsang-oyoutable",
+    "region": "chungbuk",
+    "name": "오유테이블",
+    "district": "청주시 청원구 주중동",
+    "area": "청주",
+    "lat": 36.6737653,
+    "lng": 127.4948114,
+    "summary": "청주 백일상·돌상 대여 · 셀프 세팅",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1480-5254",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1469684154",
+     "kakaomap": "http://place.map.kakao.com/433693061"
+    },
+    "blog": [
+     {
+      "title": "청주 직계가족 돌잔치 / 경화대반점 / 돌상 오유테이블",
+      "url": "https://blog.naver.com/yuyublog-/224402479482"
+     },
+     {
+      "title": "청주 백일상 대여 <오유테이블> - 내돈내산",
+      "url": "https://blog.naver.com/minji_0530/224498334249"
+     },
+     {
+      "title": "청주 오송 백일상 셀프 대여 예약 방법 및 준비 후기 (오유테이블)",
+      "url": "https://blog.naver.com/jeongmibangbang/224513626551"
+     }
+    ],
+    "tags": {
+     "type": [
+      "백일상",
+      "돌상 대여"
+     ]
+    },
+    "photo": "images/venues/chungbuk-dolsang-oyoutable-1.webp",
+    "photos": [
+     "images/venues/chungbuk-dolsang-oyoutable-1.webp",
+     "images/venues/chungbuk-dolsang-oyoutable-2.webp",
+     "images/venues/chungbuk-dolsang-oyoutable-3.webp",
+     "images/venues/chungbuk-dolsang-oyoutable-4.webp"
+    ],
+    "note": "청주 백일상·돌상 대여·세팅 · 셀프 백일상·직계가족 돌잔치 후기 다수(2026-09~12) · 예약 · 가격은 상담 문의 · 2026-12-30 확인: 네이버 플레이스 '이벤트,파티' 블로그리뷰 32, 전화 0507-1480-5254. 카카오맵 '오유테이블'(청주시 청원구 율량로 77, 010-3970-5253) 교차 확인(구글맵 미확인). 얼라노트 돌상 후기 7건.",
+    "updated_at": "2026-12-30T01:05:00"
    }
   ],
   "의상·한복": [
@@ -806,6 +864,64 @@
     ],
     "note": "가격 확인 필요 (돌잔치 한복 대여, 얼라노트 후기 7건·금액 미기재) · 운영 확인 2026-12-27: 네이버 플레이스 '한복대여' 방문자리뷰 681·블로그리뷰 188, 전화 0507-1332-2099. 카카오맵 '다례한복 청주점' 등록(가로수로 1354). 인스타 @hanbok_darye. 얼라노트 청주 돌잔치 한복 후기 7건.",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "chungbuk-hanbok-narae",
+    "region": "chungbuk",
+    "name": "나래혼수방",
+    "district": "청주시 상당구 서문동",
+    "area": "청주",
+    "lat": 36.6320877,
+    "lng": 127.4849011,
+    "summary": "청주 한복대여 · 돌잔치 아기·가족 한복",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 150000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "한복 대여 약 15만~",
+    "price_note": "얼라노트 청주 한복 후기 6건 금액 중앙값 15만 원(2026-12 확인) · 네이버 플레이스 메뉴 미등록(상담 문의)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1359-9174",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/13355144",
+     "kakaomap": "http://place.map.kakao.com/11017605",
+     "blog": "https://blog.naver.com/nare9174"
+    },
+    "blog": [
+     {
+      "title": "청주 돌잔치 한복대여 | 나래혼수방 가성비 내돈내산",
+      "url": "https://blog.naver.com/khw2226/224482431246"
+     },
+     {
+      "title": "청주 돌잔치 한복 대여료 10만원 넘게 아낀 가성비 업체  나래혼수방....",
+      "url": "https://blog.naver.com/hyozzee/224477398542"
+     },
+     {
+      "title": "청주 돌잔치 후기(파티가든이안,나래혼수방)",
+      "url": "https://blog.naver.com/tory9609/224408685354"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "photo": "images/venues/chungbuk-hanbok-narae-1.webp",
+    "photos": [
+     "images/venues/chungbuk-hanbok-narae-1.webp",
+     "images/venues/chungbuk-hanbok-narae-2.webp",
+     "images/venues/chungbuk-hanbok-narae-3.webp",
+     "images/venues/chungbuk-hanbok-narae-4.webp"
+    ],
+    "note": "청주 돌잔치 한복대여 후기 다수(가성비 후기, 2026-11~12) · 아기 돌잔치 한복대여·가족 한복 · 주차·예약 · 2026-12-30 확인: 네이버 플레이스 '한복대여' 방문자리뷰 94·별점 4.75·블로그리뷰 281, 전화 0507-1359-9174. 카카오맵 '나래혼수방'(043-283-9174)·구글맵 영업 중(4.2·14건) 교차 확인. 얼라노트 한복 후기 6건.",
+    "updated_at": "2026-12-30T01:05:00"
    }
   ],
   "헤메": [
@@ -882,6 +998,65 @@
     ],
     "note": "가격 돌잔치 메이크업 10만원(얼라노트 금액 기재 후기, 후기 9건) · 운영 확인 2026-12-27: Google 지도 5.0·1건 운영(OPERATIONAL, 전화 050-71308-4886). 카카오맵 '손수메이크업 테크노점' 등록(송화로130번길 18, 전화 0502-5553-6094). 얼라노트 청주 돌잔치 메이크업 후기 9건·금액 기재 후기 10만원.",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "chungbuk-hairmakeup-soyu",
+    "region": "chungbuk",
+    "name": "소유메이크업",
+    "district": "청주시 상당구 용암동",
+    "area": "청주",
+    "lat": 36.6167904,
+    "lng": 127.5155818,
+    "summary": "청주 메이크업·헤어 · 돌잔치·혼주·데일리 헤어메이크업",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 70000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "평일 데일리 메이크업 7만~",
+    "price_note": "네이버 플레이스 메뉴 — 평일 데일리메이크업 70,000원·평일 메이크업+드라이 100,000원·주말 데일리메이크업만 120,000원·주말 드라이 세트 135,000원·주말 업스타일 세트 165,000원·남자 헤어메이크업 70,000원·남자 메이크업만 50,000원·업스타일 70,000원·셋팅드라이 35,000원(2026-12-30 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1435-0713",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1728356514",
+     "kakaomap": "http://place.map.kakao.com/331194395",
+     "blog": "https://blog.naver.com/sori_m_u",
+     "instagram": "https://www.instagram.com/make_up_yousori"
+    },
+    "blog": [
+     {
+      "title": "청주 돌잔치 메이크업은 소유 메이크업샵 에서~!",
+      "url": "https://blog.naver.com/sori_m_u/223114590199"
+     },
+     {
+      "title": "청주메이크업 맛집에서 청주돌잔치메이크업 받기",
+      "url": "https://blog.naver.com/sori_m_u/223505516610"
+     },
+     {
+      "title": "청주 소유 메이크업｜야외 웨딩촬영 스냅촬영 준비 후기",
+      "url": "https://blog.naver.com/jeh2276/224241019126"
+     }
+    ],
+    "tags": {
+     "type": [
+      "메이크업"
+     ]
+    },
+    "photo": "images/venues/chungbuk-hairmakeup-soyu-1.webp",
+    "photos": [
+     "images/venues/chungbuk-hairmakeup-soyu-1.webp",
+     "images/venues/chungbuk-hairmakeup-soyu-2.webp",
+     "images/venues/chungbuk-hairmakeup-soyu-3.webp",
+     "images/venues/chungbuk-hairmakeup-soyu-4.webp"
+    ],
+    "note": "청주 메이크업샵 · 돌잔치 헤어메이크업·혼주·데일리 후기 다수 · 예약·주차·대기공간 · 2026-12-30 확인: 네이버 플레이스 '메이크업' 방문자리뷰 967·블로그리뷰 392, 전화 0507-1435-0713. 카카오맵 '소유메이크업'(충북 청주시 상당구 중고개로141번길 22) 교차 확인. 인스타 @make_up_yousori.",
+    "updated_at": "2026-12-30T01:05:00"
    }
   ],
   "케이크·꽃": [
@@ -924,6 +1099,63 @@
     ],
     "note": "가격 확인 필요 (주문 케이크, 가격 비공개) · 운영 확인 2026-12-27: Google 지도 4.8·13건 운영(OPERATIONAL), 전화 010-5849-4873. 청주 가경동 주문 케이크(레터링·돌 케이크).",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "chungbuk-cake-jdeling-gagyeong",
+    "region": "chungbuk",
+    "name": "제이델링베이커리카페&레터링케이크 가경점",
+    "district": "청주시 흥덕구 가경동",
+    "area": "청주",
+    "lat": 36.6177057,
+    "lng": 127.4264974,
+    "summary": "청주 가경동 주문제작 케이크카페 · 돌·백일 레터링 케이크",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "0507-1444-1543",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1036134609",
+     "blog": "https://blog.naver.com/jdeling",
+     "instagram": "https://www.instagram.com/jdeling_bakerycafe"
+    },
+    "blog": [
+     {
+      "title": "청주케이크맛집 제이델링베이커리카페&레터링케이크 가경점 추천 ....",
+      "url": "https://blog.naver.com/nqnqs82/224472138441"
+     },
+     {
+      "title": "청주 생일파티 케이크 가경동 주문제작 만족",
+      "url": "https://blog.naver.com/soulgang78/224196266585"
+     },
+     {
+      "title": "청주 가경동'제이델링' 딸기폭탄 케이크 주문 제작 맛집",
+      "url": "https://blog.naver.com/kcm2672/224165086246"
+     }
+    ],
+    "tags": {
+     "type": [
+      "케이크",
+      "레터링케이크"
+     ]
+    },
+    "photo": "images/venues/chungbuk-cake-jdeling-gagyeong-1.webp",
+    "photos": [
+     "images/venues/chungbuk-cake-jdeling-gagyeong-1.webp",
+     "images/venues/chungbuk-cake-jdeling-gagyeong-2.webp",
+     "images/venues/chungbuk-cake-jdeling-gagyeong-3.webp",
+     "images/venues/chungbuk-cake-jdeling-gagyeong-4.webp"
+    ],
+    "note": "청주 가경동 레터링·주문제작 케이크 베이커리카페 · 돌잔치·생일 케이크 주문 후기 다수 · 포장·예약·단체·주차 · 가격은 주문 상담(변동가격) · 2026-12-30 확인: 네이버 플레이스 '케이크전문' 방문자리뷰 736·블로그리뷰 1,809, 전화 0507-1444-1543. 구글맵 '제이델링베이커리카페 가경점' 영업 중(5.0·1건) 교차 확인(카카오맵 미등록). 인스타 @jdeling_bakerycafe.",
+    "updated_at": "2026-12-30T01:05:00"
    }
   ],
   "사회·이벤트": [
@@ -967,6 +1199,63 @@
     ],
     "note": "가격 확인 필요 (풍선·백일상·아기한복 등 행사용품, 가격 비공개) · 운영 확인 2026-12-27: 네이버 플레이스 '이벤트,파티' 방문자리뷰 89·별점 5·블로그리뷰 313, 전화 0507-1342-0193. 등록명 '썸데이 이벤트 풍선 웨딩풍선 프로포즈 백일상 아기한복'. 인스타 @someday_event.",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "chungbuk-event-partyballoon-chungju",
+    "region": "chungbuk",
+    "name": "파티앤벌룬코리아 충주점",
+    "district": "충주시 교현동",
+    "area": "충주·제천",
+    "lat": 36.9775002,
+    "lng": 127.9279052,
+    "summary": "충주 풍선장식·파티용품 · 돌잔치 풍선아치·헬륨풍선",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "phone": "043-842-2044",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/12022172",
+     "kakaomap": "http://place.map.kakao.com/11301417",
+     "blog": "https://blog.naver.com/ggam57",
+     "instagram": "https://www.instagram.com/cj_partyballoon"
+    },
+    "blog": [
+     {
+      "title": "충주풍선장식 | 충주 학예회, 축제 풍선장식",
+      "url": "https://blog.naver.com/ggam57/224500991970"
+     },
+     {
+      "title": "충주풍선아치 | 충주중학교 용천제 풍선아치",
+      "url": "https://blog.naver.com/ggam57/224500080565"
+     },
+     {
+      "title": "[풍선아트] 돌잔치 풍선장식 페스티벌 ~ 선수들 작품이에요.",
+      "url": "https://blog.naver.com/party7984/220304157371"
+     }
+    ],
+    "tags": {
+     "type": [
+      "풍선장식"
+     ]
+    },
+    "photo": "images/venues/chungbuk-event-partyballoon-chungju-1.webp",
+    "photos": [
+     "images/venues/chungbuk-event-partyballoon-chungju-1.webp",
+     "images/venues/chungbuk-event-partyballoon-chungju-2.webp",
+     "images/venues/chungbuk-event-partyballoon-chungju-3.webp",
+     "images/venues/chungbuk-event-partyballoon-chungju-4.webp"
+    ],
+    "note": "충주 풍선·파티용품 매장 · 학예회·축제·돌잔치 풍선장식·풍선아치·헬륨풍선 · 예약·배달 · 2026-12-30 확인: 네이버 플레이스 '이벤트,파티' 방문자리뷰 35·블로그리뷰 12, 전화 043-842-2044. 카카오맵·구글맵 '파티앤벌룬코리아 충주점' 영업 중 교차 확인. 인스타 @cj_partyballoon.",
+    "updated_at": "2026-12-30T01:05:00"
    }
   ]
  }
