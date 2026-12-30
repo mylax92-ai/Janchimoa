@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-30",
+  "verified_date": "2026-12-31",
   "region": "gyeongbuk"
  },
  "categories": {
@@ -81,9 +81,9 @@
      "baek",
      "family"
     ],
-    "price_min": null,
+    "price_min": 60000,
     "price_unit": "person",
-    "price_status": "inquiry",
+    "price_status": "reported",
     "capacity_min": null,
     "capacity_max": null,
     "private_room": true,
@@ -124,8 +124,10 @@
      "images/venues/gyeongbuk-andamiro-1.webp",
      "images/venues/gyeongbuk-andamiro-2.webp"
     ],
-    "note": "돌잔치 패키지(한복·헤어메이크업 연계) 후기 · 사또상 코스 · 주차",
-    "updated_at": "2026-12-25T03:10:00"
+    "note": "돌잔치 패키지(한복·헤어메이크업 연계) 후기 · 사또상 코스 · 주차 · 2026-12-31 보강: 식사 1인 6만/8만/11만 원 중 선택 · 돌상 패키지 300,000원(돌상·돌잡이 용품·아기 한복 포함) · 독립 프라이빗 룸 다수·빔프로젝터·성장영상 · 포항 10명 소규모 돌잔치 사례(1인 6만 원 코스) · 예약 전 최소 인원·홀 이용료 확인 권장",
+    "updated_at": "2026-12-31T01:05:00",
+    "price_text": "식사 1인 6만~ (돌상 패키지 30만)",
+    "price_note": "식사 코스 1인 60,000원·80,000원·110,000원 중 선택(2026년 후기) · 돌상 패키지 300,000원(돌상+돌잡이 용품+아기 한복 포함, 떡·케이크는 모형) · 8~10명 소규모 돌잔치 사례 다수 · 빔프로젝터·스크린 제공 · 연계 스냅·한복 업체 별도"
    },
    {
     "id": "gyeongbuk-luciel",

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-27",
+  "verified_date": "2026-12-31",
   "region": "gwangju"
  },
  "categories": {
@@ -266,7 +266,7 @@
     "capacity_max": null,
     "private_room": true,
     "outside_dolsang": null,
-    "parking": null,
+    "parking": "발렛파킹",
     "phone": "062-717-1080",
     "links": {
      "place": "https://map.naver.com/p/entry/place/1342190041",
@@ -302,8 +302,9 @@
      "images/venues/gwangju-banlecienne-1.webp",
      "images/venues/gwangju-banlecienne-2.webp"
     ],
-    "note": "중식 코스 점심 38,500~65,000원 · 저녁 코스 50,000~150,000원 (난화 코스 65,000원) · 프라이빗 단체룸·돌상·빔프로젝터 준비 · 돌잔치·상견례 후기",
-    "updated_at": "2026-12-25T00:30:00"
+    "note": "중식 코스 점심 38,500~65,000원 · 저녁 코스 50,000~150,000원 (난화 코스 65,000원) · 프라이빗 단체룸·돌상·빔프로젝터 준비 · 돌잔치·상견례 후기 · 2026-12-31 보강: 매일 12:00~21:00 영업 · 발렛파킹 · 프라이빗룸·단체석·케이크 반입 가능(카카오맵)",
+    "updated_at": "2026-12-31T01:05:00",
+    "hours": "매일 12:00~21:00"
    },
    {
     "id": "gwangju-theparkrim",
@@ -364,6 +365,257 @@
     ],
     "note": "뷔페 1인 38,000원(2024-11 기준) · 돌잔치 패키지 70만원대 · 보증 30명(녹원홀·잔디홀)",
     "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "gwangju-venue-gumok",
+    "region": "gwangju",
+    "name": "거목한정식",
+    "district": "남구 구동",
+    "area": "북구·남구",
+    "lat": 35.1456591,
+    "lng": 126.9115977,
+    "summary": "광주 양림동 한정식 · 별관 단독 돌잔치·상견례",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": "매일 11:00~20:50",
+    "phone": "062-672-0444",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/11693336",
+     "kakaomap": "http://place.map.kakao.com/10133147",
+     "blog": "https://blog.naver.com/gumok_gm",
+     "instagram": "https://www.instagram.com/gwangju_gumok"
+    },
+    "blog": [
+     {
+      "title": "광주 거목한정식 광주한정식식당돌잔치｜광주한정식식당돌상 출장....",
+      "url": "https://blog.naver.com/saero111/224497497111"
+     },
+     {
+      "title": "[룰루파티] 양림 &lt;거목한정식&gt;소규모돌잔치 - 광주돌상출장",
+      "url": "https://blog.naver.com/gb7se/224470839720"
+     },
+     {
+      "title": "전남광주 돌스냅 촬영 후기 | 남구 거목한정식에서 조명으로 완성한....",
+      "url": "https://blog.naver.com/imaginephotograph/224448235610"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "한옥·전통"
+    ],
+    "photo": "images/venues/gwangju-venue-gumok-1.webp",
+    "photos": [
+     "images/venues/gwangju-venue-gumok-1.webp",
+     "images/venues/gwangju-venue-gumok-2.webp",
+     "images/venues/gwangju-venue-gumok-3.webp",
+     "images/venues/gwangju-venue-gumok-4.webp"
+    ],
+    "note": "광주 남구 구동 양림동 한정식(한옥·별관 단독 이용) · 소규모 돌잔치·칠순·상견례 후기 다수 · 2026-12-31 확인: 네이버 플레이스 '한정식' 방문자리뷰 424·별점 4.3·블로그리뷰 411, 전화 062-672-0444. 카카오맵 '거목한정식'·구글맵 '광주 맛집 거목한정식' 교차 확인. 키워드 광주상견례·광주한정식·돌잔치. 인스타 @gwangju_gumok · 가격은 메뉴 미등록(문의).",
+    "updated_at": "2026-12-31T01:05:00"
+   },
+   {
+    "id": "gwangju-venue-geumdayeon",
+    "region": "gwangju",
+    "name": "금다연한정식",
+    "district": "서구 치평동",
+    "area": "상무·서구",
+    "lat": 35.1546501,
+    "lng": 126.8504905,
+    "summary": "광주 상무지구 한정식 · 소규모 돌잔치·상견례",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 26000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "한정식 2.6만~ (점심)",
+    "price_note": "네이버 플레이스 등록 메뉴 — 특 굴비정식(점심) 26,000원·일품 한우 떡갈비정식(평일저녁) 35,000원·약선전복삼계탕 20,000원·모란상A 120,000원(2026-12-31 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": "매일 11:30~21:30 (설·추석 당일 휴무)",
+    "phone": "0507-1444-1001",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/11862504",
+     "kakaomap": "http://place.map.kakao.com/8238221",
+     "blog": "https://blog.naver.com/imbh22",
+     "instagram": "https://www.instagram.com/geumdayeon.r"
+    },
+    "blog": [
+     {
+      "title": "광주 상무지구 돌잔치 한정식 | 금다연 한정식 돌잔치 후기",
+      "url": "https://blog.naver.com/biri0605/224534446383"
+     },
+     {
+      "title": "[광주 아이무드퍼스트 돌스냅 102] 2025.8.31 금다연 한정식 소규모돌잔....",
+      "url": "https://blog.naver.com/i_mood_snap/224479849979"
+     },
+     {
+      "title": "돌 준비 ㅣ 10탄 금다연한정식 소규모 가족 식사",
+      "url": "https://blog.naver.com/baekseolgiland/224431641548"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gwangju-venue-geumdayeon-1.webp",
+    "photos": [
+     "images/venues/gwangju-venue-geumdayeon-1.webp",
+     "images/venues/gwangju-venue-geumdayeon-2.webp",
+     "images/venues/gwangju-venue-geumdayeon-3.webp",
+     "images/venues/gwangju-venue-geumdayeon-4.webp"
+    ],
+    "note": "광주 서구 치평동 상무지구 한정식 · 소규모 돌잔치·구순잔치·상견례 후기 다수 · 2026-12-31 확인: 네이버 플레이스 '한정식' 방문자리뷰 603·별점 4.59·블로그리뷰 826, 전화 0507-1444-1001. 카카오맵 '금다연한정식'·구글맵 '금다연' 교차 확인. 키워드 돌잔치·상견례·가족모임. 인스타 @geumdayeon.r.",
+    "updated_at": "2026-12-31T01:05:00"
+   },
+   {
+    "id": "gwangju-venue-songhak",
+    "region": "gwangju",
+    "name": "송학한정식",
+    "district": "서구 치평동",
+    "area": "상무·서구",
+    "lat": 35.1560324,
+    "lng": 126.8477337,
+    "summary": "광주 상무지구 한정식 · 룸 상견례·돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 35000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "1인 3.5만~ (송학정식 3~4인 14만)",
+    "price_note": "네이버 플레이스 등록 메뉴 — 송학정식(3~4인) 140,000원·D코스(3~4인) 180,000원·C코스(3~4인) 220,000원·B코스(3~4인) 280,000원(2026-12-31 확인) · 1인 환산 약 3.5만~4.7만 원",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": null,
+    "phone": "0507-1496-3340",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/12041609"
+    },
+    "blog": [
+     {
+      "title": "광주 한정식 맛집 상견례 장소 추천 송학한정식",
+      "url": "https://blog.naver.com/bciir436698/224517239953"
+     },
+     {
+      "title": "광주 부모님 모시고 갈만한 곳, 상무지구 송학한정식 내돈내산 후기....",
+      "url": "https://blog.naver.com/belovved/224513248157"
+     },
+     {
+      "title": "[광주] 상견례 장소 추천 | 상무지구 송학 한정식 C코스, 룸 예약부터....",
+      "url": "https://blog.naver.com/yum_live/224482058912"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gwangju-venue-songhak-1.webp",
+    "photos": [
+     "images/venues/gwangju-venue-songhak-1.webp",
+     "images/venues/gwangju-venue-songhak-2.webp",
+     "images/venues/gwangju-venue-songhak-3.webp",
+     "images/venues/gwangju-venue-songhak-4.webp"
+    ],
+    "note": "광주 서구 치평동 상무지구 한정식(2층) · 프라이빗 룸 상견례·가족모임·돌잔치 후기 다수(2026-10~12) · 2026-12-31 확인: 네이버 플레이스 '한정식' 방문자리뷰 606·블로그리뷰 647, 전화 0507-1496-3340. 구글맵 '송학한정식'(광주 서구 상무중앙로 101) 영업 중 교차 확인(카카오맵 미등록). 키워드 광주한정식·광주상견례·광주돌잔치.",
+    "updated_at": "2026-12-31T01:05:00"
+   },
+   {
+    "id": "gwangju-venue-ariatable",
+    "region": "gwangju",
+    "name": "아리아테이블",
+    "district": "서구 서창동",
+    "area": "상무·서구",
+    "lat": 35.1079173,
+    "lng": 126.8215737,
+    "summary": "광주 서창 소규모 돌잔치 단독대관 공간 · 돌상 세팅",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": "수~일 10:00~18:00 · 월·화 휴무",
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1828907573",
+     "kakaomap": "http://place.map.kakao.com/1462808499",
+     "blog": "https://blog.naver.com/eggggg12345",
+     "instagram": "https://www.instagram.com/ariatable_official"
+    },
+    "blog": [
+     {
+      "title": "광주 돌잔치 업체 아리아테이블｜엄마 아빠의 마음이 가득 담긴 수....",
+      "url": "https://blog.naver.com/eggggg12345/224524842045"
+     },
+     {
+      "title": "광주 아리아테이블 돌잔치 가격 음식 후기 소규모 추천",
+      "url": "https://blog.naver.com/jinss_log/224494272277"
+     },
+     {
+      "title": "광주 아리아 테이블: 소규모 돌잔치 10명 준비과정부터 후기까지",
+      "url": "https://blog.naver.com/grandkuma/224523269461"
+     }
+    ],
+    "tags": {
+     "type": [
+      "파티룸"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gwangju-venue-ariatable-1.webp",
+    "photos": [
+     "images/venues/gwangju-venue-ariatable-1.webp",
+     "images/venues/gwangju-venue-ariatable-2.webp",
+     "images/venues/gwangju-venue-ariatable-3.webp",
+     "images/venues/gwangju-venue-ariatable-4.webp"
+    ],
+    "note": "광주 서구 서창동 소규모 돌잔치 단독대관 공간 · 돌상 테이블 세팅·스냅 후기 다수(2026-11~12, 10명 내외 소규모) · 2026-12-31 확인: 네이버 플레이스 '이벤트,파티' 방문자리뷰 9·블로그리뷰 171, 전화번호 미표기(네이버). 카카오맵 '아리아테이블'(서구 서창길 15)·구글맵 '아리아테이블'(서창동 451-3) 교차 확인. 키워드 광주소규모돌잔치·광주단독대관. 인스타 @ariatable_official · 가격은 상담 문의.",
+    "updated_at": "2026-12-31T01:05:00"
    }
   ],
   "스냅·영상": [
@@ -534,6 +786,242 @@
     ],
     "note": "광주 본식·돌잔치 스냅(2015년~) · 홈페이지 돌 촬영신청서 접수·상담 안내 · 광주 외 지역 출장비 안내 · 얼라노트 후기 9건 · 금액 확인 필요",
     "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "gwangju-snap-lumiere",
+    "region": "gwangju",
+    "name": "루미에르스튜디오",
+    "district": "서구 화정동",
+    "area": "상무·서구",
+    "lat": 35.1561849,
+    "lng": 126.8766125,
+    "summary": "광주 화정동 아기사진 전문 스튜디오 · 돌사진·백일·성장앨범",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 390000,
+    "price_unit": "package",
+    "price_status": "reported",
+    "price_text": "돌사진·백일사진 39만",
+    "price_note": "네이버 플레이스 등록 메뉴 — 아기사진 돌사진 390,000원·백일사진 390,000원·리마인드 250,000원·가족사진 200,000원·증명·여권 20,000원·프로필 70,000원(2026-12-31 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": "매일 09:00~18:00",
+    "phone": "0507-1358-4779",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/31526251",
+     "kakaomap": "http://place.map.kakao.com/18428912",
+     "blog": "https://blog.naver.com/bebe_kj",
+     "instagram": "https://www.instagram.com/lumiere_kj"
+    },
+    "blog": [
+     {
+      "title": "광주 아기사진 추천,감성 가득한 루미에르스튜디오 돌촬영 후기",
+      "url": "https://blog.naver.com/namvie/224532501177"
+     },
+     {
+      "title": "광주 아기사진 루미에르스튜디오｜우리 아기 돌사진 촬영 후기",
+      "url": "https://blog.naver.com/dai1y_moodlog/224528344775"
+     },
+     {
+      "title": "광주 아기사진 돌사진 성장앨범 루미에르스튜디오",
+      "url": "https://blog.naver.com/double_mi_/224505304881"
+     }
+    ],
+    "tags": {
+     "type": []
+    },
+    "moods": [
+     "인물·스튜디오",
+     "감성·자연광"
+    ],
+    "photo": "images/venues/gwangju-snap-lumiere-1.webp",
+    "photos": [
+     "images/venues/gwangju-snap-lumiere-1.webp",
+     "images/venues/gwangju-snap-lumiere-2.webp",
+     "images/venues/gwangju-snap-lumiere-3.webp",
+     "images/venues/gwangju-snap-lumiere-4.webp"
+    ],
+    "note": "광주 서구 화정동 아기사진·돌사진 전문 스튜디오 · 돌촬영·백일·성장앨범 후기 다수(2026-11~12) · 2026-12-31 확인: 네이버 플레이스 '아기사진전문' 방문자리뷰 164·블로그리뷰 2,779, 전화 0507-1358-4779. 카카오맵 '루미에르'·구글맵 '광주사진루미에르스튜디오' 교차 확인. 키워드 광주돌사진·광주백일사진·광주아기사진. 인스타 @lumiere_kj.",
+    "updated_at": "2026-12-31T01:05:00"
+   },
+   {
+    "id": "gwangju-snap-bebear",
+    "region": "gwangju",
+    "name": "베베아르 스튜디오",
+    "district": "남구 양림동",
+    "area": "북구·남구",
+    "lat": 35.1377048,
+    "lng": 126.9153684,
+    "summary": "광주 양림동 아기사진 스튜디오 · 돌·백일·성장앨범",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": "09:30~17:30 (예약제)",
+    "phone": "0507-1429-5030",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1727540557",
+     "kakaomap": "http://place.map.kakao.com/479376028",
+     "blog": "https://blog.naver.com/bebeartstudio"
+    },
+    "blog": [
+     {
+      "title": "광주 베베아르 스튜디오 돌 촬영 후기｜내돈내산 본아트부터 돌까....",
+      "url": "https://blog.naver.com/6wall10wall/224516355509"
+     },
+     {
+      "title": "광주 베베아르 스튜디오 아기 50일 촬영 내돈내산 후기｜촬영 비용, ....",
+      "url": "https://blog.naver.com/sometime1128/224512975148"
+     },
+     {
+      "title": "[광주 베베아르] 도담이의 백일, 돌사진 촬영",
+      "url": "https://blog.naver.com/ruperte1004/224446986922"
+     }
+    ],
+    "tags": {
+     "type": []
+    },
+    "moods": [
+     "인물·스튜디오"
+    ],
+    "photo": "images/venues/gwangju-snap-bebear-1.webp",
+    "photos": [
+     "images/venues/gwangju-snap-bebear-1.webp",
+     "images/venues/gwangju-snap-bebear-2.webp",
+     "images/venues/gwangju-snap-bebear-3.webp",
+     "images/venues/gwangju-snap-bebear-4.webp"
+    ],
+    "note": "광주 남구 양림동 아기사진 전문 스튜디오(지하~3층) · 돌촬영·백일·50일·본아트·성장앨범 후기 다수 · 2026-12-31 확인: 네이버 플레이스 '아기사진전문' 방문자리뷰 165·블로그리뷰 149, 전화 0507-1429-5030. 카카오맵 '베베아르'·구글맵 '베베아르 스튜디오' 교차 확인. 블로그 blog.naver.com/bebeartstudio · 키워드 광주돌사진·광주본아트·광주성장앨범 · 가격은 상담 문의.",
+    "updated_at": "2026-12-31T01:05:00"
+   },
+   {
+    "id": "gwangju-snap-mulhyanggi",
+    "region": "gwangju",
+    "name": "물향기사진관",
+    "district": "광산구 신가동",
+    "area": "광산",
+    "lat": 35.1835099,
+    "lng": 126.8320094,
+    "summary": "광주 신가동 아기사진관 · 전통 돌·백일사진·가족사진",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 66000,
+    "price_unit": "package",
+    "price_status": "reported",
+    "price_text": "돌·백일 전통사진 6.6만",
+    "price_note": "네이버 플레이스 등록 메뉴 — 돌/백일 전통사진(한복 또는 누드) 66,000원(2026-12-31 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1489199161",
+     "blog": "https://blog.naver.com/id3669",
+     "instagram": "https://www.instagram.com/mul_01098303669"
+    },
+    "blog": [
+     {
+      "title": "광주 백일사진 물향기사진관, 아기 백일 누드사진 내돈내산 촬영 후....",
+      "url": "https://blog.naver.com/heeeee_heeeee/224528217962"
+     },
+     {
+      "title": "광주전통돌사진 찍으러 신가동 물향기사진관 다녀왔어요",
+      "url": "https://blog.naver.com/laonlife21/224495502284"
+     },
+     {
+      "title": "광주아기돌사진 달항아리 가성비 최고 물향기사진관",
+      "url": "https://blog.naver.com/vvidan/224472230414"
+     }
+    ],
+    "tags": {
+     "type": []
+    },
+    "moods": [
+     "인물·스튜디오",
+     "한옥·전통"
+    ],
+    "photo": "images/venues/gwangju-snap-mulhyanggi-1.webp",
+    "photos": [
+     "images/venues/gwangju-snap-mulhyanggi-1.webp",
+     "images/venues/gwangju-snap-mulhyanggi-2.webp",
+     "images/venues/gwangju-snap-mulhyanggi-3.webp",
+     "images/venues/gwangju-snap-mulhyanggi-4.webp"
+    ],
+    "note": "광주 광산구 신가동 아기사진관(전통 백일·돌사진) · 달항아리·자개장 전통컨셉 돌·백일 후기 다수 · 2026-12-31 확인: 네이버 플레이스 '아기사진전문' 방문자리뷰 188·블로그리뷰 259, 전화번호 미표기(네이버·인스타 프로필 010-9830-3669). 구글맵 '물향기사진관 광주본점'(신가동 966-6) 영업 중 교차 확인(카카오맵 미등록). 인스타 @mul_01098303669.",
+    "updated_at": "2026-12-31T01:05:00"
+   },
+   {
+    "id": "gwangju-snap-studio291",
+    "region": "gwangju",
+    "name": "아기돌사진 스튜디오291",
+    "district": "광산구 월계동",
+    "area": "광산",
+    "lat": 35.2138558,
+    "lng": 126.8478006,
+    "summary": "광주 첨단 아기사진 스튜디오 · 돌사진·백일·가족 촬영",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 80000,
+    "price_unit": "package",
+    "price_status": "reported",
+    "price_text": "베이비 1컨셉 8만~",
+    "price_note": "네이버 플레이스 등록 메뉴 — 베이비1컨셉 작가촬영 80,000원·베이비3컨셉 150,000원·베이비2컨셉+자녀1컨셉 160,000원·백일전용 2컨셉+가족간단 180,000원·베이비2컨셉+가족 210,000원·3컨셉+갤러리5구+인화10장 300,000원(2026-12-31 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": null,
+    "phone": "062-974-0291",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/12978205"
+    },
+    "blog": [
+     {
+      "title": "광주 돌준맘 10개월 아기돌사진 첨단 아기돌사진 스튜디오291 돌사진....",
+      "url": "https://blog.naver.com/j_mimilog/224533553805"
+     },
+     {
+      "title": "광주돌사진 스튜디오291 후기, 3컨셉 15만 원! 제일 좋았던 점",
+      "url": "https://blog.naver.com/hongmine2/224519284397"
+     },
+     {
+      "title": "광주 아기사진 스튜디오 291 가성비 고퀄리티후기",
+      "url": "https://blog.naver.com/jjiinn__/224452688963"
+     }
+    ],
+    "tags": {
+     "type": []
+    },
+    "moods": [
+     "인물·스튜디오",
+     "한옥·전통"
+    ],
+    "photo": "images/venues/gwangju-snap-studio291-1.webp",
+    "photos": [
+     "images/venues/gwangju-snap-studio291-1.webp",
+     "images/venues/gwangju-snap-studio291-2.webp",
+     "images/venues/gwangju-snap-studio291-3.webp",
+     "images/venues/gwangju-snap-studio291-4.webp"
+    ],
+    "note": "광주 광산구 월계동(첨단) 아기사진 스튜디오 · 돌사진·백일·가족 촬영 후기 다수(2026-06~12), 3컨셉 15만 원 후기 · 2026-12-31 확인: 네이버 플레이스 '아기사진전문' 방문자리뷰 50·별점 5.0·블로그리뷰 71, 전화 062-974-0291. 구글맵 '스튜디오291'(월계로 203 대상파크타운 2층 215호) 영업 중 교차 확인(카카오맵 미등록). 키워드 광주돌사진·광주아기사진.",
+    "updated_at": "2026-12-31T01:05:00"
    }
   ],
   "상차림": [
@@ -696,6 +1184,63 @@
     ],
     "note": "광주·전남 서부 출장 돌상·백일상·생신상·이벤트 상차림 전문 · 맞춤 견적 · 금액 확인 필요",
     "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "gwangju-dolsang-joontable",
+    "region": "gwangju",
+    "name": "준스테이블",
+    "district": "북구 우산동",
+    "area": "북구·남구",
+    "lat": 35.1808641,
+    "lng": 126.9209031,
+    "summary": "광주 우산동 백일상·돌상 셀프 스튜디오 · 대여·촬영",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1203683083",
+     "kakaomap": "http://place.map.kakao.com/449360826"
+    },
+    "blog": [
+     {
+      "title": "광주 백일상 셀프스튜디오 준스테이블 내돈내산 솔직후기 | 가격·....",
+      "url": "https://blog.naver.com/alswjd5530/224535592737"
+     },
+     {
+      "title": "준스테이블 광주 백일상 셀프스튜디오 내돈내산 이용후기",
+      "url": "https://blog.naver.com/room__j/224476784993"
+     },
+     {
+      "title": "[육아일상] 귀여운 아기 백일촬영 | 광주 준스테이블",
+      "url": "https://blog.naver.com/yeonnee19/224460959301"
+     }
+    ],
+    "tags": {
+     "type": [
+      "백일상",
+      "돌상 대여",
+      "셀프 스튜디오"
+     ]
+    },
+    "photo": "images/venues/gwangju-dolsang-joontable-1.webp",
+    "photos": [
+     "images/venues/gwangju-dolsang-joontable-1.webp",
+     "images/venues/gwangju-dolsang-joontable-2.webp",
+     "images/venues/gwangju-dolsang-joontable-3.webp",
+     "images/venues/gwangju-dolsang-joontable-4.webp"
+    ],
+    "note": "광주 북구 우산동 백일상·돌상 셀프 스튜디오 · 백일상 대여·아기 촬영·한복·주차 안내 후기 다수(2026-07~12) · 2026-12-31 확인: 네이버 플레이스 '사진,스튜디오' 블로그리뷰 96(방문자리뷰 미표기), 전화번호 미표기(네이버). 카카오맵 '준스테이블&스튜디오'(북구 중문로 91) 교차 확인. 키워드 광주백일상대여·광주돌상·광주베이비스튜디오 · 가격은 상담 문의.",
+    "updated_at": "2026-12-31T01:05:00"
    }
   ],
   "의상·한복": [

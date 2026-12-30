@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-27",
+  "verified_date": "2026-12-31",
   "region": "daejeon"
  },
  "categories": {
@@ -88,7 +88,7 @@
     "capacity_max": 34,
     "private_room": true,
     "outside_dolsang": null,
-    "parking": null,
+    "parking": "호텔 주차장(주차 가능)",
     "phone": "042-333-1000",
     "links": {
      "place": "https://map.naver.com/p/entry/place/21423856",
@@ -123,8 +123,9 @@
     "photos": [
      "images/venues/daejeon-lottecity-ccafe-1.webp"
     ],
-    "note": "뷔페 성인 85,000원·소인 50,000원(애플룸 기준, 2025-12 후기) · 대관료 50,000원 · 예약금 150,000원 · 보증 10명 · 애플룸 10~14명·키위룸 25~34명",
-    "updated_at": "2026-12-25T00:30:00"
+    "note": "뷔페 성인 85,000원·소인 50,000원(애플룸 기준, 2025-12 후기) · 대관료 50,000원 · 예약금 150,000원 · 보증 10명 · 애플룸 10~14명·키위룸 25~34명 · 2026-12-31 보강: 매일 06:30~21:30 영업(카카오맵) · 호텔 주차 가능 · 전용룸(애플룸·키위룸) 운영",
+    "updated_at": "2026-12-31T01:05:00",
+    "hours": "매일 06:30~21:30"
    },
    {
     "id": "daejeon-thescratch",
@@ -365,6 +366,203 @@
     ],
     "note": "10인 기준 돌상 400,000원+식비 600,000원=총 1,000,000원(2025-01 후기) · 공간 대여비 없음 · 보증 10명~최대 22명 · 하루 한 타임·3시간 대관 · 돌상·아기 한복 대여",
     "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "daejeon-venue-happybirthday",
+    "region": "daejeon",
+    "name": "해피버스데이",
+    "district": "서구 도안동",
+    "area": "서구",
+    "lat": 36.3054488,
+    "lng": 127.3506089,
+    "summary": "대전 도안동 프리미엄 파티뷔페 · 돌잔치·백일·팔순 잔치 전용 홀",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 55000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "1인 5.5만",
+    "price_note": "네이버 플레이스 등록 메뉴 — 1부 대인(11:30~14:00) 55,000원·2부 대인(15:00~17:30) 55,000원·3부 대인(18:30~21:00) 55,000원·소인(6~13세) 25,000원(2026-12-31 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": "월~금 10:00~19:00 · 토·일 09:00~19:00",
+    "phone": "0507-1493-0261",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1047986910",
+     "kakaomap": "http://place.map.kakao.com/2111861883",
+     "blog": "https://blog.naver.com/thefood5420001",
+     "instagram": "https://www.instagram.com/happy_stone_festival"
+    },
+    "blog": [
+     {
+      "title": "대전 돌잔치 해피버스데이 상담 후기 당일 계약까지 완료!",
+      "url": "https://blog.naver.com/kny44301/224529781499"
+     },
+     {
+      "title": "대전 해피버스데이 둘째 아폴론 홀 돌잔치 아주 솔직한 후기",
+      "url": "https://blog.naver.com/gridgrafwls/224527291037"
+     },
+     {
+      "title": "[대전] 해피버스데이 셀레네 홀 사전답사 및 예약 후기",
+      "url": "https://blog.naver.com/zzanggu_ggumy/224505523507"
+     }
+    ],
+    "tags": {
+     "type": [
+      "뷔페"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "호텔·모던"
+    ],
+    "photo": "images/venues/daejeon-venue-happybirthday-1.webp",
+    "photos": [
+     "images/venues/daejeon-venue-happybirthday-1.webp",
+     "images/venues/daejeon-venue-happybirthday-2.webp",
+     "images/venues/daejeon-venue-happybirthday-3.webp",
+     "images/venues/daejeon-venue-happybirthday-4.webp"
+    ],
+    "note": "대전 도안동 프리미엄 파티뷔페 · 돌잔치·백일·팔순 잔치 전문 · 1부·2부·3부 시간제 운영 · 2026-12-31 확인: 네이버 플레이스 '뷔페' 방문자리뷰 958·블로그리뷰 1,407, 전화 0507-1493-0261. 카카오맵·구글맵('해피 버스데이 프리미엄 파티뷔페') 영업 중 교차 확인. 키워드 대전돌잔치·대전돌잔치장소·대전팔순잔치·대전웨딩홀·대전행사장소대관. 인스타 @happy_stone_festival.",
+    "updated_at": "2026-12-31T01:05:00"
+   },
+   {
+    "id": "daejeon-venue-munhyangjae",
+    "region": "daejeon",
+    "name": "문향재",
+    "district": "서구 갈마동",
+    "area": "서구",
+    "lat": 36.351215,
+    "lng": 127.3652548,
+    "summary": "대전 갈마동 한옥 프라이빗 한정식 · 단독대관 돌잔치 패키지",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 55000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "코스 1인 5.5만~ · 돌잔치 패키지 120만",
+    "price_note": "네이버 플레이스 등록 메뉴 — 문향재코스 75,000원·13코스 55,000원(2027년부터 종료)·상차림 및 단독대관료 300,000원·돌잔치 패키지 1,200,000원(2026-12-31 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": "매일 11:00~19:00",
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/13448775",
+     "kakaomap": "http://place.map.kakao.com/11073507",
+     "blog": "https://blog.naver.com/daejeon_moonhyangjae"
+    },
+    "blog": [
+     {
+      "title": "대전 갈마동 프라이빗 돌잔치 문향재 후기 (돌잔치 패키지)",
+      "url": "https://blog.naver.com/godzero0353/224470474811"
+     },
+     {
+      "title": "대전 돌잔치 장소, 돌잔치 단독대관, 문향재",
+      "url": "https://blog.naver.com/ahy0103/224199228235"
+     },
+     {
+      "title": "대전 문향재 후기｜칠순잔치 가족모임으로 다녀온 한옥 코스요리",
+      "url": "https://blog.naver.com/h7037-/224355830377"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "한옥·전통",
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/daejeon-venue-munhyangjae-1.webp",
+    "photos": [
+     "images/venues/daejeon-venue-munhyangjae-1.webp",
+     "images/venues/daejeon-venue-munhyangjae-2.webp",
+     "images/venues/daejeon-venue-munhyangjae-3.webp",
+     "images/venues/daejeon-venue-munhyangjae-4.webp"
+    ],
+    "note": "대전 갈마동 한옥·정원 프라이빗 한정식 · 단독대관 돌잔치 패키지(상차림·대관 포함) 후기 · 2026-12-31 확인: 네이버 플레이스 '한식' 방문자리뷰 61·블로그리뷰 67, 전화번호 미표기(네이버). 카카오맵 '문향재'(대전 서구 계룡로326번길 66) 교차 확인 · 블로그 후기 다수(2026-11 돌잔치 패키지·2026-02 단독대관·2026-01 백일·팔순).",
+    "updated_at": "2026-12-31T01:05:00"
+   },
+   {
+    "id": "daejeon-venue-4hour",
+    "region": "daejeon",
+    "name": "대전 파티룸 포아워",
+    "district": "유성구 구암동",
+    "area": "유성구",
+    "lat": 36.358753,
+    "lng": 127.3077099,
+    "summary": "대전 유성 셀프 돌잔치 파티룸 · 돌상 패키지 대관",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 110000,
+    "price_unit": "package",
+    "price_status": "reported",
+    "price_text": "돌상 패키지 대관 11만~",
+    "price_note": "네이버 플레이스 등록 메뉴 — 패키지대관(돌상·백일상·생신상) 110,000~120,000원·일반 대관 1시간 20,000~30,000원·올나잇(20시~익일 8시) 150,000~220,000원(2026-12-31 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": "24시간 연중무휴(예약제)",
+    "phone": "0507-1355-2191",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1291898402",
+     "kakaomap": "http://place.map.kakao.com/1690898664",
+     "instagram": "https://www.instagram.com/forour_partyroom"
+    },
+    "blog": [
+     {
+      "title": "대전 파티룸 포아워｜하엘이 돌잔치했어요! - 셀프 돌잔치 장소 추....",
+      "url": "https://blog.naver.com/life-adventure/224486388747"
+     },
+     {
+      "title": "대전 돌잔치 장소 추천 유성 파티룸 포아워, 직계가족 11명 돌상 패....",
+      "url": "https://blog.naver.com/silver__scent/224479393216"
+     },
+     {
+      "title": "[아기돌잔치] 대전 구암동 | 대전 파티룸 포아워",
+      "url": "https://blog.naver.com/sbk2669/224120802627"
+     }
+    ],
+    "tags": {
+     "type": [
+      "파티룸"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/daejeon-venue-4hour-1.webp",
+    "photos": [
+     "images/venues/daejeon-venue-4hour-1.webp",
+     "images/venues/daejeon-venue-4hour-2.webp",
+     "images/venues/daejeon-venue-4hour-3.webp",
+     "images/venues/daejeon-venue-4hour-4.webp"
+    ],
+    "note": "대전 유성 구암동 셀프 돌잔치·백일상 파티룸 · 돌상 패키지 대관(11~12만 원)과 일반 시간 대관 운영 · 2026-12-31 확인: 네이버 플레이스 '장소대여' 방문자리뷰 212·블로그리뷰 62, 전화 0507-1355-2191. 카카오맵 '대전 파티룸 포아워'(동일 주소) 교차 확인. 키워드 대전파티룸·대전돌상·대전브라이덜샤워. 인스타 @forour_partyroom.",
+    "updated_at": "2026-12-31T01:05:00"
    }
   ],
   "스냅·영상": [
@@ -538,6 +736,184 @@
     ],
     "note": "돌잔치 출장 스냅 2시간 평일 400,000원·주말·공휴일 430,000원(원본 700~800장·A컷 25컷) · 액자형 45만~48만원·앨범형 62만~65만원 · 대전·세종·오송·공주·청주 출장",
     "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "daejeon-snap-naturalgreen",
+    "region": "daejeon",
+    "name": "더네츄럴스튜디오 그린",
+    "district": "유성구 봉산동",
+    "area": "유성구",
+    "lat": 36.4389296,
+    "lng": 127.3777578,
+    "summary": "대전 유성 아기사진 전문 스튜디오 · 돌사진·성장앨범",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 250000,
+    "price_unit": "package",
+    "price_status": "reported",
+    "price_text": "만삭·본아트·50일 25만~",
+    "price_note": "네이버 플레이스 등록 메뉴 — 만삭사진 250,000원·본아트촬영 250,000원·50일촬영 250,000원·소가족패키지 350,000원(2026-12-31 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": "화~토 10:00~18:00 · 일·월 휴무",
+    "phone": "0507-1330-8931",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/2068885997",
+     "kakaomap": "http://place.map.kakao.com/1022965851",
+     "blog": "https://blog.naver.com/thenatural05",
+     "instagram": "https://www.instagram.com/thenatural_studio"
+    },
+    "blog": [
+     {
+      "title": "[내돈내산] 대전 유성 돌사진, 더네츄럴스튜디오 그린점 해피벌스데....",
+      "url": "https://blog.naver.com/teopapa_/224514951672"
+     },
+     {
+      "title": "더네츄럴스튜디오 뉴프리미엄 한복, 새롭게 달라진 한복 돌 촬영",
+      "url": "https://blog.naver.com/thenatural05/224521543580"
+     },
+     {
+      "title": "더네츄럴스튜디오 그린점 - 대전 성장앨범, 본아트, 100일 촬영, 200일....",
+      "url": "https://blog.naver.com/wjddms2ao/224517856361"
+     }
+    ],
+    "tags": {
+     "type": []
+    },
+    "moods": [
+     "인물·스튜디오",
+     "감성·자연광"
+    ],
+    "photo": "images/venues/daejeon-snap-naturalgreen-1.webp",
+    "photos": [
+     "images/venues/daejeon-snap-naturalgreen-1.webp",
+     "images/venues/daejeon-snap-naturalgreen-2.webp",
+     "images/venues/daejeon-snap-naturalgreen-3.webp",
+     "images/venues/daejeon-snap-naturalgreen-4.webp"
+    ],
+    "note": "대전 유성구 봉산동 아기사진 전문 스튜디오 · 돌사진·백일·50일·성장앨범·야외촬영 후기 다수 · 2026-12-31 확인: 네이버 플레이스 '아기사진전문' 방문자리뷰 815·블로그리뷰 217, 전화 0507-1330-8931. 카카오맵 '더네츄럴스튜디오그린' 교차 확인 · 구글맵 '더네츄럴 스튜디오 브라운' 계열 병기. 인스타 @thenatural_studio.",
+    "updated_at": "2026-12-31T01:05:00"
+   },
+   {
+    "id": "daejeon-snap-someday",
+    "region": "daejeon",
+    "name": "어떤날스튜디오",
+    "district": "유성구 도룡동",
+    "area": "유성구",
+    "lat": 36.3875187,
+    "lng": 127.3789128,
+    "summary": "대전 유성 아기사진 전문 스튜디오 · 돌사진·백일·성장앨범",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 300000,
+    "price_unit": "package",
+    "price_status": "reported",
+    "price_text": "만삭·50일 30만~",
+    "price_note": "네이버 플레이스 등록 메뉴 — 만삭촬영 300,000원·50일촬영 300,000원·주니어 200,000원·증명/여권/반명함 30,000원 · 액자형·앨범형·성장앨범형 별도 문의(2026-12-31 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": "화~토 09:00~18:00 · 일·월 휴무",
+    "phone": "0507-1399-4123",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/33276246",
+     "kakaomap": "http://place.map.kakao.com/21578975",
+     "blog": "https://blog.naver.com/isesang0",
+     "instagram": "https://www.instagram.com/someday_studio"
+    },
+    "blog": [
+     {
+      "title": "대전 베이비스튜디오 어떤날스튜디오 돌사진관 추천",
+      "url": "https://blog.naver.com/8810020/224501531538"
+     },
+     {
+      "title": "대전 성장앨범 잘찍는 어떤날 스튜디오 돌촬영 후기",
+      "url": "https://blog.naver.com/u_dolly/224468583692"
+     },
+     {
+      "title": "2026년 대전 어떤날스튜디오 둘째 50일 촬영 후기",
+      "url": "https://blog.naver.com/pydelluna/224480588964"
+     }
+    ],
+    "tags": {
+     "type": []
+    },
+    "moods": [
+     "인물·스튜디오"
+    ],
+    "photo": "images/venues/daejeon-snap-someday-1.webp",
+    "photos": [
+     "images/venues/daejeon-snap-someday-1.webp",
+     "images/venues/daejeon-snap-someday-2.webp",
+     "images/venues/daejeon-snap-someday-3.webp",
+     "images/venues/daejeon-snap-someday-4.webp"
+    ],
+    "note": "대전 유성 도룡동 아기사진 전문 스튜디오 · 돌촬영·백일·50일·200일·성장앨범 후기 다수(2026-11~12) · 2026-12-31 확인: 네이버 플레이스 '아기사진전문' 방문자리뷰 747·별점 4.84·블로그리뷰 469, 전화 0507-1399-4123. 카카오맵·구글맵 '어떤날스튜디오'(동일 주소) 교차 확인. 인스타 @someday_studio.",
+    "updated_at": "2026-12-31T01:05:00"
+   },
+   {
+    "id": "daejeon-snap-babypastel",
+    "region": "daejeon",
+    "name": "베이비파스텔 대전점",
+    "district": "서구 탄방동",
+    "area": "서구",
+    "lat": 36.3443264,
+    "lng": 127.3857704,
+    "summary": "대전 탄방동 아기사진 전문 스튜디오 · 돌·백일·만삭 촬영",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": "수~일 10:00~19:00 · 월·화 휴무",
+    "phone": "042-484-1253",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/11877048",
+     "kakaomap": "http://place.map.kakao.com/579176122",
+     "instagram": "https://www.instagram.com/pastel_daejeon"
+    },
+    "blog": [
+     {
+      "title": "베이비파스텔 대전점 100일 촬영 후기",
+      "url": "https://blog.naver.com/ggsik-/224525150407"
+     },
+     {
+      "title": "베이비파스텔대전점 돌 촬영 후기",
+      "url": "https://blog.naver.com/mingming7465/224492284508"
+     },
+     {
+      "title": "D+303 돌 촬영 part 1 완료✔️ (베이비파스텔 대전점) 아기 돌 촬영",
+      "url": "https://blog.naver.com/yoonjiyoung_/224485366930"
+     }
+    ],
+    "tags": {
+     "type": []
+    },
+    "moods": [
+     "인물·스튜디오"
+    ],
+    "photo": "images/venues/daejeon-snap-babypastel-1.webp",
+    "photos": [
+     "images/venues/daejeon-snap-babypastel-1.webp",
+     "images/venues/daejeon-snap-babypastel-2.webp",
+     "images/venues/daejeon-snap-babypastel-3.webp",
+     "images/venues/daejeon-snap-babypastel-4.webp"
+    ],
+    "note": "대전 서구 탄방동 아기사진 전문 스튜디오(삼우빌딩 5층) · 돌촬영·100일·50일·주니어·만삭 후기 다수 · 2026-12-31 확인: 네이버 플레이스 '사진,스튜디오' 방문자리뷰 570·블로그리뷰 538, 전화 042-484-1253. 카카오맵 '베이비파스텔스튜디오 대전점'·구글맵 '베이비파스텔 대전점' 교차 확인. 인스타 @pastel_daejeon · 가격은 상담 문의.",
+    "updated_at": "2026-12-31T01:05:00"
    }
   ],
   "상차림": [
@@ -697,6 +1073,111 @@
     ],
     "note": "세종·청주·남양주·대전 출장 돌상(아기 한복 대여·원판스냅·간단 사회·초대장 포함 구성) · 세종 돌상 후기 40건 중앙값 325,000원(얼라노트) · 업체 금액 확인 필요",
     "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "daejeon-dolsang-geunal",
+    "region": "daejeon",
+    "name": "그날에돌상",
+    "district": "중구 오류동",
+    "area": "중구",
+    "lat": 36.3240726,
+    "lng": 127.406552,
+    "summary": "대전 출장 돌상·백일상 · 풍선 포토존·자이언트플라워",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": "09:00~21:00",
+    "phone": "0507-1307-0370",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1889516948",
+     "kakaomap": "http://place.map.kakao.com/1754172500"
+    },
+    "blog": [],
+    "tags": {
+     "type": [
+      "출장 돌상",
+      "백일상"
+     ]
+    },
+    "photo": "images/venues/daejeon-dolsang-geunal-1.webp",
+    "photos": [
+     "images/venues/daejeon-dolsang-geunal-1.webp",
+     "images/venues/daejeon-dolsang-geunal-2.webp",
+     "images/venues/daejeon-dolsang-geunal-3.webp",
+     "images/venues/daejeon-dolsang-geunal-4.webp"
+    ],
+    "note": "대전 중구 오류동 출장 돌상·백일상·풍선 포토존·자이언트플라워 세팅 · 2026-12-31 확인: 네이버 플레이스 '이벤트,파티' 블로그리뷰 11(방문자리뷰 미표기), 전화 0507-1307-0370. 카카오맵 '그날에돌상'(동일 주소) 교차 확인 · 키워드 대전출장돌상·대전돌상·돌상업체. 블로그 후기로 대전·청주·옥천 돌잔치 돌상 세팅 사례 다수(2026-08~10). 가격은 상담 문의.",
+    "updated_at": "2026-12-31T01:05:00"
+   },
+   {
+    "id": "daejeon-dolsang-sweetmoment",
+    "region": "daejeon",
+    "name": "스윗모먼트",
+    "district": "서구 관저동",
+    "area": "서구",
+    "lat": 36.3071251,
+    "lng": 127.3333903,
+    "summary": "대전·세종 출장 돌상·백일상·생신상 상차림 · 셀프 대여",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 180000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "출장 베이직 18만~ · 셀프 대여 4.9만~",
+    "price_note": "네이버 플레이스 등록 메뉴 — 출장 전용: 프리미엄 병풍 자개상 550,000원·프리미엄 병풍상 450,000원·프리미엄 플라워 화이트/핑크 350,000원·가랜드 퓨전상 250,000원·전통상 250,000원·베이직 출장(대여상품 출장 시) 180,000원 / 셀프 대여: 환갑·칠순·팔순상 79,000원·백일상·돌상 ver.1 79,000원·ver.2 59,000원·ver.3 49,000원(2026-12-31 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/37263929",
+     "kakaomap": "http://place.map.kakao.com/405412941",
+     "blog": "https://blog.naver.com/sweetmoment__",
+     "instagram": "https://www.instagram.com/sweet_moment_0920"
+    },
+    "blog": [
+     {
+      "title": "대전·세종·공주 돌잔치, 장소만 예약하면 끝일까요? 엄마들이 궁금....",
+      "url": "https://blog.naver.com/sweetmoment__/224379004269"
+     },
+     {
+      "title": "세종 란이 중식당 소규모 돌잔치, 돌상은 어떻게 준비할까요? 소규....",
+      "url": "https://blog.naver.com/sweetmoment__/224396597356"
+     },
+     {
+      "title": "대전 롯데시티호텔 돌잔치  애플룸 소규모 돌상차림 고민 해결 가이....",
+      "url": "https://blog.naver.com/sweetmoment__/224326347943"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상",
+      "백일상",
+      "생신상"
+     ]
+    },
+    "photo": "images/venues/daejeon-dolsang-sweetmoment-1.webp",
+    "photos": [
+     "images/venues/daejeon-dolsang-sweetmoment-1.webp",
+     "images/venues/daejeon-dolsang-sweetmoment-2.webp",
+     "images/venues/daejeon-dolsang-sweetmoment-3.webp",
+     "images/venues/daejeon-dolsang-sweetmoment-4.webp"
+    ],
+    "note": "대전 서구 관저동 출장 돌상·백일상·생신상 상차림 및 셀프 대여 · 대전·세종·공주·청주 소규모 돌잔치 상차림 후기(2026-06~08) · 2026-12-31 확인: 네이버 플레이스 '이벤트,파티' 방문자리뷰 1·블로그리뷰 105, 전화번호 미표기(네이버). 카카오맵 '스윗모먼트'(동일 주소) 교차 확인. 인스타 @sweet_moment_0920 · 블로그 blog.naver.com/sweetmoment__.",
+    "updated_at": "2026-12-31T01:05:00"
    }
   ],
   "의상·한복": [
@@ -916,6 +1397,126 @@
     ],
     "note": "가격 확인 필요 (돌잔치 의상·한복 업체, 금액 게시 없음) · 운영 확인 2026-12-27: 네이버 플레이스 '한복대여' 방문자리뷰 146·블로그리뷰 82, 전화 042-486-2555 · Google 지도 4.5·8건 운영(OPERATIONAL)",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "daejeon-hanbok-petitbim",
+    "region": "daejeon",
+    "name": "쁘띠빔한복",
+    "district": "서구 도안동",
+    "area": "서구",
+    "lat": 36.3315115,
+    "lng": 127.3386141,
+    "summary": "대전 도안동 한복대여 · 돌잔치 한복·혼주 한복",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 200000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "한복 대여 20만~",
+    "price_note": "네이버 플레이스 등록 메뉴 — 웨딩홀보다 저렴한 가성비 한복 200,000~300,000원·고급 혼주한복(실크 100%) 400,000~500,000원·웨딩홀 배송피팅 출장 2벌 60,000원(2026-12-31 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": "월~금 10:00~19:00 · 토·일 10:00~18:00 · 화 휴무",
+    "phone": "0507-1400-6384",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/38624193",
+     "kakaomap": "http://place.map.kakao.com/2114829560",
+     "blog": "https://blog.naver.com/rldbwjs",
+     "instagram": "https://www.instagram.com/petitbim"
+    },
+    "blog": [
+     {
+      "title": "[대전 도안동 돌잔치 한복대여] 고급스럽고 친절한 '쁘띠빔' 한복 대....",
+      "url": "https://blog.naver.com/rojipapa/224405766027"
+     },
+     {
+      "title": "대전 혼주한복 &lt;쁘띠빔한복&gt;",
+      "url": "https://blog.naver.com/tmfgl79/224463687210"
+     },
+     {
+      "title": "대전 혼주한복 쁘띠빔한복 피팅 대여 후기",
+      "url": "https://blog.naver.com/dbw02195/224458317310"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "photo": "images/venues/daejeon-hanbok-petitbim-1.webp",
+    "photos": [
+     "images/venues/daejeon-hanbok-petitbim-1.webp",
+     "images/venues/daejeon-hanbok-petitbim-2.webp",
+     "images/venues/daejeon-hanbok-petitbim-3.webp",
+     "images/venues/daejeon-hanbok-petitbim-4.webp"
+    ],
+    "note": "대전 서구 도안동 한복대여(더블루힐 4층) · 돌잔치 아기·가족 한복·혼주 한복 대여 후기 · 2026-12-31 확인: 네이버 플레이스 '한복대여' 방문자리뷰 114·블로그리뷰 130, 전화 0507-1400-6384. 카카오맵 '쁘띠빔'·구글맵 '쁘띠빔'(동일 주소) 교차 확인. 키워드 대전돌잔치한복·대전혼주한복 · 블로그 '대전 도안동 돌잔치 한복대여' 후기(2026-09). 인스타 @petitbim.",
+    "updated_at": "2026-12-31T01:05:00"
+   },
+   {
+    "id": "daejeon-hanbok-hansuhwa",
+    "region": "daejeon",
+    "name": "한수화",
+    "district": "서구 둔산동",
+    "area": "서구",
+    "lat": 36.3482779,
+    "lng": 127.3827452,
+    "summary": "대전 둔산동 한복대여·맞춤정장 · 돌복·혼주 한복",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 300000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "한복대여 기본 30만",
+    "price_note": "네이버 플레이스 등록 메뉴 — 한복대여 기본 300,000원·프리미엄 700,000원·혼주메이크업 170,000원·양복대여(구두·넥타이 포함) 200,000원·드레스셔츠 기성 50,000원·맞춤 65,000원(2026-12-31 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": "월~토 09:30~19:00 · 일 09:30~18:00 · 화 휴무",
+    "phone": "0507-1474-3496",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1918620018",
+     "kakaomap": "http://place.map.kakao.com/1425757523",
+     "blog": "https://blog.naver.com/hansuhwa_",
+     "instagram": "https://www.instagram.com/hansuhwa.official"
+    },
+    "blog": [
+     {
+      "title": "대전 돌잔치, 한수화 돌복으로 특별하게 준비해요!",
+      "url": "https://blog.naver.com/hansuhwa_/223727724150"
+     },
+     {
+      "title": "[파워J의 대전 결혼준비] 혼주한복&메이크업 ‘한수화’ | 양가 부모....",
+      "url": "https://blog.naver.com/yuzusss/224534500088"
+     },
+     {
+      "title": "대전 혼주한복 피팅 투어 윤한복 한수화 비교 및 계약후기",
+      "url": "https://blog.naver.com/oongvly/224494909396"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "photo": "images/venues/daejeon-hanbok-hansuhwa-1.webp",
+    "photos": [
+     "images/venues/daejeon-hanbok-hansuhwa-1.webp",
+     "images/venues/daejeon-hanbok-hansuhwa-2.webp",
+     "images/venues/daejeon-hanbok-hansuhwa-3.webp",
+     "images/venues/daejeon-hanbok-hansuhwa-4.webp"
+    ],
+    "note": "대전 서구 둔산동 한복대여·혼주한복·맞춤정장·혼주메이크업 토탈샵 · 돌복(돌잔치 한복) 안내 후기 · 2026-12-31 확인: 네이버 플레이스 '한복대여' 방문자리뷰 169·별점 4.98·블로그리뷰 96, 전화 0507-1474-3496. 카카오맵 '한수화'(동일 주소) 교차 확인(구글맵은 한수커피로 오표기). 키워드 돌한복·대전한복대여·대전혼주한복. 인스타 @hansuhwa.official.",
+    "updated_at": "2026-12-31T01:05:00"
    }
   ],
   "헤메": [
@@ -1065,6 +1666,66 @@
     ],
     "note": "가격 확인 필요 (돌잔치 헤메 업체, 금액 게시 없음) · 운영 확인 2026-12-27: 네이버 플레이스 '메이크업' 방문자리뷰 155·블로그리뷰 173, 전화 0507-1317-7474 · Google 지도 5·1건 운영(OPERATIONAL) · 영업 월~일 06:30 ~ 17:30 · 예약, 대기공간, 방문접수/출장, 주차",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "daejeon-hairmakeup-onesh",
+    "region": "daejeon",
+    "name": "원스에이치",
+    "district": "서구 갈마동",
+    "area": "서구",
+    "lat": 36.3490054,
+    "lng": 127.3749418,
+    "summary": "대전 갈마동 메이크업·헤어 · 돌잔치·혼주 헤어메이크업",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 150000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "돌잔치·행사 메이크업 15만",
+    "price_note": "네이버 플레이스 등록 메뉴 — 돌잔치/연주회 행사메이크업(여) 150,000원·혼주 메이크업(남·여) 230,000원·촬영 메이크업 130,000원·드레스투어 130,000원·데일리 110,000원·본식 웨딩 400,000원(2026-12-31 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": "월~금 09:00~18:00 · 토 06:00~18:00 · 일 06:00~14:00",
+    "phone": "0507-1338-3995",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1771652304",
+     "kakaomap": "http://place.map.kakao.com/667533127",
+     "blog": "https://blog.naver.com/onesh0529",
+     "instagram": "https://www.instagram.com/one_s__h"
+    },
+    "blog": [
+     {
+      "title": "대전 원스에이치 돌잔치 메이크업 후기",
+      "url": "https://blog.naver.com/ddahyereview/223983263927"
+     },
+     {
+      "title": "대전 메이크업샵 원스에이치 | 크리스마스 커플사진 헤어메이크업 ....",
+      "url": "https://blog.naver.com/hoyun5/224534149373"
+     },
+     {
+      "title": "[대전/메이크업] 원스에이치 야외스냅촬영 헤어 메이크업 솔직 후기",
+      "url": "https://blog.naver.com/bwing15/224471992200"
+     }
+    ],
+    "tags": {
+     "type": [
+      "메이크업"
+     ]
+    },
+    "photo": "images/venues/daejeon-hairmakeup-onesh-1.webp",
+    "photos": [
+     "images/venues/daejeon-hairmakeup-onesh-1.webp",
+     "images/venues/daejeon-hairmakeup-onesh-2.webp",
+     "images/venues/daejeon-hairmakeup-onesh-3.webp",
+     "images/venues/daejeon-hairmakeup-onesh-4.webp"
+    ],
+    "note": "대전 서구 갈마동 메이크업·헤어샵(리쥬파크 205호) · 돌잔치·혼주·웨딩촬영·데일리 헤어메이크업 후기 다수 · 2026-12-31 확인: 네이버 플레이스 '메이크업' 방문자리뷰 501·별점 4.98·블로그리뷰 255, 전화 0507-1338-3995. 카카오맵·구글맵 '원스에이치'(동일 주소) 교차 확인 · 키워드 대전돌잔치메이크업. 인스타 @one_s__h.",
+    "updated_at": "2026-12-31T01:05:00"
    }
   ],
   "답례품": [

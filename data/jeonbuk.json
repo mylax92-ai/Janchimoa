@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-30",
+  "verified_date": "2026-12-31",
   "region": "jeonbuk"
  },
  "categories": {
@@ -259,14 +259,14 @@
     "purposes": [
      "baek"
     ],
-    "price_min": null,
+    "price_min": 40000,
     "price_unit": "person",
-    "price_status": "inquiry",
-    "capacity_min": null,
-    "capacity_max": null,
+    "price_status": "reported",
+    "capacity_min": 8,
+    "capacity_max": 16,
     "private_room": true,
     "outside_dolsang": null,
-    "parking": null,
+    "parking": "매장 앞 2대 정도·골목 도로 주차 가능(협소)",
     "phone": "0507-1496-1169",
     "links": {
      "place": "https://map.naver.com/p/entry/place/1673220374",
@@ -304,8 +304,11 @@
      "images/venues/jeonbuk-onipool-2.webp",
      "images/venues/jeonbuk-onipool-3.webp"
     ],
-    "note": "소규모 돌잔치·전통 돌상 후기 · 유아시설·주차",
-    "updated_at": "2026-12-25T03:10:00"
+    "note": "소규모 돌잔치·전통 돌상 후기 · 유아시설·주차 · 2026-12-31 보강: 식사 1인 4만/6만 원 선택 · 기준 8인·최대 16인(초과 1인당 1만 원) · 대관 3시간(오전 11:00~14:00 / 오후 17:00~20:00) · 온수풀·놀이시설·파티장식(조화) 포함 상품 · 전주시 덕진구 오정1길 18 1층 · 100% 예약제(09:00~21:00) · 매장 앞 2대·골목 주차",
+    "updated_at": "2026-12-31T01:05:00",
+    "price_text": "식사 1인 4만~ (4만/6만)",
+    "price_note": "식사 1인 40,000원 또는 60,000원 선택(2026년 후기) · 돌잔치 기준 인원 8인·최대 16인, 8인 초과 시 1인당 10,000원 추가 · 대관 3시간(오전 11:00~14:00 / 오후 17:00~20:00) · 온수풀·놀이시설 이용 포함 · 조화·생화 장식 추가금 별도",
+    "hours": "매일 09:00~21:00 (100% 예약제 · 대관 11:00~14:00 / 17:00~20:00)"
    },
    {
     "id": "jeonbuk-gogungdam",

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-27",
+  "verified_date": "2026-12-31",
   "region": "ulsan"
  },
  "categories": {
@@ -151,7 +151,7 @@
     "capacity_max": null,
     "private_room": true,
     "outside_dolsang": null,
-    "parking": null,
+    "parking": "주차 가능",
     "phone": "0507-1338-4398",
     "links": {
      "place": "https://map.naver.com/p/entry/place/1144658766",
@@ -188,8 +188,9 @@
      "images/venues/ulsan-venue-glow-bukgu-2.webp",
      "images/venues/ulsan-venue-glow-bukgu-3.webp"
     ],
-    "note": "메인뷔페(더파티) 30인 이상 1인 47,500원 · 세미뷔페 10~20인 1인 37,000원 (네이버 플레이스 가격표) · 지불보증 인원 없음 · 헤어메이크업 연계 이벤트",
-    "updated_at": "2026-12-25T00:30:00"
+    "note": "메인뷔페(더파티) 30인 이상 1인 47,500원 · 세미뷔페 10~20인 1인 37,000원 (네이버 플레이스 가격표) · 지불보증 인원 없음 · 헤어메이크업 연계 이벤트 · 2026-12-31 보강: 매일 11:00~18:00 영업 · 주차 가능(카카오맵)",
+    "updated_at": "2026-12-31T01:05:00",
+    "hours": "매일 11:00~18:00"
    },
    {
     "id": "ulsan-venue-glow-namgu",
@@ -371,6 +372,260 @@
     ],
     "note": "돌잔치 후기 기준 1인 식대 중앙값 5.5만원(5.5만~7.7만원) · 총액 중앙값 69만원(49.5만~108.2만원) · 한옥 별채 룸 · 블루리본 2026",
     "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "ulsan-venue-astera",
+    "region": "ulsan",
+    "name": "아스테라뷔페",
+    "district": "남구 삼산동",
+    "area": "남구",
+    "lat": 35.5471921,
+    "lng": 129.328031,
+    "summary": "울산 보람컨벤션 5층 뷔페 · 돌잔치·칠순 연회",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 54000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "주말 런치·디너 5.4만",
+    "price_note": "네이버 플레이스 등록 메뉴 — 주말 런치 54,000원·주말 디너 54,000원(2026-12-31 확인) · 보람컨벤션 연회장 대관·평일 식대는 별도 문의",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": "평일 11:30~20:30 · 토 11:30~21:00 · 일 11:30~20:30",
+    "phone": "0507-1371-4898",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1265794978",
+     "kakaomap": "http://place.map.kakao.com/143665802"
+    },
+    "blog": [
+     {
+      "title": "울산 보람컨벤션 아스테라 뷔페 시식 후기(Feat.답례품)",
+      "url": "https://blog.naver.com/24yum/224451902256"
+     },
+     {
+      "title": "울산 보람컨벤션 뷔페 돌잔치 주차장 아스테라뷔페",
+      "url": "https://blog.naver.com/zhffkqlc1/224008358093"
+     },
+     {
+      "title": "울산 아스테라 뷔페 소규모 돌잔치 추천",
+      "url": "https://blog.naver.com/joolove34/223612373599"
+     }
+    ],
+    "tags": {
+     "type": [
+      "뷔페"
+     ]
+    },
+    "moods": [
+     "호텔·모던"
+    ],
+    "photo": "images/venues/ulsan-venue-astera-1.webp",
+    "photos": [
+     "images/venues/ulsan-venue-astera-1.webp",
+     "images/venues/ulsan-venue-astera-2.webp",
+     "images/venues/ulsan-venue-astera-3.webp",
+     "images/venues/ulsan-venue-astera-4.webp"
+    ],
+    "note": "울산 남구 삼산동 보람컨벤션 5층 뷔페 · 돌잔치·칠순·소규모 연회 후기 · 2026-12-31 확인: 네이버 플레이스 '뷔페' 방문자리뷰 576·블로그리뷰 345, 전화 0507-1371-4898. 카카오맵 '아스테라뷔페'·구글맵 '아스테라뷔페'(삼산동 1493-5 5층) 교차 확인. 키워드 돌잔치·칠순잔치·보람컨벤션 · 예식장 '보람컨벤션센터'와 같은 건물 연회 시설(웨딩 위주·별도 항목 제외).",
+    "updated_at": "2026-12-31T01:05:00"
+   },
+   {
+    "id": "ulsan-venue-hamwoljae",
+    "region": "ulsan",
+    "name": "함월재",
+    "district": "중구 성안동",
+    "area": "중구",
+    "lat": 35.5722436,
+    "lng": 129.3135282,
+    "summary": "울산 성안동 다이닝 레스토랑 · 소규모 돌잔치 단독대관",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 18000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "단품 1.8만~ · 스테이크 4.2만",
+    "price_note": "네이버 플레이스 등록 메뉴 — 전복 향미리조또·홍월 리조또 18,000원·닭다리 향미 구이 24,000원·살치살 향온 스테이크 42,000원(2026-12-31 확인) · 돌잔치 대관·코스 금액은 문의",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": "수~일 11:00~21:00 · 월·화 휴무",
+    "phone": "0507-1413-3240",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/38590822",
+     "kakaomap": "http://place.map.kakao.com/1438100865",
+     "instagram": "https://www.instagram.com/co.hvs"
+    },
+    "blog": [
+     {
+      "title": "울산 소규모 돌잔치 장소 비교 | 농도 • 함월재 • 도동산방 예약 ....",
+      "url": "https://blog.naver.com/zzzeunbi/224525645387"
+     },
+     {
+      "title": "울산소규모돌잔치, 함월재에서 만난 베리머치",
+      "url": "https://blog.naver.com/mood1616/224488945647"
+     },
+     {
+      "title": "울산 돌잔치, 함월재 1층",
+      "url": "https://blog.naver.com/quswjd6424/224487558862"
+     }
+    ],
+    "tags": {
+     "type": [
+      "양식"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "호텔·모던",
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/ulsan-venue-hamwoljae-1.webp",
+    "photos": [
+     "images/venues/ulsan-venue-hamwoljae-1.webp",
+     "images/venues/ulsan-venue-hamwoljae-2.webp",
+     "images/venues/ulsan-venue-hamwoljae-3.webp",
+     "images/venues/ulsan-venue-hamwoljae-4.webp"
+    ],
+    "note": "울산 중구 성안동 다이닝 레스토랑(3층) · 함월루 조망 · 소규모 돌잔치 대관 후기 다수(2026-11~12, 돌상·사회 연계 포함) · 2026-12-31 확인: 네이버 플레이스 '양식' 방문자리뷰 255·별점 4.36·블로그리뷰 645, 전화 0507-1413-3240. 카카오맵·구글맵 '함월재'(함월7길 17) 교차 확인. 키워드 울산대관장소·울산돌잔치. 인스타 @co.hvs.",
+    "updated_at": "2026-12-31T01:05:00"
+   },
+   {
+    "id": "ulsan-venue-partyandyou",
+    "region": "ulsan",
+    "name": "파티앤유",
+    "district": "동구 일산동",
+    "area": "동구·울주",
+    "lat": 35.4993798,
+    "lng": 129.4287564,
+    "summary": "울산 동구 오션뷰 뷔페 · 돌잔치·스몰웨딩 연회",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 45000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "주중 성인 4.5만~ (주말 4.8만)",
+    "price_note": "네이버 플레이스 등록 메뉴 — 주중 성인 45,000원·주말 성인 48,000원·주말 소인 26,000원·주말 유아 15,000원(2026-12-31 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": "월~금 09:30~19:00 · 토·일 12:00~20:30",
+    "phone": "0507-1401-0190",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1005891030",
+     "kakaomap": "http://place.map.kakao.com/26637100",
+     "blog": "https://blog.naver.com/party-and-you",
+     "instagram": "https://www.instagram.com/party_and_you_official"
+    },
+    "blog": [
+     {
+      "title": "울산 동구 돌잔치 파티앤유",
+      "url": "https://blog.naver.com/suwwaann_/223218671805"
+     },
+     {
+      "title": "울산 송년회, 계모임으로 좋은 뷔페 파티앤유 후기",
+      "url": "https://blog.naver.com/juuseohee/223240363814"
+     },
+     {
+      "title": "울산 동구 한식뷔페 파티앤유 맛도 가격도 굳굳",
+      "url": "https://blog.naver.com/l4o8v6ez/221560179958"
+     }
+    ],
+    "tags": {
+     "type": [
+      "뷔페"
+     ]
+    },
+    "moods": [
+     "오션뷰"
+    ],
+    "photo": "images/venues/ulsan-venue-partyandyou-1.webp",
+    "photos": [
+     "images/venues/ulsan-venue-partyandyou-1.webp",
+     "images/venues/ulsan-venue-partyandyou-2.webp",
+     "images/venues/ulsan-venue-partyandyou-3.webp",
+     "images/venues/ulsan-venue-partyandyou-4.webp"
+    ],
+    "note": "울산 동구 일산동 오션뷰 뷔페(테라스파크 C동 4층) · 돌잔치전문 뷔페·스몰웨딩·칠순·연말행사 후기 · 2026-12-31 확인: 네이버 플레이스 '뷔페' 방문자리뷰 176·블로그리뷰 241, 전화 0507-1401-0190. 카카오맵 '파티앤유'·구글맵 '파티앤유' 교차 확인. 키워드 울산돌잔치·울산뷔페·울산스몰웨딩. 인스타 @party_and_you_official.",
+    "updated_at": "2026-12-31T01:05:00"
+   },
+   {
+    "id": "ulsan-venue-dearheart",
+    "region": "ulsan",
+    "name": "디어하트",
+    "district": "남구 달동",
+    "area": "남구",
+    "lat": 35.5402622,
+    "lng": 129.3327915,
+    "summary": "울산 달동 소규모 돌잔치 스튜디오 · 파티룸 대관",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": "화~일 10:00~22:00 · 월 휴무",
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1656981592",
+     "kakaomap": "http://place.map.kakao.com/682369713",
+     "blog": "https://blog.naver.com/hot01222",
+     "instagram": "https://www.instagram.com/dear.__heart"
+    },
+    "blog": [
+     {
+      "title": "울산 소규모 돌잔치 스튜디오_디어하트",
+      "url": "https://blog.naver.com/jjw8127/224447703279"
+     },
+     {
+      "title": "울산백일상 추천 │ 쌍둥이 백일상부터 가족사진까지, 디어하트에....",
+      "url": "https://blog.naver.com/hot01222/224368535570"
+     },
+     {
+      "title": "울산 돌상 촬영 추천 디어하트에서 정담한복 입고 돌 촬영",
+      "url": "https://blog.naver.com/kej4749/224364305785"
+     }
+    ],
+    "tags": {
+     "type": [
+      "파티룸"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/ulsan-venue-dearheart-1.webp",
+    "photos": [
+     "images/venues/ulsan-venue-dearheart-1.webp",
+     "images/venues/ulsan-venue-dearheart-2.webp",
+     "images/venues/ulsan-venue-dearheart-3.webp",
+     "images/venues/ulsan-venue-dearheart-4.webp"
+    ],
+    "note": "울산 남구 달동 소규모 돌잔치 스튜디오·파티룸(3층) · 쌍둥이 백일상·돌상 촬영·한복 대여 후기 · 2026-12-31 확인: 네이버 플레이스 '장소대여' 방문자리뷰 93·별점 4.95·블로그리뷰 106, 전화번호 미표기(네이버). 카카오맵 '디어하트'(왕생로72번길 17)·구글맵 '디어하트파티룸' 교차 확인. 키워드 울산소규모돌잔치·울산돌상·울산파티룸. 인스타 @dear.__heart · 가격은 상담 문의.",
+    "updated_at": "2026-12-31T01:05:00"
    }
   ],
   "스냅·영상": [
@@ -540,6 +795,183 @@
     ],
     "note": "성장앨범 돌 촬영(3컨셉)·헬퍼 케어 · 컨셉 다양 16/34 · 주차 편함 5/34 · 공개 후기에 금액 미기재",
     "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "ulsan-snap-inthemama",
+    "region": "ulsan",
+    "name": "인더마마스튜디오",
+    "district": "중구 성안동",
+    "area": "중구",
+    "lat": 35.5753226,
+    "lng": 129.3222742,
+    "summary": "울산 성안동 아기사진 스튜디오 · 돌사진·성장앨범",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": "예약제(09:00~18:00)",
+    "phone": "0507-1362-0288",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1371153787",
+     "kakaomap": "http://place.map.kakao.com/1072873283",
+     "blog": "https://blog.naver.com/studio_inthe_mama",
+     "instagram": "https://www.instagram.com/in_the_mama"
+    },
+    "blog": [
+     {
+      "title": "울산 베이비스튜디오 추천 인더마마스튜디오 | 돌촬영까지 성장앨....",
+      "url": "https://blog.naver.com/dlsdud3508/224510411119"
+     },
+     {
+      "title": "울산 아기사진 인더마마스튜디오 첫째에 이어 둘째까지, 자매컷 촬....",
+      "url": "https://blog.naver.com/tjr1993/224500648743"
+     },
+     {
+      "title": "울산 아기사진 인더마마스튜디오 60일 촬영",
+      "url": "https://blog.naver.com/hjl0413/224428322497"
+     }
+    ],
+    "tags": {
+     "type": []
+    },
+    "moods": [
+     "인물·스튜디오",
+     "감성·자연광"
+    ],
+    "photo": "images/venues/ulsan-snap-inthemama-1.webp",
+    "photos": [
+     "images/venues/ulsan-snap-inthemama-1.webp",
+     "images/venues/ulsan-snap-inthemama-2.webp",
+     "images/venues/ulsan-snap-inthemama-3.webp",
+     "images/venues/ulsan-snap-inthemama-4.webp"
+    ],
+    "note": "울산 중구 성안동 아기사진 전문 스튜디오 · 돌촬영·만삭·60일·백일·성장앨범 후기 다수 · 2026-12-31 확인: 네이버 플레이스 '아기사진전문' 방문자리뷰 223·블로그리뷰 217, 전화 0507-1362-0288. 카카오맵 '인더마마스튜디오'(성안1길 99) 교차 확인. 키워드 울산돌사진·울산베이비스튜디오·울산만삭사진. 인스타 @in_the_mama · 가격은 상담 문의.",
+    "updated_at": "2026-12-31T01:05:00"
+   },
+   {
+    "id": "ulsan-snap-haejuck",
+    "region": "ulsan",
+    "name": "해적스튜디오",
+    "district": "남구 달동",
+    "area": "남구",
+    "lat": 35.541228,
+    "lng": 129.3252063,
+    "summary": "울산 달동 아기사진 스튜디오 · 돌사진·성장앨범",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 180000,
+    "price_unit": "package",
+    "price_status": "reported",
+    "price_text": "Baby&Junior 컨셉 18만",
+    "price_note": "네이버 플레이스 등록 메뉴 — Baby & Junior 컨셉 180,000원·Newborn액자 280,000원·Baby&Junior액자 350,000원·소가족액자(3~4인) 350,000원·대가족액자(6인) 450,000원·증명&여권 33,000원(2026-12-31 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": "화~일 10:00~19:00 · 월 휴무",
+    "phone": "0507-1408-5644",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/37943997",
+     "kakaomap": "http://place.map.kakao.com/18476086",
+     "blog": "https://blog.naver.com/haejuck2",
+     "instagram": "https://www.instagram.com/haejuck_studio"
+    },
+    "blog": [
+     {
+      "title": "울산 해적 스튜디오 성장앨범 100일 촬영 후기",
+      "url": "https://blog.naver.com/ha_yoni__/224284581684"
+     },
+     {
+      "title": "[울산] 해적스튜디오 아기성장앨범 돌촬영, 가족촬영 후기",
+      "url": "https://blog.naver.com/yuvely_1022/224235025421"
+     },
+     {
+      "title": "[울산] 해적스튜디오 아기성장앨범 200일 촬영 후기",
+      "url": "https://blog.naver.com/yuvely_1022/224181155415"
+     }
+    ],
+    "tags": {
+     "type": []
+    },
+    "moods": [
+     "인물·스튜디오"
+    ],
+    "photo": "images/venues/ulsan-snap-haejuck-1.webp",
+    "photos": [
+     "images/venues/ulsan-snap-haejuck-1.webp",
+     "images/venues/ulsan-snap-haejuck-2.webp",
+     "images/venues/ulsan-snap-haejuck-3.webp",
+     "images/venues/ulsan-snap-haejuck-4.webp"
+    ],
+    "note": "울산 남구 달동 아기사진 전문 스튜디오 · 돌촬영·가족촬영·성장앨범 후기 다수 · 2026-12-31 확인: 네이버 플레이스 '아기사진전문' 방문자리뷰 73·별점 4.65·블로그리뷰 489, 전화 0507-1408-5644. 카카오맵·구글맵 '해적스튜디오'(달동 568-1) 교차 확인. 키워드 울산아기사진·울산돌사진·울산가족사진. 인스타 @haejuck_studio.",
+    "updated_at": "2026-12-31T01:05:00"
+   },
+   {
+    "id": "ulsan-snap-pep",
+    "region": "ulsan",
+    "name": "펩스튜디오",
+    "district": "남구 달동",
+    "area": "남구",
+    "lat": 35.5393772,
+    "lng": 129.3202477,
+    "summary": "울산 달동 아기사진·돌스냅 스튜디오 · 성장앨범",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 150000,
+    "price_unit": "package",
+    "price_status": "reported",
+    "price_text": "백일상·돌상 15만~ · 돌스냅 30만~",
+    "price_note": "네이버 플레이스 등록 메뉴 — 아기단품촬영 230,000원·백일상 돌상 150,000원·돌스냅 300,000원~·성장앨범 550,000원·가족사진 250,000원~·가족행사 촬영 350,000원(2026-12-31 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": "매일 10:00~19:30 (연중무휴)",
+    "phone": "0507-1489-0082",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/38279746",
+     "kakaomap": "http://place.map.kakao.com/25978228"
+    },
+    "blog": [
+     {
+      "title": "울산 아기 성장앨범 펩스튜디오에서!",
+      "url": "https://blog.naver.com/kangch21c/224498760274"
+     },
+     {
+      "title": "[울산 펩스튜디오] 아기 성장앨범 200일 촬영 후기 (내돈내산)",
+      "url": "https://blog.naver.com/dadong221211/224231038223"
+     },
+     {
+      "title": "울산 가성비 아기 성장촬영 펩스튜디오",
+      "url": "https://blog.naver.com/akdlqls603/224159403615"
+     }
+    ],
+    "tags": {
+     "type": []
+    },
+    "moods": [
+     "인물·스튜디오"
+    ],
+    "photo": "images/venues/ulsan-snap-pep-1.webp",
+    "photos": [
+     "images/venues/ulsan-snap-pep-1.webp",
+     "images/venues/ulsan-snap-pep-2.webp",
+     "images/venues/ulsan-snap-pep-3.webp",
+     "images/venues/ulsan-snap-pep-4.webp"
+    ],
+    "note": "울산 남구 달동 아기사진·돌스냅 스튜디오(3층) · 성장앨범·200일·300일·돌스냅 후기 다수 · 2026-12-31 확인: 네이버 플레이스 '사진,스튜디오' 방문자리뷰 6·블로그리뷰 17, 전화 0507-1489-0082. 카카오맵 '펩스튜디오'·구글맵 '펩스튜디오'(달동 634-7) 교차 확인. 키워드 울산돌스냅·울산아기사진·울산성장앨범.",
+    "updated_at": "2026-12-31T01:05:00"
    }
   ],
   "상차림": [
@@ -709,6 +1141,65 @@
     ],
     "note": "색감·디자인 선택지 다양 · 문의 응대 친절 · 풍선 파티전문 · 공개 후기에 금액 미기재",
     "updated_at": "2026-12-25T00:30:00"
+   },
+   {
+    "id": "ulsan-dolsang-meritage",
+    "region": "ulsan",
+    "name": "메리티지 스튜디오",
+    "district": "북구 화봉동",
+    "area": "북구",
+    "lat": 35.5972227,
+    "lng": 129.3679778,
+    "summary": "울산 화봉동 백일상·돌상 셀프 스튜디오 · 대여·촬영",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": "매일 08:00~24:00",
+    "phone": "0507-1356-1187",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1137648308",
+     "kakaomap": "http://place.map.kakao.com/480996452",
+     "blog": "https://blog.naver.com/meritage_sd",
+     "instagram": "https://www.instagram.com/meritage_studio"
+    },
+    "blog": [
+     {
+      "title": "울산 백일상·돌상 비용, 셀프 스튜디오 예약 전 꼭 살펴보셨으면 하....",
+      "url": "https://blog.naver.com/meritage_sd/224531157301"
+     },
+     {
+      "title": "울산 아기100일촬영 셀프스튜디오:)) 송정메리티지스튜디오",
+      "url": "https://blog.naver.com/moombb18/224524424001"
+     },
+     {
+      "title": "울산 메리티지 스튜디오 백일사진 후기｜채광 좋은 셀프스튜디오",
+      "url": "https://blog.naver.com/chaewon8049/224440232850"
+     }
+    ],
+    "tags": {
+     "type": [
+      "백일상",
+      "돌상 대여",
+      "셀프 스튜디오"
+     ]
+    },
+    "photo": "images/venues/ulsan-dolsang-meritage-1.webp",
+    "photos": [
+     "images/venues/ulsan-dolsang-meritage-1.webp",
+     "images/venues/ulsan-dolsang-meritage-2.webp",
+     "images/venues/ulsan-dolsang-meritage-3.webp",
+     "images/venues/ulsan-dolsang-meritage-4.webp"
+    ],
+    "note": "울산 북구 화봉동(송정) 백일상·돌상 셀프 스튜디오 · 대관 스튜디오·백일상 대여·촬영 후기 다수 · 2026-12-31 확인: 네이버 플레이스 '셀프,대여스튜디오' 방문자리뷰 354·별점 4.98·블로그리뷰 136, 전화 0507-1356-1187. 카카오맵·구글맵 '메리티지 스튜디오'(박상진2로 124) 교차 확인. 키워드 백일상·돌상대여·소규모돌잔치·셀프스튜디오. 인스타 @meritage_studio · 가격은 상담 문의.",
+    "updated_at": "2026-12-31T01:05:00"
    }
   ],
   "의상·한복": [
@@ -1035,6 +1526,64 @@
     ],
     "note": "가격 확인 필요 (돌잔치 헤메 업체, 금액 게시 없음) · 운영 확인 2026-12-27: 네이버 플레이스 '메이크업' 방문자리뷰 181·블로그리뷰 96, 전화 0507-1475-1206 · Google 지도 -·0건 운영(확인 필요) · 예약, 무선 인터넷, 방문접수/출장, 단체 이용 가능",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "ulsan-hairmakeup-erica",
+    "region": "ulsan",
+    "name": "에리카메이크업 스튜디오 울산점",
+    "district": "남구 삼산동",
+    "area": "남구",
+    "lat": 35.5449395,
+    "lng": 129.3305221,
+    "summary": "울산 삼산동 메이크업 스튜디오 · 돌잔치·혼주·웨딩 헤어메이크업",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": "예약제(10:00~19:00) · 월 휴무",
+    "phone": "0507-1490-9889",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1641239553",
+     "kakaomap": "http://place.map.kakao.com/553081505",
+     "blog": "https://blog.naver.com/leehyen02",
+     "instagram": "https://www.instagram.com/ericamakeup_ulsan"
+    },
+    "blog": [
+     {
+      "title": "[하또의 돌잔치] 울산 에리카메이크업 스튜디오/ 울산 돌잔치 메이....",
+      "url": "https://blog.naver.com/yjzzz06/223643427773"
+     },
+     {
+      "title": "울산 메이크업샵 추천 에리카메이크업 스튜디오 유지력 좋은 데일....",
+      "url": "https://blog.naver.com/owner5252/224355856292"
+     },
+     {
+      "title": "울산 에리카메이크업 스튜디오 내돈내산 후기",
+      "url": "https://blog.naver.com/dounut_/224274336512"
+     }
+    ],
+    "tags": {
+     "type": [
+      "메이크업"
+     ]
+    },
+    "photo": "images/venues/ulsan-hairmakeup-erica-1.webp",
+    "photos": [
+     "images/venues/ulsan-hairmakeup-erica-1.webp",
+     "images/venues/ulsan-hairmakeup-erica-2.webp",
+     "images/venues/ulsan-hairmakeup-erica-3.webp",
+     "images/venues/ulsan-hairmakeup-erica-4.webp"
+    ],
+    "note": "울산 남구 삼산동 메이크업 스튜디오(2층 202호) · 돌잔치·혼주·웨딩·데일리 헤어메이크업 후기 다수 · 2026-12-31 확인: 네이버 플레이스 '메이크업' 방문자리뷰 142·블로그리뷰 126, 전화 0507-1490-9889. 카카오맵 '에리카 메이크업스튜디오 울산점' 교차 확인 · 키워드 울산돌잔치메이크업·울산웨딩메이크업·울산혼주메이크업. 인스타 @ericamakeup_ulsan · 가격은 상담 문의.",
+    "updated_at": "2026-12-31T01:05:00"
    }
   ],
   "답례품": [
