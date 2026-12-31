@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-30",
+  "verified_date": "2027-01-01",
   "region": "chungnam"
  },
  "categories": {
@@ -200,14 +200,14 @@
      "baek",
      "family"
     ],
-    "price_min": null,
+    "price_min": 60000,
     "price_unit": "person",
-    "price_status": "inquiry",
+    "price_status": "reported",
     "capacity_min": null,
     "capacity_max": null,
     "private_room": true,
     "outside_dolsang": null,
-    "parking": null,
+    "parking": "대형주차장",
     "phone": "041-567-7887",
     "links": {
      "place": "https://map.naver.com/p/entry/place/37653655",
@@ -243,8 +243,11 @@
      "images/venues/chungnam-seungjiwon-1.webp",
      "images/venues/chungnam-seungjiwon-2.webp"
     ],
-    "note": "출장 백일상·돌잔치·상견례 후기 · 주차",
-    "updated_at": "2026-12-25T03:10:00"
+    "note": "천안 백석동 한정식(전 좌석 룸) · 출장 백일상·돌잔치·상견례·칠순 후기 · 2027-01-01 보강: 매일 11:30~21:30 영업(카카오맵 태그 돌잔치·상견례) · 전부 룸(성인 9명+아이 2명 11명 룸 예약 사례) · 예약은 전화·예약금 50,000원 · 효도 한정식코스 1인 60,000원(2026-10 후기) · 대형주차장 · 출장 생신상(알쏭달쏭파티) 연계 후기.",
+    "updated_at": "2027-01-01T01:05:00",
+    "price_text": "효도 한정식코스 1인 6만",
+    "price_note": "효도 한정식코스 1인 60,000원(2026-10 후기, 성인 9명 주문) · 예약금 50,000원 · 전 좌석 룸 · 상견례·돌잔치·칠순 코스 상담",
+    "hours": "매일 11:30~21:30"
    },
    {
     "id": "chungnam-oldmill",

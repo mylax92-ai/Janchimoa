@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-31",
+  "verified_date": "2027-01-01",
   "region": "daejeon"
  },
  "categories": {
@@ -563,6 +563,515 @@
     ],
     "note": "대전 유성 구암동 셀프 돌잔치·백일상 파티룸 · 돌상 패키지 대관(11~12만 원)과 일반 시간 대관 운영 · 2026-12-31 확인: 네이버 플레이스 '장소대여' 방문자리뷰 212·블로그리뷰 62, 전화 0507-1355-2191. 카카오맵 '대전 파티룸 포아워'(동일 주소) 교차 확인. 키워드 대전파티룸·대전돌상·대전브라이덜샤워. 인스타 @forour_partyroom.",
     "updated_at": "2026-12-31T01:05:00"
+   },
+   {
+    "id": "daejeon-venue-bcc-kingdom",
+    "region": "daejeon",
+    "name": "비씨씨킹덤",
+    "district": "서구 탄방동",
+    "area": "서구",
+    "lat": 36.3464255,
+    "lng": 127.3840629,
+    "summary": "대전 탄방동 프리미엄 뷔페 · 사파이어홀·진주홀 돌잔치 연회",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 53000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "평일 디너 5.3만·주말 5.7만",
+    "price_note": "네이버 플레이스 등록 메뉴 — 주말·공휴일(프로모션 적용가) 57,000원·평일 디너(프로모션 적용가) 53,000원·초등학생 29,000원·48개월 이상 미취학 아동 21,000원(2026-12-31 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": "11:30~21:30 (카카오맵 · 월~목 미표기)",
+    "phone": "042-483-7171",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/37774483",
+     "kakaomap": "http://place.map.kakao.com/24898224"
+    },
+    "blog": [
+     {
+      "title": "대전킹덤돌잔치 공원 산책부터 돌상까지",
+      "url": "https://blog.naver.com/lucynpaul_snap/224530601830"
+     },
+     {
+      "title": "대전 킹덤 돌잔치 후기",
+      "url": "https://blog.naver.com/dnjswjd282/224469491961"
+     },
+     {
+      "title": "킹덤 사파이어홀 돌잔치 후기",
+      "url": "https://blog.naver.com/chlekgml0450/224508637529"
+     }
+    ],
+    "tags": {
+     "type": [
+      "뷔페"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "호텔·모던"
+    ],
+    "photo": "images/venues/daejeon-venue-bcc-kingdom-1.webp",
+    "photos": [
+     "images/venues/daejeon-venue-bcc-kingdom-1.webp",
+     "images/venues/daejeon-venue-bcc-kingdom-2.webp",
+     "images/venues/daejeon-venue-bcc-kingdom-3.webp",
+     "images/venues/daejeon-venue-bcc-kingdom-4.webp"
+    ],
+    "note": "대전 서구 탄방동 프리미엄 뷔페(3층) · 사파이어홀·진주홀 등 홀별 돌잔치 후기 다수 · 2026-12-31 확인: 네이버 플레이스 '뷔페' 방문자리뷰 686·블로그리뷰 719, 전화 042-483-7171. 카카오맵·구글맵 '비씨씨킹덤' 영업 중 교차 확인. 키워드 돌잔치·고희연·가족모임·놀이방·주차. 주말·공휴일 57,000원·평일 디너 53,000원·초등 29,000원·미취학 21,000원(프로모션가).",
+    "updated_at": "2027-01-01T01:05:00"
+   },
+   {
+    "id": "daejeon-venue-ramada-hgarden",
+    "region": "daejeon",
+    "name": "라마다대전 에이치가든",
+    "district": "유성구 봉명동",
+    "area": "유성구",
+    "lat": 36.3532067,
+    "lng": 127.3446148,
+    "summary": "대전 유성 라마다 호텔 뷔페 · 돌잔치·가족연 프라이빗 홀",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "price_note": "네이버 플레이스 등록 메뉴 — 조식 뷔페 성인 25,000원(2026-12-31 확인) · 돌잔치·연회 식대는 별도 문의",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "호텔 주차장",
+    "hours": null,
+    "phone": "042-540-1040",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1259894647"
+    },
+    "blog": [
+     {
+      "title": "대전 라마다호텔 에이치가든 - 책가도돌상, 전통의 멋과 품격을 담....",
+      "url": "https://blog.naver.com/brillant2016/224325586744"
+     },
+     {
+      "title": "대전 라마다호텔 프라이빗한 감성의 특별한 첫돌 파티 신상돌상(가....",
+      "url": "https://blog.naver.com/theganu/224011661066"
+     },
+     {
+      "title": "대전 라마다 호텔 에이치가든 돌잔치 코스요리",
+      "url": "https://blog.naver.com/nannyun79/221955890213"
+     }
+    ],
+    "tags": {
+     "type": [
+      "호텔",
+      "뷔페"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "호텔·모던",
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/daejeon-venue-ramada-hgarden-1.webp",
+    "photos": [
+     "images/venues/daejeon-venue-ramada-hgarden-1.webp",
+     "images/venues/daejeon-venue-ramada-hgarden-2.webp",
+     "images/venues/daejeon-venue-ramada-hgarden-3.webp",
+     "images/venues/daejeon-venue-ramada-hgarden-4.webp"
+    ],
+    "note": "대전 유성구 봉명동 라마다 바이 윈덤 대전 3층 뷔페 · 책가도 돌상·신상 돌상 등 프라이빗 첫돌 파티 후기 · 2026-12-31 확인: 네이버 플레이스 '뷔페' 방문자리뷰 239·블로그리뷰 87, 전화 042-540-1040. 구글맵 '에이치가든'·'라마다 바이 윈덤 대전' 영업 중 교차 확인(카카오맵 미등록). 키워드 대전돌잔치·대전호텔예식·케이터링. 조식 뷔페 성인 25,000원 · 돌잔치 식대는 상담 문의.",
+    "updated_at": "2027-01-01T01:05:00"
+   },
+   {
+    "id": "daejeon-venue-dodam",
+    "region": "daejeon",
+    "name": "도담한정식",
+    "district": "중구 유천동",
+    "area": "중구",
+    "lat": 36.3187714,
+    "lng": 127.4012561,
+    "summary": "대전 유천동 퓨전한정식 · 룸 돌잔치·상견례·회갑연",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 14900,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "한정식 1.49만~ (평일 점심)",
+    "price_note": "네이버 플레이스 등록 메뉴 — 행복(평일 점심) 14,900원·감사 17,900원·은혜 24,900원·사랑합니다 35,000원(2026-12-31 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": "화~일 11:00~21:30 (카카오맵 · 월 미표기)",
+    "phone": "0507-1376-4770",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/31106483",
+     "kakaomap": "http://place.map.kakao.com/456837189"
+    },
+    "blog": [
+     {
+      "title": "대전 상견례 한정식[도담한정식] 돌잔치 가족외식 추천! 가격 주차",
+      "url": "https://blog.naver.com/happymeal0225/224461989721"
+     },
+     {
+      "title": "대전 상견례 식당 도담한정식 부모님 생신, 가족모임까지 퓨전한정....",
+      "url": "https://blog.naver.com/o3oz0528/224502747473"
+     },
+     {
+      "title": "대전 중구 유천동 한정식 맛집 도담한정식｜상견례·가족모임·환갑....",
+      "url": "https://blog.naver.com/sophia8041/224467848072"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/daejeon-venue-dodam-1.webp",
+    "photos": [
+     "images/venues/daejeon-venue-dodam-1.webp",
+     "images/venues/daejeon-venue-dodam-2.webp",
+     "images/venues/daejeon-venue-dodam-3.webp",
+     "images/venues/daejeon-venue-dodam-4.webp"
+    ],
+    "note": "대전 중구 유천동 퓨전한정식(계백로1630번길) · 돌잔치·상견례·회갑연·가족모임 후기 다수 · 2026-12-31 확인: 네이버 플레이스 '한정식' 방문자리뷰 506·블로그리뷰 742, 전화 0507-1376-4770. 카카오맵(태그 돌잔치·상견례)·구글맵 '도담한정식' 영업 중 교차 확인. 코스 14,900원(행복)·17,900원(감사)·24,900원(은혜)·35,000원(사랑합니다).",
+    "updated_at": "2027-01-01T01:05:00"
+   },
+   {
+    "id": "daejeon-venue-hiel",
+    "region": "daejeon",
+    "name": "히엘플레이스",
+    "district": "서구 관저동",
+    "area": "서구",
+    "lat": 36.2941257,
+    "lng": 127.3362167,
+    "summary": "대전 관저동 소규모 돌잔치 단독 파티룸 · 스몰웨딩 공간대여",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 80000,
+    "price_unit": "package",
+    "price_status": "reported",
+    "price_text": "평일 1시간 8만 · 주말 문의",
+    "price_note": "네이버 플레이스 등록 메뉴 — 평일 1시간 80,000원 · 주말 오전/오후타임 문의(2026-12-31 확인) · 돌상·스냅 등 옵션 별도",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": "예약제(시간제 대관)",
+    "phone": "0507-1335-7926",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1461447094",
+     "kakaomap": "http://place.map.kakao.com/1708294555"
+    },
+    "blog": [
+     {
+      "title": "[대전 관저동] 소규모 돌잔치, 히엘플레이스",
+      "url": "https://blog.naver.com/emom_s2/224165751583"
+     },
+     {
+      "title": "#2. 쌍둥이 돌잔치 장소 - 대전 히엘플레이스 내돈내산 후기",
+      "url": "https://blog.naver.com/onssmom225/224315039680"
+     },
+     {
+      "title": "대전 소규모 돌잔치 단독 파티룸 히엘플레이스",
+      "url": "https://blog.naver.com/sanglove3535/224087447841"
+     }
+    ],
+    "tags": {
+     "type": [
+      "파티룸"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/daejeon-venue-hiel-1.webp",
+    "photos": [
+     "images/venues/daejeon-venue-hiel-1.webp",
+     "images/venues/daejeon-venue-hiel-2.webp",
+     "images/venues/daejeon-venue-hiel-3.webp",
+     "images/venues/daejeon-venue-hiel-4.webp"
+    ],
+    "note": "대전 서구 관저동 단독 파티룸 · 직계가족 소규모 돌잔치·쌍둥이 돌잔치·스몰웨딩 후기 다수 · 2026-12-31 확인: 네이버 플레이스 '장소대여' 방문자리뷰 19·블로그리뷰 88, 전화 0507-1335-7926. 카카오맵 '히엘플레이스'(태그 소규모파티·파티룸) 교차 확인. 키워드 대전돌잔치·관저동돌잔치·대전파티룸·대전스몰웨딩·대전칠순잔치. 평일 1시간 80,000원 · 주말 타임 문의.",
+    "updated_at": "2027-01-01T01:05:00"
+   },
+   {
+    "id": "daejeon-venue-bridal-luna",
+    "region": "daejeon",
+    "name": "대전 파티룸 브라이덜 루나",
+    "district": "중구 은행동",
+    "area": "중구",
+    "lat": 36.3284841,
+    "lng": 127.428722,
+    "summary": "대전 은행동 파티룸 · 16인까지 돌잔치·백일·브라이덜샤워",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 120000,
+    "price_unit": "package",
+    "price_status": "reported",
+    "price_text": "평일 2시간 12만 · 주말 2시간 16만 (5인 기준)",
+    "price_note": "네이버 플레이스 등록 메뉴 — 평일 2시간 120,000원·3시간 150,000원·4시간 210,000원 / 주말 2시간 160,000원·3시간 210,000원·4시간 290,000원(5인 기준, 6인부터 1인당 10,000원 추가) · 16명 수용 · 꽃컨셉 50,000원·드레스 30벌 100,000원·생화컨셉 별도(2026-12-31 확인)",
+    "capacity_min": null,
+    "capacity_max": 16,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": "매일 10:00~22:00",
+    "phone": "0507-1355-4054",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1248844468",
+     "kakaomap": "http://place.map.kakao.com/924550581",
+     "blog": "https://blog.naver.com/luna_partyplace"
+    },
+    "blog": [
+     {
+      "title": "대전 돌잔치·백일잔치 장소 추천 | 가족 16인까지 모이는 은행동 파....",
+      "url": "https://blog.naver.com/luna_partyplace/224501766516"
+     },
+     {
+      "title": "대전 파티룸 브라이덜 루나 셀프 웨딩촬영, 성심당까지 풀코스",
+      "url": "https://blog.naver.com/momdreamz/224437481853"
+     },
+     {
+      "title": "대전 브라이덜샤워 파티룸 브라이덜 루나, 몸만 오세요｜꽃·드레스....",
+      "url": "https://blog.naver.com/luna_partyplace/224514837270"
+     }
+    ],
+    "tags": {
+     "type": [
+      "파티룸"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/daejeon-venue-bridal-luna-1.webp",
+    "photos": [
+     "images/venues/daejeon-venue-bridal-luna-1.webp",
+     "images/venues/daejeon-venue-bridal-luna-2.webp",
+     "images/venues/daejeon-venue-bridal-luna-3.webp",
+     "images/venues/daejeon-venue-bridal-luna-4.webp"
+    ],
+    "note": "대전 중구 은행동(중앙로역) 파티룸(2층 201호) · 가족 16인까지 돌잔치·백일잔치·브라이덜샤워·셀프웨딩 촬영 · 2026-12-31 확인: 네이버 플레이스 '장소대여' 방문자리뷰 323·블로그리뷰 157, 전화 0507-1355-4054. 카카오맵 '대전파티룸 브라이덜루나'·구글맵 교차 확인. 키워드 돌잔치·백일잔치·스몰웨딩·파티룸. 시간제 대관(평일 2시간 12만 원~) · 꽃장식·드레스 대여 옵션.",
+    "updated_at": "2027-01-01T01:05:00"
+   },
+   {
+    "id": "sejong-latium-sejong",
+    "region": "daejeon",
+    "name": "라띠움 세종점",
+    "district": "고운동",
+    "area": "세종시",
+    "lat": 36.5202927,
+    "lng": 127.2360702,
+    "summary": "세종 고운동 10인 미만 소규모 돌잔치 전문 공간 · 80패키지",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 39000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "한상차림 1인 3.9만 · 돌잔치 패키지 별도",
+    "price_note": "네이버 플레이스 등록 메뉴 — 한상차림 39,000원(2026-12-31 확인) · 돌잔치 상담 패키지(80패키지 등)는 별도 문의",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": "월~금 10:00~18:00 · 토·일 10:00~21:00",
+    "phone": "0507-1336-3144",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1131821898",
+     "kakaomap": "http://place.map.kakao.com/2062890042",
+     "blog": "https://blog.naver.com/ads64"
+    },
+    "blog": [
+     {
+      "title": "세종 소규모 돌잔치 장소 추천, “라띠움 세종점” 돌잔치 후기 (10....",
+      "url": "https://blog.naver.com/hyeimish_daily/224293951830"
+     },
+     {
+      "title": "세종 소규모 돌잔치 하기좋은 장소 라띠움 세종점",
+      "url": "https://blog.naver.com/sya4444/224176690346"
+     },
+     {
+      "title": "소규모 돌잔치 답사 및 계약 후기-라띠움 세종점",
+      "url": "https://blog.naver.com/yeeunlee7/224077156217"
+     }
+    ],
+    "tags": {
+     "type": [
+      "파티룸"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/sejong-latium-sejong-1.webp",
+    "photos": [
+     "images/venues/sejong-latium-sejong-1.webp",
+     "images/venues/sejong-latium-sejong-2.webp",
+     "images/venues/sejong-latium-sejong-3.webp",
+     "images/venues/sejong-latium-sejong-4.webp"
+    ],
+    "note": "세종 고운동(가락마을) 소규모 돌잔치 전문 공간(2층) · 10인 미만 직계가족 돌잔치·80패키지 답사·계약 후기 다수 · 2026-12-31 확인: 네이버 플레이스 '이벤트,파티' 방문자리뷰 221·블로그리뷰 70, 전화 0507-1336-3144. 카카오맵 '라띠움'(마음안1로 137, 태그 돌잔치·가족행사) 교차 확인. 키워드 세종소규모돌잔치·세종돌잔치장소. 네이버 메뉴 한상차림 39,000원 · 돌잔치 패키지는 상담 문의.",
+    "updated_at": "2027-01-01T01:05:00"
+   },
+   {
+    "id": "sejong-dining-monde",
+    "region": "daejeon",
+    "name": "다이닝몽드 세종점",
+    "district": "어진동",
+    "area": "세종시",
+    "lat": 36.4950974,
+    "lng": 127.2621649,
+    "summary": "세종 어진동 돌잔치 전문 다이닝 · 단독홀·돌상·성장영상 패키지",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "price_note": "돌잔치 패키지에 돌상·과일·떡·케이크·꽃장식·성장동영상·모바일 초대장 포함(블로그 후기, 2026) · 스테이크&세미뷔페 · 금액은 상담 견적",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "무료 주차(시간 무관)",
+    "hours": "월~금 10:00~18:00 · 토 10:00~21:00 · 일 10:00~18:00",
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/2068014796",
+     "kakaomap": "http://place.map.kakao.com/1736973114",
+     "instagram": "https://www.instagram.com/dm_sejong"
+    },
+    "blog": [
+     {
+      "title": "[세종 어진동] 다이닝몽드 세종점 돌잔치 하객입장 꼼꼼후기!(사진....",
+      "url": "https://blog.naver.com/ttlr_16/224486565823"
+     },
+     {
+      "title": "(돌잔치)다이닝몽드 세종점 계약후기",
+      "url": "https://blog.naver.com/hnjk8758/224505238186"
+     },
+     {
+      "title": "세종 돌잔치 장소 추천, 다이닝몽드 세종점 직접 방문하고 계약한 ....",
+      "url": "https://blog.naver.com/hshmanse1/224522780406"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한식"
+     ],
+     "room": [
+      "단독"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/sejong-dining-monde-1.webp",
+    "photos": [
+     "images/venues/sejong-dining-monde-1.webp",
+     "images/venues/sejong-dining-monde-2.webp",
+     "images/venues/sejong-dining-monde-3.webp",
+     "images/venues/sejong-dining-monde-4.webp"
+    ],
+    "note": "세종 어진동(에비뉴힐) 돌잔치 전문 다이닝 · 단독홀·돌상 패키지·하객입장 후기 다수(2026-11~12) · 2026-12-31 확인: 네이버 플레이스 '한식' 블로그리뷰 61(방문자리뷰 미집계), 전화 미등록(인스타 @dm_sejong). 카카오맵 '다이닝몽드 세종점'(태그 돌잔치) 교차 확인. 돌상+과일·떡·케이크·꽃장식·성장동영상·모바일 초대장 패키지 · 주차 무료(시간 무관) · 제휴 스냅 선택.",
+    "updated_at": "2027-01-01T01:05:00"
+   },
+   {
+    "id": "sejong-hanjeongdam",
+    "region": "daejeon",
+    "name": "한정담 세종본점",
+    "district": "금남면",
+    "area": "세종시",
+    "lat": 36.4545258,
+    "lng": 127.2851362,
+    "summary": "세종 금남면 룸 한정식 · 보리굴비 명장 · 돌 가족식사·상견례",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 25000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "보리굴비 한상 3만·떡갈비 한상 2.5만·명인의 귀한상 5.9만",
+    "price_note": "네이버 플레이스 등록 메뉴(2026-12-28 확인) — 명인의 귀한상 59,000원·명인의 손님상 42,000원·보리굴비 한상 30,000원·만년 떡갈비 한상 25,000원",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": "매일 11:00~21:00 (카카오맵 21:10 표기 · 블로그 20:30 안내)",
+    "phone": "0507-1463-6277",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1489727525",
+     "kakaomap": "http://place.map.kakao.com/502705569",
+     "blog": "https://blog.naver.com/runi6277"
+    },
+    "blog": [
+     {
+      "title": "세종 룸 한정식 [한정담 세종본점] 아기 돌 가족식사 12명 모임 후기 ....",
+      "url": "https://blog.naver.com/tnals8426/224461461037"
+     },
+     {
+      "title": "세종돌사진 한정담 세종 본점 돌잔치 스냅 후기",
+      "url": "https://blog.naver.com/photographer_jete/224090499809"
+     },
+     {
+      "title": "세종한정식 맛집 만년한정담 세종본점, 상견례 식당으로 좋은 이유?",
+      "url": "https://blog.naver.com/kkoyoarchive/224396858538"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/sejong-hanjeongdam-1.webp",
+    "photos": [
+     "images/venues/sejong-hanjeongdam-1.webp",
+     "images/venues/sejong-hanjeongdam-2.webp",
+     "images/venues/sejong-hanjeongdam-3.webp",
+     "images/venues/sejong-hanjeongdam-4.webp"
+    ],
+    "note": "세종 금남면 룸 한정식(1층) · 보리굴비·게장 정식 · 아기 돌 가족식사 12명 모임·돌잔치 스냅·상견례 후기 다수 · 2026-12-31 확인: 네이버 플레이스 '한정식' 방문자리뷰 707·블로그리뷰 1,492, 전화 0507-1463-6277. 카카오맵 '만년한정담 세종점'(발산1길 35)·구글맵 교차 확인. 키워드 세종한정식·세종상견례·돌잔치. 메뉴 25,000~59,000원.",
+    "updated_at": "2027-01-01T01:05:00"
    }
   ],
   "스냅·영상": [
@@ -914,6 +1423,190 @@
     ],
     "note": "대전 서구 탄방동 아기사진 전문 스튜디오(삼우빌딩 5층) · 돌촬영·100일·50일·주니어·만삭 후기 다수 · 2026-12-31 확인: 네이버 플레이스 '사진,스튜디오' 방문자리뷰 570·블로그리뷰 538, 전화 042-484-1253. 카카오맵 '베이비파스텔스튜디오 대전점'·구글맵 '베이비파스텔 대전점' 교차 확인. 인스타 @pastel_daejeon · 가격은 상담 문의.",
     "updated_at": "2026-12-31T01:05:00"
+   },
+   {
+    "id": "daejeon-snap-siwol",
+    "region": "daejeon",
+    "name": "시월의사진관 관저점",
+    "district": "서구 관저동",
+    "area": "서구",
+    "lat": 36.300487,
+    "lng": 127.3351545,
+    "summary": "대전 관저동 사진관 · 돌사진·백일사진·가족·증명사진",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": "화~토 10:00~19:00 (카카오맵 · 일·월 미표기)",
+    "phone": "0507-1471-5772",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1217473046",
+     "kakaomap": "http://place.map.kakao.com/1707338581"
+    },
+    "blog": [
+     {
+      "title": "[내돈내산] 시월의사진관 돌사진 후기",
+      "url": "https://blog.naver.com/toomuchth_azumi/224486891197"
+     },
+     {
+      "title": "[내돈내산] 대전 아기사진 스튜디오, 시월의사진관 관저점 백일사진....",
+      "url": "https://blog.naver.com/reumong/224475328887"
+     },
+     {
+      "title": "둘째 백일사진 & 첫 남매 사진 기념 \" 시월의 사진관 관저점 \"",
+      "url": "https://blog.naver.com/jiin1oo4/224514196846"
+     }
+    ],
+    "tags": {
+     "type": [
+      "아기사진",
+      "가족사진"
+     ]
+    },
+    "moods": [
+     "인물·스튜디오"
+    ],
+    "photo": "images/venues/daejeon-snap-siwol-1.webp",
+    "photos": [
+     "images/venues/daejeon-snap-siwol-1.webp",
+     "images/venues/daejeon-snap-siwol-2.webp",
+     "images/venues/daejeon-snap-siwol-3.webp",
+     "images/venues/daejeon-snap-siwol-4.webp"
+    ],
+    "note": "대전 서구 관저동 사진관(관저중로 94 2층) · 돌사진·백일사진·가족사진·만삭·증명사진 후기 다수 · 2026-12-31 확인: 네이버 플레이스 '아기사진전문' 방문자리뷰 231·블로그리뷰 259, 전화 0507-1471-5772. 카카오맵 '시월의사진관 관저점'·구글맵 '시월의사진관' 교차 확인. 키워드 대전사진관·관저동가족사진·관저동증명사진. 가격은 상담 문의.",
+    "updated_at": "2027-01-01T01:05:00"
+   },
+   {
+    "id": "sejong-studio-saeneul",
+    "region": "daejeon",
+    "name": "스튜디오 새늘",
+    "district": "한솔동",
+    "area": "세종시",
+    "lat": 36.4799323,
+    "lng": 127.2534132,
+    "summary": "세종 한솔동 아기사진·셀프 스튜디오 · 달항아리 돌사진·돌포스터",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": "매일 10:00~18:00 (연중무휴)",
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1078649944",
+     "kakaomap": "http://place.map.kakao.com/1666723109",
+     "blog": "https://blog.naver.com/studioclosed",
+     "instagram": "https://www.instagram.com/studio.saeneul"
+    },
+    "blog": [
+     {
+      "title": "세종 돌사진 '스튜디오 새늘' 달항아리 사진 후기",
+      "url": "https://blog.naver.com/melprin/224354214680"
+     },
+     {
+      "title": "세종 돌촬영 스튜디오 새늘 후기, 꼭 남기고 싶었던 달항아리 돌사....",
+      "url": "https://blog.naver.com/alsl091500/224476300842"
+     },
+     {
+      "title": "세종 아기 돌사진 스튜디오 촬영 달항아리 사진 가격 쌍둥이 포토테....",
+      "url": "https://blog.naver.com/chanbabman/224426932554"
+     }
+    ],
+    "tags": {
+     "type": [
+      "아기사진",
+      "돌스냅"
+     ],
+     "room": []
+    },
+    "moods": [
+     "인물·스튜디오",
+     "한옥·전통"
+    ],
+    "photo": "images/venues/sejong-studio-saeneul-1.webp",
+    "photos": [
+     "images/venues/sejong-studio-saeneul-1.webp",
+     "images/venues/sejong-studio-saeneul-2.webp",
+     "images/venues/sejong-studio-saeneul-3.webp",
+     "images/venues/sejong-studio-saeneul-4.webp"
+    ],
+    "note": "세종 한솔동 아기사진·셀프 스튜디오(세종센터빌딩 405호) · 달항아리 돌사진·백일사진·돌포스터·파티룸 대관 · 2026-12-31 확인: 네이버 플레이스 '사진,스튜디오' 방문자리뷰 185·별점 4.95·블로그리뷰 51, 전화 미등록(인스타 @studio.saeneul). 카카오맵 '스튜디오새늘'(태그 돌사진·셀프스튜디오·가족사진) 교차 확인. 키워드 세종돌사진·세종아기사진. 가격은 상담 문의.",
+    "updated_at": "2027-01-01T01:05:00"
+   },
+   {
+    "id": "sejong-la-villa-studio",
+    "region": "daejeon",
+    "name": "라빌라스튜디오 세종점",
+    "district": "보람동",
+    "area": "세종시",
+    "lat": 36.481173,
+    "lng": 127.289392,
+    "summary": "세종 보람동 감성 아기사진 스튜디오 · 돌촬영·백일·가족사진",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": null,
+    "price_unit": "package",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": "수~일 09:00~18:00 (월·화 휴무)",
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/2074968361",
+     "kakaomap": "http://place.map.kakao.com/566475024",
+     "instagram": "https://www.instagram.com/la.villa_sejong"
+    },
+    "blog": [
+     {
+      "title": "[라빌라 스튜디오] 세종 감성 스튜디오 · 아기사진 추천│서율이 돌....",
+      "url": "https://blog.naver.com/2yul_ment/224352126248"
+     },
+     {
+      "title": "대전아기사진 라빌라스튜디오 세종점 크리스마스 촬영기 돌촬영",
+      "url": "https://blog.naver.com/jovely____/224519706851"
+     },
+     {
+      "title": "라빌라 스튜디오 세종점 돌사진 후기",
+      "url": "https://blog.naver.com/heeho_party/224518966537"
+     }
+    ],
+    "tags": {
+     "type": [
+      "아기사진",
+      "돌스냅"
+     ],
+     "room": []
+    },
+    "moods": [
+     "인물·스튜디오",
+     "감성·자연광"
+    ],
+    "photo": "images/venues/sejong-la-villa-studio-1.webp",
+    "photos": [
+     "images/venues/sejong-la-villa-studio-1.webp",
+     "images/venues/sejong-la-villa-studio-2.webp",
+     "images/venues/sejong-la-villa-studio-3.webp",
+     "images/venues/sejong-la-villa-studio-4.webp"
+    ],
+    "note": "세종 보람동 아기사진 스튜디오(시청대로 163 301호) · 돌촬영·백일 100일·200일·가족사진 후기 다수 · 2026-12-31 확인: 네이버 플레이스 '아기사진전문' 방문자리뷰 98·별점 4.98·블로그리뷰 49, 전화 미등록(인스타 @la.villa_sejong). 카카오맵 '라빌라스튜디오 세종점' 교차 확인. 100% 예약제 · 가격표는 상담 문의.",
+    "updated_at": "2027-01-01T01:05:00"
    }
   ],
   "상차림": [
@@ -1178,6 +1871,67 @@
     ],
     "note": "대전 서구 관저동 출장 돌상·백일상·생신상 상차림 및 셀프 대여 · 대전·세종·공주·청주 소규모 돌잔치 상차림 후기(2026-06~08) · 2026-12-31 확인: 네이버 플레이스 '이벤트,파티' 방문자리뷰 1·블로그리뷰 105, 전화번호 미표기(네이버). 카카오맵 '스윗모먼트'(동일 주소) 교차 확인. 인스타 @sweet_moment_0920 · 블로그 blog.naver.com/sweetmoment__.",
     "updated_at": "2026-12-31T01:05:00"
+   },
+   {
+    "id": "sejong-bebe-u",
+    "region": "daejeon",
+    "name": "베베유",
+    "district": "보람동",
+    "area": "세종시",
+    "lat": 36.47781,
+    "lng": 127.2878469,
+    "summary": "세종 보람동 셀프 백일·돌 스튜디오 · 백일상·돌상 대여·촬영",
+    "purposes": [
+     "baek"
+    ],
+    "price_min": 70000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "셀프스튜디오 7만 · 픽업 대여 8만",
+    "price_note": "네이버 플레이스 등록 메뉴 — [셀프스튜디오] 백일상·돌상 이용 70,000원·[픽업] 백일상&돌상(1박2일) 80,000원·백일·돌 한복/드레스 대여 10,000원·돌잡이용품 5,000원·범보의자 8,000원·접이식테이블 10,000원(2026-12-31 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": "24시간(예약제)",
+    "phone": "0507-1482-2085",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1685406661",
+     "kakaomap": "http://place.map.kakao.com/1183383574",
+     "blog": "https://blog.naver.com/laswl4090",
+     "instagram": "https://www.instagram.com/bebe.u_"
+    },
+    "blog": [
+     {
+      "title": "세종백일상대여 돌상대여 추천! 베베유 셀프돌상대여와 셀프백일상....",
+      "url": "https://blog.naver.com/laswl4090/224482642334"
+     },
+     {
+      "title": "세종 백일상 스튜디오 베베유 아기 한복 드레스 셀프 촬영 후기",
+      "url": "https://blog.naver.com/lovely_mybaby21/224535889198"
+     },
+     {
+      "title": "세종백일상스튜디오 베베유, 한복부터 백일상까지 아기 셀프촬영 ....",
+      "url": "https://blog.naver.com/jhl3900/224525695429"
+     }
+    ],
+    "tags": {
+     "type": [
+      "백일상",
+      "돌상 대여",
+      "셀프 스튜디오"
+     ]
+    },
+    "photo": "images/venues/sejong-bebe-u-1.webp",
+    "photos": [
+     "images/venues/sejong-bebe-u-1.webp",
+     "images/venues/sejong-bebe-u-2.webp",
+     "images/venues/sejong-bebe-u-3.webp",
+     "images/venues/sejong-bebe-u-4.webp"
+    ],
+    "note": "세종 보람동(한누리대로 2149 7층) 셀프 백일·돌 스튜디오 · 백일상·돌상 대여·아기 한복·드레스·셀프 촬영 후기 다수 · 2026-12-31 확인: 네이버 플레이스 '소품대여' 방문자리뷰 4·별점 5.0·블로그리뷰 31, 전화 0507-1482-2085. 카카오맵 '베베유'(태그 세종돌상대여·세종백일상대여) 교차 확인. 인스타 @bebe.u_ · 셀프스튜디오 70,000원·픽업 대여 80,000원.",
+    "updated_at": "2027-01-01T01:05:00"
    }
   ],
   "의상·한복": [
@@ -1517,6 +2271,116 @@
     ],
     "note": "대전 서구 둔산동 한복대여·혼주한복·맞춤정장·혼주메이크업 토탈샵 · 돌복(돌잔치 한복) 안내 후기 · 2026-12-31 확인: 네이버 플레이스 '한복대여' 방문자리뷰 169·별점 4.98·블로그리뷰 96, 전화 0507-1474-3496. 카카오맵 '한수화'(동일 주소) 교차 확인(구글맵은 한수커피로 오표기). 키워드 돌한복·대전한복대여·대전혼주한복. 인스타 @hansuhwa.official.",
     "updated_at": "2026-12-31T01:05:00"
+   },
+   {
+    "id": "sejong-eunbit-hanbok",
+    "region": "daejeon",
+    "name": "은빛한복",
+    "district": "나성동",
+    "area": "세종시",
+    "lat": 36.4941878,
+    "lng": 127.2556871,
+    "summary": "세종 나성동 한복대여 · 돌잔치 한복·혼주·가족한복",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": null,
+    "phone": "0507-1398-5008",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/2067097173",
+     "kakaomap": "http://place.map.kakao.com/1253471280",
+     "instagram": "https://www.instagram.com/eunbit_hanbok"
+    },
+    "blog": [
+     {
+      "title": "세종 돌잔치 한복대여 [은빛한복] 계약 후기",
+      "url": "https://blog.naver.com/bbo_ming51/224418168667"
+     },
+     {
+      "title": "세종 혼주한복 | 나성동 ‘은빛한복’ 혼주한복부터 가족한복까지 ....",
+      "url": "https://blog.naver.com/qkrthgus03/224474611848"
+     },
+     {
+      "title": "세종시 나성동 은빛 한복 /내돈 내산",
+      "url": "https://blog.naver.com/yj_26_/224440033489"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "photo": "images/venues/sejong-eunbit-hanbok-1.webp",
+    "photos": [
+     "images/venues/sejong-eunbit-hanbok-1.webp",
+     "images/venues/sejong-eunbit-hanbok-2.webp",
+     "images/venues/sejong-eunbit-hanbok-3.webp",
+     "images/venues/sejong-eunbit-hanbok-4.webp"
+    ],
+    "note": "세종 나성동 한복대여(한누리대로 331 1층) · 돌잔치 한복·혼주한복·가족한복 대여 후기 · 2026-12-31 확인: 네이버 플레이스 '한복대여' 방문자리뷰 90·별점 4.99·블로그리뷰 7, 전화 0507-1398-5008. 카카오맵 '은빛한복'(태그 세종시한복대여·세종혼주한복) 교차 확인. 인스타 @eunbit_hanbok · 블로그 '세종 돌잔치 한복대여 [은빛한복] 계약 후기'(2026-09). 가격은 상담 문의.",
+    "updated_at": "2027-01-01T01:05:00"
+   },
+   {
+    "id": "sejong-flora-hanbok",
+    "region": "daejeon",
+    "name": "플로라한복",
+    "district": "나성동",
+    "area": "세종시",
+    "lat": 36.4864392,
+    "lng": 127.2574385,
+    "summary": "세종 나성동 한복대여 · 아기 돌한복·혼주·가족한복",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": "금·토 10:00~18:00 (카카오맵 · 일·월 미표기)",
+    "phone": "0507-1420-0184",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/66952011",
+     "kakaomap": "http://place.map.kakao.com/1653738863",
+     "blog": "https://blog.naver.com/superstar241"
+    },
+    "blog": [
+     {
+      "title": "세종시한복 세종시한복대여 플로라한복｜특별한 우리 아기 돌잔치 ....",
+      "url": "https://blog.naver.com/superstar241/224518484048"
+     },
+     {
+      "title": "세종 돌잔치 가족한복 추천｜우리 아기의 첫 번째 생일, 플로라한복....",
+      "url": "https://blog.naver.com/superstar241/224502169060"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "photo": "images/venues/sejong-flora-hanbok-1.webp",
+    "photos": [
+     "images/venues/sejong-flora-hanbok-1.webp",
+     "images/venues/sejong-flora-hanbok-2.webp",
+     "images/venues/sejong-flora-hanbok-3.webp",
+     "images/venues/sejong-flora-hanbok-4.webp"
+    ],
+    "note": "세종 나성동 한복대여(에스제이타워 304호) · 아기 돌잔치 한복·혼주·가족한복 대여 후기 · 2026-12-31 확인: 네이버 플레이스 '한복대여' 방문자리뷰 60·블로그리뷰 32, 전화 0507-1420-0184. 카카오맵 '플로라한복' 교차 확인. 블로그 blog.naver.com/superstar241 · '세종 돌잔치 가족한복 추천'(2026-12)·'아기 돌잔치 한복'(2026-12). 가격은 상담 문의.",
+    "updated_at": "2027-01-01T01:05:00"
    }
   ],
   "헤메": [
@@ -1726,6 +2590,116 @@
     ],
     "note": "대전 서구 갈마동 메이크업·헤어샵(리쥬파크 205호) · 돌잔치·혼주·웨딩촬영·데일리 헤어메이크업 후기 다수 · 2026-12-31 확인: 네이버 플레이스 '메이크업' 방문자리뷰 501·별점 4.98·블로그리뷰 255, 전화 0507-1338-3995. 카카오맵·구글맵 '원스에이치'(동일 주소) 교차 확인 · 키워드 대전돌잔치메이크업. 인스타 @one_s__h.",
     "updated_at": "2026-12-31T01:05:00"
+   },
+   {
+    "id": "sejong-miyu-makeup",
+    "region": "daejeon",
+    "name": "미유메이크업",
+    "district": "새롬동",
+    "area": "세종시",
+    "lat": 36.4841717,
+    "lng": 127.2510858,
+    "summary": "세종 새롬동 헤어·메이크업샵 · 돌잔치·혼주·하객 메이크업",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": "예약제",
+    "phone": "0507-1378-8170",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/35085268",
+     "kakaomap": "http://place.map.kakao.com/610054346",
+     "instagram": "https://www.instagram.com/miyu_make_up_official"
+    },
+    "blog": [
+     {
+      "title": "세종 헤어/메이크업샵 추천 / 미유메이크업 /돌잔치메이크업",
+      "url": "https://blog.naver.com/pigthf1/224412452564"
+     },
+     {
+      "title": "세종 혼주 하객 헤어 메이크업 내돈내산 추천 미유메이크업",
+      "url": "https://blog.naver.com/choikw89/223834052857"
+     },
+     {
+      "title": "세종 메이크업 미유메이크업 새롬동 헤어메이크업샵 추천",
+      "url": "https://blog.naver.com/8810020/223768554088"
+     }
+    ],
+    "tags": {
+     "type": [
+      "메이크업"
+     ]
+    },
+    "photo": "images/venues/sejong-miyu-makeup-1.webp",
+    "photos": [
+     "images/venues/sejong-miyu-makeup-1.webp",
+     "images/venues/sejong-miyu-makeup-2.webp",
+     "images/venues/sejong-miyu-makeup-3.webp",
+     "images/venues/sejong-miyu-makeup-4.webp"
+    ],
+    "note": "세종 새롬동 헤어·메이크업샵(새롬중앙1로 13) · 돌잔치·혼주·하객 헤어메이크업 후기 · 2026-12-31 확인: 네이버 플레이스 '메이크업' 방문자리뷰 152·별점 4.96·블로그리뷰 123, 전화 0507-1378-8170. 카카오맵 '미유메이크업'·구글맵 교차 확인. 인스타 @miyu_make_up_official · 블로그 '세종 헤어/메이크업샵 추천 / 미유메이크업 / 돌잔치메이크업'(2026-09). 가격은 상담 문의.",
+    "updated_at": "2027-01-01T01:05:00"
+   },
+   {
+    "id": "sejong-genie-sisters",
+    "region": "daejeon",
+    "name": "제니시스터즈",
+    "district": "나성동",
+    "area": "세종시",
+    "lat": 36.4902603,
+    "lng": 127.2588736,
+    "summary": "세종 나성동 헤어·메이크업 스튜디오 · 돌잔치·웨딩 메이크업",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": "예약제",
+    "phone": "0507-1316-5810",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1639927479",
+     "kakaomap": "http://place.map.kakao.com/2099150234",
+     "blog": "https://blog.naver.com/jennyspecial"
+    },
+    "blog": [
+     {
+      "title": "세종 웨딩메이크업, 중요한 날 제니시스터즈가 메이크업하는 방법",
+      "url": "https://blog.naver.com/jennyspecial/224389672915"
+     },
+     {
+      "title": "세종메이크업/제니시스터즈의 러블리메이크업",
+      "url": "https://blog.naver.com/jennyspecial/224536378043"
+     }
+    ],
+    "tags": {
+     "type": [
+      "메이크업"
+     ]
+    },
+    "photo": "images/venues/sejong-genie-sisters-1.webp",
+    "photos": [
+     "images/venues/sejong-genie-sisters-1.webp",
+     "images/venues/sejong-genie-sisters-2.webp",
+     "images/venues/sejong-genie-sisters-3.webp",
+     "images/venues/sejong-genie-sisters-4.webp"
+    ],
+    "note": "세종 나성동 헤어&메이크업 스튜디오(세종엔에스타워2 3층 305호) · 돌잔치메이크업·웨딩·프로필 메이크업 · 2026-12-31 확인: 네이버 플레이스 '메이크업' 방문자리뷰 68·블로그리뷰 117, 전화 0507-1316-5810. 카카오맵 '제니시스터즈'(태그 돌잔치메이크업) 교차 확인. 블로그 blog.naver.com/jennyspecial(웨딩·러블리 메이크업 후기). 가격은 상담 문의.",
+    "updated_at": "2027-01-01T01:05:00"
    }
   ],
   "답례품": [
@@ -1809,6 +2783,183 @@
     ],
     "note": "가격 확인 필요 (돌잔치 답례품 업체, 금액 게시 없음) · 운영 확인 2026-12-27: 네이버 플레이스 '떡,한과' 방문자리뷰 2673·블로그리뷰 1102, 전화 042-471-8959 · Google 지도 4.2·129건 운영(OPERATIONAL) · 영업 월~일 08:00 ~ 20:00 · 단체 이용 가능, 포장, 배달, 예약, 무선 인터넷, 주차",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "sejong-dalhwadang",
+    "region": "daejeon",
+    "name": "달화당",
+    "district": "보람동",
+    "area": "세종시",
+    "lat": 36.477252,
+    "lng": 127.2897062,
+    "summary": "세종 보람동 떡·한과 · 백일떡·돌떡·상견례 선물·떡케이크",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "price_note": "네이버 플레이스 메뉴 — 상차림떡(백일·돌·환갑 등)·화과자·구움찰떡·꽃송편 떡케이크·상견례 기러기 떡케이크·고급 떡선물(가격 표기 없음)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": "금 10:00~17:00 · 토 10:00~15:00 (카카오맵 · 일·월~목 미표기)",
+    "phone": "0507-1422-2376",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1448879021",
+     "kakaomap": "http://place.map.kakao.com/1806365725",
+     "blog": "https://blog.naver.com/dal_hwa_dang",
+     "instagram": "https://www.instagram.com/dal.hwa.dang"
+    },
+    "blog": [
+     {
+      "title": "[세종떡]세종돌잔치/세종떡집/세종백일떡",
+      "url": "https://blog.naver.com/dal_hwa_dang/224406296828"
+     },
+     {
+      "title": "세종: 백일상 준비(상차림 떡 달화당, 레터링 풍선 토끼이모네)",
+      "url": "https://blog.naver.com/melroses/223998979493"
+     },
+     {
+      "title": "[세종 보람동] 세종 상견례 선물 추천  달화당 구움찰떡",
+      "url": "https://blog.naver.com/umumlog/224399153865"
+     }
+    ],
+    "tags": {
+     "type": [
+      "떡",
+      "화과자"
+     ]
+    },
+    "photo": "images/venues/sejong-dalhwadang-1.webp",
+    "photos": [
+     "images/venues/sejong-dalhwadang-1.webp",
+     "images/venues/sejong-dalhwadang-2.webp",
+     "images/venues/sejong-dalhwadang-3.webp",
+     "images/venues/sejong-dalhwadang-4.webp"
+    ],
+    "note": "세종 보람동 떡·한과(강남제일타워 401호) · 백일떡·상차림떡·떡케이크·상견례 선물·구움찰떡 · 2026-12-31 확인: 네이버 플레이스 '떡,한과' 방문자리뷰 163·블로그리뷰 133, 전화 0507-1422-2376. 카카오맵 '달화당'(태그 세종백일떡·세종떡집) 교차 확인. 인스타 @dal.hwa.dang · 블로그 '세종: 백일상 준비(상차림 떡 달화당)'(2025-09)·'세종 돌잔치/세종백일떡'(2026-09). 가격은 상담 문의.",
+    "updated_at": "2027-01-01T01:05:00"
+   },
+   {
+    "id": "sejong-seolgi-gongjakso",
+    "region": "daejeon",
+    "name": "설기공작소",
+    "district": "보람동",
+    "area": "세종시",
+    "lat": 36.4786203,
+    "lng": 127.2899287,
+    "summary": "세종 보람동 떡공방 · 백일떡·답례떡·기념떡 주문제작",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": "금·토 10:00~16:00 · 일 10:00~12:00 (카카오맵 · 월~목 미표기)",
+    "phone": "0507-1336-8366",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1212884422",
+     "kakaomap": "http://place.map.kakao.com/1549725217",
+     "blog": "https://blog.naver.com/seolgi2018",
+     "instagram": "https://www.instagram.com/s.gongjakso"
+    },
+    "blog": [
+     {
+      "title": "[D+96일] (곧)100일인 아기의 백일떡,답례떡 후기_세종시 설기공작소",
+      "url": "https://blog.naver.com/cbg1015/224503172145"
+     },
+     {
+      "title": "[세종•청주 백일상 대여] 아기 백일상 대여 후기(이레테이블, 설기....",
+      "url": "https://blog.naver.com/kimge1219/224445818901"
+     },
+     {
+      "title": "셀프 아기 백일상 차리기 ::: 백일상대여(파티파파) | 세종시 백일떡(....",
+      "url": "https://blog.naver.com/luckypopo-/224496402265"
+     }
+    ],
+    "tags": {
+     "type": [
+      "떡",
+      "답례품"
+     ]
+    },
+    "photo": "images/venues/sejong-seolgi-gongjakso-1.webp",
+    "photos": [
+     "images/venues/sejong-seolgi-gongjakso-1.webp",
+     "images/venues/sejong-seolgi-gongjakso-2.webp",
+     "images/venues/sejong-seolgi-gongjakso-3.webp",
+     "images/venues/sejong-seolgi-gongjakso-4.webp"
+    ],
+    "note": "세종 보람동 떡공방(스타힐타워 B동 208호) · 백일떡·답례떡·돌잔치 떡·떡케이크 주문제작 · 2026-12-31 확인: 네이버 플레이스 '떡,한과' 방문자리뷰 20·블로그리뷰 26, 전화 0507-1336-8366. 카카오맵 '설기공작소'(태그 백일떡·답례떡·돌잔치) 교차 확인. 인스타 @s.gongjakso · 블로그 'D+96일 백일떡,답례떡 후기_세종시 설기공작소'(2026-12). 가격은 상담 문의.",
+    "updated_at": "2027-01-01T01:05:00"
+   },
+   {
+    "id": "sejong-owol-tokki-confectionery",
+    "region": "daejeon",
+    "name": "오월의토끼 과자점",
+    "district": "보람동",
+    "area": "세종시",
+    "lat": 36.4784784,
+    "lng": 127.2896092,
+    "summary": "세종 보람동 수제쿠키·과자점 · 돌잔치 답례품·휘낭시에",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": "토 10:00~12:00 (공휴일 휴무 · 카카오맵 표기)",
+    "phone": "0507-1413-0910",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/426464690",
+     "kakaomap": "http://place.map.kakao.com/1523572377",
+     "blog": "https://blog.naver.com/bbbtr"
+    },
+    "blog": [
+     {
+      "title": "오월의토끼과자점 생화케이크 유칼립케이크 돌잔치케이크",
+      "url": "https://blog.naver.com/bbbtr/224046388899"
+     },
+     {
+      "title": "설날답례품,휘낭시에답례품 오월의토끼과자점",
+      "url": "https://blog.naver.com/bbbtr/224209070710"
+     },
+     {
+      "title": "세종시 쿠키답례품 회의간식 오월의토끼과자점",
+      "url": "https://blog.naver.com/bbbtr/224329749492"
+     }
+    ],
+    "tags": {
+     "type": [
+      "답례품",
+      "수제쿠키"
+     ]
+    },
+    "photo": "images/venues/sejong-owol-tokki-confectionery-1.webp",
+    "photos": [
+     "images/venues/sejong-owol-tokki-confectionery-1.webp",
+     "images/venues/sejong-owol-tokki-confectionery-2.webp",
+     "images/venues/sejong-owol-tokki-confectionery-3.webp",
+     "images/venues/sejong-owol-tokki-confectionery-4.webp"
+    ],
+    "note": "세종 보람동 수제쿠키·과자점(스타힐타워2 B동 2층 212호) · 답례품(휘낭시에·버터링쿠키)·회의간식 · 2026-12-31 확인: 네이버 플레이스 '케이크전문' 방문자리뷰 33·블로그리뷰 292, 전화 0507-1413-0910. 카카오맵 '오월의토끼과자점'(태그 답례품·수제디저트) 교차 확인. 메뉴 '답례품' 등록 · 블로그 '설날답례품, 휘낭시에답례품 오월의토끼과자점'(2026-03). 가격은 상담 문의.",
+    "updated_at": "2027-01-01T01:05:00"
    }
   ],
   "케이크·꽃": [
@@ -1932,6 +3083,125 @@
     ],
     "note": "가격 확인 필요 (돌잔치 케이크·꽃 업체, 금액 게시 없음) · 운영 확인 2026-12-27: 네이버 플레이스 '케이크전문' 방문자리뷰 75·블로그리뷰 65, 전화 미등록 · Google 지도 4.5·2건 운영(OPERATIONAL) · 영업 월~일 11:00 ~ 20:00 · 예약, 포장",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "sejong-blooming-cake",
+    "region": "daejeon",
+    "name": "블루밍케이크",
+    "district": "소담동",
+    "area": "세종시",
+    "lat": 36.486197,
+    "lng": 127.3004795,
+    "summary": "세종 소담동 케이크 전문 · 돌잔치 쌀케이크·레터링·꽃돔케이크",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 35000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "동물돔케이크 3.5만·나비케이크 3.7만·생화꽃돔 5.5만",
+    "price_note": "네이버 메뉴 등록(2026-12-28 확인) — 생화꽃돔케이크(미니~) 55,000원·동물돔케이크 35,000원·나비케이크 37,000원·꽃화분케이크 53,000원",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": "월~금 10:30~19:00 · 토·일 10:30~18:00 (영업시간 외 24시간 무인 픽업)",
+    "phone": "0507-1369-2497",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1951904269",
+     "kakaomap": "http://place.map.kakao.com/933801199",
+     "instagram": "https://www.instagram.com/blooming_cake_sejong"
+    },
+    "blog": [
+     {
+      "title": "세종 돌잔치케이크: 돌상에 올린 블루밍케이크 후기",
+      "url": "https://blog.naver.com/rmsahd/224395623837"
+     },
+     {
+      "title": "세종 케이크 주문 '블루밍케이크' 내돈내산 추천 후기",
+      "url": "https://blog.naver.com/alspal77/224293183063"
+     },
+     {
+      "title": "세종 레터링케이크 맛집 소담동 블루밍케이크 환갑 주문제작 후기",
+      "url": "https://blog.naver.com/heeyaa0112/224242088706"
+     }
+    ],
+    "tags": {
+     "type": [
+      "케이크",
+      "레터링케이크"
+     ]
+    },
+    "photo": "images/venues/sejong-blooming-cake-1.webp",
+    "photos": [
+     "images/venues/sejong-blooming-cake-1.webp",
+     "images/venues/sejong-blooming-cake-2.webp",
+     "images/venues/sejong-blooming-cake-3.webp",
+     "images/venues/sejong-blooming-cake-4.webp"
+    ],
+    "note": "세종 소담동 케이크 전문점 · 돌잔치 쌀케이크·레터링·골드바(환갑·칠순)·생화꽃돔케이크 후기 · 2026-12-31 확인: 네이버 플레이스 '케이크전문' 방문자리뷰 57·블로그리뷰 21, 전화 0507-1369-2497. 카카오맵 '블루밍케이크'(태그 세종쌀케이크·세종레터링케이크) 교차 확인. 인스타 @blooming_cake_sejong. 메뉴 35,000~55,000원.",
+    "updated_at": "2027-01-01T01:05:00"
+   },
+   {
+    "id": "sejong-kurimi-cake",
+    "region": "daejeon",
+    "name": "쿠리미케이크",
+    "district": "도담동",
+    "area": "세종시",
+    "lat": 36.5156897,
+    "lng": 127.2585221,
+    "summary": "세종 도담동 주문제작 레터링 케이크 · 돌잔치·행사 케이크",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "price_note": "네이버 플레이스 등록 메뉴 — 초코칩르뱅쿠키 3,000원·다크초코칩쿠키 3,300원·레터링 케이크 가격 변동(2026-12-31 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": "월~금 11:00~19:00 · 토·일 11:00~18:00 (화 휴무)",
+    "phone": "0507-1319-3296",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1883173223",
+     "kakaomap": "http://place.map.kakao.com/1751775488",
+     "instagram": "https://www.instagram.com/kurimi_cake"
+    },
+    "blog": [
+     {
+      "title": "세종 레터링 케이크 맞춤제작 커스텀케이크 -쿠리미케이크-",
+      "url": "https://blog.naver.com/jw13/224184577839"
+     },
+     {
+      "title": "5년째 이용하는 세종 맞춤케이크 “쿠리미케이크”",
+      "url": "https://blog.naver.com/mb123123/224199196326"
+     },
+     {
+      "title": "세종 쿠리미케이크ㅣ주문제작 가능한 맞춤 제작 커스텀케이크",
+      "url": "https://blog.naver.com/lovelysy0530/224280696374"
+     }
+    ],
+    "tags": {
+     "type": [
+      "케이크",
+      "레터링케이크"
+     ]
+    },
+    "photo": "images/venues/sejong-kurimi-cake-1.webp",
+    "photos": [
+     "images/venues/sejong-kurimi-cake-1.webp",
+     "images/venues/sejong-kurimi-cake-2.webp",
+     "images/venues/sejong-kurimi-cake-3.webp",
+     "images/venues/sejong-kurimi-cake-4.webp"
+    ],
+    "note": "세종 도담동 주문제작·커스텀 레터링 케이크(까사리움빌딩 2층) · 생일·행사·돌잔치 케이크 후기 다수 · 2026-12-31 확인: 네이버 플레이스 '케이크전문' 방문자리뷰 244·블로그리뷰 110, 전화 0507-1319-3296. 카카오맵 '쿠리미케이크'(태그 레터링케이크·케이크주문제작) 교차 확인. 인스타 @kurimi_cake · 가격은 주문제작 상담.",
+    "updated_at": "2027-01-01T01:05:00"
    }
   ],
   "사회·이벤트": [

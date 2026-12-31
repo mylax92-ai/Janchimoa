@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-31",
+  "verified_date": "2027-01-01",
   "region": "gwangju"
  },
  "categories": {
@@ -616,6 +616,193 @@
     ],
     "note": "광주 서구 서창동 소규모 돌잔치 단독대관 공간 · 돌상 테이블 세팅·스냅 후기 다수(2026-11~12, 10명 내외 소규모) · 2026-12-31 확인: 네이버 플레이스 '이벤트,파티' 방문자리뷰 9·블로그리뷰 171, 전화번호 미표기(네이버). 카카오맵 '아리아테이블'(서구 서창길 15)·구글맵 '아리아테이블'(서창동 451-3) 교차 확인. 키워드 광주소규모돌잔치·광주단독대관. 인스타 @ariatable_official · 가격은 상담 문의.",
     "updated_at": "2026-12-31T01:05:00"
+   },
+   {
+    "id": "gwangju-venue-yeongbingwan",
+    "region": "gwangju",
+    "name": "영빈관 한정식",
+    "district": "서구 풍암동",
+    "area": "상무·서구",
+    "lat": 35.1285731,
+    "lng": 126.8854315,
+    "summary": "광주 풍암동 한정식 · 룸 상견례·돌잔치·가족모임",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 50000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "한정식 4인 20만 (1인 5만)·굴비정식 2만",
+    "price_note": "네이버 플레이스 등록 메뉴 — 한정식(4인) 200,000원·돌솥굴비정식 20,000원·보리굴비 포장 120,000원(2026-12-31 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": "매일 10:00~21:00",
+    "phone": "062-384-6000",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1472812019",
+     "kakaomap": "http://place.map.kakao.com/12172357"
+    },
+    "blog": [
+     {
+      "title": "부모님 첫인사 상견례 룸 있는 광주 풍암동 맛집 한정식집 | 영빈관 ....",
+      "url": "https://blog.naver.com/ruddylee/224489371692"
+     },
+     {
+      "title": "광주 풍암동 영빈관 한정식 부모님과 함께 20만원 한정식 먹고 온 내....",
+      "url": "https://blog.naver.com/gyoong_log/224414882465"
+     },
+     {
+      "title": "광주 풍암동 영빈관 한정식｜점심특선 보리굴비 정식 솔직후기",
+      "url": "https://blog.naver.com/banglang-/224370128277"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ]
+    },
+    "moods": [
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gwangju-venue-yeongbingwan-1.webp",
+    "photos": [
+     "images/venues/gwangju-venue-yeongbingwan-1.webp",
+     "images/venues/gwangju-venue-yeongbingwan-2.webp",
+     "images/venues/gwangju-venue-yeongbingwan-3.webp",
+     "images/venues/gwangju-venue-yeongbingwan-4.webp"
+    ],
+    "note": "광주 서구 풍암동 한정식 · 룸 상견례·돌잔치·칠순·가족모임 · 2026-12-31 확인: 네이버 플레이스 '한정식' 방문자리뷰 130·블로그리뷰 30, 전화 062-384-6000. 카카오맵 '영빈관한정식'(태그 돌잔치·상견례·가족행사)·구글맵 '영빈관' 영업 중 교차 확인. 키워드 광주한정식·광주돌잔치·광주상견례·광주칠순잔치. 한정식(4인) 200,000원·돌솥굴비정식 20,000원.",
+    "updated_at": "2027-01-01T01:05:00"
+   },
+   {
+    "id": "gwangju-venue-bigeum",
+    "region": "gwangju",
+    "name": "비금계절한정식",
+    "district": "서구 치평동",
+    "area": "상무·서구",
+    "lat": 35.1532424,
+    "lng": 126.8511087,
+    "summary": "광주 상무지구 호텔 2층 한정식 · 룸 돌잔치·상견례·팔순상차림",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "price_text": "돌잔치 12명 46만 원대~(블로그 후기)",
+    "price_note": "네이버 플레이스 등록 메뉴 — 모란 100,000원·청풍명월 80,000원·해당화 4인한상 200,000원·목련 60,000원(2026-12-31 확인) · 블로그 후기 \"12명 46만 원대부터\" 광주 돌잔치 룸 한정식 코스 대관(2026-12)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": true,
+    "outside_dolsang": null,
+    "parking": "유탑부띠끄호텔 주차장",
+    "hours": "매일 10:00~22:00",
+    "phone": "062-370-8030",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1641047840",
+     "kakaomap": "http://place.map.kakao.com/2021725618"
+    },
+    "blog": [
+     {
+      "title": "\"12명 46만 원대부터\" 광주 돌잔치 식당 룸 한정식 코스 대관",
+      "url": "https://blog.naver.com/sobilens/224508297343"
+     },
+     {
+      "title": "[광주 아이무드퍼스트 돌스냅 103] 2025.9.9 비금계절 한정식",
+      "url": "https://blog.naver.com/i_mood_snap/224480627999"
+     },
+     {
+      "title": "광주 상견례 명소 비금계절한정식 상무지구 가족행사 추천 코스별 ....",
+      "url": "https://blog.naver.com/bee_daily/224350641265"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한정식"
+     ]
+    },
+    "moods": [
+     "호텔·모던",
+     "소규모·프라이빗"
+    ],
+    "photo": "images/venues/gwangju-venue-bigeum-1.webp",
+    "photos": [
+     "images/venues/gwangju-venue-bigeum-1.webp",
+     "images/venues/gwangju-venue-bigeum-2.webp",
+     "images/venues/gwangju-venue-bigeum-3.webp",
+     "images/venues/gwangju-venue-bigeum-4.webp"
+    ],
+    "note": "광주 서구 치평동 유탑부띠끄호텔 2층 한정식 · 룸 돌잔치·상견례·팔순잔치·돌스냅 후기 · 2026-12-31 확인: 네이버 플레이스 '한정식' 방문자리뷰 99·블로그리뷰 99, 전화 062-370-8030. 카카오맵 '비금계절한정식'(태그 가족행사·상견례)·구글맵 '비금' 교차 확인. 키워드 상견례·돌잔치·단체회식·단체도시락. 블로그 후기 12명 46만 원대 돌잔치 코스 대관(2026-12) · 네이버 메뉴 모란 10만·청풍명월 8만·해당화 4인한상 20만.",
+    "updated_at": "2027-01-01T01:05:00"
+   },
+   {
+    "id": "gwangju-venue-venezia",
+    "region": "gwangju",
+    "name": "베네치아 지산본점",
+    "district": "동구 지산동",
+    "area": "동구",
+    "lat": 35.1480375,
+    "lng": 126.94313,
+    "summary": "광주 무등산 자락 뷔페 레스토랑 · 야외 스몰웨딩·돌잔치",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 27500,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "샐러드바 뷔페 1인 2.75만",
+    "price_note": "네이버 플레이스 등록 메뉴 — 샐러드바뷔페 27,500원(2026-12-31 확인) · 스테이크 등 단품 별도",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": "금~일 11:30~21:00 · 화~목 11:30~14:30 (카카오맵 · 월 미표기)",
+    "phone": "0507-1376-9363",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/33704527",
+     "kakaomap": "http://place.map.kakao.com/13091724",
+     "blog": "https://blog.naver.com/veneziansr"
+    },
+    "blog": [
+     {
+      "title": "광주 동구 지산동 뷔페 돌잔치 무등산 베네치아 지산점 출장 돌상",
+      "url": "https://blog.naver.com/partyum_hanbok/224501438261"
+     },
+     {
+      "title": "광주 베네치아 본점, 친구들과 맛있는 점심(스몰 웨딩)",
+      "url": "https://blog.naver.com/heung3304/224413024742"
+     },
+     {
+      "title": "광주소규모 웨딩 50명 안팎도 가능한  결혼식 장소",
+      "url": "https://blog.naver.com/zinta01/223513862522"
+     }
+    ],
+    "tags": {
+     "type": [
+      "뷔페"
+     ],
+     "room": [
+      "야외"
+     ]
+    },
+    "moods": [
+     "야외·가든"
+    ],
+    "photo": "images/venues/gwangju-venue-venezia-1.webp",
+    "photos": [
+     "images/venues/gwangju-venue-venezia-1.webp",
+     "images/venues/gwangju-venue-venezia-2.webp",
+     "images/venues/gwangju-venue-venezia-3.webp"
+    ],
+    "note": "광주 동구 지산동(무등산 자락) 패밀리 레스토랑 · 야외 가든 스몰웨딩(50명 안팎)·돌잔치 출장 돌상 후기 · 2026-12-31 확인: 네이버 플레이스 '패밀리레스토랑' 방문자리뷰 101·블로그리뷰 98, 전화 0507-1376-9363. 카카오맵(태그 돌잔치)·구글맵 '베네치아 지산본점' 교차 확인. 키워드 야외스몰웨딩·무한리필뷔페·칠순팔순돌잔치. 샐러드바 뷔페 27,500원.",
+    "updated_at": "2027-01-01T01:05:00"
    }
   ],
   "스냅·영상": [

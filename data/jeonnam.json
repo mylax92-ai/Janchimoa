@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-30",
+  "verified_date": "2027-01-01",
   "region": "jeonnam"
  },
  "categories": {
@@ -81,11 +81,11 @@
      "baek",
      "family"
     ],
-    "price_min": null,
+    "price_min": 90000,
     "price_unit": "person",
-    "price_status": "inquiry",
+    "price_status": "reported",
     "capacity_min": null,
-    "capacity_max": null,
+    "capacity_max": 12,
     "private_room": true,
     "outside_dolsang": null,
     "parking": null,
@@ -124,8 +124,10 @@
     "photos": [
      "images/venues/jeonnam-sonocam-mare-2.webp"
     ],
-    "note": "26층 스카이라운지 마레첼로 · 소규모 돌잔치 후기 · 주차",
-    "updated_at": "2026-12-25T03:10:00"
+    "note": "여수 소노캄 호텔 26층 스카이라운지 마레첼로(오동도 전망) · 소규모 가족 돌잔치 · 2027-01-01 보강: 대관료 200,000원 · 식대 1인 90,000/110,000원 코스(한우 변경 +20,000원) · 어린이 15,000원 파스타 · 최대 12명(룸 협소) · 점심 12:00 식사·11:00 스냅 촬영 예약 · 예약은 2달 전부터 가능 · 호텔 주차장 이용 · 여수시민 식사 할인 안내 있음(후기 기준).",
+    "updated_at": "2027-01-01T01:05:00",
+    "price_text": "식대 1인 9만·11만 (코스) · 대관료 20만",
+    "price_note": "대관료 200,000원 · 식대 1인 90,000원 또는 110,000원(코스요리, 한우 변경 +20,000원) · 어린이 15,000원(파스타)(2025-02 후기) · 최대 12명 · 점심 12:00 식사·11:00 스냅 촬영 · 2달 전 예약"
    },
    {
     "id": "jeonnam-kkotip-hanjeongsik",
