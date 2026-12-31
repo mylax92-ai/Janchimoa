@@ -1192,9 +1192,7 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .jm-pop-badge{display:inline-flex;align-items:center;height:25px;padding:0 11px;border-radius:999px;background:var(--aqua-soft);color:var(--aqua-deep);font-size:11px;font-weight:800;letter-spacing:-.01em}
 .jm-pop h2{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 3px;margin-top:10px;font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.045em}
 .jm-pop h2 b{color:var(--aqua-deep);font-weight:800}
-.jm-pop h2 .num{display:inline-block;padding:1px 3px 2px;border-radius:9px;background:linear-gradient(180deg,rgba(235,248,249,0) 42%,var(--aqua-soft) 42%);font-size:46px;line-height:.96;font-weight:900;letter-spacing:-.065em;color:var(--aqua-deep);animation:jm-num-pop .52s cubic-bezier(.2,.8,.2,1) .18s both}
-@keyframes jm-num-pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
-@media (max-width:359px){.jm-pop h2{font-size:20px}.jm-pop h2 .num{font-size:40px}}
+@media (max-width:359px){.jm-pop h2{font-size:20px}}
 .jm-pop-lead{margin-top:6px;font-size:12.5px;color:var(--ink2);line-height:1.55;letter-spacing:-.01em}
 .jm-pop-cols{display:flex;flex-direction:column;gap:7px;margin-top:15px}
 .jm-pop-box{padding:12px 13px;border-radius:14px}
@@ -1209,18 +1207,6 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .jm-pop-foot{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:11px;padding-top:9px;border-top:1px solid var(--line)}
 .jm-pop-foot button{font-size:12px;color:#9B9EA4;padding:4px 2px}
 .jm-pop-foot button.strong{color:var(--ink2);font-weight:600}
-
-/* 누적 방문 1,000명 돌파 기념 팝업 — 맑은 화이트 + 민트 포인트 */
-.jm-k1000{max-width:348px;padding:28px 22px 14px;text-align:center;background:linear-gradient(180deg,#F1FBFC 0%,var(--surface) 42%)}
-.jm-k1000::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--aqua),#8FD9DD)}
-.jm-k1000 .jm-pop-badge{background:#fff;color:var(--aqua-deep);box-shadow:0 2px 8px rgba(47,163,171,.14)}
-.jm-k1000 h2{display:block;margin-top:10px;font-size:21px;line-height:1.28;letter-spacing:-.045em}
-.jm-k1000 h2 .num{display:inline-block;padding:1px 4px 3px;margin:0 1px;border-radius:10px;background:linear-gradient(180deg,rgba(235,248,249,0) 44%,#CFEFF2 44%);font-size:44px;line-height:.96;font-weight:900;letter-spacing:-.06em;color:var(--aqua-deep);animation:jm-num-pop .52s cubic-bezier(.2,.8,.2,1) .18s both}
-.jm-k1000 .jm-pop-lead{margin-top:10px;padding:0 2px;font-size:12.5px;line-height:1.65;color:#4C4E55}
-.jm-k1000 .jm-pop-acts{margin-top:16px}
-.jm-k1000 .jm-pop-acts .btn{width:100%;flex:none;height:46px;font-size:15px}
-.jm-k1000 .jm-pop-foot{margin-top:10px}
-@media (max-width:359px){.jm-k1000{padding:24px 18px 12px}.jm-k1000 h2{font-size:19px}.jm-k1000 h2 .num{font-size:38px}}
 
 /* 사장님 1분 가이드 팝업 — 375px에서 스크롤 없이 한눈에 */
 .og-pop{max-width:348px;padding:20px 20px 12px}
@@ -8513,14 +8499,9 @@ var adminIntroData = null;   /* 관리자 — AI 아기 인사 인트로 주문 
 var adminOwChgData = null;   /* 관리자 — 사장님 직접 수정 내역 */
 
 const JM_SESSION_KEY = 'jm_owner_session_v1';
-const JM_POPUP_KEY = 'jm_open1000_hidden_v1';
 const JM_PHOTO_BUCKET = 'venue-photos';
 const JM_MAX_PHOTOS = 5;
 
-function jmTodayKey() {
-  const d = new Date(), p = v => String(v).padStart(2, '0');
-  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
-}
 function jmOwnVenues() { return JM_OWN || []; }
 function likeCount(id) { return Number((LIKES && LIKES[id]) || 0); }
 
@@ -8764,53 +8745,6 @@ function jmVenueTotal() {
     if (!gid.startsWith('gift-coupang') && !gid.startsWith('gift-bc') && !it.hidden) n += 1;
   }));
   return n;
-}
-
-/* ── 첫 진입 안내 팝업 (누적 방문 1,000명 돌파) ──────── */
-function jmShowLaunchPopup() {
-  let saved = '';
-  try { saved = localStorage.getItem(JM_POPUP_KEY) || ''; } catch (e) {}
-  if (saved === jmTodayKey()) return;
-  if (document.querySelector('.jm-pop-ov')) return;
-  const ov = document.createElement('div');
-  ov.className = 'jm-pop-ov';
-  ov.innerHTML = `
-  <div class="jm-pop jm-k1000" role="dialog" aria-modal="true" aria-label="잔치모아 누적 방문 1,000명 돌파">
-    <button class="jm-pop-x" data-p="close" aria-label="닫기">✕</button>
-    <span class="jm-pop-badge">🎉 누적 방문 1,000명</span>
-    <h2>🎉 잔치모아 누적 방문 <b class="num">1,000</b>명 돌파!</h2>
-    <p class="jm-pop-lead">전국 돌잔치·백일·가족모임 준비하시는 분들이 찾아 주셔서 누적 1,000명을 넘겼어요.<br>전국 700여 곳의 업체 정보와 네이버 블로그 후기를 한눈에 비교해 보세요!</p>
-    <div class="jm-pop-acts">
-      <button class="btn btn-primary" data-p="close">구경하기</button>
-    </div>
-    <div class="jm-pop-foot">
-      <button data-p="mute" class="strong">오늘 하루 보지 않기</button>
-      <button data-p="close">닫기</button>
-    </div>
-  </div>`;
-  document.body.append(ov);
-  document.body.classList.add('lock');
-  requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('open')));
-  let nav = null;
-  const onKey = e => { if (e.key !== 'Escape') return; e.stopPropagation(); close(false); };
-  const close = (mute) => {
-    if (nav) jmNavClose(nav);
-    if (mute) { try { localStorage.setItem(JM_POPUP_KEY, jmTodayKey()); } catch (e) {} }
-    document.removeEventListener('keydown', onKey, true);
-    ov.style.pointerEvents = 'none';
-    ov.classList.remove('open');
-    /* 뒤에 시트가 열려 있으면 스크롤 잠금은 그대로 둔다 */
-    if (!sheet && !document.querySelector('.jm-pop-ov.open')) document.body.classList.remove('lock');
-    setTimeout(() => ov.remove(), 240);
-  };
-  nav = jmNavOpen('popup', () => close(false));
-  document.addEventListener('keydown', onKey, true);
-  ov.addEventListener('click', e => {
-    const b = e.target.closest('[data-p]');
-    if (!b) { if (e.target === ov) close(false); return; }
-    if (b.dataset.p === 'mute') { close(true); toast('오늘은 이 안내를 다시 보여드리지 않을게요'); }
-    else close(false);
-  });
 }
 
 /* ── 사장님 1분 가이드 팝업 ─────────────────────────────
@@ -10204,13 +10138,8 @@ function jmStartApp() {
     }, 500);
   })();
 
-  /* 원격 데이터(찜 수·사장님 입점 업체·로그인) + 첫 진입 안내 팝업 */
+  /* 원격 데이터(찜 수·사장님 입점 업체·로그인) */
   jmBootNew();
-  setTimeout(() => {
-    const sp = new URLSearchParams(location.search);
-    if (sp.get('invite') || sp.get('admin') === '1' || sp.get('legal')) return;
-    jmShowLaunchPopup();
-  }, 1900);
 
   /* ── 스플래시: 탭하면 바로, 안 건드리면 1.3초 뒤 부드럽게 사라짐 ── */
   function hideSplash() {

@@ -13375,7 +13375,7 @@
       },
       {
         "id": "snap-sani",
-        "updated_at": "2026-12-13T19:55",
+        "updated_at": "2027-01-01T08:17",
         "lat": 35.1962,
         "lng": 129.0842,
         "name": "사니스냅",
@@ -13401,11 +13401,10 @@
         "outside_dolsang": null,
         "parking": null,
         "note": "여성 1인 작가가 촬영·사진 셀렉·보정·상담까지 직접 해요 · 부산·김해·양산 출장\n데이터 원본형 45만 원(2025-11 후기) · 65만 원 패키지(2026-03 후기, 구성 미기재) — 현재 구성·금액은 카카오톡 채널 문의\n대보름 · 파크하얏트(해든쿠킹&해든델마레) · 모이담 · 에이드블랑 제휴 · 주말 일정은 빨리 차는 편",
-        "phone": "010-5225-7916",
+        "phone": null,
         "photo": "images/venues/snap-sani-1.webp",
         "photos": [
           "images/venues/snap-sani-1.webp",
-          "images/venues/snap-sani-2.webp",
           "images/venues/snap-sani-3.webp"
         ],
         "links": {
