@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2027-01-01",
+  "verified_date": "2027-01-02",
   "region": "chungnam"
  },
  "categories": {
@@ -22,10 +22,10 @@
     "price_unit": "person",
     "price_status": "inquiry",
     "capacity_min": null,
-    "capacity_max": null,
+    "capacity_max": 200,
     "private_room": null,
     "outside_dolsang": null,
-    "parking": null,
+    "parking": "야외 주차장 무료 · 천안역·터미널 셔틀버스",
     "phone": "041-552-3800",
     "links": {
      "place": "https://map.naver.com/p/entry/place/32629030",
@@ -63,8 +63,10 @@
      "images/venues/chungnam-berry-convention-2.webp",
      "images/venues/chungnam-berry-convention-3.webp"
     ],
-    "note": "라벤더홀·피에스타홀·베리뷔페 · 돌잔치 스냅 후기 다수 · 유아시설·주차",
-    "updated_at": "2026-12-25T03:10:00"
+    "note": "천안 동남구 구성동 웨딩컨벤션·베리뷔페 · 돌잔치 연회 · 2027-01-02 보강: 웨딩 상담 10:00~18:00·화요일 휴무(카카오맵, 브레이크 없음), 베리뷔페 11:30~15:00 · 피에스타홀 100~200명·라벤더홀 등 · 돌잔치 최소 보증 60명 사례·40~50명 룸 사용 사례 · 야외 주차장 무료·천안역·터미널 셔틀버스(30분 간격) · 유아시설(놀이방)·단체 이용.",
+    "updated_at": "2027-01-02T01:05:00",
+    "hours": "웨딩 상담 10:00~18:00 (화 휴무) · 베리뷔페 11:30~15:00",
+    "price_note": "돌잔치 식대·대관료는 문의 · 웨딩홀(베리컨벤션)·프리미엄뷔페 베리 운영 · 피에스타홀 100~200명·라벤더홀 등 홀별 규모 상이 · 돌잔치 최소 보증 60명 사례(2026-12)·40~50명 룸 사용 사례(2025-04)"
    },
    {
     "id": "chungnam-terracehill",
@@ -780,6 +782,117 @@
     ],
     "note": "가격 돌상 18만원(얼라노트 금액 기재 후기, 후기 6건) · 운영 확인 2026-12-27: Google 지도 '마들렌홈파티' 운영(OPERATIONAL), 전화 041-551-7061. 얼라노트 천안 돌상 후기 6건·금액 기재 후기 18만원.",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "chungnam-heirara",
+    "region": "chungnam",
+    "name": "헤이라라",
+    "district": "당진시 읍내동",
+    "area": "당진",
+    "lat": 36.8990891,
+    "lng": 126.6338654,
+    "summary": "당진 출장 돌상·돌사진 셀프촬영 스튜디오 · 아산·천안·보령 출장",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": null,
+    "phone": "0507-1478-7223",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1911120317",
+     "kakaomap": "http://place.map.kakao.com/950908447",
+     "blog": "https://blog.naver.com/cjmid81"
+    },
+    "blog": [
+     {
+      "title": "당진 헤이라라 돌사진 셀프촬영 패키지 대만족 후기 돌잔치 가능한 ....",
+      "url": "https://blog.naver.com/salty1993/224444582603"
+     },
+     {
+      "title": "천안 아산 돌잔치 돌상 추천 \"헤이라라\" 출장 돌상 솔직 후기 (아산 ....",
+      "url": "https://blog.naver.com/msang0319/224474650528"
+     },
+     {
+      "title": "보령돌잔치 25년11월생 헤이라라에서 진행한 후기",
+      "url": "https://blog.naver.com/dmswls_1214/224469641068"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상",
+      "돌사진"
+     ]
+    },
+    "photo": "images/venues/chungnam-heirara-1.webp",
+    "photos": [
+     "images/venues/chungnam-heirara-1.webp",
+     "images/venues/chungnam-heirara-2.webp",
+     "images/venues/chungnam-heirara-3.webp",
+     "images/venues/chungnam-heirara-4.webp"
+    ],
+    "note": "당진 읍내동 출장 돌상·돌사진 셀프촬영 스튜디오(계성3길 32-3 3층) · 당진·아산·천안·서산·보령 돌잔치 돌상 후기 다수 · 2027-01-02 확인: 네이버 플레이스 '이벤트,파티' 방문자리뷰 34·블로그리뷰 59, 전화 0507-1478-7223. 카카오맵 '헤이라라' 교차 확인. 블로그 '당진 헤이라라 돌사진 셀프촬영 패키지'(2026-10)·'천안 아산 돌상 추천 헤이라라 출장 돌상'(2026-11)·'보령 돌잔치 헤이라라'(2026-11). 키워드 주차. 가격은 문의.",
+    "updated_at": "2027-01-02T01:05:00"
+   },
+   {
+    "id": "chungnam-jieum-table",
+    "region": "chungnam",
+    "name": "지음테이블",
+    "district": "아산시 도고면 향산리",
+    "area": "아산",
+    "lat": 36.7604503,
+    "lng": 126.9057029,
+    "summary": "아산 도고 소규모 돌잔치 공간대여·스냅·케이터링",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1628457729",
+     "blog": "https://blog.naver.com/hj3220"
+    },
+    "blog": [
+     {
+      "title": "천안아산 지음테이블 둘째 돌잔치",
+      "url": "https://blog.naver.com/gda246/224427662105"
+     },
+     {
+      "title": "천안 아산 소규모 돌잔치 추천｜지음테이블 공간대여·스냅·케이터....",
+      "url": "https://blog.naver.com/glory415/224486949188"
+     }
+    ],
+    "tags": {
+     "type": [
+      "공간대여",
+      "출장 돌상"
+     ]
+    },
+    "photo": "images/venues/chungnam-jieum-table-1.webp",
+    "photos": [
+     "images/venues/chungnam-jieum-table-1.webp",
+     "images/venues/chungnam-jieum-table-2.webp",
+     "images/venues/chungnam-jieum-table-3.webp",
+     "images/venues/chungnam-jieum-table-4.webp"
+    ],
+    "note": "아산 도고면 소규모 돌잔치 공간대여·스냅·케이터링 업체(신통길 26) · 2027-01-02 확인: 네이버 플레이스 '이벤트,파티' 블로그리뷰 12(방문자리뷰 미표기·전화 미표기). 구글맵 '지음테이블'(아산시 도고면 신통길 26) 운영 중 확인(카카오맵 미등록). 블로그 '천안아산 지음테이블 둘째 돌잔치'(2026-10)·'천안 아산 소규모 돌잔치 추천 지음테이블 공간대여·스냅·케이터링'(2026-11). 키워드 단체 이용·예약·유아의자·주차. 가격은 문의.",
+    "updated_at": "2027-01-02T01:05:00"
    }
   ],
   "의상·한복": [
@@ -979,6 +1092,63 @@
     ],
     "note": "천안 한복집 · 아기 돌한복 대여·피팅 후기(2026-12) · 혼주·2부한복 상담 · 예약·주차 · 가격은 상담 문의 · 2026-12-30 확인: 네이버 플레이스 '한복대여' 방문자리뷰 355·블로그리뷰 237, 전화 0507-1365-5244. 카카오맵·구글맵 '유시영한복' 영업 중(4.6·10건) 교차 확인.",
     "updated_at": "2026-12-30T01:05:00"
+   },
+   {
+    "id": "chungnam-binalpeo-hanbok",
+    "region": "chungnam",
+    "name": "빈알페오한복",
+    "district": "천안시 서북구 두정동",
+    "area": "천안",
+    "lat": 36.8306794,
+    "lng": 127.1375666,
+    "summary": "천안 두정동 한복대여 · 돌잔치 한복·혼주·신랑신부",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": null,
+    "phone": "0507-1424-4589",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/19459304",
+     "kakaomap": "http://place.map.kakao.com/12417854",
+     "blog": "https://blog.naver.com/un6165"
+    },
+    "blog": [
+     {
+      "title": "돌잔치 한복으로 만족했던 빈알페오 한복",
+      "url": "https://blog.naver.com/rlatjgml0522/224105315051"
+     },
+     {
+      "title": "천안 한복 대여 추천｜빈알페오한복 방문 후기! 혼주한복부터 신랑....",
+      "url": "https://blog.naver.com/cby3624/224451013533"
+     },
+     {
+      "title": "[결혼준비] 비렌티 예신 천안 빈알페오 혼주한복 가계약 후기_추천O_....",
+      "url": "https://blog.naver.com/rlagydls0726/224239565581"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "photo": "images/venues/chungnam-binalpeo-hanbok-1.webp",
+    "photos": [
+     "images/venues/chungnam-binalpeo-hanbok-1.webp",
+     "images/venues/chungnam-binalpeo-hanbok-2.webp",
+     "images/venues/chungnam-binalpeo-hanbok-3.webp",
+     "images/venues/chungnam-binalpeo-hanbok-4.webp"
+    ],
+    "note": "천안 두정동 한복대여·맞춤점(천안팰리스빌딩 101호) · 돌잔치 한복·혼주·신랑신부·웨딩촬영 한복 후기 다수 · 2027-01-02 확인: 네이버 플레이스 '한복대여' 방문자리뷰 114·블로그리뷰 134, 전화 0507-1424-4589. 카카오맵 '빈알페오'·구글맵 '빈알페오한복' 교차 확인. 블로그 '돌잔치 한복으로 만족했던 빈알페오 한복'(2025-12)·'천안 한복 대여 추천 빈알페오한복 방문 후기'(2026-10). 키워드 예약·주차. 가격은 문의.",
+    "updated_at": "2027-01-02T01:05:00"
    }
   ],
   "헤메": [
@@ -1074,6 +1244,65 @@
     ],
     "note": "천안 불당동 메이크업샵 · 돌잔치·가족 헤어메이크업 상담 후기 · 예약·출장·주차 · 2026-12-30 확인: 네이버 플레이스 '메이크업' 방문자리뷰 1,093·블로그리뷰 79, 전화 0507-1326-5721. 카카오맵·구글맵 '모온메이크업' 영업 중 교차 확인. 인스타 @mo.onmakeup. 얼라노트 메이크업 후기 5건.",
     "updated_at": "2026-12-30T01:05:00"
+   },
+   {
+    "id": "chungnam-laniel-beauty",
+    "region": "chungnam",
+    "name": "라니엘뷰티",
+    "district": "천안시 동남구 봉명동",
+    "area": "천안",
+    "lat": 36.8152125,
+    "lng": 127.1305846,
+    "summary": "천안 봉명동 헤어·메이크업 · 돌잔치·웨딩·혼주",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 180000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "일반 헤어/메이크업 18만 · 남자 7만",
+    "price_note": "네이버 플레이스 등록 메뉴 — 일반 헤어/메이크업 180,000원·남자 헤어/메이크업 70,000원(2027-01-02 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1479236653",
+     "kakaomap": "http://place.map.kakao.com/1300655364",
+     "blog": "https://blog.naver.com/raniel7766"
+    },
+    "blog": [
+     {
+      "title": "천안 비렌티 너무 재미었던 돌잔치 후기❤️ 라니엘뷰티 인투더테....",
+      "url": "https://blog.naver.com/moonji3232/224460810753"
+     },
+     {
+      "title": "마들렌 돌잔치 후기/돌스냅/포트레민 아이폰스냅/라니엘뷰티",
+      "url": "https://blog.naver.com/hmain1269/223886239207"
+     },
+     {
+      "title": "천안메이크업 라니엘뷰티 다녀온 후기",
+      "url": "https://blog.naver.com/luv_jeju/224531839740"
+     }
+    ],
+    "tags": {
+     "type": [
+      "메이크업"
+     ]
+    },
+    "photo": "images/venues/chungnam-laniel-beauty-1.webp",
+    "photos": [
+     "images/venues/chungnam-laniel-beauty-1.webp",
+     "images/venues/chungnam-laniel-beauty-2.webp",
+     "images/venues/chungnam-laniel-beauty-3.webp",
+     "images/venues/chungnam-laniel-beauty-4.webp"
+    ],
+    "note": "천안 봉명동 헤어·메이크업샵 · 돌잔치·웨딩·혼주·하객 헤어메이크업 후기 다수 · 2027-01-02 확인: 네이버 플레이스 '웨딩메이크업' 블로그리뷰 750(방문자리뷰 1·전화 미표기), 메뉴 일반 헤어/메이크업 180,000원·남자 헤어/메이크업 70,000원. 카카오맵·구글맵 '라니엘뷰티' 교차 확인. 블로그 '천안 비렌티 돌잔치 후기 라니엘뷰티'(2026-11)·'마들렌 돌잔치 후기 돌스냅 라니엘뷰티'(2025-06). 키워드 예약·주차.",
+    "updated_at": "2027-01-02T01:05:00"
    }
   ],
   "케이크·꽃": [
@@ -1267,6 +1496,64 @@
     ],
     "note": "천안 풍선장식·헬륨풍선 배달 · 돌잔치·백일잔치 포토존 풍선장식 후기 · 예약·포장·배달·주차 · 2026-12-30 확인: 네이버 플레이스 '이벤트,파티' 블로그리뷰 18, 전화 0507-1471-4336. 카카오맵 '풍선천사이벤트'(천안시 서북구 백석공단1로 10) 교차 확인 · 구글맵은 불당동 주소로 표기(사무실 병기·이전 가능). 인스타 @balloonangel_event.",
     "updated_at": "2026-12-30T01:05:00"
+   },
+   {
+    "id": "chungnam-zzaezzae-balloon",
+    "region": "chungnam",
+    "name": "째째벌룬",
+    "district": "계룡시 금암동",
+    "area": "계룡",
+    "lat": 36.2738036,
+    "lng": 127.2517347,
+    "summary": "계룡 파티풍선·홈파티 세트 · 백일·돌·생일 셀프파티",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1958225389",
+     "kakaomap": "http://place.map.kakao.com/1446172213",
+     "blog": "https://blog.naver.com/zzaezzae_balloon"
+    },
+    "blog": [
+     {
+      "title": "파티풍선세트 째째벌룬 아기 300일 기념사진",
+      "url": "https://blog.naver.com/jungh-_-a/224240048662"
+     },
+     {
+      "title": "째째벌룬 기념일 풍선으로 백일 파티풍선 셀프촬영 했어요",
+      "url": "https://blog.naver.com/totonana91/224016116250"
+     },
+     {
+      "title": "째째벌룬 파티풍선으로 아기 세돌 홈파티 생일파티 준비하기",
+      "url": "https://blog.naver.com/miracle_khia/224151124502"
+     }
+    ],
+    "tags": {
+     "type": [
+      "파티풍선",
+      "풍선장식"
+     ]
+    },
+    "photo": "images/venues/chungnam-zzaezzae-balloon-1.webp",
+    "photos": [
+     "images/venues/chungnam-zzaezzae-balloon-1.webp",
+     "images/venues/chungnam-zzaezzae-balloon-2.webp",
+     "images/venues/chungnam-zzaezzae-balloon-3.webp",
+     "images/venues/chungnam-zzaezzae-balloon-4.webp"
+    ],
+    "note": "계룡 금암동 파티풍선·홈파티 세트 전문 · 백일·돌·생일·기념일 셀프파티 풍선 후기 다수 · 2027-01-02 확인: 네이버 플레이스 '이벤트,파티' 방문자리뷰 36·블로그리뷰 365(전화 미표기). 카카오맵 '째째벌룬'(계룡시 장안로 39) 교차 확인. 블로그 '파티풍선세트 째째벌룬 아기 300일 기념사진'(2026-04)·'째째벌룬 백일 파티풍선 셀프촬영'(2025-09)·'째째벌룬 파티풍선 아기 세돌 홈파티'(2026-01). 키워드 방문접수/출장·예약·배달·주차. 가격은 문의.",
+    "updated_at": "2027-01-02T01:05:00"
    }
   ]
  }

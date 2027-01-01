@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2027-01-01",
+  "verified_date": "2027-01-02",
   "region": "gyeongnam"
  },
  "categories": {
@@ -770,6 +770,120 @@
     ],
     "note": "창원 성산구 한복대여점 · 창원·종로 돌잔치 가족한복 후기 다수 · 예약·단체·대기공간 · 2026-12-30 확인: 네이버 플레이스 '한복대여' 방문자리뷰 405·별점 5.0·블로그리뷰 1,130, 전화 0507-1411-3827. 카카오맵·구글맵 '비단궁' 영업 중 교차 확인. 인스타 @bidangung.",
     "updated_at": "2026-12-30T01:05:00"
+   },
+   {
+    "id": "gyeongnam-hyowooje",
+    "region": "gyeongnam",
+    "name": "효우제",
+    "district": "김해시 봉황동",
+    "area": "김해",
+    "lat": 35.2243698,
+    "lng": 128.8793459,
+    "summary": "김해 한복대여 · 혼주·돌잔치·가족 한복",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": null,
+    "phone": "0507-1450-2407",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1142756506",
+     "kakaomap": "http://place.map.kakao.com/2035742045",
+     "blog": "https://blog.naver.com/hjzzang27"
+    },
+    "blog": [
+     {
+      "title": "김해한복 피팅부터 돌잔치까지 효우제",
+      "url": "https://blog.naver.com/ssuperkong_/223320184067"
+     },
+     {
+      "title": "김해 '효우제' 혼주 한복 대여 (아이스퀘어 제휴&할인)",
+      "url": "https://blog.naver.com/yb07340/224465032324"
+     },
+     {
+      "title": "효우제 혼주한복 ｜가격표 , 주차, 피팅 3벌 비교 및 최종 계약 후기",
+      "url": "https://blog.naver.com/minku012574/224495212519"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "photo": "images/venues/gyeongnam-hyowooje-1.webp",
+    "photos": [
+     "images/venues/gyeongnam-hyowooje-1.webp",
+     "images/venues/gyeongnam-hyowooje-2.webp",
+     "images/venues/gyeongnam-hyowooje-3.webp",
+     "images/venues/gyeongnam-hyowooje-4.webp"
+    ],
+    "note": "김해 봉황동 한복대여점(김해대로2324번길 36 한별빌딩 2층, 아이스퀘어 인근) · 혼주·돌잔치·가족 한복 대여 후기 다수 · 2027-01-02 확인: 네이버 플레이스 '한복대여' 방문자리뷰 383·블로그리뷰 90, 전화 0507-1450-2407. 카카오맵·구글맵 '효우제' 교차 확인. 블로그 '김해한복 피팅부터 돌잔치까지 효우제'(2024-01)·'김해 효우제 혼주 한복 대여 아이스퀘어 제휴&할인'(2026-11)·'효우제 혼주한복 가격표·주차·피팅 후기'(2026-11). 키워드 예약·주차. 가격은 문의.",
+    "updated_at": "2027-01-02T01:05:00"
+   },
+   {
+    "id": "gyeongnam-kkotbidanbi",
+    "region": "gyeongnam",
+    "name": "꽃비단비 창원점",
+    "district": "창원시 진해구 여좌동",
+    "area": "창원",
+    "lat": 35.1534447,
+    "lng": 128.6567168,
+    "summary": "창원 진해 한복대여 · 돌잔치·혼주·가족 한복",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": null,
+    "phone": "0507-1350-6213",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1171235386",
+     "kakaomap": "http://place.map.kakao.com/58636125",
+     "blog": "https://blog.naver.com/kkotbidanbi"
+    },
+    "blog": [
+     {
+      "title": "창원 진해 돌잔치 한복대여는 꽃비단비에서 편하게 준비해요",
+      "url": "https://blog.naver.com/gpdud2900/224082570344"
+     },
+     {
+      "title": "창원 혼주 가족 한복대여 꽃비단비 창원점 핏팅 솔직후기",
+      "url": "https://blog.naver.com/moreyoung_k/224346114053"
+     },
+     {
+      "title": "창원 혼주한복 대여, 진해 꽃비단비 창원점에서 1:1 맞춤 피팅",
+      "url": "https://blog.naver.com/dainsbebe14/224531261739"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "photo": "images/venues/gyeongnam-kkotbidanbi-1.webp",
+    "photos": [
+     "images/venues/gyeongnam-kkotbidanbi-1.webp",
+     "images/venues/gyeongnam-kkotbidanbi-2.webp",
+     "images/venues/gyeongnam-kkotbidanbi-3.webp",
+     "images/venues/gyeongnam-kkotbidanbi-4.webp"
+    ],
+    "note": "창원 진해구 여좌동 한복대여점(여명로 2-1 2층) · 돌잔치·혼주·가족 한복 대여 후기 다수 · 2027-01-02 확인: 네이버 플레이스 '한복대여' 방문자리뷰 242·블로그리뷰 114, 전화 0507-1350-6213. 카카오맵 '꽃비단비 창원점'·구글맵 '꽃비단비창원' 교차 확인. 블로그 '창원 진해 돌잔치 한복대여 꽃비단비'(2025-11)·'창원 혼주 가족 한복대여 꽃비단비 창원점 핏팅 후기'(2026-07)·'진해 꽃비단비 창원점 1:1 맞춤 피팅'(2026-12). 키워드 예약·주차. 가격은 문의.",
+    "updated_at": "2027-01-02T01:05:00"
    }
   ],
   "헤메": [
@@ -902,6 +1016,63 @@
     ],
     "note": "창원 도계동 메이크업·헤어샵 · 창원 리허설·드레스투어·돌잔치 헤어메이크업 후기 · 예약·단체·주차 · 2026-12-30 확인: 네이버 플레이스 '메이크업' 방문자리뷰 468·블로그리뷰 146, 전화 0507-1393-5124. 카카오맵 '우연히' 교차 확인. 인스타 @wo__yeonhee.",
     "updated_at": "2026-12-30T01:05:00"
+   },
+   {
+    "id": "gyeongnam-florescer",
+    "region": "gyeongnam",
+    "name": "플로레세르",
+    "district": "창원시 성산구 용호동",
+    "area": "창원",
+    "lat": 35.230207,
+    "lng": 128.6795228,
+    "summary": "창원 용호동 프라이빗 1인 메이크업샵 · 돌잔치·웨딩·하객",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1090566628",
+     "kakaomap": "http://place.map.kakao.com/32697650"
+    },
+    "blog": [
+     {
+      "title": "창원 돌잔치메이크업 용호동 플로레세르 송년회 헤어 메이크업 송....",
+      "url": "https://blog.naver.com/macthahfc/224523414882"
+     },
+     {
+      "title": "창원 용호동 메이크업 잘하는 프라이빗 한 1인샵 플로레세르 웨딩메....",
+      "url": "https://blog.naver.com/lovely7150_/224506971860"
+     },
+     {
+      "title": "창원 메이크업 플로레세르 데일리메이크업부터 헤어스타일링까지",
+      "url": "https://blog.naver.com/hayooonji/224463348917"
+     }
+    ],
+    "tags": {
+     "type": [
+      "메이크업",
+      "돌잔치메이크업"
+     ]
+    },
+    "photo": "images/venues/gyeongnam-florescer-1.webp",
+    "photos": [
+     "images/venues/gyeongnam-florescer-1.webp",
+     "images/venues/gyeongnam-florescer-2.webp",
+     "images/venues/gyeongnam-florescer-3.webp",
+     "images/venues/gyeongnam-florescer-4.webp"
+    ],
+    "note": "창원 용호동(용지아이파크 상가 2층) 프라이빗 1인 헤어·메이크업샵 · 돌잔치·웨딩·하객·데일리 헤어메이크업 후기 · 2027-01-02 확인: 네이버 플레이스 '메이크업' 방문자리뷰 75·블로그리뷰 125(전화 미표기). 카카오맵·구글맵 '플로레세르' 교차 확인. 블로그 '창원 돌잔치메이크업 용호동 플로레세르'(2026-12)·'창원 용호동 메이크업 프라이빗 1인샵 플로레세르 웨딩메이크업'(2026-12)·'데일리메이크업부터 헤어스타일링까지'(2026-11). 키워드 예약·주차. 가격은 문의.",
+    "updated_at": "2027-01-02T01:05:00"
    }
   ],
   "케이크·꽃": [
@@ -1060,6 +1231,65 @@
     ],
     "note": "양산 물금읍 케이크집 · 양산 레터링·도시락케이크 후기 · 포장·예약·배달 · 가격은 주문 상담(변동가격) · 2026-12-30 확인: 네이버 플레이스 '케이크전문' 방문자리뷰 161·블로그리뷰 145, 전화 0507-1365-6425. 카카오맵 '아워써머' 교차 확인. 인스타 @our_summer____.",
     "updated_at": "2026-12-30T01:05:00"
+   },
+   {
+    "id": "gyeongnam-various",
+    "region": "gyeongnam",
+    "name": "베리어스",
+    "district": "진주시 봉곡동",
+    "area": "진주",
+    "lat": 35.1965151,
+    "lng": 128.0776555,
+    "summary": "진주 봉곡동 수제 생과일·앙금플라워 케이크 · 돌·기념일 케이크",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": null,
+    "phone": "0507-1331-3393",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1406176048",
+     "kakaomap": "http://place.map.kakao.com/1952242219",
+     "blog": "https://blog.naver.com/various3393"
+    },
+    "blog": [
+     {
+      "title": "[진주 시내 맛집] 수제 생과일 생크림 케이크 맛집 '베리어스' 후기",
+      "url": "https://blog.naver.com/alzlwjddms/224484656742"
+     },
+     {
+      "title": "[경남/진주] 베리어스 l 생과일생크림케이크 찐맛집 l 진주1등 케이....",
+      "url": "https://blog.naver.com/smile7105/224468968548"
+     },
+     {
+      "title": "[진주 베리어스] 앙금플라워떡케이크 모음/진주케이크/ 진주주문케....",
+      "url": "https://blog.naver.com/various3393/223015469293"
+     }
+    ],
+    "tags": {
+     "type": [
+      "케이크",
+      "앙금플라워",
+      "생과일케이크"
+     ]
+    },
+    "photo": "images/venues/gyeongnam-various-1.webp",
+    "photos": [
+     "images/venues/gyeongnam-various-1.webp",
+     "images/venues/gyeongnam-various-2.webp",
+     "images/venues/gyeongnam-various-3.webp",
+     "images/venues/gyeongnam-various-4.webp"
+    ],
+    "note": "진주 봉곡동 수제 케이크 전문점(진주대로1144번길 7) · 생과일 생크림·앙금플라워 떡케이크·돌잔치 케이크 후기 · 2027-01-02 확인: 네이버 플레이스 '케이크전문' 방문자리뷰 197·블로그리뷰 332, 전화 0507-1331-3393. 카카오맵 '베리어스' 교차 확인. 블로그 '진주 수제 생과일 생크림 케이크 베리어스'(2026-11)·'베리어스 생과일생크림케이크'(2026-11)·'앙금플라워떡케이크·아기 첫돌 케이크'(2020~2023). 키워드 포장·예약·방문접수/출장·단체 이용·배달·주차. 가격은 문의.",
+    "updated_at": "2027-01-02T01:05:00"
    }
   ],
   "사회·이벤트": [
@@ -1155,6 +1385,66 @@
     ],
     "note": "창원 마산 풍선·헬륨풍선·풍선장식샵 · 첫돌 레터링풍선·풍선아치·무대장식 후기 · 예약·출장·포장 · 2026-12-30 확인: 네이버 플레이스 '이벤트,파티' 방문자리뷰 2·블로그리뷰 124, 전화 0507-1339-0117. 카카오맵·구글맵 '11월의캐비닛' 영업 중(5.0·1건) 교차 확인. 인스타 @11wol.cabinet.",
     "updated_at": "2026-12-30T01:05:00"
+   },
+   {
+    "id": "gyeongnam-bini-party",
+    "region": "gyeongnam",
+    "name": "비니파티",
+    "district": "진주시 초전동",
+    "area": "진주",
+    "lat": 35.208415,
+    "lng": 128.114004,
+    "summary": "진주 풍선장식·레터링풍선 · 돌잔치 포토존·홈파티",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 35000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "22인치 레터링풍선 3.5만·24인치 3.8만·열기구 용돈박스 4.7만",
+    "price_note": "네이버 플레이스 등록 메뉴 — 22인치 레터링풍선 35,000원·24인치 38,000원·열기구용돈박스 47,000원·서프라이즈박스 54,000원·4면 오픈박스 67,000원(2027-01-02 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": null,
+    "phone": "0507-1386-2773",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1134930959",
+     "kakaomap": "http://place.map.kakao.com/978666613",
+     "blog": "https://blog.naver.com/pwb0415"
+    },
+    "blog": [
+     {
+      "title": "진주 소규모 돌잔치 포토존 풍선장식, 가족끼리 특별하게 준비한 첫....",
+      "url": "https://blog.naver.com/bini_party/224502323429"
+     },
+     {
+      "title": "진주 퇴임식 포토존｜35년의 헌신과 새로운 시작을 축하하는 화이트....",
+      "url": "https://blog.naver.com/bini_party/224527550347"
+     },
+     {
+      "title": "진주 대광교회 새생명축제 풍선아치 장식｜행사 입구를 화사하게 ....",
+      "url": "https://blog.naver.com/bini_party/224455486487"
+     }
+    ],
+    "tags": {
+     "type": [
+      "풍선장식",
+      "레터링풍선"
+     ]
+    },
+    "photo": "images/venues/gyeongnam-bini-party-1.webp",
+    "photos": [
+     "images/venues/gyeongnam-bini-party-1.webp",
+     "images/venues/gyeongnam-bini-party-2.webp",
+     "images/venues/gyeongnam-bini-party-3.webp",
+     "images/venues/gyeongnam-bini-party-4.webp"
+    ],
+    "note": "진주 초전동 풍선장식 전문(초전북로 66 102호) · 진주 소규모 돌잔치 포토존·풍선장식·레터링풍선·홈파티 후기 · 2027-01-02 확인: 네이버 플레이스 '이벤트,파티' 블로그리뷰 184(방문자리뷰 미표기), 전화 0507-1386-2773. 카카오맵 '비니파티' 교차 확인. 메뉴 22인치 레터링풍선 35,000원·24인치 38,000원·열기구용돈박스 47,000원·서프라이즈박스 54,000원·4면 오픈박스 67,000원. 블로그 '진주 소규모 돌잔치 포토존 풍선장식'(2026-12)·'진주 퇴임식 포토존'(2026-12)·'진주 대광교회 새생명축제 풍선아치'(2026-10). 키워드 배달·방문접수/출장·예약·주차.",
+    "updated_at": "2027-01-02T01:05:00"
    }
   ]
  }

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-29",
+  "verified_date": "2027-01-02",
   "region": "jeju"
  },
  "categories": {
@@ -1120,6 +1120,63 @@
     "note": "방문자리뷰 2·블로그리뷰 6, 방문접수/출장·주차. 서귀포·중문 출장 헤어메이크업 후기 확인. 카카오맵 확인 · 2026-12-29 네이버 플레이스 상세 재확인(주소·좌표·전화·리뷰)",
     "updated_at": "2026-12-29T01:05:00",
     "price_note": "네이버 플레이스 메뉴 — 피로연/돌잔치 헤어메이크업 160,000원·여성 데일리 헤어메이크업 130,000원·혼주메이크업 160,000원·남성 추가 30,000원(2026-12-29 확인)"
+   },
+   {
+    "id": "jeju-ofinna-makeup",
+    "region": "jeju",
+    "name": "오브인나 메이크업",
+    "district": "제주시 용담이동",
+    "area": "제주시",
+    "lat": 33.5009076,
+    "lng": 126.505965,
+    "summary": "제주 용담동 헤어·메이크업 · 돌잔치 아빠·혼주·하객 헤메",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": null,
+    "phone": "0507-1413-7572",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1093914247",
+     "kakaomap": "http://place.map.kakao.com/1015509771",
+     "blog": "https://blog.naver.com/bujada76"
+    },
+    "blog": [
+     {
+      "title": "제주 돌잔치 아빠 메이크업 헤어 오브인나 샵",
+      "url": "https://blog.naver.com/bujada76/224483447901"
+     },
+     {
+      "title": "제주공항 혼주 메이크업 헤어 잘 하는 샵! 오브인나",
+      "url": "https://blog.naver.com/bujada76/224526300499"
+     },
+     {
+      "title": "피로연 신부 메이크업 헤어 잘 하는 샵/오브인나",
+      "url": "https://blog.naver.com/jiwonface/224453166662"
+     }
+    ],
+    "tags": {
+     "type": [
+      "메이크업"
+     ]
+    },
+    "photo": "images/venues/jeju-ofinna-makeup-1.webp",
+    "photos": [
+     "images/venues/jeju-ofinna-makeup-1.webp",
+     "images/venues/jeju-ofinna-makeup-2.webp",
+     "images/venues/jeju-ofinna-makeup-3.webp",
+     "images/venues/jeju-ofinna-makeup-4.webp"
+    ],
+    "note": "제주시 용담이동 헤어·메이크업샵(제주공항 인근) · 돌잔치 아빠·혼주·하객·피로연 헤어메이크업 후기 · 2027-01-02 확인: 네이버 플레이스 '메이크업' 방문자리뷰 5·블로그리뷰 230, 전화 0507-1413-7572. 카카오맵 '오브인나메이크업' 교차 확인. 블로그 '제주 돌잔치 아빠 메이크업 헤어 오브인나'(2026-11)·'제주공항 혼주 메이크업 헤어'(2026-12)·'피로연 신부 메이크업'(2026-10). 키워드 예약·주차. 가격은 문의.",
+    "updated_at": "2027-01-02T01:05:00"
    }
   ],
   "케이크·꽃": [
@@ -1262,6 +1319,122 @@
     "note": "방문자리뷰 173·별점 5·블로그리뷰 168, 예약·포장·배달·주차. 앙금케이크·레터링케이크 주문 후기 확인. 카카오맵 확인 · 2026-12-29 네이버 플레이스 상세 재확인(주소·좌표·전화·리뷰)",
     "updated_at": "2026-12-29T01:05:00",
     "price_note": "네이버 플레이스 등록 메뉴 — 플라워 떡케이크 55,000원·풍성한 스타일 65,000원·숫자케이크 반지 케이크 85,000원·2단 플라워 떡케이크 115,000원(2026-12-28 확인)"
+   },
+   {
+    "id": "jeju-present",
+    "region": "jeju",
+    "name": "프레젠트",
+    "district": "제주시 삼도일동",
+    "area": "제주시",
+    "lat": 33.4979604,
+    "lng": 126.5214709,
+    "summary": "제주 공항 인근 레터링 케이크 · 24시간 무인 픽업·당일 주문",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": null,
+    "phone": "0507-1342-6608",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1990546001",
+     "kakaomap": "http://place.map.kakao.com/1717359990",
+     "blog": "https://blog.naver.com/present_jeju"
+    },
+    "blog": [
+     {
+      "title": "제주도 레터링 케이크 맛집 프레젠트, 공항 근처 픽업 (겨울) 미니 ....",
+      "url": "https://blog.naver.com/dksals0601/224536320752"
+     },
+     {
+      "title": "24시간 무인 픽업 제주 케이크 당일 주문 제작 가능 프레젠트",
+      "url": "https://blog.naver.com/autumn_13/224525786387"
+     },
+     {
+      "title": "제주 케이크 맛집 프레젠트 제주도 과일 디저트 추천",
+      "url": "https://blog.naver.com/dudfksaos/224498890207"
+     }
+    ],
+    "tags": {
+     "type": [
+      "케이크",
+      "레터링케이크",
+      "과일케이크"
+     ]
+    },
+    "photo": "images/venues/jeju-present-1.webp",
+    "photos": [
+     "images/venues/jeju-present-1.webp",
+     "images/venues/jeju-present-2.webp",
+     "images/venues/jeju-present-3.webp",
+     "images/venues/jeju-present-4.webp"
+    ],
+    "note": "제주시 삼도일동 레터링·과일 디저트 케이크 전문점(제주공항 인근) · 24시간 무인 픽업·당일 주문 제작 · 2027-01-02 확인: 네이버 플레이스 '케이크전문' 방문자리뷰 2,400·블로그리뷰 564, 전화 0507-1342-6608. 카카오맵·구글맵 '프레젠트' 교차 확인. 블로그 '제주도 레터링 케이크 맛집 프레젠트'(2026-12)·'24시간 무인 픽업 제주 케이크 당일 주문'(2026-12)·'제주도 과일 디저트'(2026-11). 키워드 예약·배달·포장·방문접수/출장·단체 이용·유아의자. 가격은 문의.",
+    "updated_at": "2027-01-02T01:05:00"
+   },
+   {
+    "id": "jeju-creamblanc",
+    "region": "jeju",
+    "name": "크림블랑제주 레터링케이크",
+    "district": "제주시 영평동",
+    "area": "제주시",
+    "lat": 33.4717506,
+    "lng": 126.5652871,
+    "summary": "제주 영평동 레터링 케이크 · 딸기·생화 케이크·무인 픽업",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": null,
+    "phone": "0507-1410-0347",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1481805690",
+     "kakaomap": "http://place.map.kakao.com/848022548"
+    },
+    "blog": [
+     {
+      "title": "제주 레터링 케이크 크림블랑제주 주문 내돈내산 후기 | 제주기록",
+      "url": "https://blog.naver.com/wlsdms125/224538488206"
+     },
+     {
+      "title": "제주 딸기케이크 맛집 영평동 무인픽업 가능한 크림블랑｜@creamblanc_....",
+      "url": "https://blog.naver.com/dmsrud7285/224524570865"
+     },
+     {
+      "title": "제주 케이크 맛집 크림블랑 딸기듬뿍트리케이크 내돈내산",
+      "url": "https://blog.naver.com/jhs0521_/224531651067"
+     }
+    ],
+    "tags": {
+     "type": [
+      "케이크",
+      "레터링케이크"
+     ]
+    },
+    "photo": "images/venues/jeju-creamblanc-1.webp",
+    "photos": [
+     "images/venues/jeju-creamblanc-1.webp",
+     "images/venues/jeju-creamblanc-2.webp",
+     "images/venues/jeju-creamblanc-3.webp",
+     "images/venues/jeju-creamblanc-4.webp"
+    ],
+    "note": "제주시 영평동 레터링 케이크 전문점 · 딸기·생화 케이크·무인 픽업 · 2027-01-02 확인: 네이버 플레이스 '케이크전문' 방문자리뷰 115·블로그리뷰 75, 전화 0507-1410-0347. 카카오맵 '크림블랑 제주 레터링케이크'·구글맵 'Cream Blanc jeju' 교차 확인. 블로그 '제주 레터링 케이크 크림블랑제주 주문 후기'(2026-12)·'제주 딸기케이크 맛집 영평동 무인픽업'(2026-12). 키워드 포장·배달·예약·주차. 가격은 문의.",
+    "updated_at": "2027-01-02T01:05:00"
    }
   ],
   "사회·이벤트": [

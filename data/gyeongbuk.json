@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2026-12-31",
+  "verified_date": "2027-01-02",
   "region": "gyeongbuk"
  },
  "categories": {
@@ -202,14 +202,14 @@
      "baek",
      "family"
     ],
-    "price_min": null,
+    "price_min": 35000,
     "price_unit": "person",
-    "price_status": "inquiry",
+    "price_status": "reported",
     "capacity_min": null,
     "capacity_max": null,
     "private_room": true,
     "outside_dolsang": null,
-    "parking": null,
+    "parking": "전용 주차장",
     "phone": "0507-1497-9904",
     "links": {
      "place": "https://map.naver.com/p/entry/place/15408425",
@@ -240,8 +240,11 @@
     "photos": [
      "images/venues/gyeongbuk-gungwon-1.webp"
     ],
-    "note": "궁원은실 등 돌잔치 후기 · 주차",
-    "updated_at": "2026-12-25T03:10:00"
+    "note": "구미 금오산 한정식(백년가게) · 돌잔치·상견례·칠순 · 2027-01-02 보강: 화~일 11:30~21:00 영업(카카오맵, 태그 돌잔치·상견례·가족행사·백년가게) · 한정식 35,000~70,000원·상견례상 1인 65,000원·꽃게장 정식 35,000원·LA갈비 정식 38,000원(2026-10 후기, 2022년 메뉴 15,000~120,000원) · 20인 이하 돌잡이 무료 포함 · 전용 주차장·단체석·유아의자 · 궁원은실 등 돌잔치 후기 다수(파티찬히·파티더타임 돌상 연계).",
+    "updated_at": "2027-01-02T01:05:00",
+    "price_text": "한정식 3.5만~ · 상견례상 1인 6.5만·꽃게장 정식 3.5만",
+    "price_note": "블로그 후기 — 상견례상 1인 65,000원·꽃게장 정식 35,000원·LA갈비 정식 38,000원·보리굴비 녹차물 정식 28,000원(2026-10) · 정식 15,000~25,000원·한정식 35,000~70,000원·상견례 및 잔치상 50,000원·궁원스페셜 120,000원(2022 메뉴)",
+    "hours": "화~일 11:30~21:00 (카카오맵 · 월 미표기)"
    },
    {
     "id": "gyeongbuk-yoseokgung",
@@ -316,14 +319,14 @@
      "baek",
      "family"
     ],
-    "price_min": null,
+    "price_min": 35000,
     "price_unit": "person",
-    "price_status": "inquiry",
+    "price_status": "reported",
     "capacity_min": null,
     "capacity_max": null,
     "private_room": true,
     "outside_dolsang": null,
-    "parking": null,
+    "parking": "넓은 전용 주차장",
     "phone": "054-773-5666",
     "links": {
      "place": "https://map.naver.com/p/entry/place/1581743949",
@@ -361,8 +364,11 @@
      "images/venues/gyeongbuk-sanjuk-hanjeongsik-1.webp",
      "images/venues/gyeongbuk-sanjuk-hanjeongsik-2.webp"
     ],
-    "note": "야외 돌잔치·출장 돌상 후기 · 주차",
-    "updated_at": "2026-12-25T03:10:00"
+    "note": "경주 불국사 근처 한정식·산죽한옥마을 야외 돌잔치 · 2027-01-02 보강: 매일 11:00~20:30 영업(카카오맵, 태그 돌잔치·상견례·가족행사) · 떡갈비정식 35,000원·꽃잎코스 45,000원·이슬코스 53,000원·대관료 없음(식사비만) · 산죽한옥마을 야외 정원 스냅·출장 돌상(파티더타임 연계) · 전용 주차장 넓음 · 예약·단체 이용.",
+    "updated_at": "2027-01-02T01:05:00",
+    "price_text": "떡갈비정식 3.5만·꽃잎코스 4.5만·이슬코스 5.3만 · 대관료 없음",
+    "price_note": "블로그 후기·메뉴 — 떡갈비정식 35,000원·꽃잎코스 45,000원·이슬코스 53,000원(2025-09·2026-04) · 대관료 없음(식사비만, 2026-01) · 모든 메뉴 2인 이상 주문",
+    "hours": "매일 11:00~20:30 (카카오맵)"
    }
   ],
   "스냅·영상": [
@@ -769,6 +775,66 @@
     ],
     "note": "가격 확인 필요 (돌상·파티 상담 견적, 얼라노트 후기 2건) · 운영 확인 2026-12-27: Google 지도 5.0·1건 운영(OPERATIONAL), 전화 054-465-3558. 얼라노트 구미 돌상 후기 2건.",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "gyeongbuk-vanessa-party",
+    "region": "gyeongbuk",
+    "name": "바네사파티",
+    "district": "안동시 안기동",
+    "area": "안동",
+    "lat": 36.5762854,
+    "lng": 128.7187961,
+    "summary": "안동 출장 돌상·칠순상 상차림 · 경북 북부 출장 세팅",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 200000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "칠순상차림 20만 · 돌잔치 상차림 별도 문의",
+    "price_note": "네이버 플레이스 등록 메뉴 — 칠순상차림 200,000원·돌잔치(가격 미표기)(2027-01-02 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": null,
+    "phone": "0507-1334-3732",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/34850083",
+     "kakaomap": "http://place.map.kakao.com/1097037619",
+     "blog": "https://blog.naver.com/5203732"
+    },
+    "blog": [
+     {
+      "title": "안동 청록한정식 돌잔치 상차림｜바네사파티",
+      "url": "https://blog.naver.com/5203732/224457638724"
+     },
+     {
+      "title": "안동돌잔치 바네사파티에서 돌잔치 후기예요",
+      "url": "https://blog.naver.com/solbit-/224244454072"
+     },
+     {
+      "title": "영주 돌상 예쁘게 준비했어요  영주다성한정식 돌잔치 바네사파티",
+      "url": "https://blog.naver.com/kowoji11/224537000262"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상",
+      "칠순상"
+     ]
+    },
+    "photo": "images/venues/gyeongbuk-vanessa-party-1.webp",
+    "photos": [
+     "images/venues/gyeongbuk-vanessa-party-1.webp",
+     "images/venues/gyeongbuk-vanessa-party-2.webp",
+     "images/venues/gyeongbuk-vanessa-party-3.webp",
+     "images/venues/gyeongbuk-vanessa-party-4.webp"
+    ],
+    "note": "안동 안기동 출장 돌상·칠순상 상차림 업체(제비원로 274) · 안동·영주·문경 등 경북 북부 돌잔치·칠순·팔순 출장 후기 다수 · 2027-01-02 확인: 네이버 플레이스 '이벤트,파티' 방문자리뷰 15·블로그리뷰 208, 전화 0507-1334-3732. 카카오맵 '바네사파티' 교차 확인. 메뉴 칠순상차림 200,000원·돌잔치 상차림 별도 문의. 블로그 '안동 청록한정식 돌잔치 상차림 바네사파티'(2026-10)·'안동돌잔치 바네사파티 후기'(2026-04)·'영주다성한정식 돌잔치 바네사파티'(2026-12). 키워드 예약·방문접수/출장·주차.",
+    "updated_at": "2027-01-02T01:05:00"
    }
   ],
   "의상·한복": [
@@ -865,6 +931,65 @@
     ],
     "note": "포항 남구 한복대여점 · 포항 돌잔치 가족한복 피팅 후기(2026-12) · 예약·주차 · 2026-12-30 확인: 네이버 플레이스 '한복대여' 방문자리뷰 94·별점 5.0·블로그리뷰 49, 전화 0507-1358-8279. 카카오맵·구글맵 '한복입다' 영업 중 교차 확인. 얼라노트 한복 후기 4건.",
     "updated_at": "2026-12-30T01:05:00"
+   },
+   {
+    "id": "gyeongbuk-eungabi-hanbok",
+    "region": "gyeongbuk",
+    "name": "은가비한복",
+    "district": "구미시 원평동",
+    "area": "구미",
+    "lat": 36.124904,
+    "lng": 128.3325561,
+    "summary": "구미 한복대여 · 돌잔치·혼주·가족 한복",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 100000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "한복대여 10만~30만",
+    "price_note": "네이버 플레이스 등록 메뉴 — 한복대여 10만~30만 원·매장한복 피팅(온라인상품 제외)(2027-01-02 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": null,
+    "phone": "0507-1464-1233",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/20031443",
+     "kakaomap": "http://place.map.kakao.com/13268394",
+     "blog": "https://blog.naver.com/prettynha"
+    },
+    "blog": [
+     {
+      "title": "구미 한복 대여 은가비한복 혼주 돌잔치 피팅비 예약팁 착용감 솔직....",
+      "url": "https://blog.naver.com/rkdmsfls/224397490384"
+     },
+     {
+      "title": "돌잔치·혼주 한복, 맞춤 대신 대여 선택한 이유 (은가비한복 온라인....",
+      "url": "https://blog.naver.com/hsla0707/224475616454"
+     },
+     {
+      "title": "상주 한복대여 은가비한복 계약 후기 | 오빠 결혼식 시누이 한복 내....",
+      "url": "https://blog.naver.com/eyj8819/224435599160"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한복대여"
+     ]
+    },
+    "photo": "images/venues/gyeongbuk-eungabi-hanbok-1.webp",
+    "photos": [
+     "images/venues/gyeongbuk-eungabi-hanbok-1.webp",
+     "images/venues/gyeongbuk-eungabi-hanbok-2.webp",
+     "images/venues/gyeongbuk-eungabi-hanbok-3.webp",
+     "images/venues/gyeongbuk-eungabi-hanbok-4.webp"
+    ],
+    "note": "구미 원평동 한복대여점(금오산로 112) · 돌잔치·혼주·가족 한복 대여 후기 다수 · 2027-01-02 확인: 네이버 플레이스 '한복대여' 방문자리뷰 219·블로그리뷰 331, 전화 0507-1464-1233. 카카오맵 '은가비'·구글맵 '은가비한복' 교차 확인. 메뉴 한복대여 10만~30만 원. 블로그 '구미 한복 대여 은가비한복 혼주 돌잔치 피팅'(2026-09)·'돌잔치·혼주 한복 대여 선택 이유'(2026-11)·'상주 한복대여 은가비한복 계약 후기'(2026-10). 키워드 예약·주차.",
+    "updated_at": "2027-01-02T01:05:00"
    }
   ],
   "헤메": [
@@ -1056,6 +1181,64 @@
     ],
     "note": "구미 원평동 메이크업·헤어샵 · 구미 돌잔치·혼주 헤어메이크업 후기 · 예약·출장·단체·주차·유아의자 · 2026-12-30 확인: 네이버 플레이스 '메이크업' 방문자리뷰 174·블로그리뷰 153, 전화 0507-1330-2531. 카카오맵 '뷰티풀모먼트' 교차 확인. 얼라노트 메이크업 후기 4건.",
     "updated_at": "2026-12-30T01:05:00"
+   },
+   {
+    "id": "gyeongbuk-makeup-daily",
+    "region": "gyeongbuk",
+    "name": "메이크업데일리",
+    "district": "포항시 북구 덕산동",
+    "area": "포항",
+    "lat": 36.0420789,
+    "lng": 129.3644508,
+    "summary": "포항 헤어·메이크업 · 돌잔치·혼주·본식·웨딩촬영",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": null,
+    "phone": "0507-1334-5260",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/36508208",
+     "kakaomap": "http://place.map.kakao.com/1491521146",
+     "blog": "https://blog.naver.com/daily413"
+    },
+    "blog": [
+     {
+      "title": "포항 돌잔치 메이크업,화사하고 단아한 헤어스타일",
+      "url": "https://blog.naver.com/daily413/224454357932"
+     },
+     {
+      "title": "포항 메이크업,웨딩 혼주부터 돌잔치 한복까지 특별한 날의 아름다....",
+      "url": "https://blog.naver.com/daily413/224450009949"
+     },
+     {
+      "title": "포항메이크업 신부 메이크업 잘하는 메이크업데일리",
+      "url": "https://blog.naver.com/moomoom2001/224476299328"
+     }
+    ],
+    "tags": {
+     "type": [
+      "메이크업",
+      "돌잔치메이크업"
+     ]
+    },
+    "photo": "images/venues/gyeongbuk-makeup-daily-1.webp",
+    "photos": [
+     "images/venues/gyeongbuk-makeup-daily-1.webp",
+     "images/venues/gyeongbuk-makeup-daily-2.webp",
+     "images/venues/gyeongbuk-makeup-daily-3.webp",
+     "images/venues/gyeongbuk-makeup-daily-4.webp"
+    ],
+    "note": "포항 북구 덕산동 헤어·메이크업샵(용당로 169 1층) · 돌잔치·혼주·본식·웨딩촬영 헤어메이크업 후기 · 2027-01-02 확인: 네이버 플레이스 '웨딩메이크업' 방문자리뷰 38·블로그리뷰 374, 전화 0507-1334-5260. 카카오맵·구글맵 '메이크업데일리' 교차 확인. 블로그 '포항 돌잔치 메이크업 화사하고 단아한 헤어스타일'(2026-10)·'포항 메이크업 웨딩 혼주부터 돌잔치 한복까지'(2026-10)·'포항메이크업 신부 메이크업 메이크업데일리'(2026-11). 키워드 예약·방문접수/출장·주차. 가격은 문의.",
+    "updated_at": "2027-01-02T01:05:00"
    }
   ],
   "케이크·꽃": [
@@ -1254,6 +1437,66 @@
     ],
     "note": "구미 풍선·파티 이벤트샵 · 풍선아치·무대장식·헬륨풍선·기념일풍선 · 포장·배달·출장·주차 · 2026-12-30 확인: 네이버 플레이스 '이벤트,파티' 방문자리뷰 10·블로그리뷰 30, 전화 0507-1426-1995. 카카오맵 '파티이야기' 교차 확인.",
     "updated_at": "2026-12-30T01:05:00"
+   }
+  ],
+  "답례품": [
+   {
+    "id": "gyeongbuk-cheongsil-ddeokbang",
+    "region": "gyeongbuk",
+    "name": "청실홍실떡방",
+    "district": "구미시 구평동",
+    "area": "구미",
+    "lat": 36.0922232,
+    "lng": 128.4335721,
+    "summary": "구미 구평동 떡집 · 돌·백일 답례떡·떡케이크·선물세트",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "price_note": "네이버 플레이스 메뉴 — 답례떡 외(가격 표기 없음)(2027-01-02 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": null,
+    "phone": "0507-1409-5235",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/13554408",
+     "kakaomap": "http://place.map.kakao.com/11880409"
+    },
+    "blog": [
+     {
+      "title": "돌잔치 구미 답례떡 각종행사 주문 청실홍실떡방",
+      "url": "https://blog.naver.com/dodohyeyoun/223794221223"
+     },
+     {
+      "title": "구미 인동 구평동 떡집 청실홍실떡방, 떡선물세트 떡케이크",
+      "url": "https://blog.naver.com/khj47000/223807449088"
+     },
+     {
+      "title": "구미떡집 청실홍실 떡방 수능 합격떡, 조카를 위한 고모의 특별한 ....",
+      "url": "https://blog.naver.com/thdud_1025/224475653000"
+     }
+    ],
+    "tags": {
+     "type": [
+      "떡",
+      "답례떡"
+     ]
+    },
+    "photo": "images/venues/gyeongbuk-cheongsil-ddeokbang-1.webp",
+    "photos": [
+     "images/venues/gyeongbuk-cheongsil-ddeokbang-1.webp",
+     "images/venues/gyeongbuk-cheongsil-ddeokbang-2.webp",
+     "images/venues/gyeongbuk-cheongsil-ddeokbang-3.webp",
+     "images/venues/gyeongbuk-cheongsil-ddeokbang-4.webp"
+    ],
+    "note": "구미 구평동 떡집(인동38길 15-16) · 돌잔치 답례떡·백일떡·떡케이크·선물세트 · 2027-01-02 확인: 네이버 플레이스 '떡,한과' 방문자리뷰 1,114·블로그리뷰 42, 전화 0507-1409-5235. 카카오맵·구글맵 '청실홍실떡방' 교차 확인. 메뉴 답례떡 외. 블로그 '돌잔치 구미 답례떡 청실홍실떡방'(2025-03)·'구미 인동 구평동 떡집 청실홍실떡방 떡선물세트 떡케이크'(2025-03)·'수능 합격떡'(2026-11). 키워드 주차. 가격은 문의.",
+    "updated_at": "2027-01-02T01:05:00"
    }
   ]
  }

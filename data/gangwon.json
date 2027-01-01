@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2027-01-01",
+  "verified_date": "2027-01-02",
   "region": "gangwon"
  },
  "categories": {
@@ -840,6 +840,65 @@
     ],
     "note": "강원 강릉시 성산면 별달테이블 · 소규모 돌잔치 돌상·백일상·칠순상 세팅·대여(전국 택배 가능) · 2026-12-31 확인: 네이버 플레이스 '장소대여' 방문자리뷰 166·블로그리뷰 31, 전화 0507-1430-3415. 카카오맵 '별달테이블'(강릉시 공항길29번길 24)·구글맵 '별달' 영업 중 교차 확인. 인스타 @byuldal_table · 얼라노트 돌잔치 후기 등재 · 블로그 '강릉 소규모 돌잔치 후기(라카이샌드파인리조트, 별달테이블)'·'전국 택배 가능한 강릉 백일상 돌상 칠순상 전문'. 가격은 상담 문의.",
     "updated_at": "2027-01-01T01:05:00"
+   },
+   {
+    "id": "gangwon-hoyu",
+    "region": "gangwon",
+    "name": "호유",
+    "district": "춘천시 사농동",
+    "area": "춘천",
+    "lat": 37.9068632,
+    "lng": 127.7238703,
+    "summary": "춘천 사농동 돌잔치·스몰웨딩 공간 & 출장 돌상·백일상",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "price_note": "네이버 플레이스 등록 메뉴 — 출장돌상·돌상·백일상·스몰웨딩·평일 대관 1시간(가격 미표기)(2027-01-02 확인) · 가격 문의",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": null,
+    "phone": "0507-1331-8967",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1789831435",
+     "kakaomap": "http://place.map.kakao.com/2005220644",
+     "blog": "https://blog.naver.com/anniversary_hou"
+    },
+    "blog": [
+     {
+      "title": "춘천 호유 돌잔치｜아이폰 돌잔치 스냅 모먼트베베✨",
+      "url": "https://blog.naver.com/rimi_moment_snap/224424898731"
+     },
+     {
+      "title": "춘천 돌스냅｜호유에서 함께한 우리 아기의 첫 번째 생일, 버니베이....",
+      "url": "https://blog.naver.com/bunnysnap/224518953577"
+     },
+     {
+      "title": "호유 블리스가든 돌상",
+      "url": "https://blog.naver.com/anniversary_hou/224485210378"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상",
+      "백일상"
+     ]
+    },
+    "photo": "images/venues/gangwon-hoyu-1.webp",
+    "photos": [
+     "images/venues/gangwon-hoyu-1.webp",
+     "images/venues/gangwon-hoyu-2.webp",
+     "images/venues/gangwon-hoyu-3.webp",
+     "images/venues/gangwon-hoyu-4.webp"
+    ],
+    "note": "춘천 사농동 파티·돌잔치 공간 '호유'(영서로 2853-1 2층) · 출장 돌상·백일상 세팅과 공간 대여(스몰웨딩) · 2027-01-02 확인: 네이버 플레이스 '장소대여' 블로그리뷰 36, 전화 0507-1331-8967. 카카오맵 '호유'(이벤트기획·대행, 춘천시 영서로 2853-1) 교차 확인. 메뉴 출장돌상·돌상·백일상·스몰웨딩·평일 대관 1시간. 키워드 단체 이용·유아시설(놀이방)·유아의자·예약. 2026년 춘천 호유 돌잔치·돌스냅 후기 다수(돌상 '블리스가든', 백일상·스몰웨딩). 가격은 문의.",
+    "updated_at": "2027-01-02T01:05:00"
    }
   ],
   "의상·한복": [
@@ -1181,6 +1240,64 @@
     "note": "방문자리뷰 93·블로그리뷰 177, 예약. 춘천 돌잔치 드레스·한복 메이크업 후기 확인(얼라노트 돌잔치 후기 등재). 카카오맵 확인 · 2026-12-29 네이버 플레이스 상세 재확인(주소·좌표·전화·리뷰)",
     "updated_at": "2026-12-29T01:05:00",
     "price_note": "네이버 플레이스 메뉴 — 일반 메이크업&헤어 실장 지정 170,000원·원장 지정 220,000원·남자 80,000원·아동 80,000원·중고등학생 120,000원(2026-12-29 확인)"
+   },
+   {
+    "id": "gangwon-kani-makeup",
+    "region": "gangwon",
+    "name": "카니메이크업",
+    "district": "동해시 천곡동",
+    "area": "동해",
+    "lat": 37.5179448,
+    "lng": 129.1140606,
+    "summary": "동해 돌잔치 헤어·메이크업 · 강릉·삼척·동해 헤메",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/13198007",
+     "kakaomap": "http://place.map.kakao.com/11554108",
+     "blog": "https://blog.naver.com/sssninja"
+    },
+    "blog": [
+     {
+      "title": "돌끝맘 - 강릉 동해 삼척 돌잔치 메이크업 카니메이크업 후기 ♥ 돌....",
+      "url": "https://blog.naver.com/pretty6033/222040447572"
+     },
+     {
+      "title": "동해 실크(본견)한복 라온재 카니메이크업 동해메이크업 삼척메이....",
+      "url": "https://blog.naver.com/sssninja/224503117280"
+     },
+     {
+      "title": "카니메이크업 동해메이크업 돌잔치헤어메이크업 삼척메이크업 동....",
+      "url": "https://blog.naver.com/sssninja/221386359667"
+     }
+    ],
+    "tags": {
+     "type": [
+      "메이크업",
+      "돌잔치메이크업"
+     ]
+    },
+    "photo": "images/venues/gangwon-kani-makeup-1.webp",
+    "photos": [
+     "images/venues/gangwon-kani-makeup-1.webp",
+     "images/venues/gangwon-kani-makeup-2.webp",
+     "images/venues/gangwon-kani-makeup-3.webp",
+     "images/venues/gangwon-kani-makeup-4.webp"
+    ],
+    "note": "동해 천곡동 헤어·메이크업샵(동굴로 91 1층) · 돌잔치 헤어메이크업·한복 헤어 · 2027-01-02 확인: 네이버 플레이스 '메이크업' 방문자리뷰 7·블로그리뷰 402(전화 미표기). 카카오맵·구글맵 '카니메이크업' 교차 확인. 블로그 '돌끝맘 - 강릉 동해 삼척 돌잔치 메이크업 카니메이크업 후기'(2020-07)·'동해 실크 한복 라온재 카니메이크업'(2026-11~12) 등 후기 다수. 키워드 예약·주차. 가격은 상담 문의.",
+    "updated_at": "2027-01-02T01:05:00"
    }
   ],
   "케이크·꽃": [
@@ -1263,6 +1380,65 @@
     ],
     "note": "가격 확인 필요 (주문 케이크, 가격 비공개) · 운영 확인 2026-12-27: Google 지도 5.0·5건 운영(OPERATIONAL), 전화 033-653-2221. 강릉 초당동 주문 케이크.",
     "updated_at": "2026-12-27T01:00:00"
+   },
+   {
+    "id": "gangwon-blessu-cake",
+    "region": "gangwon",
+    "name": "블레스유케이크",
+    "district": "원주시 명륜동",
+    "area": "원주",
+    "lat": 37.3287023,
+    "lng": 127.9437163,
+    "summary": "원주 앙금플라워·보자기 떡케이크 · 돌·백일 답례품 케이크",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": null,
+    "phone": "0507-1330-3420",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1978891636",
+     "kakaomap": "http://place.map.kakao.com/680135107",
+     "blog": "https://blog.naver.com/blessucake"
+    },
+    "blog": [
+     {
+      "title": "원주 떡케익 전문점 #블레스유 #앙금케익  #보자기케익 #답례품전문",
+      "url": "https://blog.naver.com/mir302/224170631812"
+     },
+     {
+      "title": "FOOD｜원주 떡케이크 맛집＂블레스유케이크＂찐 단골의 원주 기념일....",
+      "url": "https://blog.naver.com/sycjstk1004/224164644206"
+     },
+     {
+      "title": "[강원도 원주] 원주 레터링케이크는 \"블레스유케이크\" 촉촉한 케이....",
+      "url": "https://blog.naver.com/pop9508/222138565075"
+     }
+    ],
+    "tags": {
+     "type": [
+      "케이크",
+      "떡케이크",
+      "앙금플라워"
+     ]
+    },
+    "photo": "images/venues/gangwon-blessu-cake-1.webp",
+    "photos": [
+     "images/venues/gangwon-blessu-cake-1.webp",
+     "images/venues/gangwon-blessu-cake-2.webp",
+     "images/venues/gangwon-blessu-cake-3.webp",
+     "images/venues/gangwon-blessu-cake-4.webp"
+    ],
+    "note": "원주 명륜동 수제 케이크·떡케이크 전문점 · 앙금플라워·보자기 케이크·답례품 케이크 후기 · 2027-01-02 확인: 네이버 플레이스 '케이크전문' 방문자리뷰 93·블로그리뷰 170, 전화 0507-1330-3420. 카카오맵 '블레스유케이크'(태그 떡,한과)·구글맵 '블레스유케이크' 교차 확인. 블로그 '원주 떡케익 전문점 블레스유 앙금케익·보자기케익·답례품전문'(2026-02)·'원주 떡케이크 맛집 블레스유케이크'(2026-01). 키워드 예약·포장·방문접수/출장·단체 이용·배달·주차. 가격은 문의.",
+    "updated_at": "2027-01-02T01:05:00"
    }
   ],
   "사회·이벤트": [
@@ -1422,6 +1598,68 @@
     ],
     "note": "강원 춘천시 온의동 이벤트·파티 업체 · 춘천 세종호텔 돌잔치 전통돌상 출장 세팅·풍선장식·레터링풍선 · 2026-12-31 확인: 네이버 플레이스 '이벤트,파티' 방문자리뷰 8·블로그리뷰 58, 전화 0507-1377-9102. 카카오맵 '춘파티'(춘천시 옛경춘로 516)·구글맵 교차 확인. 인스타 @chun_party · 블로그 '춘천 세종호텔 돌잔치｜춘파티와 라라킴스냅'(2026-12)·'춘천 전통돌상 출장 세팅'(2026-12). 레터링풍선 37,000원~·행사장식 300,000원.",
     "updated_at": "2027-01-01T01:05:00"
+   }
+  ],
+  "답례품": [
+   {
+    "id": "gangwon-gangneung-siru",
+    "region": "gangwon",
+    "name": "강릉시루",
+    "district": "강릉시 성남동",
+    "area": "강릉",
+    "lat": 37.7547047,
+    "lng": 128.8995792,
+    "summary": "강릉 중앙시장 수제 떡집 · 백일·돌 답례떡·찹쌀떡",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 11000,
+    "price_unit": "set",
+    "price_status": "reported",
+    "price_text": "답례떡 6구 1.1만·12구 2.2만·16구 2.9만",
+    "price_note": "네이버 플레이스 등록 메뉴 — 6구 혼합 11,000원·12구 혼합 22,000원·16구 혼합 29,000원·딸기생크림 찹쌀떡 1,800원·제주감귤생크림 찹쌀떡 1,800원(2027-01-02 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": null,
+    "phone": "0507-1325-5354",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1374256267",
+     "kakaomap": "http://place.map.kakao.com/179138711"
+    },
+    "blog": [
+     {
+      "title": "[강릉]강릉시루: 강릉답례떡 12구 초당옥수수 찹쌀떡·초당순두부 젤....",
+      "url": "https://blog.naver.com/seungjuping/224498012517"
+     },
+     {
+      "title": "강릉답례떡 추천 강릉중앙시장맛집 강릉시루 찹쌀떡 젤라또 맛집",
+      "url": "https://blog.naver.com/gaeon99/224539417298"
+     },
+     {
+      "title": "강릉 중앙시장 먹거리 추천 “강릉시루” 크림찹쌀떡 맛집 | 강릉 ....",
+      "url": "https://blog.naver.com/dingdong_2_/224538653065"
+     }
+    ],
+    "tags": {
+     "type": [
+      "떡",
+      "답례떡",
+      "찹쌀떡"
+     ]
+    },
+    "photo": "images/venues/gangwon-gangneung-siru-1.webp",
+    "photos": [
+     "images/venues/gangwon-gangneung-siru-1.webp",
+     "images/venues/gangwon-gangneung-siru-2.webp",
+     "images/venues/gangwon-gangneung-siru-3.webp",
+     "images/venues/gangwon-gangneung-siru-4.webp"
+    ],
+    "note": "강릉 중앙시장(성남동) 수제 떡집 · 백일답례떡·돌답례떡·찹쌀떡·떡케이크 · 2027-01-02 확인: 네이버 플레이스 '떡,한과' 방문자리뷰 1,324·블로그리뷰 324, 전화 0507-1325-5354. 카카오맵·구글맵 '강릉시루' 교차 확인. 메뉴 6구 혼합 11,000원·12구 혼합 22,000원·16구 혼합 29,000원·딸기생크림 찹쌀떡 1,800원. 블로그 '강릉답례떡 12구'(2026-11)·'강릉답례떡 추천'(2027-01)·'강릉시루 크림찹쌀떡'(2026-12) 후기. 키워드 포장·단체 이용·간편결제.",
+    "updated_at": "2027-01-02T01:05:00"
    }
   ]
  }

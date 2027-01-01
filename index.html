@@ -2164,7 +2164,8 @@ const ULSAN_AREAS = [
 const GYEONGNAM_AREAS = [
   { key: '창원', districts: '창원시', center: [35.2280, 128.6810] },
   { key: '김해', districts: '김해시', center: [35.2340, 128.8890] },
-  { key: '양산', districts: '양산시', center: [35.3350, 129.0370] }
+  { key: '양산', districts: '양산시', center: [35.3350, 129.0370] },
+  { key: '진주', districts: '진주시', center: [35.1800, 128.1076] }
 ];
 const JEJU_AREAS = [
   { key: '제주시',   districts: '제주시', center: [33.4880, 126.4880] },
@@ -2185,21 +2186,26 @@ const GWANGJU_AREAS = [
 const GANGWON_AREAS = [
   { key: '춘천', districts: '춘천시', center: [37.8560, 127.7420] },
   { key: '원주', districts: '원주시', center: [37.3350, 127.9400] },
-  { key: '강릉', districts: '강릉시', center: [37.7620, 128.9050] }
+  { key: '강릉', districts: '강릉시', center: [37.7620, 128.9050] },
+  { key: '동해', districts: '동해시', center: [37.5247, 129.1143] }
 ];
-/* 충북 2권역 · 충남 2권역 · 전북 3권역(2026-12-27 익산 추가) · 전남 3권역 · 경북 3권역 (2026-12-25 전국 확장 3단계) */
+/* 충북 2권역 · 충남 4권역(01-02 당진·계룡 추가) · 전북 5권역(12-27 익산 · 01-02 군산·정읍 추가) · 전남 3권역 · 경북 4권역(01-02 안동 추가) · 경남 4권역(01-02 진주 추가) · 강원 4권역(01-02 동해 추가) (2026-12-25 전국 확장 3단계) */
 const CHUNGBUK_AREAS = [
   { key: '청주',     districts: '청주시', center: [36.6424, 127.4890] },
   { key: '충주·제천', districts: '충주시 · 제천시', center: [36.9910, 127.9259] }
 ];
 const CHUNGNAM_AREAS = [
   { key: '천안', districts: '천안시', center: [36.8151, 127.1139] },
-  { key: '아산', districts: '아산시', center: [36.7898, 127.0018] }
+  { key: '아산', districts: '아산시', center: [36.7898, 127.0018] },
+  { key: '당진', districts: '당진시', center: [36.8899, 126.6459] },
+  { key: '계룡', districts: '계룡시', center: [36.2746, 127.2486] }
 ];
 const JEONBUK_AREAS = [
   { key: '전주 완산·한옥마을', districts: '전주시 완산구 · 한옥마을·객사', center: [35.8140, 127.1450] },
   { key: '전주 덕진·송천',    districts: '전주시 덕진구 · 송천·만성', center: [35.8450, 127.1300] },
-  { key: '익산',              districts: '익산시', center: [35.9483, 126.9577] }
+  { key: '익산',              districts: '익산시', center: [35.9483, 126.9577] },
+  { key: '군산',              districts: '군산시', center: [35.9676, 126.7369] },
+  { key: '정읍',              districts: '정읍시', center: [35.5699, 126.8560] }
 ];
 const JEONNAM_AREAS = [
   { key: '여수',      districts: '여수시', center: [34.7604, 127.6622] },
@@ -2209,7 +2215,8 @@ const JEONNAM_AREAS = [
 const GYEONGBUK_AREAS = [
   { key: '포항', districts: '포항시', center: [36.0190, 129.3435] },
   { key: '구미', districts: '구미시', center: [36.1195, 128.3446] },
-  { key: '경주', districts: '경주시', center: [35.8562, 129.2247] }
+  { key: '경주', districts: '경주시', center: [35.8562, 129.2247] },
+  { key: '안동', districts: '안동시', center: [36.5684, 128.7294] }
 ];
 const REGION_AREAS = { seoul: SEOUL_AREAS, gyeonggi: GYEONGGI_AREAS, incheon: INCHEON_AREAS, daegu: DAEGU_AREAS,
   ulsan: ULSAN_AREAS, gyeongnam: GYEONGNAM_AREAS, jeju: JEJU_AREAS, daejeon: DAEJEON_AREAS, gwangju: GWANGJU_AREAS, gangwon: GANGWON_AREAS,
@@ -3899,7 +3906,7 @@ function renderMy() {
       ${JM_SESSION && JM_LINK ? `<button data-act="owner-photo">장소 태그 사진 올리기 ${ic('camera', 16)}</button>` : ''}
       <button data-act="partner">업체 등록 · 제휴 ${ic('right', 16)}</button>
       <button data-act="share-app">🔗 잔치모아 앱 공유하기 ${ic('share', 16)}</button>
-      <a class="row" href="guide.html">전국 가족행사 준비 가이드 <span>업체 1,384곳 · 가격 정리</span>${ic('right', 16)}</a>
+      <a class="row" href="guide.html">전국 가족행사 준비 가이드 <span>업체 1,419곳 · 가격 정리</span>${ic('right', 16)}</a>
       <div class="row">정보 기준일 <span class="num">${fmtDate(DATA.meta.verified_date)}</span></div>
       <button class="danger" data-act="clear-data">찜 · 비교 목록 지우기</button>
     </div>

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2027-01-01",
+  "verified_date": "2027-01-02",
   "region": "jeonbuk"
  },
  "categories": {
@@ -79,11 +79,11 @@
     "price_min": null,
     "price_unit": "person",
     "price_status": "inquiry",
-    "capacity_min": null,
-    "capacity_max": null,
+    "capacity_min": 40,
+    "capacity_max": 70,
     "private_room": true,
     "outside_dolsang": null,
-    "parking": null,
+    "parking": "호텔 주차장 + 앞 공용주차장",
     "phone": "063-913-3407",
     "links": {
      "place": "https://map.naver.com/p/entry/place/1780424914",
@@ -120,8 +120,10 @@
      "images/venues/jeonbuk-shilla-stay-jeonju-1.webp",
      "images/venues/jeonbuk-shilla-stay-jeonju-2.webp"
     ],
-    "note": "온돌 뷔페 돌잔치 후기 · 주차",
-    "updated_at": "2026-12-25T03:10:00"
+    "note": "전주 한옥마을 신라스테이 전주 온돌 뷔페·카페 돌잔치 · 2027-01-02 보강: 최소 인원 40명(호텔 안내)·60~70석 · 하루 2팀만 운영(점심 11시·저녁 5시 타임) · 장소만 대관(식대·대관료 별도 문의) · 호텔 주차장·앞 공용주차장 · 조식 뷔페 성인 30,000원·만 3~12세 20,000원·만 2세 이하 무료(07:00~10:00) · 돌상·스냅·사회는 외부 연계(파티연·루아트스냅 등).",
+    "updated_at": "2027-01-02T01:05:00",
+    "hours": "점심 11:00 · 저녁 17:00 타임 (하루 2팀)",
+    "price_note": "돌잔치 식대·대관료는 별도 문의(장소만 대관) · 최소 인원 40명 · 60~70석 · 하루 2팀(점심·저녁 타임) · 조식 뷔페 성인 30,000원·만 3~12세 20,000원·만 2세 이하 무료(07:00~10:00)"
    },
    {
     "id": "jeonbuk-studio249",
@@ -922,6 +924,64 @@
     ],
     "note": "전주 돌잔치 한복·한옥 돌스냅 전문 · 돌잔치 아기한복 45만·엄마·아빠 한복 55만·가족 3인 120만 원(네이버 메뉴) · 학인당·고궁담 등 전주 돌잔치 후기 다수 · 예약·주차·유아의자 · 2026-12-30 확인: 네이버 플레이스 '한복대여' 방문자리뷰 134·블로그리뷰 287, 전화 0507-1381-3520. 카카오맵 '더빛한복' 교차 확인. 인스타 @thebom_tbhbk. 얼라노트 한복 후기 48건.",
     "updated_at": "2026-12-30T01:05:00"
+   },
+   {
+    "id": "jeonbuk-bitdam-hanbok",
+    "region": "jeonbuk",
+    "name": "전주빛담한복",
+    "district": "전주시 완산구 전동",
+    "area": "전주 완산·한옥마을",
+    "lat": 35.8141333,
+    "lng": 127.1472583,
+    "summary": "전주 한옥마을 인근 돌잔치 한복 대여 · 아기 돌한복·한옥스냅",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1068323650",
+     "kakaomap": "http://place.map.kakao.com/1603973457",
+     "blog": "https://blog.naver.com/fbymym6162"
+    },
+    "blog": [
+     {
+      "title": "전주 돌잔치 한복 &lt;전주 빛담 한복&gt; 내돈내산 후기",
+      "url": "https://blog.naver.com/tjddms1074/224539304985"
+     },
+     {
+      "title": "전주 빛담한복 - 전주 돌잔치 한복 후기",
+      "url": "https://blog.naver.com/zer0degree/224513865859"
+     },
+     {
+      "title": "전주 빛담한복 돌잔치한복 한옥스냅 대여 가격 피팅 정보",
+      "url": "https://blog.naver.com/berrydite7/224351387623"
+     }
+    ],
+    "tags": {
+     "type": [
+      "한복대여",
+      "돌한복"
+     ]
+    },
+    "photo": "images/venues/jeonbuk-bitdam-hanbok-1.webp",
+    "photos": [
+     "images/venues/jeonbuk-bitdam-hanbok-1.webp",
+     "images/venues/jeonbuk-bitdam-hanbok-2.webp",
+     "images/venues/jeonbuk-bitdam-hanbok-3.webp",
+     "images/venues/jeonbuk-bitdam-hanbok-4.webp"
+    ],
+    "note": "전주 전동(풍남문·한옥마을 인근) 돌잔치 한복 대여점(풍남문3길 7) · 아기 돌한복·돌사진·한옥스냅 한복 후기 다수 · 2027-01-02 확인: 네이버 플레이스 '한복대여' 블로그리뷰 107(방문자리뷰 미표기·전화 미표기). 카카오맵·구글맵 '전주빛담한복' 교차 확인. 블로그 '전주 돌잔치 한복 전주 빛담 한복 내돈내산 후기'(2027-01)·'전주 빛담한복 돌잔치 한복 후기'(2026-12)·'돌잔치한복 한옥스냅 대여 가격'(2026-07). 키워드 예약·단체 이용. 가격은 문의.",
+    "updated_at": "2027-01-02T01:05:00"
    }
   ],
   "헤메": [
@@ -1073,6 +1133,122 @@
     ],
     "note": "익산 영등동 메이크업샵 · 익산 돌잔치 헤어메이크업 후기 · 예약·주차 · 2026-12-30 확인: 네이버 플레이스 '메이크업' 방문자리뷰 412·블로그리뷰 139, 전화 0507-1346-1816. 카카오맵·구글맵 '바이나래' 영업 중 교차 확인.",
     "updated_at": "2026-12-30T01:05:00"
+   },
+   {
+    "id": "jeonbuk-bride-kimgahyun",
+    "region": "jeonbuk",
+    "name": "브라이드김가현",
+    "district": "전주시 완산구 효자동2가",
+    "area": "전주 완산·한옥마을",
+    "lat": 35.8151545,
+    "lng": 127.1087708,
+    "summary": "전주 신시가지 헤어·메이크업 · 돌잔치 헤메·맘드레스·돌정장 패키지",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": null,
+    "phone": "0507-1373-8783",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/37302470",
+     "kakaomap": "http://place.map.kakao.com/2138668566",
+     "blog": "https://blog.naver.com/kimgahyun-87"
+    },
+    "blog": [
+     {
+      "title": "전주메이크업 돌잔치메이크업 엄마 맞춤 헤메 브라이드김가현",
+      "url": "https://blog.naver.com/real1jh/224183191027"
+     },
+     {
+      "title": "전주돌잔치헤어메이크업 & 맘드레스 패키지 _브라이드김가현",
+      "url": "https://blog.naver.com/kimgahyun-87/224157048670"
+     },
+     {
+      "title": "전주돌잔치패키지 맘드레스+돌정장+헤어메이크업 브라이드김가현....",
+      "url": "https://blog.naver.com/kimgahyun-87/223532960299"
+     }
+    ],
+    "tags": {
+     "type": [
+      "메이크업",
+      "돌잔치메이크업"
+     ]
+    },
+    "photo": "images/venues/jeonbuk-bride-kimgahyun-1.webp",
+    "photos": [
+     "images/venues/jeonbuk-bride-kimgahyun-1.webp",
+     "images/venues/jeonbuk-bride-kimgahyun-2.webp",
+     "images/venues/jeonbuk-bride-kimgahyun-3.webp",
+     "images/venues/jeonbuk-bride-kimgahyun-4.webp"
+    ],
+    "note": "전주 효자동2가(신시가지) 헤어·메이크업·드레스샵(하늘향빌딩 7층) · 돌잔치 헤어메이크업·맘드레스·돌정장 패키지 후기 다수 · 2027-01-02 확인: 네이버 플레이스 '웨딩메이크업' 방문자리뷰 173·블로그리뷰 1,169, 전화 0507-1373-8783. 카카오맵 '브라이드김가현'·구글맵 '김가현메이크업' 교차 확인. 블로그 '전주메이크업 돌잔치메이크업 엄마 맞춤 헤메 브라이드김가현'(2026-02)·'전주돌잔치헤어메이크업 & 맘드레스 패키지'(2026-01). 키워드 단체 이용·예약·주차. 가격은 문의.",
+    "updated_at": "2027-01-02T01:05:00"
+   },
+   {
+    "id": "jeonbuk-avecnear",
+    "region": "jeonbuk",
+    "name": "아베크니어",
+    "district": "군산시 미장동",
+    "area": "군산",
+    "lat": 35.9649826,
+    "lng": 126.7265195,
+    "summary": "군산 헤어·메이크업 · 돌잔치·혼주·셀프웨딩·2부 드레스",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "person",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": null,
+    "phone": "0507-1371-9003",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1080470855",
+     "kakaomap": "http://place.map.kakao.com/338761973",
+     "blog": "https://blog.naver.com/avecnear"
+    },
+    "blog": [
+     {
+      "title": "군산 돌잔치 메이크업 아베크니어 대만족",
+      "url": "https://blog.naver.com/yjm1129/224390170751"
+     },
+     {
+      "title": "[돌잔치] 아베크니어 - 군산 메이크업 전주 전북 웨딩 혼주 돌잔치 ....",
+      "url": "https://blog.naver.com/dew__drop/224307848947"
+     },
+     {
+      "title": "군산 메이크업숍 추천｜셀프웨딩·돌잔치·2부 드레스 전문 '아베크....",
+      "url": "https://blog.naver.com/lake2_1/224322380553"
+     }
+    ],
+    "tags": {
+     "type": [
+      "메이크업",
+      "돌잔치메이크업"
+     ]
+    },
+    "photo": "images/venues/jeonbuk-avecnear-1.webp",
+    "photos": [
+     "images/venues/jeonbuk-avecnear-1.webp",
+     "images/venues/jeonbuk-avecnear-2.webp",
+     "images/venues/jeonbuk-avecnear-3.webp",
+     "images/venues/jeonbuk-avecnear-4.webp"
+    ],
+    "note": "군산 미장동 헤어·메이크업숍 · 돌잔치·혼주·셀프웨딩·2부 드레스 헤어메이크업 후기 · 2027-01-02 확인: 네이버 플레이스 '메이크업' 방문자리뷰 36·블로그리뷰 129, 전화 0507-1371-9003. 카카오맵 '아베크니어' 교차 확인. 블로그 '군산 돌잔치 메이크업 아베크니어 대만족'(2026-08)·'군산 메이크업숍 추천 셀프웨딩·돌잔치·2부 드레스'(2026-06)·'[돌잔치] 아베크니어 군산 메이크업'(2026-06). 키워드 예약·방문접수/출장·단체 이용·주차. 가격은 문의.",
+    "updated_at": "2027-01-02T01:05:00"
    }
   ],
   "케이크·꽃": [
@@ -1270,6 +1446,65 @@
     ],
     "note": "전주 풍선장식·용돈풍선·포토존 · 전주 신라스테이 돌잔치 포토존·환갑·칠순 용돈박스 후기 · 주차 · 2026-12-30 확인: 네이버 플레이스 '이벤트,파티' 방문자리뷰 8·블로그리뷰 73, 전화 0507-1359-9957. 카카오맵·구글맵 '벌루닝' 영업 중 교차 확인. 인스타 @ballooning_official.",
     "updated_at": "2026-12-30T01:05:00"
+   }
+  ],
+  "답례품": [
+   {
+    "id": "jeonbuk-megojigo-jeongeup",
+    "region": "jeonbuk",
+    "name": "메고지고 정읍효정점",
+    "district": "정읍시 시기동",
+    "area": "정읍",
+    "lat": 35.5641174,
+    "lng": 126.8578727,
+    "summary": "정읍 답례떡·떡케이크 · 선물세트·행사 답례품",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": null,
+    "phone": "0507-1460-2872",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1958550790",
+     "kakaomap": "http://place.map.kakao.com/1883182412"
+    },
+    "blog": [
+     {
+      "title": "[정읍 답례품] 정성 가득한 정읍 답례떡, 메고지고 효정점에서 준비....",
+      "url": "https://blog.naver.com/llohvke8/224244290220"
+     },
+     {
+      "title": "[정읍 떡집 추천] 메고지고 빙고 떡케이크로 달콤한 홈파티! ✨",
+      "url": "https://blog.naver.com/bbhlhk/224178765141"
+     },
+     {
+      "title": "메고지고 정읍 효정점 :: 선물세트, 정읍 답례품",
+      "url": "https://blog.naver.com/leeeuilee/223478195921"
+     }
+    ],
+    "tags": {
+     "type": [
+      "떡",
+      "답례떡"
+     ]
+    },
+    "photo": "images/venues/jeonbuk-megojigo-jeongeup-1.webp",
+    "photos": [
+     "images/venues/jeonbuk-megojigo-jeongeup-1.webp",
+     "images/venues/jeonbuk-megojigo-jeongeup-2.webp",
+     "images/venues/jeonbuk-megojigo-jeongeup-3.webp",
+     "images/venues/jeonbuk-megojigo-jeongeup-4.webp"
+    ],
+    "note": "정읍 시기동 떡집(메고지고 정읍효정점) · 답례떡·선물세트·떡케이크 후기 · 2027-01-02 확인: 네이버 플레이스 '떡,한과' 방문자리뷰 69·블로그리뷰 22, 전화 0507-1460-2872. 카카오맵 '메고지고 정읍효정점' 교차 확인. 블로그 '[정읍 답례품] 정읍 답례떡 메고지고 효정점'(2026-04)·'메고지고 빙고 떡케이크 홈파티'(2026-02). 키워드 포장·예약·단체 이용·주차. 가격은 문의.",
+    "updated_at": "2027-01-02T01:05:00"
    }
   ]
  }

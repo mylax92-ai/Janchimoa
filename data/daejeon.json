@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2027-01-01",
+  "verified_date": "2027-01-02",
   "region": "daejeon"
  },
  "categories": {
@@ -1932,6 +1932,62 @@
     ],
     "note": "세종 보람동(한누리대로 2149 7층) 셀프 백일·돌 스튜디오 · 백일상·돌상 대여·아기 한복·드레스·셀프 촬영 후기 다수 · 2026-12-31 확인: 네이버 플레이스 '소품대여' 방문자리뷰 4·별점 5.0·블로그리뷰 31, 전화 0507-1482-2085. 카카오맵 '베베유'(태그 세종돌상대여·세종백일상대여) 교차 확인. 인스타 @bebe.u_ · 셀프스튜디오 70,000원·픽업 대여 80,000원.",
     "updated_at": "2027-01-01T01:05:00"
+   },
+   {
+    "id": "sejong-petit-riot",
+    "region": "daejeon",
+    "name": "쁘띠라이엇",
+    "district": "소담동",
+    "area": "세종시",
+    "lat": 36.4857449,
+    "lng": 127.3014266,
+    "summary": "세종 소담동 백일상·돌상 대여 · 셀프 돌잔치 상차림",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/2054160830"
+    },
+    "blog": [
+     {
+      "title": "세종시 백일상 대여 '쁘띠라이엇' 이용 후기",
+      "url": "https://blog.naver.com/na8257/224525810068"
+     },
+     {
+      "title": "셀프 돌상 준비 쁘띠 라이엇 돌상 대여 후기",
+      "url": "https://blog.naver.com/hailey_-suh/224445075010"
+     },
+     {
+      "title": "우리 아기 백일잔치 기록 (백일상 대여: 쁘띠라이엇, 떡: 미오, 셀프....",
+      "url": "https://blog.naver.com/gkgk621/224472199534"
+     }
+    ],
+    "tags": {
+     "type": [
+      "백일상 대여",
+      "돌상 대여"
+     ]
+    },
+    "photo": "images/venues/sejong-petit-riot-1.webp",
+    "photos": [
+     "images/venues/sejong-petit-riot-1.webp",
+     "images/venues/sejong-petit-riot-2.webp",
+     "images/venues/sejong-petit-riot-3.webp",
+     "images/venues/sejong-petit-riot-4.webp"
+    ],
+    "note": "세종 소담동 백일상·돌상 대여점(아이콤스타시티타워 6층 617호) · 셀프 백일상·돌상 대여 후기 다수 · 2027-01-02 확인: 네이버 플레이스 '파티복대여' 블로그리뷰 16(방문자리뷰 미표기·전화 미표기). 구글맵 '쁘띠라이엇'(세종 소담로 93) 운영 중 확인(카카오맵 미등록). 블로그 '세종시 백일상 대여 쁘띠라이엇 이용 후기'(2026-12)·'셀프 돌상 준비 쁘띠라이엇 돌상 대여 후기'(2026-10)·'우리 아기 백일잔치 기록'(2026-11). 키워드 방문접수/출장·배달·주차. 가격은 문의.",
+    "updated_at": "2027-01-02T01:05:00"
    }
   ],
   "의상·한복": [
@@ -2960,6 +3016,63 @@
     ],
     "note": "세종 보람동 수제쿠키·과자점(스타힐타워2 B동 2층 212호) · 답례품(휘낭시에·버터링쿠키)·회의간식 · 2026-12-31 확인: 네이버 플레이스 '케이크전문' 방문자리뷰 33·블로그리뷰 292, 전화 0507-1413-0910. 카카오맵 '오월의토끼과자점'(태그 답례품·수제디저트) 교차 확인. 메뉴 '답례품' 등록 · 블로그 '설날답례품, 휘낭시에답례품 오월의토끼과자점'(2026-03). 가격은 상담 문의.",
     "updated_at": "2027-01-01T01:05:00"
+   },
+   {
+    "id": "sejong-seolgi-zium",
+    "region": "daejeon",
+    "name": "설기지음",
+    "district": "한솔동",
+    "area": "세종시",
+    "lat": 36.481223,
+    "lng": 127.2593867,
+    "summary": "세종 한솔동 떡카페 · 백일떡·답례떡·상견례 선물",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": null,
+    "phone": "0507-1355-5365",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1541547375"
+    },
+    "blog": [
+     {
+      "title": "세종 백일떡 답례떡 가격 후기, 세종 설기지음",
+      "url": "https://blog.naver.com/jjallangmom/224259349610"
+     },
+     {
+      "title": "쌍둥이 100일상 대여 후기 - 이소테이블, 설기지음 백일떡",
+      "url": "https://blog.naver.com/aoa1050/224523217747"
+     },
+     {
+      "title": "박나무 첫 생일파티  첫돌 | 세종시 설기지음 조치원오누케이크 조....",
+      "url": "https://blog.naver.com/y_in0103/224342960664"
+     }
+    ],
+    "tags": {
+     "type": [
+      "떡",
+      "백일떡",
+      "답례떡"
+     ]
+    },
+    "photo": "images/venues/sejong-seolgi-zium-1.webp",
+    "photos": [
+     "images/venues/sejong-seolgi-zium-1.webp",
+     "images/venues/sejong-seolgi-zium-2.webp",
+     "images/venues/sejong-seolgi-zium-3.webp",
+     "images/venues/sejong-seolgi-zium-4.webp"
+    ],
+    "note": "세종 한솔동(첫마을) 떡카페(노을1로 16 상가동 1층 117호) · 백일떡·답례떡·떡케이크·상견례 선물 후기 · 2027-01-02 확인: 네이버 플레이스 '떡카페' 방문자리뷰 18·블로그리뷰 14, 전화 0507-1355-5365. 구글맵 '설기지음'(세종 노을1로 16) 운영 중 확인(카카오맵 미등록). 블로그 '세종 백일떡 답례떡 가격 후기 설기지음'(2026-04)·'쌍둥이 100일상 대여 후기 설기지음 백일떡'(2026-12)·'박나무 첫 생일파티 첫돌 설기지음'(2026-07). 키워드 단체 이용·포장·예약·주차. 가격은 문의.",
+    "updated_at": "2027-01-02T01:05:00"
    }
   ],
   "케이크·꽃": [
@@ -3202,6 +3315,64 @@
     ],
     "note": "세종 도담동 주문제작·커스텀 레터링 케이크(까사리움빌딩 2층) · 생일·행사·돌잔치 케이크 후기 다수 · 2026-12-31 확인: 네이버 플레이스 '케이크전문' 방문자리뷰 244·블로그리뷰 110, 전화 0507-1319-3296. 카카오맵 '쿠리미케이크'(태그 레터링케이크·케이크주문제작) 교차 확인. 인스타 @kurimi_cake · 가격은 주문제작 상담.",
     "updated_at": "2027-01-01T01:05:00"
+   },
+   {
+    "id": "sejong-jleeds",
+    "region": "daejeon",
+    "name": "제이리즈",
+    "district": "종촌동",
+    "area": "세종시",
+    "lat": 36.5047247,
+    "lng": 127.2519106,
+    "summary": "세종 종촌동 생과일·쌀케이크 · 돌·백일·생일 주문 케이크",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": null,
+    "phone": "0507-1405-8853",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/37896264",
+     "blog": "https://blog.naver.com/jleeds"
+    },
+    "blog": [
+     {
+      "title": "[세종 종촌동 수제케이크] 두 돌 기념  제이리즈 수제 쌀케이크 예약....",
+      "url": "https://blog.naver.com/tnwjd6409/224365075590"
+     },
+     {
+      "title": "세종시 생과일케이크 종촌동 제이리즈 생망고케이크 정말 내돈내산....",
+      "url": "https://blog.naver.com/jaseotaiji/224452520594"
+     },
+     {
+      "title": "세종 건강한 케이크집 제이리즈 생과일 듬뿍 케이크",
+      "url": "https://blog.naver.com/chikinbanana/224507038424"
+     }
+    ],
+    "tags": {
+     "type": [
+      "케이크",
+      "쌀케이크",
+      "생과일케이크"
+     ]
+    },
+    "photo": "images/venues/sejong-jleeds-1.webp",
+    "photos": [
+     "images/venues/sejong-jleeds-1.webp",
+     "images/venues/sejong-jleeds-2.webp",
+     "images/venues/sejong-jleeds-3.webp",
+     "images/venues/sejong-jleeds-4.webp"
+    ],
+    "note": "세종 종촌동(가재마을 12단지 후문 상가) 수제 케이크 전문점 · 생과일·쌀케이크·두 돌 기념 케이크 후기 · 2027-01-02 확인: 네이버 플레이스 '케이크전문' 방문자리뷰 785·블로그리뷰 657, 전화 0507-1405-8853. 구글맵 '제이리즈'(세종 달빛로 80) 운영 중 확인(카카오맵 미등록). 블로그 '두 돌 기념 제이리즈 수제 쌀케이크 예약'(2026-08)·'종촌동 제이리즈 생망고케이크'(2026-10)·'생과일 듬뿍 케이크'(2026-12). 키워드 예약·포장·주차. 가격은 문의.",
+    "updated_at": "2027-01-02T01:05:00"
    }
   ],
   "사회·이벤트": [

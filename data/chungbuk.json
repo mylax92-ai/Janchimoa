@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2027-01-01",
+  "verified_date": "2027-01-02",
   "region": "chungbuk"
  },
  "categories": {
@@ -17,14 +17,14 @@
     "purposes": [
      "baek"
     ],
-    "price_min": null,
+    "price_min": 45000,
     "price_unit": "person",
-    "price_status": "inquiry",
+    "price_status": "reported",
     "capacity_min": null,
     "capacity_max": null,
     "private_room": true,
     "outside_dolsang": null,
-    "parking": null,
+    "parking": "전용 주차 + 인근 골목 주차 · 무료 공영주차장(성화동 972)",
     "phone": "0507-1495-4477",
     "links": {
      "place": "https://map.naver.com/p/entry/place/1713640974",
@@ -62,8 +62,11 @@
      "images/venues/chungbuk-dasot-studio-3.webp",
      "images/venues/chungbuk-dasot-studio-1.webp"
     ],
-    "note": "유아의자·놀이방·주차 · 돌잔치 사샤아이폰스냅·돌스냅 후기",
-    "updated_at": "2026-12-25T03:10:00"
+    "note": "청주 서원구 죽림동 소규모 돌잔치 스튜디오 · 2027-01-02 보강: 매일 10:00~21:00(카카오맵) · 1일 2팀 단독 대관(1부 10:30~14:00·2부 15:30~19:00, 대관 3시간 30분) · 대관료 평일 60만·공휴일 80만(부가세 별도, 예약금 30만) · 스튜디오 주방 직접 조리 뷔페 식사 대인 45,000원·초등 20,000원·미취학 10,000원·2세 이하 무료(대인 8명 이상) · 2027 리뉴얼 · 유아의자·놀이방·주차.",
+    "updated_at": "2027-01-02T01:05:00",
+    "price_text": "식사 1인 4.5만 · 대관 평일 60만·공휴일 80만 (3시간 30분)",
+    "price_note": "네이버 블로그 계약 후기(2026-10~12) — 대관 3시간 30분(부가세 10% 별도) 평일 600,000원·공휴일 800,000원(공휴일 2부 10만 원 할인)·예약금 300,000원 · 식사(다소곳 뷔페 필수, 별도) 대인 45,000원·초등 20,000원·미취학(3~7세) 10,000원·2세 이하 무료(대인 8명 이상 주문) · 1부 10:30~14:00·2부 15:30~19:00 · 행사 상차림 스타일링(병풍·실크플라워·생떡 2종·생과일·케이크 모형) 포함 · 아기 의상 1벌 무료(추가 5만 원) · 짝꿍 소개 할인 1만 원",
+    "hours": "매일 10:00~21:00 (카카오맵)"
    },
    {
     "id": "chungbuk-sionsijae",
@@ -821,6 +824,64 @@
     ],
     "note": "청주 백일상·돌상 대여·세팅 · 셀프 백일상·직계가족 돌잔치 후기 다수(2026-09~12) · 예약 · 가격은 상담 문의 · 2026-12-30 확인: 네이버 플레이스 '이벤트,파티' 블로그리뷰 32, 전화 0507-1480-5254. 카카오맵 '오유테이블'(청주시 청원구 율량로 77, 010-3970-5253) 교차 확인(구글맵 미확인). 얼라노트 돌상 후기 7건.",
     "updated_at": "2026-12-30T01:05:00"
+   },
+   {
+    "id": "chungbuk-shine-party",
+    "region": "chungbuk",
+    "name": "샤인파티",
+    "district": "충주시 문화동",
+    "area": "충주·제천",
+    "lat": 36.9720244,
+    "lng": 127.9274058,
+    "summary": "충주·제천 출장 돌상·백일상 · 소규모 돌잔치 상차림",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": null,
+    "hours": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1638764731",
+     "kakaomap": "http://place.map.kakao.com/560823153",
+     "blog": "https://blog.naver.com/loerm1"
+    },
+    "blog": [
+     {
+      "title": "제천 소규모 돌잔치｜리솜 들밥애에서 함께한 특별한 첫돌, 샤인파....",
+      "url": "https://blog.naver.com/loerm1/224489499067"
+     },
+     {
+      "title": "충주 밤밭 돌잔치 추천｜소규모 돌잔치, 샤인파티 NEW 화이트 감성 ....",
+      "url": "https://blog.naver.com/loerm1/224505042807"
+     },
+     {
+      "title": "충주 백일상 샤인파티",
+      "url": "https://blog.naver.com/sek1652/224514477028"
+     }
+    ],
+    "tags": {
+     "type": [
+      "출장 돌상",
+      "백일상"
+     ]
+    },
+    "photo": "images/venues/chungbuk-shine-party-1.webp",
+    "photos": [
+     "images/venues/chungbuk-shine-party-1.webp",
+     "images/venues/chungbuk-shine-party-2.webp",
+     "images/venues/chungbuk-shine-party-3.webp",
+     "images/venues/chungbuk-shine-party-4.webp"
+    ],
+    "note": "충주 문화동 출장 돌상·백일상 상차림 업체 · 충주·제천 소규모 돌잔치·가족행사 출장 세팅 후기 다수 · 2027-01-02 확인: 네이버 플레이스 '이벤트,파티' 블로그리뷰 69(방문자리뷰 미표기·전화 미표기). 카카오맵 '샤인파티'(충주시 사직산8길 50)·구글맵 '샤인파티' 교차 확인. 블로그 '제천 소규모 돌잔치 리솜 들밥애 샤인파티'(2026-11)·'충주 밤밭 돌잔치 NEW 화이트 감성'(2026-12)·'충주 백일상 샤인파티'(2026-12). 가격은 문의.",
+    "updated_at": "2027-01-02T01:05:00"
    }
   ],
   "의상·한복": [
@@ -923,6 +984,64 @@
     ],
     "note": "청주 돌잔치 한복대여 후기 다수(가성비 후기, 2026-11~12) · 아기 돌잔치 한복대여·가족 한복 · 주차·예약 · 2026-12-30 확인: 네이버 플레이스 '한복대여' 방문자리뷰 94·별점 4.75·블로그리뷰 281, 전화 0507-1359-9174. 카카오맵 '나래혼수방'(043-283-9174)·구글맵 영업 중(4.2·14건) 교차 확인. 얼라노트 한복 후기 6건.",
     "updated_at": "2026-12-30T01:05:00"
+   },
+   {
+    "id": "chungbuk-neuroo-hanbok",
+    "region": "chungbuk",
+    "name": "느루",
+    "district": "청주시 상당구 용암동",
+    "area": "청주",
+    "lat": 36.602244,
+    "lng": 127.5141023,
+    "summary": "청주 용암동 돌수트·돌한복 대여 · 남아 정장·여아 드레스",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": null,
+    "phone": "0507-1486-2133",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1560028445",
+     "kakaomap": "http://place.map.kakao.com/1100025015"
+    },
+    "blog": [
+     {
+      "title": "청주돌잔치 아기수트 한복 대여 : 동남지구 느루",
+      "url": "https://blog.naver.com/nuuuungnani/224536975874"
+     },
+     {
+      "title": "[돌잔치] 3. 남아 돌정장 돌수트 대여 느루(nroo) 피팅 및 계약",
+      "url": "https://blog.naver.com/w1004rma/224447994265"
+     },
+     {
+      "title": "돌잔치 한복 대여 가격 테이블느루 남아 돌한복 7세 누나 남매 한복",
+      "url": "https://blog.naver.com/shinesoyul/224508390902"
+     }
+    ],
+    "tags": {
+     "type": [
+      "돌수트",
+      "돌한복",
+      "아기드레스"
+     ]
+    },
+    "photo": "images/venues/chungbuk-neuroo-hanbok-1.webp",
+    "photos": [
+     "images/venues/chungbuk-neuroo-hanbok-1.webp",
+     "images/venues/chungbuk-neuroo-hanbok-2.webp",
+     "images/venues/chungbuk-neuroo-hanbok-3.webp",
+     "images/venues/chungbuk-neuroo-hanbok-4.webp"
+    ],
+    "note": "청주 용암동(동남지구) 돌잔치 의상 대여샵 '느루(n:roo)'(월평로 305 4층) · 남아 돌수트·돌한복·여아 돌드레스 대여 후기 다수 · 2027-01-02 확인: 네이버 플레이스 '의류대여' 방문자리뷰 6·블로그리뷰 98, 전화 0507-1486-2133. 카카오맵 '느루' 교차 확인. 블로그 '청주돌잔치 아기수트 한복 대여 동남지구 느루'(2026-12)·'남아 돌정장 돌수트 대여 느루 피팅 및 계약'(2026-10)·'돌잔치 한복 대여 가격'(2026-12). 키워드 예약·주차. 가격은 문의.",
+    "updated_at": "2027-01-02T01:05:00"
    }
   ],
   "헤메": [
@@ -1157,6 +1276,124 @@
     ],
     "note": "청주 가경동 레터링·주문제작 케이크 베이커리카페 · 돌잔치·생일 케이크 주문 후기 다수 · 포장·예약·단체·주차 · 가격은 주문 상담(변동가격) · 2026-12-30 확인: 네이버 플레이스 '케이크전문' 방문자리뷰 736·블로그리뷰 1,809, 전화 0507-1444-1543. 구글맵 '제이델링베이커리카페 가경점' 영업 중(5.0·1건) 교차 확인(카카오맵 미등록). 인스타 @jdeling_bakerycafe.",
     "updated_at": "2026-12-30T01:05:00"
+   },
+   {
+    "id": "chungbuk-huey-cake",
+    "region": "chungbuk",
+    "name": "휴이",
+    "district": "청주시 흥덕구 복대동",
+    "area": "청주",
+    "lat": 36.6273091,
+    "lng": 127.4476813,
+    "summary": "청주 복대동 수제 케이크 · 동물 캐릭터·레터링 주문제작",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1966604449",
+     "kakaomap": "http://place.map.kakao.com/35616890",
+     "blog": "https://blog.naver.com/huey_bake"
+    },
+    "blog": [
+     {
+      "title": "청주 수제 케이크 휴이",
+      "url": "https://blog.naver.com/rkdgusal7942/224292159390"
+     },
+     {
+      "title": "청주 당일주문 초코케이크 휴이케이크에서 쿼카 케이크 주문하기",
+      "url": "https://blog.naver.com/kyung1891/223760554125"
+     },
+     {
+      "title": "[ 휴이 HUEY ] 동물 케이크가 시그니처인 수제 레터링 케이크 / 배달 ....",
+      "url": "https://blog.naver.com/okcjhh/223394749459"
+     }
+    ],
+    "tags": {
+     "type": [
+      "케이크",
+      "레터링케이크",
+      "캐릭터케이크"
+     ]
+    },
+    "photo": "images/venues/chungbuk-huey-cake-1.webp",
+    "photos": [
+     "images/venues/chungbuk-huey-cake-1.webp",
+     "images/venues/chungbuk-huey-cake-2.webp",
+     "images/venues/chungbuk-huey-cake-3.webp",
+     "images/venues/chungbuk-huey-cake-4.webp"
+    ],
+    "note": "청주 복대동 수제·디자인 케이크 전문점(동물 캐릭터 케이크 시그니처) · 2027-01-02 확인: 네이버 플레이스 '케이크전문' 방문자리뷰 510·블로그리뷰 105(전화 미표기). 카카오맵·구글맵 '휴이' 교차 확인. 블로그 '청주 수제 케이크 휴이'(2026-05)·'청주 당일주문 초코케이크 휴이케이크 쿼카 케이크'(2025-02)·'동물 케이크가 시그니처인 수제 레터링 케이크'(2024-03). 키워드 배달·포장·예약·주차. 가격은 문의.",
+    "updated_at": "2027-01-02T01:05:00"
+   },
+   {
+    "id": "chungbuk-byeolbit-flower-cake",
+    "region": "chungbuk",
+    "name": "별빛 플라워 떡케이크",
+    "district": "제천시 신백동",
+    "area": "충주·제천",
+    "lat": 37.1315698,
+    "lng": 128.2246262,
+    "summary": "제천 앙금플라워 떡케이크 · 첫돌상차림·돌떡·상견례 선물",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": null,
+    "phone": "043-646-4534",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1607564147",
+     "kakaomap": "http://place.map.kakao.com/2134270990",
+     "blog": "https://blog.naver.com/wlals0309"
+    },
+    "blog": [
+     {
+      "title": "제천 상견례 선물 “별빛 플라워 떡케이크”에서 했어요!",
+      "url": "https://blog.naver.com/ujmikolp23/224421786768"
+     },
+     {
+      "title": "첫돌 /돌떡/돌상/돌상차림/제천떡케이크/별빛플라워",
+      "url": "https://blog.naver.com/wlals0309/224389060174"
+     },
+     {
+      "title": "첫돌상차림/돌떡/돌상/제천떡케이크/별빛플라워",
+      "url": "https://blog.naver.com/wlals0309/224487850209"
+     }
+    ],
+    "tags": {
+     "type": [
+      "떡케이크",
+      "앙금플라워",
+      "돌상차림"
+     ]
+    },
+    "photo": "images/venues/chungbuk-byeolbit-flower-cake-1.webp",
+    "photos": [
+     "images/venues/chungbuk-byeolbit-flower-cake-1.webp",
+     "images/venues/chungbuk-byeolbit-flower-cake-2.webp",
+     "images/venues/chungbuk-byeolbit-flower-cake-3.webp",
+     "images/venues/chungbuk-byeolbit-flower-cake-4.webp"
+    ],
+    "note": "제천 신백동 앙금플라워 떡케이크 전문(제천떡케이크) · 첫돌상차림·돌떡·생신·상견례 선물 후기 · 2027-01-02 확인: 네이버 플레이스 '케이크전문' 방문자리뷰 13·블로그리뷰 1,659, 전화 043-646-4534. 카카오맵·구글맵 '별빛플라워' 교차 확인. 블로그 '제천 상견례 선물 별빛 플라워 떡케이크'(2026-09)·'첫돌상차림/돌떡/돌상'(2026-08·11). 키워드 예약·포장·배달·주차. 가격은 문의.",
+    "updated_at": "2027-01-02T01:05:00"
    }
   ],
   "사회·이벤트": [

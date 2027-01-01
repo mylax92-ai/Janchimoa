@@ -1,6 +1,6 @@
 {
  "meta": {
-  "verified_date": "2027-01-01",
+  "verified_date": "2027-01-02",
   "region": "jeonnam"
  },
  "categories": {
@@ -205,14 +205,14 @@
      "family",
      "rent"
     ],
-    "price_min": null,
+    "price_min": 52000,
     "price_unit": "person",
-    "price_status": "inquiry",
+    "price_status": "reported",
     "capacity_min": null,
-    "capacity_max": null,
+    "capacity_max": 60,
     "private_room": true,
     "outside_dolsang": null,
-    "parking": null,
+    "parking": "전용 주차장 + 인근 공공주차장",
     "phone": "0507-1486-9288",
     "links": {
      "place": "https://map.naver.com/p/entry/place/1368352771",
@@ -250,8 +250,11 @@
      "images/venues/jeonnam-teddum-2.webp",
      "images/venues/jeonnam-teddum-3.webp"
     ],
-    "note": "3~4층 단독 프라이빗 · 돌잔치 상담·진행 후기 · 유아시설·주차",
-    "updated_at": "2026-12-25T03:10:00"
+    "note": "목포 3·4층 단독 프라이빗 돌잔치 공간 · 2027-01-02 보강: 수~일 11:00~20:00 영업·월·화 정기휴무(카카오맵) · 상담 예약제·점심/저녁 2타임 · 3층 홀 40~60명(20명 내외 소규모 가능)·3~4층 단독룸 · 식대 52,000원(2026-04 후기) · 돌상 선택지多·출장 상차림 별도 · 전용 주차장·유아시설(놀이방)·유아의자.",
+    "updated_at": "2027-01-02T01:05:00",
+    "price_text": "식대 1인 5.2만~ · 3·4층 단독 대관",
+    "price_note": "블로그 후기 — 식대 52,000원 선택(2026-04 후기) · 3층 홀 40~60명 수용·20명 내외 소규모도 예약 가능 · 점심·저녁 2타임제(3층 단독대관 12:30~14:30 사례) · 출장 돌상 상차림은 별도(현수막 20만·커튼형식 23만)",
+    "hours": "수~일 11:00~20:00 (카카오맵 · 월·화 정기휴무)"
    },
    {
     "id": "jeonnam-bomnal",
@@ -1054,6 +1057,66 @@
     ],
     "note": "여수 웅천동 메이크업샵 · 여수 돌잔치 메이크업 후기 · 예약·주차 · 2026-12-30 확인: 네이버 플레이스 '웨딩메이크업' 방문자리뷰 39·블로그리뷰 28, 전화 061-681-1119. 카카오맵 '청담브라이드'(여수시 웅남3길 7) 교차 확인. 인스타 @cdbride.",
     "updated_at": "2026-12-30T01:05:00"
+   },
+   {
+    "id": "jeonnam-annaj-makeup",
+    "region": "jeonnam",
+    "name": "안나제이메이크업",
+    "district": "순천시 연향동",
+    "area": "순천·광양",
+    "lat": 34.9371048,
+    "lng": 127.5130315,
+    "summary": "순천 연향동 헤어·메이크업 · 돌잔치·혼주·본식·피로연",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": 165000,
+    "price_unit": "person",
+    "price_status": "reported",
+    "price_text": "혼주·리허설 16.5만 · 피로연 22만 · 웨딩포토 19.8만 · 본식 49.5만",
+    "price_note": "네이버 플레이스 등록 메뉴 — 혼주메이크업/헤어(여) 165,000원·리허설 165,000원·웨딩포토 198,000원·피로연 220,000원·본식 495,000원(2027-01-02 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": null,
+    "phone": "0507-1362-1595",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1466197264",
+     "kakaomap": "http://place.map.kakao.com/1928550528",
+     "blog": "https://blog.naver.com/2247100"
+    },
+    "blog": [
+     {
+      "title": "순천 돌잔치 메이크업 내돈내산후기ㅣ안나제이 메이크업",
+      "url": "https://blog.naver.com/jiny_space/224322107872"
+     },
+     {
+      "title": "W8. 안나제이 후기",
+      "url": "https://blog.naver.com/luv_reviewlab/224448964593"
+     },
+     {
+      "title": "[W.4] 순천 이안웨딩 드레스셀렉, 순천 안나제이 메이크업 | 웨딩드레....",
+      "url": "https://blog.naver.com/whrwpql723/224244169257"
+     }
+    ],
+    "tags": {
+     "type": [
+      "메이크업",
+      "돌잔치메이크업"
+     ]
+    },
+    "photo": "images/venues/jeonnam-annaj-makeup-1.webp",
+    "photos": [
+     "images/venues/jeonnam-annaj-makeup-1.webp",
+     "images/venues/jeonnam-annaj-makeup-2.webp",
+     "images/venues/jeonnam-annaj-makeup-3.webp",
+     "images/venues/jeonnam-annaj-makeup-4.webp"
+    ],
+    "note": "순천 연향동 헤어·메이크업샵(팔마로 269 1층) · 돌잔치·혼주·피로연·본식 메이크업 후기 · 2027-01-02 확인: 네이버 플레이스 '웨딩메이크업' 방문자리뷰 37·블로그리뷰 24, 전화 0507-1362-1595. 메뉴 본식메이크업/헤어 495,000원·리허설 165,000원·웨딩포토 198,000원·피로연 220,000원·혼주(여) 165,000원. 카카오맵 '안나제이메이크업' 교차 확인. 블로그 '순천 돌잔치 메이크업 내돈내산후기 안나제이'(2026-06)·'안나제이 후기'(2026-10). 키워드 예약·주차·유아의자.",
+    "updated_at": "2027-01-02T01:05:00"
    }
   ],
   "케이크·꽃": [
@@ -1154,6 +1217,64 @@
     ],
     "note": "순천대 인근 주문제작 케이크집 · 순천 주문제작·레터링 케이크 후기 · 포장·예약·주차 · 2026-12-30 확인: 네이버 플레이스 '케이크전문' 방문자리뷰 121·별점 4.78·블로그리뷰 52, 전화 0507-1373-1149. 카카오맵·구글맵 '케이크어클락' 영업 중(5.0·1건) 교차 확인.",
     "updated_at": "2026-12-30T01:05:00"
+   },
+   {
+    "id": "jeonnam-suave-cake",
+    "region": "jeonnam",
+    "name": "수아베케이크",
+    "district": "무안군 삼향읍 남악리",
+    "area": "목포·무안",
+    "lat": 34.8089318,
+    "lng": 126.473152,
+    "summary": "남악·목포 생화 떡케이크·레터링 케이크 · 돌잔치·환갑 케이크",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": null,
+    "phone": null,
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1438840501",
+     "kakaomap": "http://place.map.kakao.com/302943970"
+    },
+    "blog": [
+     {
+      "title": "남악 생화 떡케이크 ‘수아베케이크’ 돌잔치 케이크",
+      "url": "https://blog.naver.com/nanhe2/223797200021"
+     },
+     {
+      "title": "[수아베 케이크] 남악 목포 수제 레터링 케이크 잘하는곳 환갑 돌잔....",
+      "url": "https://blog.naver.com/jjyg0948/224166869802"
+     },
+     {
+      "title": "목포 레터링케이크 '수아베케이크' 어버이날 선물, 셀프 잔치준비, ....",
+      "url": "https://blog.naver.com/quin1234/224273674605"
+     }
+    ],
+    "tags": {
+     "type": [
+      "케이크",
+      "떡케이크",
+      "레터링케이크"
+     ]
+    },
+    "photo": "images/venues/jeonnam-suave-cake-1.webp",
+    "photos": [
+     "images/venues/jeonnam-suave-cake-1.webp",
+     "images/venues/jeonnam-suave-cake-2.webp",
+     "images/venues/jeonnam-suave-cake-3.webp",
+     "images/venues/jeonnam-suave-cake-4.webp"
+    ],
+    "note": "무안 남악 레터링·생화 떡케이크 전문점(남악5로46번길 22 107호) · 돌잔치 케이크·환갑·기념일 케이크 후기 다수 · 2027-01-02 확인: 네이버 플레이스 '케이크전문' 방문자리뷰 663·블로그리뷰 26(전화 미표기). 카카오맵 '수아베케이크' 교차 확인. 예약제 운영·무인 픽업. 블로그 '남악 생화 떡케이크 수아베케이크 돌잔치 케이크'(2025-03)·'남악 목포 수제 레터링 케이크 환갑 돌잔치'(2026-01)·'어버이날 선물'(2026-05). 키워드 포장·예약·주차. 가격은 문의.",
+    "updated_at": "2027-01-02T01:05:00"
    }
   ],
   "사회·이벤트": [
@@ -1198,6 +1319,67 @@
     ],
     "note": "가격 확인 필요 (돌잔치·파티 풍선장식 상담 견적) · 운영 확인 2026-12-27: Google·카카오맵 운영(OPERATIONAL), 전화 061-283-8755. 국세청 사업자등록 계속사업자(대표 김주리, 통신판매업 2023-전남목포-0314), 스마트스토어 smartstore.naver.com/partydesign_balloon 운영. 목포 돌잔치·파티 풍선장식.",
     "updated_at": "2026-12-27T01:00:00"
+   }
+  ],
+  "답례품": [
+   {
+    "id": "jeonnam-dami-tteok",
+    "region": "jeonnam",
+    "name": "다미떡집",
+    "district": "목포시 석현동",
+    "area": "목포·무안",
+    "lat": 34.8157864,
+    "lng": 126.4241219,
+    "summary": "목포 석현동 떡집 · 백일떡·답례떡·영양떡",
+    "purposes": [
+     "baek",
+     "family"
+    ],
+    "price_min": null,
+    "price_unit": "set",
+    "price_status": "inquiry",
+    "price_note": "네이버 플레이스 메뉴 — 이바지떡·완두베기·모듬영양떡·콩찰편·바람떡 등(가격 표기 없음)(2027-01-02 확인)",
+    "capacity_min": null,
+    "capacity_max": null,
+    "private_room": null,
+    "outside_dolsang": null,
+    "parking": "주차 가능",
+    "hours": null,
+    "phone": "061-247-9494",
+    "links": {
+     "place": "https://map.naver.com/p/entry/place/1684256260",
+     "kakaomap": "http://place.map.kakao.com/17158350"
+    },
+    "blog": [
+     {
+      "title": "목포 남악 백일떡 다미떡집 왜이렇게 맛있대",
+      "url": "https://blog.naver.com/jjelly_mom/224307955218"
+     },
+     {
+      "title": "목포 청호시장 떡 맛집 아침에 달려가는 떡집 다미떡집",
+      "url": "https://blog.naver.com/innidays/223815467914"
+     },
+     {
+      "title": "목포 청호시장 맛있는 떡집 추천 다미떡집",
+      "url": "https://blog.naver.com/pure_chung/223066356957"
+     }
+    ],
+    "tags": {
+     "type": [
+      "떡",
+      "백일떡",
+      "답례떡"
+     ]
+    },
+    "photo": "images/venues/jeonnam-dami-tteok-1.webp",
+    "photos": [
+     "images/venues/jeonnam-dami-tteok-1.webp",
+     "images/venues/jeonnam-dami-tteok-2.webp",
+     "images/venues/jeonnam-dami-tteok-3.webp",
+     "images/venues/jeonnam-dami-tteok-4.webp"
+    ],
+    "note": "목포 석현동(청호시장 인근) 떡집 · 백일떡·답례떡·영양떡·바람떡 · 2027-01-02 확인: 네이버 플레이스 '방앗간' 방문자리뷰 160·블로그리뷰 11, 전화 061-247-9494. 카카오맵 '다미떡집' 교차 확인. 메뉴 이바지떡·완두베기·모듬영양떡·콩찰편·바람떡 등. 블로그 '목포 남악 백일떡 다미떡집'(2026-06)·'목포 청호시장 떡 맛집 다미떡집'(2025-03). 키워드 포장·예약·주차. 가격은 문의.",
+    "updated_at": "2027-01-02T01:05:00"
    }
   ]
  }
