@@ -1854,6 +1854,31 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .rg-note b{color:var(--ink);font-weight:700}
 .rg-note b.num{color:var(--aqua-deep)}
 
+/* ── 업체 등록 무료 안내 · 상단 노출 광고 배너 (2027-01-02 프리뷰) ── */
+.adbn{margin:2px 0 14px;padding:11px 12px 10px;border-radius:14px;background:linear-gradient(135deg,#F1FAFB 0%,#F7FAF3 100%);box-shadow:inset 0 0 0 1px #D9ECEE;text-align:left}
+.adbn-row{display:flex;align-items:center;gap:8px}
+.adbn-free{flex:none;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;background:#E4F6F7;color:#1B7C84;font-size:11px;font-weight:800;letter-spacing:-.02em}
+.adbn-tx{flex:1;min-width:0}
+.adbn-tx b{display:block;font-size:13px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.3}
+.adbn-tx em{display:block;margin-top:1px;font-style:normal;font-size:11px;line-height:1.35;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adbn-go{display:flex;align-items:center;justify-content:center;gap:3px;width:100%;height:34px;margin-top:8px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px #CDE7EA;color:#1B7C84;font-size:12px;font-weight:700;letter-spacing:-.02em}
+.adbn-go:active{opacity:.7}
+.pdone+.adbn{margin-top:20px}
+.adn-doc .adn-now{margin:0 0 10px;padding:10px 12px;border-radius:11px;background:var(--fill);font-size:12.5px;line-height:1.65;color:var(--ink)}
+.adn-doc .adn-badge{display:inline-flex;align-items:center;height:19px;padding:0 6px;border-radius:5px;background:#EEF1F4;box-shadow:inset 0 0 0 1px #D8DEE6;color:#5B6470;font-size:10.5px;font-weight:800;vertical-align:1px}
+/* ── 초대장 완성·공유 화면 하단 '답례품 인기 BEST' 배너 (쿠팡 파트너스 고지) ── */
+.iv-giftbn{margin:0;text-align:left}
+.iv-giftbn-go{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--iv-line);text-align:left}
+.iv-giftbn-go:active{opacity:.75}
+.iv-giftbn-em{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--iv-soft);font-size:17px;line-height:1}
+.iv-giftbn-tx{flex:1;min-width:0}
+.iv-giftbn-tx b{display:block;font-size:12.5px;font-weight:700;letter-spacing:-.02em;color:var(--iv-ink);line-height:1.3}
+.iv-giftbn-tx em{display:block;margin-top:2px;font-style:normal;font-size:10.5px;color:var(--iv-sub);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iv-giftbn-ar{flex:none;display:grid;place-items:center;color:var(--iv-sub)}
+.iv-giftbn-note{margin:5px 2px 0;font-size:10.5px;line-height:1.45;color:#6E6A60;letter-spacing:-.01em;word-break:keep-all}
+.iv-giftbn-wrap{padding:0 22px 20px}
+.iv-giftbn.in-sheet{margin:14px 0 0}
+
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 <script type="application/ld+json">
@@ -4481,6 +4506,50 @@ const PARTNER_KINDS = [
   { key: 'issue',   label: '정보 수정 · 오류 신고', hint: '가격·연락처·사진이 실제와 달라요' },
   { key: 'partner', label: '제휴 · 기타 문의', hint: '협업 · 광고 · 그 밖의 이야기' }
 ];
+/* ── 업체 등록 무료 안내 + 상단 노출 광고 배너 (2027-01-02 프리뷰) ──
+   · 업체 등록·수정은 무료임을 분명히 적고, 유료 '상단 노출 광고'는 사전 문의·오픈 알림만 받는다.
+   · 실제 계좌이체·결제창은 붙이지 않는다(사업자등록·통신판매업 신고·최종 광고 요금 확정 전).
+   · 안내 시트에 표시·광고 고지, 전자상거래·청약철회/환불, 개인정보 수집 안내를 적어 둔다. */
+function partnerFreeAdBannerHTML() {
+  return `<div class="adbn" role="note" aria-label="업체 등록 무료 안내 · 상단 노출 광고">
+      <div class="adbn-row">
+        <span class="adbn-free">무료</span>
+        <span class="adbn-tx"><b>업체 등록은 무료예요</b><em>기본 입점·수정은 무료, 상단 노출만 유료 광고</em></span>
+      </div>
+      <button type="button" class="adbn-go" data-act="adnotice">상단 노출 광고 안내 · 문의하기 ${ic('right', 13, 2.2)}</button>
+    </div>`;
+}
+function openAdNoticeSheet() {
+  openSheet({
+    head: '<h3>상단 노출 광고 안내</h3>', label: '상단 노출 광고 안내',
+    body: `<div class="legal-doc adn-doc">
+      <p class="adn-now"><b>업체 등록은 무료예요.</b> 기본 입점·정보 수정은 계속 무료이고, 원하는 업체만 별도로 신청하는 <b>유료 상단 노출 광고</b>가 있어요.</p>
+      <p class="adn-now"><b>지금은 사전 문의 · 오픈 알림만 받아요.</b> 정식 오픈 전이라 신청·결제 창이 없고, 어떤 비용도 청구하지 않아요.</p>
+
+      <h4>1. 유료 상단 노출이란</h4>
+      <p>목록·검색 결과의 위쪽에 업체를 노출해 드리는 유료 광고 상품이에요. 정식 오픈 때 판매가(부가세 포함)와 노출 위치·기간을 확정해 안내드려요.</p>
+
+      <h4>2. 표시·광고 고지</h4>
+      <p>유료 상단 노출이 적용된 업체는 이용자 화면에 <span class="adn-badge">광고</span> 배지로 명확히 구분해 표시해요. 누가 봐도 광고인지 알 수 있게 표기하고, 광고 여부가 다른 업체의 정보나 후기를 왜곡하지 않아요.</p>
+
+      <h4>3. 전자상거래 · 청약철회 · 환불 안내</h4>
+      <p>정식 오픈 후에는 신청·결제 전에 아래 내용을 먼저 안내해요.</p>
+      <ul>
+        <li>판매가(부가세 포함)와 결제 방법</li>
+        <li>노출 위치와 노출 기간</li>
+        <li>청약철회 · 환불 기준과 절차(광고 게재가 시작된 뒤에는 환불이 제한될 수 있어요)</li>
+        <li>사업자 정보: 상호 · 대표자 · 연락처 · 사업자등록번호 · 통신판매업 신고번호</li>
+      </ul>
+      <p>정식 오픈 전에는 신청·결제·비용 청구가 없어요.</p>
+
+      <h4>4. 개인정보 수집 안내</h4>
+      <p>문의·오픈 알림 신청 때 입력하는 업체명·연락처·문의 내용은 상단 노출 광고 안내와 답변 목적에만 사용해요. 목적을 다하면 지체 없이 파기하며, 다른 목적으로 사용하거나 제3자에게 제공하지 않아요.</p>
+
+      <p class="lg-end">문의 · 오픈 알림은 아래 '문의 · 오픈 알림 신청' 버튼에서 '제휴 · 기타 문의'로 남겨 주세요.<br>© 잔치모아 운영팀</p>
+    </div>`,
+    foot: `<button type="button" class="btn btn-ghost" data-act="close" style="flex:0 0 86px">닫기</button><button type="button" class="btn btn-primary" data-act="adask">문의 · 오픈 알림 신청</button>`
+  });
+}
 function partnerRef() {
   const d = new Date(), p = v => String(v).padStart(2, '0');
   const r = Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, '0');
@@ -4779,6 +4848,7 @@ function openPartnerSheet(preset) {
   const s = openSheet({
     head: '<h3>사장님 직접 수정 · 문의</h3>', label: '사장님 직접 수정 · 문의',
     body: `
+      ${partnerFreeAdBannerHTML()}
       <div class="ow-call">
         <b>사장님이세요?</b>
         <p>로그인하면 <b>사진 20장</b>까지 올리고 <b>대표 사진</b>도 직접 고를 수 있어요. 저장하면 확인 없이 <b>바로</b> 목록·상세에 반영돼요.</p>
@@ -4881,7 +4951,7 @@ function openPartnerSheet(preset) {
       <p>확인 후 순차 반영해 드립니다.<br>사장님이시면 로그인해서 바로 고치실 수 있어요.</p>
       <div class="pdone-ref">접수번호 <b>${esc(ref)}</b></div>
       ${photoFail ? '<p class="field-help">사진은 전송되지 않았어요. 문자나 DM으로 보내주시면 더 정확하게 반영할 수 있어요.</p>' : ''}
-    </div>`;
+    </div>${partnerFreeAdBannerHTML()}`;
     s.sh.querySelector('.sheet-foot').innerHTML =
       `<button class="btn btn-ghost" data-s="again" style="flex:0 0 118px">추가 접수</button><button class="btn btn-primary" data-s="done">닫기</button>`;
     s.sh.querySelector('.sheet-body').scrollTop = 0;
@@ -5004,6 +5074,12 @@ function openPartnerSheet(preset) {
     }
     setKind('issue');
     renderMatch();
+  }
+  /* 상단 노출 광고 안내에서 '문의 · 오픈 알림 신청'을 누르면 '제휴 · 기타 문의'로 열고 내용을 채워 둔다 */
+  if (preset && preset.kind && PARTNER_KINDS.some(k => k.key === preset.kind)) setKind(preset.kind);
+  if (preset && preset.request) {
+    const ta = $s(kind === 'partner' ? '#pRequest2' : '#pRequest');
+    if (ta && !ta.value) ta.value = preset.request;
   }
 }
 
@@ -6826,6 +6902,7 @@ function invV2Message(e) {
   if (e.origin !== location.origin) return;
   const m = e.data || {};
   if (m.type === 'janchimoa:v2:ready') invV2Send(false);
+  if (m.type === 'janchimoa:v2:gift') invGoDapryeom();
 }
 function invOpenV2(shared) {
   const root = $('#invRoot');
@@ -6890,6 +6967,33 @@ function invAccountHTML(d, shared) {
       <div class="iv-acc-list iv-rv">${rows}</div>
     </section>`;
 }
+/* ── 초대장 완성·공유 화면 하단 '답례품 인기 BEST' 배너 ──
+   공정위 추천·보증 등에 관한 표시·광고 심사지침에 따라 제휴(쿠팡 파트너스) 고지 문구를 배너 안에 함께 표시한다. */
+const COUPANG_PARTNERS_NOTE = '쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
+function invGiftBannerHTML(cls) {
+  return `<div class="iv-giftbn${cls ? ' ' + cls : ''}" role="note" aria-label="답례품 인기 BEST">
+      <button type="button" class="iv-giftbn-go" data-iv="gottab">
+        <span class="iv-giftbn-em" aria-hidden="true">🎁</span>
+        <span class="iv-giftbn-tx"><b>답례품 인기 BEST</b><em>돌잔치 답례품 인기 상품 모아보기</em></span>
+        <span class="iv-giftbn-ar" aria-hidden="true">${ic('right', 15)}</span>
+      </button>
+      <p class="iv-giftbn-note">${COUPANG_PARTNERS_NOTE}</p>
+    </div>`;
+}
+/* 배너를 누르면 초대장을 닫고 홈의 '답례품' 분야로 이동한다. 답례품은 전국 배송이라 어느 지역에서나 보인다. */
+function invGoDapryeom() {
+  invClose();
+  state.tab = 0;
+  state.cat = '답례품';
+  state.q = '';
+  state.priceOnly = false;
+  state.filters['답례품'] = {};
+  const q = $('#q'); if (q) q.value = '';
+  const p = $('#priceOnly'); if (p) p.checked = false;
+  if (state.view !== 'home') go('home');
+  renderHome();
+  window.scrollTo(0, 0);
+}
 function invViewerHTML(d, shared) {
   const hasMusic = d.music !== 'none';
   const secs = invSections(d);
@@ -6906,7 +7010,8 @@ function invViewerHTML(d, shared) {
       <p class="iv-foot-txt">Korea Family Events</p>
       <button type="button" class="iv-foot-btn" data-iv="new">${ic('plus', 12)}나도 무료 초대장 만들기</button>
     </footer>
-    <div style="height:${shared ? 0 : 26}px"></div>
+    <div class="iv-giftbn-wrap">${invGiftBannerHTML()}</div>
+    <div style="height:${shared ? 18 : 84}px"></div>
   </div>
   <div class="iv-topbar">
     <button type="button" class="iv-round" data-iv="${shared ? 'close' : 'edit'}" aria-label="${shared ? '닫기' : '수정하기'}">${shared ? ic('close', 16) : ic('left', 18)}</button>
@@ -7476,6 +7581,7 @@ function invLinkSheet(url, text) {
         <button type="button" class="copy" data-iv="copylink">링크 복사</button>
         <button type="button" class="share" data-iv="sharelink">공유하기</button>
       </div>
+      ${invGiftBannerHTML('in-sheet')}
       <button type="button" class="iv-sheet-x" data-iv="closesheet" aria-label="닫기">${ic('close', 14)}</button>
     </div>`;
   el._url = url;
@@ -7661,6 +7767,7 @@ function invNewDraft() {
       case 'edit': invRenderEditor(); { const r0 = $('#invRoot'); if (r0) r0.scrollTop = 0; } break;
       case 'new': invNewDraft(); break;
       case 'share': invShare(); break;
+      case 'gottab': invGoDapryeom(); break;
       case 'style':
         d.style = el.dataset.v;
         invSave();
@@ -8434,6 +8541,8 @@ document.addEventListener('click', e => {
       openPartnerSheet(pr ? { region: pr } : undefined);
       break;
     }
+    case 'adnotice': openAdNoticeSheet(); break;
+    case 'adask': closeSheet(true); openPartnerSheet({ kind: 'partner', request: '상단 노출 광고 오픈 알림 신청합니다.' }); break;
     case 'reload-data': jmLoadData(); break;
     case 'legal': openLegalSheet(el.dataset.doc); break;
     case 'fixreq': {
@@ -8985,6 +9094,7 @@ function openOwnerEditGate(opts) {
   const s = openSheet({
     head: '<h3>업체 정보 수정</h3>', label: '업체 정보 수정',
     body: `<p class="hint">사장님이 직접 고치면 <b>확인 대기 없이 바로</b> 목록·상세에 반영돼요.</p>
+      ${partnerFreeAdBannerHTML()}
       <div class="ow-gate">
         <div class="ow-gate-row"><span>${ic('camera', 13)}</span><b>사진 20장까지 · 대표 사진 직접 지정</b><em>올리는 동안 진행률이 보이고, 맨 앞 사진이 대표로 올라가요.</em></div>
         <div class="ow-gate-row"><span>${ic('check', 13, 2.6)}</span><b>지금 등록된 정보가 미리 채워져요</b><em>업체명·분야·연락처·소개·가격·링크·사진을 그대로 불러와 고치기만 하면 돼요.</em></div>
@@ -9031,6 +9141,7 @@ function openOwnerVenueEdit(opts) {
         <span>${esc([orig.category, orig.district].filter(Boolean).join(' · ') || '잔치모아 등록 업체')}</span>
       </div>` : ''}
       ${venueId && !ownRow && !JM_IS_MASTER ? '<p class="ow-claim">저장하면 <b>이 업체를 내 계정에 연결</b>하고 정보를 고쳐요. 한 계정에는 업체 하나만 연결됩니다.</p>' : ''}
+      ${partnerFreeAdBannerHTML()}
       <div id="owFindBox" ${venueId ? 'hidden' : ''}>
         <label class="field-label" for="owQ">내 업체 찾기<span class="sub">잔치모아에 이미 올라간 업체</span></label>
         <input class="input" id="owQ" placeholder="업체명을 적으면 목록에서 찾아 채워요" autocomplete="off" value="${esc(opts.name || '')}">
@@ -9290,6 +9401,7 @@ function openOwnerPanel() {
         <span>무료로 연결하면 사진을 올리고 추천순 상단에 노출돼요.</span>
         <div class="mail">${esc(JM_SESSION.email || '')}</div>
       </div>`}
+      ${partnerFreeAdBannerHTML()}
       <div class="jm-menu">
         ${JM_LINK ? `<button class="primary" data-s="editinfo">업체 정보 · 사진 수정 <span>사진 20장 · 대표 지정</span></button>` : ''}
         ${JM_LINK ? `<button data-s="catalog">상품 · 코스 만들기 <span>가격표 ${ic('plus', 13, 2.6)}</span></button>` : ''}
@@ -9476,7 +9588,7 @@ function jmShowUploadDone(owner, place, n) {
       <b>사진 ${n}장을 올렸어요</b>
       <p><b>${esc(owner.name)}</b> 상세와 <b>${esc(place.name)}</b> 페이지에<br>바로 공개됐어요. 두 곳에서 모두 보여요.</p>
       <div class="pdone-ref">${esc(place.name)} · 추천 업체로 연결됨</div>
-    </div>`,
+    </div>${partnerFreeAdBannerHTML()}`,
     foot: `<button class="btn btn-ghost" data-s="to-place">장소 페이지</button><button class="btn btn-primary" data-s="to-owner">내 업체</button>`
   });
   s.sh.addEventListener('click', e => {

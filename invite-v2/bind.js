@@ -211,6 +211,16 @@
       '.v2-acc-copy{display:inline-flex;align-items:center;justify-content:center;width:100%;height:38px;margin-top:10px;border-radius:999px;border:1px solid var(--line-strong,var(--line,rgba(0,0,0,.2)));background:transparent;color:var(--ink);font:inherit;font-size:12px;font-weight:700;cursor:pointer}',
       '.v2-acc-copy:active{opacity:.7}',
       '.v2-acc-copy.is-copied{background:var(--ink);color:var(--paper,#fff);border-color:var(--ink)}',
+      /* 초대장 하단 '답례품 인기 BEST' 배너 (쿠팡 파트너스 고지) */
+      '.v2-giftbn{max-width:360px;margin:18px auto 78px;padding:0 2px;text-align:left;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.5}',
+      '.v2-giftbn-go{display:flex;align-items:center;gap:10px;width:100%;margin:0;padding:10px 12px;border-radius:12px;border:1px solid rgba(120,110,95,.18);background:rgba(255,255,255,.72);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}',
+      '.v2-giftbn-go:active{opacity:.75}',
+      '.v2-giftbn-em{flex:none;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:rgba(120,110,95,.08);font-size:17px;line-height:1}',
+      '.v2-giftbn-tx{flex:1;min-width:0}',
+      '.v2-giftbn-tx b{display:block;font-size:12.5px;font-weight:700;letter-spacing:-.02em;color:#2B2925;line-height:1.3}',
+      '.v2-giftbn-tx em{display:block;margin-top:2px;font-style:normal;font-size:10.5px;color:#7B7468;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '.v2-giftbn-ar{flex:none;color:#7B7468;font-size:16px;line-height:1}',
+      '.v2-giftbn-note{margin:5px 2px 0;font-size:10.5px;line-height:1.45;color:#6E6A60;letter-spacing:-.01em;word-break:keep-all}',
       '#v2gToast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));z-index:2147483600;transform:translate(-50%,10px);max-width:calc(100vw - 40px);padding:10px 16px;border-radius:999px;background:rgba(24,22,20,.88);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:12px;font-weight:600;letter-spacing:-.01em;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center}',
       '#v2gToast.on{opacity:1;transform:translate(-50%,0)}'
     ].join('');
@@ -391,6 +401,37 @@
     });
   }
 
+  /* ── 초대장 하단 '답례품 인기 BEST' 배너 (쿠팡 파트너스 고지) ─
+     공정위 추천·보증 등에 관한 표시·광고 심사지침에 따라 제휴 고지 문구를 배너 안에 함께 표시한다.
+     누르면 부모(잔치모아 앱)에 알려 앱의 '답례품' 분야로 이동한다. */
+  var GIFT_NOTE = '쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
+  function mountGiftBanner() {
+    if (document.querySelector('.v2-giftbn')) return;
+    var foot = document.querySelector('footer.foot');
+    if (!foot) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'v2-giftbn';
+    wrap.setAttribute('role', 'note');
+    wrap.setAttribute('aria-label', '답례품 인기 BEST');
+    wrap.innerHTML =
+      '<button type="button" class="v2-giftbn-go" data-v2-gift="1">' +
+        '<span class="v2-giftbn-em" aria-hidden="true">🎁</span>' +
+        '<span class="v2-giftbn-tx"><b>답례품 인기 BEST</b><em>돌잔치 답례품 인기 상품 모아보기</em></span>' +
+        '<span class="v2-giftbn-ar" aria-hidden="true">›</span>' +
+      '</button>' +
+      '<p class="v2-giftbn-note">' + GIFT_NOTE + '</p>';
+    foot.appendChild(wrap);
+  }
+  document.addEventListener('click', function (e) {
+    var g = e.target && e.target.closest && e.target.closest('[data-v2-gift]');
+    if (!g) return;
+    if (embedded) {
+      try { window.parent.postMessage({ type: 'janchimoa:v2:gift' }, location.origin); } catch (err) {}
+    } else {
+      try { window.location.href = '../index.html'; } catch (err) {}
+    }
+  });
+
   /* ── 부모 창에서 오는 데이터 ── */
   function receive(m) {
     if (!m) return;
@@ -412,6 +453,7 @@
 
   function boot() {
     injectStyle();
+    mountGiftBanner();
     if (seed) receive(seed);
     else if (embedded) applySections();
     if (!embedded) renderGallery();   /* 임베드(미리보기)는 부모 메시지를 받은 뒤 그린다 */
