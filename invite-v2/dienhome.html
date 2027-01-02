@@ -899,9 +899,16 @@ button{cursor:pointer;}
   var candleHint = $('#candleHint');
   var relightBtn = $('#relightBtn');
   var lit = true;
-  /* 이름 끝 글자의 받침 유무로 목적어 조사를 고른다 (하율 → 하율이를, 서아 → 서아를) */
+  /* 풀네임(성 1자 + 이름 2자, 한글 3글자)은 호칭에서 성을 뗀 이름만 쓴다 (김민준 → 민준) */
+  function callNameOf(name){
+    var raw = String(name == null ? '' : name).trim();
+    var compact = raw.replace(/\s+/g, '');
+    if(/^[가-힣]{3}$/.test(compact)) return compact.slice(1);
+    return raw;
+  }
+  /* 이름 끝 글자의 받침 유무로 목적어 조사를 고른다 (민준 → 민준이를, 서아 → 서아를, 하율 → 하율이를) */
   function nameObject(name){
-    var s = String(name == null ? '' : name).trim();
+    var s = callNameOf(name);
     if(!s) return '';
     var code = s.charCodeAt(s.length - 1);
     var hasFinal = code >= 0xAC00 && code <= 0xD7A3 && ((code - 0xAC00) % 28) !== 0;
@@ -913,8 +920,10 @@ button{cursor:pointer;}
   var LABEL_LIT = '촛불을 탭해서 하율이를 축복해 주세요';
   var LABEL_OUT = '촛불이 꺼졌어요. 탭해서 다시 켜기';
 
-  /* 편집기의 아기 이름(text.name)이 들어오면 촛불 멘트·토스트·aria-label에 반영한다 */
-  function applyCandleName(name){
+  /* 편집기의 아기 이름(text.callName·text.name)이 들어오면 촛불 멘트·토스트·aria-label에 반영한다
+     호칭은 성을 뗀 이름(callName)을 먼저 쓰고, 없으면 name에서 성을 떼어 쓴다 */
+  function applyCandleName(src){
+    var name = (src && typeof src === 'object') ? (src.callName || src.name || '') : src;
     var obj = nameObject(name);
     HINT_LIT = obj ? ('촛불을 톡 눌러 ' + obj + ' 축복해 주세요') : '촛불을 톡 눌러 축복해 주세요';
     TOAST_OUT = obj ? ('🕯️ ' + obj + ' 축복했어요!') : '🕯️ 축복했어요!';
@@ -953,11 +962,11 @@ button{cursor:pointer;}
   relightBtn.addEventListener('click', function(e){ e.stopPropagation(); relight(); });
 
   /* 해시(#d=)로 실어 온 이름, 앱이 나중에 보내 주는 이름 모두 반영 */
-  if(window.__INV_SEED && window.__INV_SEED.text && 'name' in window.__INV_SEED.text) applyCandleName(window.__INV_SEED.text.name);
+  if(window.__INV_SEED && window.__INV_SEED.text && ('callName' in window.__INV_SEED.text || 'name' in window.__INV_SEED.text)) applyCandleName(window.__INV_SEED.text);
   window.addEventListener('message', function(e){
     if(e.origin !== location.origin) return;
     var m = e.data || {};
-    if(m.type === 'janchimoa:v2' && m.text && 'name' in m.text) applyCandleName(m.text.name);
+    if(m.type === 'janchimoa:v2' && m.text && ('callName' in m.text || 'name' in m.text)) applyCandleName(m.text);
   });
 
   /* ---------- copy buttons ---------- */

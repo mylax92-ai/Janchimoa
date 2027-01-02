@@ -2791,6 +2791,9 @@ function filtered(override, opts) {
   const allowed = tabCats().map(c => c.name);
   const rgKey = opts.region != null ? opts.region : state.region;
   const rg = (rgKey && rgKey !== 'busan' && REGION_BY_KEY[rgKey]) || null;
+  /* 답례품은 전국 공통 카탈로그 — 시·도 지역 필터를 걸지 않는다(온라인·택배 + 전국 모든 시·도의 오프라인 매장을 모두 노출).
+     다른 분야(장소·스냅·한복·헤메·출장 돌상 등)는 기존처럼 state.region 으로 거른다. */
+  const noRegion = opts.region == null && state.cat === '답례품';
   /* 권역(area) 필터 — 부산은 기존 7권역, 서울은 REGION_AREAS 의 13권역(경기 8권역). 권역 목록이 없는 타지역에서만 뺀다 */
   const defs = (CATEGORY_FILTERS[catKey()] || [])
     .map(d => areaDefFor(d, rg))
@@ -2801,7 +2804,7 @@ function filtered(override, opts) {
     if (!allowed.includes(it.category)) return false;
     if (!(it.purposes || []).includes(tab.key)) return false;
     if (state.cat && it.category !== state.cat) return false;
-    if (!inRegion(it, rgKey)) return false;
+    if (!noRegion && !inRegion(it, rgKey)) return false;
     if (state.priceOnly && it.price_min == null) return false;
     for (const d of defs) {
       const v = sel[d.key];
@@ -2820,7 +2823,7 @@ function scopeItems() {
     if (!allowed.includes(it.category)) return false;
     if (!(it.purposes || []).includes(tab.key)) return false;
     if (state.cat && it.category !== state.cat) return false;
-    if (!inRegion(it, state.region)) return false;
+    if (state.cat !== '답례품' && !inRegion(it, state.region)) return false;
     return true;
   });
 }
@@ -3712,7 +3715,8 @@ function renderList() {
       <button class="btn btn-ghost" data-act="reload-data">다시 불러오기</button></div>`;
     return;
   }
-  const rg = activeRegion();
+  /* 답례품은 지역과 묶지 않는 전국 공통 목록이라 제목·빈 화면에도 시·도 이름을 붙이지 않는다 */
+  const rg = state.cat === '답례품' ? null : activeRegion();
   /* 분야를 고르지 않은 첫 화면은 '전체' — 분야를 골랐을 때만 그 분야 이름 (타지역은 시·도 이름을 앞에 붙임) */
   const title = $('#listTitle');
   if (title) title.textContent = rg ? `${rg.label} · ${state.cat || '전체'}` : (state.cat || '전체');
@@ -6237,13 +6241,48 @@ function invDefault() {
   return {
     kind: 'dol', name: '', title: '', date: '', time: '12:00',
     venueName: '', venueAddr: '', venueId: '', lat: null, lng: null,
-    msg: '', msgTouched: false, host: '', photos: [],
+    msg: '', msgTouched: false, host: '', photos: [], photoCap: '',
     style: 'arch', theme: 'hanji', fx: 'petal', music: 'piano', manual: false,
     sections: Object.assign({}, INV_SECTION_DEFAULT), accounts: []
   };
 }
+/* ── 아기 이름 조사(받침) · 호칭 도우미 (초대장 전 화면 공용) ──
+   - invCallName: 성 1자 + 이름 2자(한글 3글자) 풀네임이면 호칭·문장에는 성을 뗀 이름만 쓴다. (김민준 → 민준)
+   - invJosa: 끝 글자의 받침 유무로 조사를 고른다. (민준(받침) → 민준이가/민준이를, 서아 → 서아가/서아를)
+   - 한글 외(숫자·영문)도 마지막 소리로 받침을 보고, 그 밖의 문자(기호·공백)는 건너뛰어 판단한다. */
+function invLastSound(word) {
+  const s = String(word == null ? '' : word).trim();
+  for (let i = s.length - 1; i >= 0; i--) {
+    const ch = s.charAt(i);
+    if (ch >= '가' && ch <= '힣') {
+      return { batchim: ((ch.charCodeAt(0) - 0xAC00) % 28) !== 0, hangul: true };
+    }
+    if (ch >= '0' && ch <= '9') return { batchim: '013678'.indexOf(ch) >= 0, hangul: false };   /* 영·일·삼·육·칠·팔 */
+    if ((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z')) return { batchim: 'aeiouy'.indexOf(ch.toLowerCase()) < 0, hangul: false };
+  }
+  return { batchim: false, hangul: false };
+}
+function invHasBatchim(word) { return invLastSound(word).batchim; }
+function invJosa(word, withFinal, withoutFinal) { return invHasBatchim(word) ? withFinal : withoutFinal; }
+/* 주격: 한글 이름은 받침 있으면 '이가'(민준이가), 없으면 '가'(서아가) / 영문·숫자는 '이'·'가'(Mins이·Leo가) */
+function invSubject(name) {
+  const c = invCallName(name);
+  if (!c) return '';
+  const last = invLastSound(c);
+  return c + (last.batchim ? (last.hangul ? '이가' : '이') : '가');
+}
+function invCallName(name) {
+  const raw = String(name == null ? '' : name).trim();
+  const compact = raw.replace(/\s+/g, '');
+  if (/^[가-힣]{3}$/.test(compact)) return compact.slice(1);   /* 성 1자 + 이름 2자 → 이름만 */
+  return raw;
+}
+function invPossessive(name) {   /* '민준이의' / '서아의' */
+  const c = invCallName(name);
+  return c ? c + invJosa(c, '이의', '의') : '';
+}
 function invLetter(kind, name) {
-  const n = (name || '').trim() || '우리 아이';
+  const n = invCallName(name) || '우리 아이';
   if (kind === 'baek') return `${n}, 세상에 온 지 백일이 되었습니다.\n\n작은 손과 작은 숨소리가\n집안을 가득 채운 백 번의 밤이 지났어요.\n\n기쁜 날, 편안한 마음으로 오셔서\n함께 웃어 주세요.`;
   if (kind === 'family') return `오랜만에 가족이 한자리에 모입니다.\n\n나누고 싶은 이야기와 반가운 얼굴들이\n한 상에 둘러앉는 날이면 좋겠습니다.\n\n편하게 오셔서 함께해 주세요.`;
   return `${n}, 세상에 온 지 한 해가 지났습니다.\n\n잠 못 든 밤도, 첫 걸음마도\n함께해 주신 덕분이었습니다.\n\n작은 주인공의 첫 번째 생일,\n따뜻한 마음으로 함께해 주세요.`;
@@ -6254,7 +6293,8 @@ function invTitle(d) {
   const name = (d.name || '').trim();
   const k = invKind(d.kind);
   if (k.key === 'family') return name ? name + ' 가족 잔치' : '가족 잔치';
-  return name ? name + '의 ' + k.word : '우리 아이 ' + k.word;
+  const call = invCallName(name);
+  return call ? invPossessive(call) + ' ' + k.word : '우리 아이 ' + k.word;
 }
 function invToday() { const d = new Date(); d.setHours(0, 0, 0, 0); return d; }
 function invDateParts(d) {
@@ -6554,6 +6594,9 @@ function invEditorHTML(d) {
         <div class="iv-step-h"><b>사진</b><span class="iv-count num">${count} / ${INV_MAX_PHOTOS}</span>${invSecToggleHTML('gallery', secs.gallery)}</div>
         ${secs.gallery ? `${count === 0 ? `<p class="iv-sample-note">지금은 <b>예시 사진</b>이 보여요 · 내 사진을 올리면 바로 바뀝니다</p>` : ''}
         ${invPhotoHTML(d)}
+        ${d.style === 'dienhome' ? `<label class="field-label" for="ivPhotoCap">폴라로이드 사진 문구 <span>· 선택</span></label>
+        <input class="input" id="ivPhotoCap" data-field="photoCap" maxlength="30" value="${esc(d.photoCap || '')}" placeholder="첫 생일의 순간" autocomplete="off">
+        <p class="iv-ed-note" style="margin-top:5px">사진 아래 문구를 직접 써요. 비우면 '첫 생일의 순간'으로 보여요.</p>` : ''}
         <p class="iv-ed-note">${v2 ? '첫 번째 사진은 대표 사진, 나머지는 사진첩(갤러리)으로 최대 8장까지 들어가요. 사진을 누르면 대표 사진이 돼요.' : '갤러리에서 여러 장을 한 번에 골라도 모두 들어가요. 사진을 누르면 대표 사진이 돼요.'}</p>` : invSecOffHTML('사진첩 박스가 초대장에서 빠져요 · 대표 사진은 표지에 그대로 남아요')}
       </div>
 
@@ -6904,8 +6947,14 @@ function invV2Text(d) {
   const tEn = invV2TimeEn(d.time);
   const tKo = invTimeText(d.time);
   const wn = ['일', '월', '화', '수', '목', '금', '토'][new Date(dp.y || 2027, (dp.m || 1) - 1, dp.day || 1).getDay()];
-  const enWd = { '일': 'SUN', '월': 'MON', '화': 'TUE', '수': 'WED', '목': 'THU', '금': 'FRI', '토': 'SAT' }[wn] || '';
-  const enWdLong = { SUN: 'Sun', MON: 'Mon', TUE: 'Tue', WED: 'Wed', THU: 'Thu', FRI: 'Fri', SAT: 'Sat' }[enWd] || '';
+  /* 영문 요일 — 3글자 약어에 DAY를 붙이면 SAT+DAY=SATDAY 가 되던 오타를 막고, 요일마다 정식 표기를 직접 쓴다 */
+  const enWdFull = { '일': 'SUNDAY', '월': 'MONDAY', '화': 'TUESDAY', '수': 'WEDNESDAY', '목': 'THURSDAY', '금': 'FRIDAY', '토': 'SATURDAY' }[wn] || '';
+  const enWdLong = { SUNDAY: 'Sun', MONDAY: 'Mon', TUESDAY: 'Tue', WEDNESDAY: 'Wed', THURSDAY: 'Thu', FRIDAY: 'Fri', SATURDAY: 'Sat' }[enWdFull] || '';
+  /* 호칭·감성 문장은 성을 뗀 이름(call) + 받침에 맞는 조사로 쓴다. 예: 김민준 → 민준이가, 박서아 → 서아가 */
+  const call = invCallName(name);
+  const callSub = invSubject(call);                                      /* 민준이가 / 서아가 (한글) · Leo가 / Mins이 (영문) */
+  const poss = invPossessive(call);                                       /* 민준이의 / 서아의 */
+  const callAt = call ? call + '에게' : '';                                /* 민준에게 / 서아에게 */
   const monthEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][(dp.m || 1) - 1];
   const ord = (n) => {
     if (n >= 11 && n <= 13) return n + 'th';
@@ -6919,13 +6968,13 @@ function invV2Text(d) {
   const handCount = k.key === 'baek' ? '100일' : (k.key === 'family' ? '하루하루' : '365일');
   const handLead = k.key === 'family'
     ? '“오랜만에 가족이 한자리에”'
-    : `“${name}가 세상에 온 지 꼬박 ${handCount}”`;
+    : (callSub ? `“${callSub} 세상에 온 지 꼬박 ${handCount}”` : `“세상에 온 지 꼬박 ${handCount}”`);
   return {
-    name, title: invTitle(d), titleKind: name ? `${name}의 ${kindWord}` : '', titleSmall: name ? `${name}의` : '',
-    titleBig: kindBig, kickerKo: name ? `${name}의 ${kindLetter}` : '', eye: k.eye,
-    tagLine: name ? `${name} · ${k.eye}` : '',
+    name, callName: call, title: invTitle(d), titleKind: poss ? `${poss} ${kindWord}` : '', titleSmall: poss,
+    titleBig: kindBig, kickerKo: poss ? `${poss} ${kindLetter}` : '', eye: k.eye,
+    tagLine: call ? `${call} · ${k.eye}` : '',
     line: firstLine.length > 52 ? firstLine.slice(0, 52) + '…' : firstLine,
-    dateNum, dateEn: dp.cover || '', dateWdEn: dp.cover ? `${enWd}DAY · ${tEn}` : '',
+    dateNum, dateEn: dp.cover || '', dateWdEn: dp.cover ? [enWdFull, tEn].filter(Boolean).join(' · ') : '',
     dateEnLong: dp.cover ? `${enWdLong}, ${monthEn} ${ord(dp.day)}, ${dp.y}` : '',
     dateKo: dp.full || '', whenKo: dp.full ? `${dp.full}${tKo ? ' ' + tKo : ''}` : '',
     timeEn: tEn, timeKo: tKo, when: dp.cover ? `${dp.cover}${tEn ? ' · ' + tEn : ''}` : '',
@@ -6935,20 +6984,24 @@ function invV2Text(d) {
     parentsEol: host ? `${host} 올림` : '', parentsHtml: host ? esc2(host) : '', parents: host,
     greeting: msg, greetingHtml: nl2br(msg),
     roseDateHtml: dp.full ? `${esc2(dp.full)}${tKo ? '<br>' + esc2(tKo) : ''}` : '',
-    coverTitleHtml: name ? `${esc2(name)}의 ${esc2(kindBig)}을<br>열어보세요` : '',
-    greetHtml: name ? `${esc2(name)}가 <span class="hl">만나요!</span> 하고<br>인사해요` : '',
-    footCandle: name ? `${name}의 ${kindLetter}에 함께해 주세요 🕯️` : '',
-    footHeart: name ? `${name}의 ${kindLetter}에 만나요 🩷` : '',
+    coverTitleHtml: poss ? `${esc2(poss)} ${esc2(kindBig)}${invJosa(kindBig, '을', '를')}<br>열어보세요` : '',
+    greetHtml: callSub ? `${esc2(callSub)} <span class="hl">만나요!</span> 하고<br>인사해요` : '',   /* callSub 에 이미 이/가 포함 */
+    footCandle: poss ? `${poss} ${kindLetter}에 함께해 주세요 🕯️` : '',
+    footHeart: poss ? `${poss} ${kindLetter}에 만나요 🩷` : '',
     monoSub: `소중한 분들을 ${kindLetter}에 초대합니다`,
-    msgPh: name ? `${name}에게 전하고 싶은 한마디` : '',
-    heartNote: name ? `🩷 ${name}에게 하트 5개를 보냈어요` : '',
-    heartBtnTitle: name ? `${name}에게 하트 보내기` : '',
+    msgPh: callAt ? `${callAt} 전하고 싶은 한마디` : '',
+    heartNote: callAt ? `🩷 ${callAt} 하트 5개를 보냈어요` : '',
+    heartBtnTitle: callAt ? `${callAt} 하트 보내기` : '',
+    /* 공식 표기 자리 — 전체 이름 유지 */
     footNames: host || name || '', monoKo: name && dateNum ? `${name} · ${dateNum}` : '',
-    nameYear: name && dp.y ? `${name} · ${dp.y}` : '', year: dp.y ? String(dp.y) : '',
+    nameYear: call && dp.y ? `${call} · ${dp.y}` : '', year: dp.y ? String(dp.y) : '',
     stampNum: k.key === 'baek' ? '100' : (k.key === 'family' ? '♡' : '1'), stampTxtHtml: stampEye,
     heroWord: k.key === 'baek' ? '100' : (k.key === 'family' ? 'FAMILY' : 'ONE'),
     enScript: k.key === 'baek' ? '100 Days' : (k.key === 'family' ? 'Family Gathering' : 'First Birthday'),
-    handLead, whenNote: name ? `${name}의 ${kindWord} 잔치` : kindWord + ' 잔치',
+    handLead, whenNote: poss ? `${poss} ${kindWord} 잔치` : kindWord + ' 잔치',
+    shotCap: String(d.photoCap || '').trim().slice(0, 30) || '첫 생일의 순간',
+    coverAria: poss ? `${poss} ${kindBig} 초대장 열기` : '',
+    heroAria: poss ? `만나요! ${poss} ${kindWord} 초대 커버` : '',
     kindWord, kindBig,
     rsvpLeadHtml: '참석 여부를 알려주시면<br>넉넉히 자리를 준비할게요.'
   };
@@ -7426,7 +7479,7 @@ function invShareUrl(d) {
   const p = {
     v: 2, k: d.kind, n: d.name, dt: d.date, ti: d.time,
     vn: d.venueName, va: d.venueAddr, la: d.lat, ln: d.lng,
-    ms: d.msg, hs: d.host, tt: d.title, st: d.style, th: d.theme, fx: d.fx, mu: d.music,
+    ms: d.msg, hs: d.host, tt: d.title, pc: d.photoCap || '', st: d.style, th: d.theme, fx: d.fx, mu: d.music,
     sc: invSections(d), ac: invAccountsReady(d)
   };
   return location.origin + location.pathname + '#invite=' + invB64(JSON.stringify(p));
@@ -7448,6 +7501,7 @@ function invDecode(hash) {
     d.msg = String(j.ms || '').slice(0, 420);
     d.msgTouched = !!d.msg;
     d.host = String(j.hs || '').slice(0, 30);
+    d.photoCap = String(j.pc || '').slice(0, 30);
     d.style = INV_STYLES.some(s => s.key === j.st) ? j.st : (j.v === 1 ? 'maga' : 'arch');
     d.theme = invTheme(INV_THEME_ALIAS[j.th] || j.th).key;
     d.fx = INV_FX.some(f => f.key === (INV_FX_ALIAS[j.fx] || j.fx)) ? (INV_FX_ALIAS[j.fx] || j.fx) : 'none';
@@ -7497,6 +7551,7 @@ function invPayload(d) {
     venueId: d.venueId || '', lat: d.lat, lng: d.lng,
     msg: (d.msg || '').slice(0, 420), host: (d.host || '').slice(0, 30),
     title: (d.title || '').slice(0, 40),
+    photoCap: (d.photoCap || '').slice(0, 30),
     style: d.style, theme: d.theme, fx: d.fx, music: d.music,
     sections: invSections(d), accounts: invAccountsReady(d)
   };
@@ -7561,6 +7616,7 @@ function invFromRemote(j) {
   d.msg = String(j.msg || '').slice(0, 420);
   d.msgTouched = !!d.msg;
   d.host = String(j.host || '').slice(0, 30);
+  d.photoCap = String(j.photoCap || '').slice(0, 30);
   d.style = INV_STYLES.some(s => s.key === j.style) ? j.style : 'arch';
   d.theme = invTheme(INV_THEME_ALIAS[j.theme] || j.theme).key;
   d.fx = INV_FX.some(f => f.key === (INV_FX_ALIAS[j.fx] || j.fx)) ? (INV_FX_ALIAS[j.fx] || j.fx) : 'petal';
@@ -7604,7 +7660,7 @@ async function invShare() {
   const d = invDraft;
   if (!d) return;
   if (invState.publishing) return;
-  const text = `${(d.title || '').trim() || (d.name || '').trim() || '우리 아이'} 초대장이 도착했어요`;
+  const text = `${(d.title || '').trim() || invCallName(d.name) || '우리 아이'} 초대장이 도착했어요`;
   let url = '';
   const hash = invHash(d);
   if (!(invState.remoteId && invState.remoteHash === hash)) {

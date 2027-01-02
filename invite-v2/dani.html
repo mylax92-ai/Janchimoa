@@ -196,6 +196,25 @@ button{cursor:pointer;}
 .tray-btn svg{display:block;height:22px;width:auto;}
 .tray-btn:hover{background:rgba(242,139,169,.16);}
 .tray-btn:active{transform:scale(.9);}
+.tray-reset{
+  height:30px;margin-left:4px;padding:0 10px;
+  border:1.5px solid rgba(224,96,135,.5);border-radius:999px;background:#fff;
+  font-family:var(--font-body);font-size:11.5px;font-weight:700;line-height:1;color:#c0476d;
+  white-space:nowrap;touch-action:manipulation;
+  transition:transform .1s ease,background .15s ease;
+}
+.tray-reset:hover{background:var(--pink-pale);}
+.tray-reset:active{transform:scale(.94);}
+/* 스티커 재설정 인라인 확인 모달(window.confirm 미사용) */
+.reset-ov{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(24,22,26,.46);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);}
+.reset-card{width:100%;max-width:300px;padding:24px 20px 18px;border-radius:24px;background:#fff;box-shadow:0 20px 50px rgba(30,30,36,.28);text-align:center;font-family:var(--font-body);}
+.reset-card h2{margin:0 0 8px;font-family:var(--font-hand);font-weight:700;font-size:28px;line-height:1.15;color:var(--ink);}
+.reset-card p{margin:0 0 18px;font-size:12.5px;line-height:1.6;color:var(--ink-2);}
+.reset-acts{display:flex;gap:8px;}
+.reset-acts button{flex:1;height:42px;border-radius:999px;font-size:13px;font-weight:700;line-height:1;border:0;}
+.reset-cancel{background:var(--soft);color:var(--ink-2);border:1.4px solid var(--line) !important;}
+.reset-ok{background:linear-gradient(135deg,#f9a1bb 0%,#ef7ea0 100%);color:#fff;box-shadow:0 6px 16px rgba(239,126,160,.35);}
+.reset-acts button:active{transform:scale(.96);}
 .hero-bottom{
   position:absolute;z-index:6;left:16px;right:16px;bottom:22px;
   display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -646,7 +665,7 @@ button{cursor:pointer;}
 <div class="page">
   <main>
     <!-- ============ HERO (full-bleed) ============ -->
-    <section class="hero" id="hero" aria-label="만나요! 하율의 첫돌 초대 커버">
+    <section class="hero" id="hero" data-bind-aria="heroAria" aria-label="만나요! 하율의 첫돌 초대 커버">
       <div class="hero-photo">
         <img data-photo="0" src="img/hayul-bw-hero-dani.webp" alt="블랙 앤 화이트 리본 드레스와 새틴 보우 헤어밴드를 한 아기, 'first birthday' 백드롭 앞 첫돌 스튜디오 사진" width="780" height="1688" draggable="false">
       </div>
@@ -676,6 +695,7 @@ button{cursor:pointer;}
         <button type="button" class="tray-btn" data-sticker="mannayo" aria-label="만나요! 스티커 붙이기">만나요!</button>
         <button type="button" class="tray-btn" data-sticker="dday" aria-label="디데이 스티커 붙이기" id="trayDday">D-91</button>
         <button type="button" class="tray-btn" data-sticker="first" aria-label="1st 스티커 붙이기">1st</button>
+        <button type="button" class="tray-reset" id="stickerResetBtn" hidden aria-label="스티커와 마음 모두 재설정">재설정</button>
       </div>
 
       <div class="hero-bottom">
@@ -872,6 +892,17 @@ button{cursor:pointer;}
 <div id="floatLayer" aria-hidden="true"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
+<div class="reset-ov" id="stickerResetModal" role="dialog" aria-modal="true" aria-labelledby="stickerResetTitle" hidden>
+  <div class="reset-card">
+    <h2 id="stickerResetTitle">스티커를 모두 지울까요?</h2>
+    <p>사진 위에 붙인 스티커와 보낸 마음이 모두 0으로 돌아가요.</p>
+    <div class="reset-acts">
+      <button type="button" class="reset-cancel" id="stickerResetCancel">취소</button>
+      <button type="button" class="reset-ok" id="stickerResetOk">재설정</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
   'use strict';
@@ -980,12 +1011,27 @@ button{cursor:pointer;}
     floatHearts(r.left + r.width / 2, r.top + r.height / 2, n || 3, opts);
   }
 
+  /* ---------- 아기 호칭 (성을 뗀 이름) ---------- */
+  var babyCall = '하율';
+  function callNameOf(name){
+    var raw = String(name == null ? '' : name).trim();
+    var compact = raw.replace(/\s+/g, '');
+    if(/^[가-힣]{3}$/.test(compact)) return compact.slice(1);
+    return raw;
+  }
+  function applyBabyName(src){
+    var name = (src && typeof src === 'object') ? (src.callName || src.name || '') : src;
+    var c = callNameOf(name);
+    if(c) babyCall = c;
+    updateStats();
+  }
+
   /* ---------- counters ---------- */
   function updateStats(){
     if(statStickers) statStickers.textContent = String(stickers.length);
     if(statHearts) statHearts.textContent = String(hearts);
     var btn = $('#sendHeartBtn');
-    if(btn) btn.setAttribute('aria-label', '하율에게 하트 보내기 — 지금까지 보낸 마음 ' + hearts + '개');
+    if(btn) btn.setAttribute('aria-label', babyCall + '에게 하트 보내기 — 지금까지 보낸 마음 ' + hearts + '개');
   }
   function addHearts(n){
     hearts = Math.min(999, hearts + n);
@@ -995,6 +1041,59 @@ button{cursor:pointer;}
   function hideHint(){
     if(heroHint) heroHint.classList.add('is-off');
   }
+
+  /* ---------- 스티커·마음 재설정 (소유자 미리보기에서만 보인다) ----------
+     스티커·마음은 Supabase(DB)가 아니라 이 기기의 localStorage 에만 저장된다.
+     공유 링크(shared:true)로 들어온 하객 화면에서는 버튼을 감춘다. */
+  var ownerView = !!(window.__INV_SEED && window.__INV_SEED.shared === false);
+  var stickerResetBtn = $('#stickerResetBtn');
+  var resetModal = $('#stickerResetModal');
+  var resetCancelBtn = $('#stickerResetCancel');
+  var resetOkBtn = $('#stickerResetOk');
+  var resetLastFocus = null;
+  function syncResetBtn(){
+    if(stickerResetBtn) stickerResetBtn.hidden = !ownerView;
+  }
+  function openResetModal(){
+    if(!ownerView || !resetModal) return;
+    resetLastFocus = document.activeElement;
+    resetModal.hidden = false;
+    if(resetCancelBtn) resetCancelBtn.focus();
+  }
+  function closeResetModal(){
+    if(!resetModal || resetModal.hidden) return;
+    resetModal.hidden = true;
+    if(resetLastFocus && resetLastFocus.focus){ try{ resetLastFocus.focus(); }catch(e){} }
+  }
+  function resetStickers(){
+    stickers = [];
+    hearts = 0;
+    try{ localStorage.removeItem(STORE_STICKERS); localStorage.removeItem(STORE_HEARTS); }catch(e){}
+    saveJSON(STORE_STICKERS, []);
+    saveNum(STORE_HEARTS, 0);
+    renderAllStickers();
+    updateStats();
+    if(heroHint) heroHint.classList.remove('is-off');
+    closeResetModal();
+    showToast('스티커를 모두 지웠어요');
+  }
+  if(stickerResetBtn) stickerResetBtn.addEventListener('click', function(e){ e.stopPropagation(); openResetModal(); });
+  if(resetCancelBtn) resetCancelBtn.addEventListener('click', closeResetModal);
+  if(resetOkBtn) resetOkBtn.addEventListener('click', resetStickers);
+  if(resetModal) resetModal.addEventListener('click', function(e){ if(e.target === resetModal) closeResetModal(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && resetModal && !resetModal.hidden){ e.preventDefault(); closeResetModal(); }
+  });
+  window.addEventListener('message', function(e){
+    if(e.origin !== location.origin) return;
+    var m = e.data || {};
+    if(m.type === 'janchimoa:v2' && typeof m.shared === 'boolean'){
+      ownerView = !m.shared;
+      syncResetBtn();
+      if(!ownerView) closeResetModal();
+    }
+  });
+  syncResetBtn();
 
   /* ---------- stickers ---------- */
   var TYPE_META = {
@@ -1396,10 +1495,17 @@ button{cursor:pointer;}
   }
 
   /* ---------- init ---------- */
+  syncResetBtn();
   setParty(1);
   setAttendUI();
   renderAllStickers();
   renderGuestbook();
+  if(window.__INV_SEED && window.__INV_SEED.text) applyBabyName(window.__INV_SEED.text);
+  window.addEventListener('message', function(e){
+    if(e.origin !== location.origin) return;
+    var m = e.data || {};
+    if(m.type === 'janchimoa:v2' && m.text) applyBabyName(m.text);
+  });
   updateStats();
   updateFab();
   var saved = loadJSON(STORE_RSVP, null);

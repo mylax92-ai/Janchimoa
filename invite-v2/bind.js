@@ -76,6 +76,14 @@
       if (v === '' || v == null) return;
       el.setAttribute('placeholder', v);
     });
+    /* aria-label 같은 접근성 이름도 글자 데이터로 맞춰 쓴다 (예: 템플릿 샘플 이름이 낭독되는 것 방지) */
+    $$('[data-bind-aria]').forEach(function (el) {
+      var k = el.getAttribute('data-bind-aria');
+      if (!(k in t)) return;
+      var v = t[k];
+      if (v === '' || v == null) return;
+      el.setAttribute('aria-label', v);
+    });
   }
 
   /* ── 실데이터 여부에 따라 샘플 구역/실제 구역 전환 ── */
