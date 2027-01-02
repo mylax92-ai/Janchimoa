@@ -1275,7 +1275,6 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .jm-gal{position:relative;border-radius:12px;overflow:hidden;background:var(--fill);aspect-ratio:1;min-width:0}
 .jm-gal img{width:100%;height:100%;object-fit:cover;display:block;min-width:0}
 .jm-gal .cap{position:absolute;left:0;right:0;bottom:0;padding:16px 9px 7px;font-size:10.5px;line-height:1.35;color:#fff;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.6) 100%);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:none}
-.jm-gal .rep{position:absolute;top:6px;right:6px;height:22px;padding:0 8px;border-radius:999px;background:rgba(255,255,255,.92);color:#7C8087;font-size:10px;font-weight:700;display:inline-flex;align-items:center}
 .jm-rec{display:flex;flex-direction:column;gap:6px;margin-top:8px}
 .jm-rec button{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;background:var(--fill);text-align:left;width:100%}
 .jm-rec .av{width:34px;height:34px;border-radius:11px;background:var(--aqua-soft);color:var(--aqua-deep);display:grid;place-items:center;flex:none}
@@ -1661,6 +1660,16 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .sheet-detail .jm-sec-t{margin:0 0 8px}
 .sheet-detail .jm-gals{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin:12px -24px 0}
 .sheet-detail .jm-gal{border-radius:0;background:#F4F5F7}
+/* 상세 맨 아래 — 신고 한 곳 · 사진 고르기 */
+.sheet-detail .dt-report{margin:-18px 0 0;padding:0 24px calc(28px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+.sheet-detail .dt-report [hidden]{display:none}
+.sheet-detail .dt-report-btn{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 15px;border-radius:999px;background:#F4F5F7;color:#6B7684;font-size:12.5px;font-weight:600;letter-spacing:-.01em}
+.sheet-detail .dt-report-btn:active{background:#E9ECEF}
+.rp-photos{display:flex;gap:8px;overflow-x:auto;margin:8px 0 4px;padding:2px 0;scrollbar-width:none}
+.rp-photos::-webkit-scrollbar{display:none}
+.rp-photo{position:relative;flex:0 0 88px;height:88px;border-radius:12px;overflow:hidden;background:var(--fill)}
+.rp-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.rp-photo[aria-pressed="true"]{outline:3px solid var(--aqua);outline-offset:-3px}
 .sheet-detail #dCatalog:empty{display:none}
 .sheet-detail #dCatalog .pk-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:26px 24px 0}
 .sheet-detail #dCatalog .pk-h{margin:0}
@@ -4353,7 +4362,8 @@ function openDetail(id) {
         ${adminOK ? `<button type="button" class="d-src-btn" data-act="adm-edit" data-id="${esc(it.id)}">관리자 편집 · 사진 · 숨기기</button>` : ''}
         <button type="button" class="d-src-btn" data-act="fixreq" data-id="${it.id}">${JM_SESSION ? (jmIsOwner(it.id) ? '내 업체 정보 수정' : '정보 수정 · 사장님 연결') : '정보 수정 · 삭제 요청'}</button>
       </p>
-    </div>`;
+    </div>
+    <div class="dt-report"><button type="button" class="dt-report-btn" data-act="report" data-id="${esc(it.id)}">신고</button></div>`;
   const foot = () => {
     const s = state.saved.includes(it.id), c = state.compare.includes(it.id);
     return `<button class="foot-heart ${s ? 'on' : ''}" data-act="heart" data-id="${it.id}" aria-label="${s ? '찜 해제' : '찜하기'}" aria-pressed="${s}" data-ownlike="${esc(it.id)}">${ic('heart', 25, 1.8)}<span class="num"><b>${likeCount(it.id)}</b></span></button>
@@ -8650,6 +8660,13 @@ document.addEventListener('click', e => {
     case 'owner': if (JM_SESSION) openOwnerPanel(); else openOwnerAuth('login'); break;
     case 'owner-photo': openTagPhotoSheet(); break;
     case 'report-photo': openPhotoReport(id); break;
+    case 'report': {
+      /* 상세 맨 아래 신고 — 올라온 사진이 있으면 그 사진을, 없으면 업체 문의·오류 신고로 열어요 */
+      if (document.querySelector('.sheet-detail .jm-gal[data-pid]')) { openPhotoReport(); break; }
+      const rv = byId(id);
+      openPartnerSheet({ id: rv ? rv.id : id, name: rv ? rv.name : '' });
+      break;
+    }
     case 'pkg-add': openPackageSheet(id); break;
     case 'pkg-edit': openPackageSheet(id, el.dataset.pkg); break;
     case 'pkg-del': jmDeletePackage(id, el.dataset.pkg); break;
@@ -10014,10 +10031,9 @@ async function jmDeletePortfolioPhoto(venueId, photoId) {
 
 /* ── 상세 화면 사진 · 추천 업체 · 신고 ─────────────────── */
 function jmPhotoCard(p, own) {
-  return `<div class="jm-gal${own ? ' own' : ''}">
+  return `<div class="jm-gal${own ? ' own' : ''}" data-pid="${esc(p.id)}">
     <img src="${esc(p.url)}" alt="진행 사진" loading="lazy" onerror="this.style.display='none'">
     ${p.caption ? `<span class="cap">${esc(p.caption)}</span>` : ''}
-    <button class="rep" data-act="report-photo" data-id="${p.id}" aria-label="사진 신고">신고</button>
   </div>`;
 }
 function jmRecCard(p, i) {
@@ -10059,27 +10075,39 @@ async function jmHydrateDetail(it, s) {
 }
 function openPhotoReport(id) {
   const reasons = ['부적절한 사진이에요', '광고 · 홍보성 사진이에요', '실제와 다른 사진이에요', '초상권 · 저작권 문제가 있어요', '기타'];
+  /* 상세 맨 아래 '신고'에서 열면 이 화면에 올라온 사진 중에서 고르게 해요 */
+  const shots = id ? [] : [...document.querySelectorAll('.sheet-detail .jm-gal[data-pid]')].map(g => {
+    const img = g.querySelector('img');
+    return { id: String(g.dataset.pid), url: (img && img.getAttribute('src')) || '' };
+  }).filter(p => p.id && p.url);
+  let photo = id ? String(id) : (shots.length === 1 ? shots[0].id : '');
   let pick = '';
   const s = openSheet({
     head: '<h3>사진 신고</h3>', label: '사진 신고',
-    body: `<p class="hint">신고 이유를 골라 주세요. 확인 후 바로 내릴 수 있어요.</p>
+    body: `<p class="hint">${shots.length ? '신고할 사진과 이유를 골라 주세요.' : '신고 이유를 골라 주세요.'} 확인 후 바로 내릴 수 있어요.</p>
+      ${shots.length ? `<span class="field-label">신고할 사진</span>
+      <div class="rp-photos" id="rpPhotos">${shots.map((p, i) => `<button type="button" class="rp-photo" data-s="p" data-id="${esc(p.id)}" aria-pressed="${p.id === photo}" aria-label="사진 ${i + 1} 고르기"><img src="${esc(p.url)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
+      <span class="field-label">이유</span>
       <div class="opts" id="rpOpts">${reasons.map(r => `<button class="opt" data-s="r" data-v="${esc(r)}" aria-pressed="false">${esc(r)}</button>`).join('')}</div>`,
     foot: `<button class="btn btn-primary" data-s="send">신고 보내기</button>`
   });
+  const syncPhoto = () => s.sh.querySelectorAll('[data-s="p"]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.id === photo)));
   s.sh.addEventListener('click', async e => {
     const b = e.target.closest('[data-s]'); if (!b) return;
+    if (b.dataset.s === 'p') { photo = b.dataset.id; syncPhoto(); return; }
     if (b.dataset.s === 'r') {
       pick = b.dataset.v;
       s.sh.querySelectorAll('[data-s="r"]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === pick)));
       return;
     }
     if (b.dataset.s !== 'send') return;
+    if (shots.length && !photo) { toast('신고할 사진을 골라 주세요'); return; }
     if (!pick) { toast('신고 이유를 골라 주세요'); return; }
     b.disabled = true; b.textContent = '보내는 중…';
     try {
       await sbFetch('/rest/v1/photo_reports', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-        body: JSON.stringify({ photo_id: Number(id), reason: pick, reporter: jmVisitorId() })
+        body: JSON.stringify({ photo_id: Number(photo), reason: pick, reporter: jmVisitorId() })
       });
       closeSheet(true);
       toast('신고가 접수됐어요. 확인 후 바로 조치할게요');
