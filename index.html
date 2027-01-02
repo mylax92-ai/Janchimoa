@@ -2548,7 +2548,11 @@ function rebuildAll() {
     const ov = VENUE_OVERRIDES[String(v.id)];
     if (ov && ov.hidden) return;
     const merged = (ov && ov.patch && Object.keys(ov.patch).length) ? { ...v, ...ov.patch } : v;
-    ALL.push({ ...merged, purposes: merged.purposes || ['baek', 'family', 'rent'], owner_registered: true });
+    /* 관리자가 여러 권역(출장권)을 넣어 둔 사장님 업체 — patch.areas(예: 부산 5권역+경남권)를 기본 권역(area)에 합쳐
+       권역 필터 어디에서도 보이게 한다. 사장님 저장(owner_venue_save)이 지우는 키(area)와 달리 areas 는 남는다 (2027-01-02) */
+    const extraAreas = Array.isArray(merged.areas) ? merged.areas.map(String).filter(Boolean) : [];
+    const area = extraAreas.length ? [...new Set([].concat(merged.area || []).concat(extraAreas).filter(Boolean))] : merged.area;
+    ALL.push({ ...merged, area, purposes: merged.purposes || ['baek', 'family', 'rent'], owner_registered: true });
   });
   /* 관리자가 지정한 대표사진 순서가 있으면 덮어쓴다 (1번째 = 대표) */
   /* _ix = 전체 수록 순서 (참고용 — 최신순은 updated_at·tailIdx, 추천순은 recScore 기준으로 정렬) */
@@ -9383,7 +9387,10 @@ function openTagPhotoSheet(presetPlaceId) {
   const drawTags = () => {
     const box = s.sh.querySelector('#tagPlace');
     if (!box) return;
-    box.innerHTML = placeBox();
+    /* 장소를 골랐거나 '변경'을 눌렀을 때만 입력칸/선택칸을 다시 그린다.
+       입력 중에는 #tagQ 입력칸을 그대로 두고 아래 목록(#tagList)만 새로 그린다 —
+       입력칸을 통째로 갈아치우면 한 글자 칠 때마다 방금 친 글자(한글 조합 포함)가 사라진다 (2027-01-02) */
+    if (place || !s.sh.querySelector('#tagQ')) box.innerHTML = placeBox();
     if (place) return;
     const q = (s.sh.querySelector('#tagQ').value || '').replace(/\s+/g, '').toLowerCase();
     const rows = ALL.filter(it => it.category === VENUE && (!q || String(it.name || '').replace(/\s+/g, '').toLowerCase().includes(q)))
