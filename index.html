@@ -1878,6 +1878,31 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
 .iv-giftbn-note{margin:5px 2px 0;font-size:10.5px;line-height:1.45;color:#6E6A60;letter-spacing:-.01em;word-break:keep-all}
 .iv-giftbn-wrap{padding:0 22px 20px}
 .iv-giftbn.in-sheet{margin:14px 0 0}
+/* ── 홈 '전체' 목록 속 네이티브 사진 카드 1칸 (2027-01-02 프리뷰) — 실제 업체 카드와 같은 비율·라운드·하단 그라데이션 ── */
+.tad-scrim{position:absolute;left:0;right:0;top:0;height:62%;background:linear-gradient(180deg,rgba(18,20,24,.42) 0%,rgba(18,20,24,.15) 45%,rgba(18,20,24,0) 100%);z-index:1;pointer-events:none}
+.tile.tad .photo{object-position:center 42%}
+.tad-tagl{position:absolute;top:7px;left:7px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.tad-tagl b{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:6px;background:rgba(29,30,34,.56);color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.01em;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.tad-tagl em{font-style:normal;font-size:8px;font-weight:700;line-height:1.2;color:rgba(255,255,255,.96);letter-spacing:-.02em;text-shadow:0 1px 3px rgba(0,0,0,.55);white-space:nowrap}
+.tile.tad .cap{padding:34px 8px 9px}
+.tile.tad .cap b{font-size:12.5px}
+.tile.tad .cap span{white-space:nowrap;line-height:1.3;font-size:9.5px;letter-spacing:-.02em;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.grid.c2 .tad-tagl{top:10px;left:10px;gap:4px}
+.grid.c2 .tad-tagl b{height:22px;padding:0 8px;border-radius:8px;font-size:11px}
+.grid.c2 .tad-tagl em{font-size:9.5px}
+.grid.c2 .tile.tad .cap{padding:46px 12px 12px}
+.grid.c2 .tile.tad .cap b{font-size:15px}
+.grid.c2 .tile.tad .cap span{font-size:13px}
+.lcard.tadc .fimg .photo{object-position:center 42%}
+.lcard.tadc .tad-scrim{height:70%}
+.lcard.tadc .tad-tagl{top:12px;left:12px;gap:4px}
+.lcard.tadc .tad-tagl b{height:22px;padding:0 8px;border-radius:8px;font-size:11px}
+.lcard.tadc .tad-tagl em{font-size:10px}
+.lcard.tadc .fprice .fgift{margin-left:0;font-size:12px;padding:4px 10px}
+/* 사진 없는 카드 3열 — 업체명 2줄 + 소개 2줄 + '사진 등록 예정'이 152px 타일에 다 안 들어가 겹쳤다(월드비전 풍선아트공방).
+   소개를 1줄로 줄이고 아래 여백을 빼서 겹침만 잡는다 (2열 확대는 자리가 남아 그대로) */
+.grid:not(.c2) .tile.empty .ea{padding-bottom:0}
+.grid:not(.c2) .tile.empty .ea .es{-webkit-line-clamp:1}
 
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -1929,7 +1954,7 @@ body.map-mode .install-bar,body.lock .install-bar{display:none}
   <div class="sp-in">
     <img class="sp-mark" src="icons/app-icon.png" alt="" width="78" height="78">
     <div class="sp-title">잔치모아</div>
-    <div class="sp-sub">전국 가족행사의 모든 것 · 돌잔치부터 상견례까지</div>
+    <div class="sp-sub">전국 가족행사의 모든 것 · 돌잔치부터 부모님 잔치까지</div>
     <div class="sp-dots" aria-hidden="true"><i></i><i></i><i></i></div>
   </div>
 </div>
@@ -3619,6 +3644,54 @@ function lcardHTML(it, opts = {}) {
     </div>
   </div>`;
 }
+/* ── 홈 '전체' 목록 속 네이티브 사진 카드 1칸 (2027-01-02 프리뷰) ──────────────
+   홈(목적 탭 0)·분야 '전체'의 기본 화면에서만, 업체 카드들 사이에 실제 카드와 같은 비율·라운드·하단 그라데이션으로 한 칸 끼워 넣는다.
+   · ALL 데이터 배열·개수(전체 N곳)·정렬에는 넣지 않고 그릴 때만 끼운다 → 검색·필터·개수·정렬 왜곡 없음
+   · 사진은 답례품 탭에 실제로 있는 쿠팡 파트너스 상품 사진(gift-coupang-25)을 그대로 쓴다(가짜 스톡 이미지 없음)
+   · 표시·광고법에 따라 좌상단 '광고' 배지 + 작은 '쿠팡 파트너스' 고지, 누르면 홈의 답례품 탭으로 이동한다 */
+const NATIVE_AD = {
+  img: 'images/venues/gift-coupang-25.webp',
+  title: '돌잔치 답례품 인기 BEST',
+  sub: '수수료 제공 · 모아보기 →',
+  aria: '광고 · 돌잔치 답례품 인기 BEST 모아보기'
+};
+function showHomeNativeAd() {
+  if (state.view !== 'home' || state.tab !== 0 || state.cat || state.q.trim() || state.priceOnly) return false;
+  const cur = state.filters[catKey()] || {};
+  return !Object.keys(cur).some(k => (cur[k] || []).length);
+}
+const natAdTagHTML = () => `<span class="tad-scrim" aria-hidden="true"></span><span class="tad-tagl"><b>광고</b><em>쿠팡 파트너스</em></span>`;
+function natAdTileHTML() {
+  return `<button type="button" class="tile tad" data-act="giftad" aria-label="${NATIVE_AD.aria}">
+    <img class="photo" src="${NATIVE_AD.img}" alt="" loading="lazy" onerror="this.remove()">
+    ${natAdTagHTML()}
+    <span class="cap"><b>${NATIVE_AD.title}</b><span>${NATIVE_AD.sub}</span></span>
+  </button>`;
+}
+function natAdCardHTML() {
+  return `<div class="lcard tadc" role="button" tabindex="0" data-act="giftad" aria-label="${NATIVE_AD.aria}">
+    <div class="fimg" style="background:#F4EFE6">
+      <img class="photo" src="${NATIVE_AD.img}" alt="" loading="lazy" onerror="this.remove()">
+      ${natAdTagHTML()}
+    </div>
+    <div class="fbody">
+      <div class="fmeta"><span class="fcat">광고</span><span class="dot"></span><span class="txt">답례품 · 쿠팡 파트너스</span></div>
+      <div class="fname">${NATIVE_AD.title}</div>
+      <div class="fsum">돌잔치 답례품 인기 상품을 한자리에서 모아보세요</div>
+      <div class="fprice"><span class="fgift">${NATIVE_AD.sub}</span></div>
+    </div>
+  </div>`;
+}
+/* 카드를 누르면 초대장 배너와 같은 곳 — 홈의 '답례품' 분야로 이동(답례품은 전국 배송이라 어느 지역에서나 보인다) */
+function nativeAdGoDapryeom() {
+  state.tab = 0; state.cat = '답례품'; state.q = ''; state.priceOnly = false;
+  state.filters['답례품'] = {};
+  const q = $('#q'); if (q) q.value = '';
+  const p = $('#priceOnly'); if (p) p.checked = false;
+  if (state.view !== 'home') go('home');
+  renderHome();
+  window.scrollTo(0, 0);
+}
 function renderList() {
   renderGiftCalc();
   const items = sortedItems(filtered());
@@ -3651,9 +3724,19 @@ function renderList() {
       <button class="btn btn-ghost" data-act="reset-all">조건 초기화</button></div>`;
     return;
   }
-  el.innerHTML = state.layout === 'grid'
-    ? `<div class="grid${state.gridCols === 2 ? ' c2' : ''}">${items.map(tileHTML).join('')}</div>`
-    : `<div class="cards">${items.map(it => lcardHTML(it)).join('')}</div>`;
+  el.innerHTML = (() => {
+    const ad = showHomeNativeAd();
+    if (state.layout === 'grid') {
+      /* 3열·2열 확대 모두 같은 카드 1칸 — 앞쪽 6번째 자리(items[5] 앞)에 끼워 넣는다 */
+      const tiles = items.map(tileHTML);
+      if (ad) tiles.splice(Math.min(5, tiles.length), 0, natAdTileHTML());
+      return `<div class="grid${state.gridCols === 2 ? ' c2' : ''}">${tiles.join('')}</div>`;
+    }
+    /* 목록형(1열) — 업체 피드 카드 모양 그대로, 앞쪽 3번째 자리에 끼워 넣는다 */
+    const cards = items.map(it => lcardHTML(it));
+    if (ad) cards.splice(Math.min(2, cards.length), 0, natAdCardHTML());
+    return `<div class="cards">${cards.join('')}</div>`;
+  })();
 }
 /* 사진첩 두 손가락 핀치 — 벌리면 2열, 오므리면 3열 (한 손가락 스크롤은 그대로) */
 function setupGalleryPinch() {
@@ -8494,6 +8577,7 @@ document.addEventListener('click', e => {
   const { act, id } = el.dataset;
   switch (act) {
     case 'open': openDetail(id); break;
+    case 'giftad': nativeAdGoDapryeom(); break;
     case 'heart': toggleSave(id); break;
     case 'cmp': toggleCompare(id); break;
     case 'close': closeSheet(); break;
